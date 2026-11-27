@@ -12,8 +12,8 @@ import {
 import {
   FPS, D0, SHOTS, V3, smooth, clamp01, TOURIST1, LEAN0, HAMMER_HIT, IMPACT, REW0, REW1, BANANA_AT, QUAKE0, quakeEnv, TowerState, camAt, LEVEL_H,
 } from "./story";
-import { NOINK } from "./ink";
-import { cardShade, blobMaterial, CARD_K } from "./cardshade";
+import { NOINK } from "../../core/ink";
+import { cardShade, blobMaterial, CARD_K } from "../../core/cardshade";
 
 // ---------------- canvas pool ----------------
 type Entry = { cv: HTMLCanvasElement; tex: THREE.CanvasTexture; w: number; h: number };

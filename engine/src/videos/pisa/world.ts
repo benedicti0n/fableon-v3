@@ -5,11 +5,11 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { staticFile } from "remotion";
-import { Batch, boxGeo, V, lam, quad, tri, Kit, Ray, kitClone, house, prop, setSight } from "./build";
-import { ctex, rep, roofHD, grassHD, cobbleHD, stoneHD, cloudHD, beam, brick, rng } from "./paint";
-import { LIGHTS, LOOK, LightPreset } from "./lights";
-import { TONE, CHAR, twoTone, untone } from "./shade";
-import { NOINK } from "./ink";
+import { Batch, boxGeo, V, lam, quad, tri, Kit, Ray, kitClone, house, prop, setSight } from "../../core/build";
+import { ctex, rep, roofHD, grassHD, cobbleHD, stoneHD, cloudHD, beam, brick, rng } from "../../core/paint";
+import { LIGHTS, LOOK, LightPreset } from "../../core/lights";
+import { TONE, CHAR, twoTone, untone } from "../../core/shade";
+import { NOINK } from "../../core/ink";
 import { Pool, Actor, Fx, stage } from "./cast";
 import { D0, SHOTS, camAt, towerAt, LEVEL_H, R_BASE, CURVE_DEG, V3, ShotDef } from "./story";
 

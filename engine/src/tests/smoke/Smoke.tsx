@@ -7,7 +7,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer } from "@react-three/postprocessing";
 import { ToneMappingEffect, ToneMappingMode } from "postprocessing";
-import { InkPass } from "../../videos/pisa/ink";
+import { InkPass } from "../../core/ink";
 
 const Inner: React.FC = () => {
   const { scene, camera } = useThree();
