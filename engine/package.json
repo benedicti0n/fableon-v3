@@ -1,0 +1,21 @@
+{
+  "name": "fablion-engine-reference",
+  "private": true,
+  "type": "module",
+  "description": "Exact engine + Pisa video code that produced pisa_hindi_short.mp4. Versions pinned: React 19 / R3F 9 / postprocessing 3 render blank frames in Remotion.",
+  "scripts": { "tsc": "tsc --noEmit", "studio": "remotion studio" },
+  "dependencies": {
+    "@react-three/fiber": "8.18.0",
+    "@react-three/postprocessing": "2.19.1",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "postprocessing": "6.39.6",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547",
+    "three": "0.170.0"
+  },
+  "devDependencies": { "@types/react": "18.3.32", "@types/three": "0.170.0", "typescript": "7.0.2" }
+}
