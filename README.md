@@ -42,7 +42,7 @@ Every tool sources `tools/env.sh`, which puts Node 22 (`/opt/homebrew/opt/node@2
 3. Benchmark, then run the resumable render farm (it reads `engine/config/machine.json`).
    ```bash
    ./tools/bench.sh
-   cd engine && node scripts/render_farm.mjs 1080p
+   cd engine && node scripts/render_farm.mjs 1080p 1 256 out/pisa
    ```
 4. Build the mix.
    ```bash

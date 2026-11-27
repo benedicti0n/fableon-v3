@@ -1,22 +1,24 @@
-// Resumable render farm for the Pisa composition.
-// usage: node scripts/render_farm.mjs [scale=1] [workers=1] [chunkFrames=256]
-// env: COMP (default PisaShort), BROWSER, GL, REMOTION_TMP, WORKERS, CHUNK
-// Bundles once, reads durationInFrames, renders resumable chunks as child processes,
-// retries a failed chunk once, then joins with the ffmpeg concat demuxer (-c copy).
-// Result: out/pisa/video_silent.mp4 and out/pisa/render_farm.json
+// Resumable render farm. Works for any composition.
+// usage: node scripts/render_farm.mjs [scale] [workers] [chunkFrames] [outDir]
+// env: COMP, OUT_DIR, SCALE, WORKERS, CONCURRENCY, CHUNK, BROWSER, GL
+// scale accepts "1080p", "2k", "a/b" or a decimal. Reads engine/config/machine.json for defaults.
+// Bundles once, reads durationInFrames, renders resumable chunks as child processes, retries a failed
+// chunk once, then joins with the ffmpeg concat demuxer (-c copy). Writes <outDir>/render_farm.json.
 import fs from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
-import { ENGINE_DIR, serveBundle, createComposition } from "../lib/runner.mjs";
+import { ENGINE_DIR, serveBundle, createComposition, resolveScale, machineDefaults } from "../lib/runner.mjs";
 
-const scale = process.argv[2] || "1";
-const workers = Math.max(1, Number(process.argv[3] || process.env.WORKERS || 1));
-const chunkFrames = Math.max(1, Number(process.argv[4] || process.env.CHUNK || 256));
 const id = process.env.COMP || "PisaShort";
-const remotionTmp = process.env.REMOTION_TMP;
-const outDir = path.join(ENGINE_DIR, "out", "pisa");
+const machine = machineDefaults();
+const scaleArg = process.argv[2] || process.env.SCALE || "1080p";
+const workers = Math.max(1, Number(process.argv[3] || process.env.WORKERS || machine.workers || 1));
+const chunkFrames = Math.max(1, Number(process.argv[4] || process.env.CHUNK || 256));
+const outArg = process.argv[5] || process.env.OUT_DIR || path.join(ENGINE_DIR, "out", id);
+const outDir = path.resolve(outArg);
 const chunkDir = path.join(outDir, "chunks");
 fs.mkdirSync(chunkDir, { recursive: true });
+const remotionTmp = process.env.REMOTION_TMP;
 
 const frames = (file) => {
   if (!fs.existsSync(file)) return 0;
@@ -24,6 +26,7 @@ const frames = (file) => {
   return Number((r.stdout || "").trim()) || 0;
 };
 
+let scale;
 async function runChunk(a, b, attempt) {
   const name = `c_${String(a).padStart(4, "0")}-${String(b).padStart(4, "0")}`;
   const final = path.join(chunkDir, `${name}.mp4`);
@@ -34,7 +37,7 @@ async function runChunk(a, b, attempt) {
   const log = fs.openSync(path.join(chunkDir, `log_${name}.txt`), "w");
   const t0 = Date.now();
   await new Promise((resolve) => {
-    const child = spawn(process.execPath, ["scripts/render.mjs", tmp, `${a}-${b}`, scale, "1"], {
+    const child = spawn(process.execPath, ["scripts/render.mjs", tmp, `${a}-${b}`, String(scale), String(machine.concurrency || 1)], {
       cwd: ENGINE_DIR,
       env: { ...process.env, SERVE_URL: serveUrl, COMP: id, REMOTION_TMP: remotionTmp },
       stdio: ["ignore", log, log],
@@ -71,11 +74,13 @@ async function join(ranges) {
 }
 
 const tStart = Date.now();
-console.log(`render farm: ${id} scale=${scale} workers=${workers} chunk=${chunkFrames}`);
+console.log(`render farm: ${id} scale=${scaleArg} workers=${workers} chunk=${chunkFrames} out=${outDir}`);
 const serveUrl = await serveBundle();
 const composition = await createComposition({ serveUrl, id });
+const resolved = resolveScale(scaleArg, composition.width, composition.height);
+scale = resolved.scale;
 const duration = composition.durationInFrames;
-console.log(`composition ${id}: ${duration} frames, ${composition.width}x${composition.height}`);
+console.log(`composition ${id}: ${duration} frames, ${composition.width}x${composition.height}; scale ${scaleArg} -> ${resolved.width}x${resolved.height}`);
 
 const ranges = [];
 for (let a = 0; a < duration; a += chunkFrames) ranges.push([a, Math.min(a + chunkFrames - 1, duration - 1)]);
@@ -96,7 +101,9 @@ const wall = (Date.now() - tStart) / 1000;
 const summary = {
   composition: id,
   durationInFrames: duration,
-  scale: Number(scale),
+  scale,
+  width: resolved.width,
+  height: resolved.height,
   workers,
   chunkFrames,
   wallSeconds: Number(wall.toFixed(1)),

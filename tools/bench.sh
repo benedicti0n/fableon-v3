@@ -105,18 +105,20 @@ BEST=$(tail -n +2 "$RESULTS" | grep -E '^(a|b|c|d)\t' | sort -t $'\t' -k7,7 -nr 
 BEST_CASE=$(echo "$BEST" | cut -f1)
 BEST_CONC=$(echo "$BEST" | cut -f3)
 BEST_PROCS=$(echo "$BEST" | cut -f2)
-echo "== best scale-1 case: $BEST_CASE (procs $BEST_PROCS, concurrency $BEST_CONC); running at scale 1.3333"
+echo "== best scale-1 case: $BEST_CASE (procs $BEST_PROCS, concurrency $BEST_CONC); running at scale 2k (1440x2560)"
 if have_case best2k; then
   echo "== case best2k already recorded; skipping"
 elif [ "$BEST_PROCS" = "2" ]; then
-  run_dual best2k 1.3333333333333333
+  run_dual best2k 2k
 else
-  run_case best2k 1.3333333333333333 "$BEST_CONC"
+  run_case best2k 2k "$BEST_CONC"
 fi
 
 # Markdown report
+BEST_FPS=$(echo "$BEST" | cut -f7)
+K2_FPS=$(tail -n +2 "$RESULTS" | awk -F'\t' '$1=="best2k" {print $7; exit}')
 {
-  echo "# Phase 0 render benchmark — MacBook Air M1"
+  echo "# Render benchmark — MacBook Air M1"
   echo
   echo "- Machine: $(sysctl -n hw.model), $(sysctl -n hw.ncpu) cores, $(( $(sysctl -n hw.memsize) / 1073741824 )) GB RAM, macOS $(sw_vers -productVersion)"
   echo "- Node $NODE, Remotion $REMOTION, GL: ANGLE (Metal), Remotion headless shell"
@@ -130,8 +132,23 @@ fi
   echo
   echo "Use **case $BEST_CASE**: $BEST_PROCS process(es), Remotion concurrency $BEST_CONC. It had the highest fps at scale 1."
   echo "The 1440x2560 run is in the table as \`best2k\`."
+  echo "These values are written to \`engine/config/machine.json\` for the render farm and stills."
   echo
   echo "Raw logs and \`/usr/bin/time -l\` output: \`engine/out/bench/\` (not committed)."
 } > reports/benchmark-m1.md
 
+mkdir -p engine/config
+cat > engine/config/machine.json <<JSON
+{
+  "machine": "$(sysctl -n hw.model)",
+  "ram_gb": $(( $(sysctl -n hw.memsize) / 1073741824 )),
+  "workers": ${BEST_PROCS:-1},
+  "concurrency": ${BEST_CONC:-1},
+  "scale": { "1080p": 1, "2k": "4/3" },
+  "measured_fps": { "1080p": ${BEST_FPS:-0}, "2k": ${K2_FPS:-0} },
+  "updated": "$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
+}
+JSON
+
 cat reports/benchmark-m1.md
+cat engine/config/machine.json

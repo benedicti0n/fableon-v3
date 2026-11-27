@@ -1,4 +1,4 @@
-# Phase 0 render benchmark — MacBook Air M1
+# Render benchmark — MacBook Air M1
 
 - Machine: MacBookAir10,1, 8 cores, 8 GB RAM, macOS 26.5.2
 - Node v22.23.5, Remotion 4.0.547, GL: ANGLE (Metal), Remotion headless shell
@@ -16,5 +16,6 @@
 
 Use **case a**: 1 process(es), Remotion concurrency 1. It had the highest fps at scale 1.
 The 1440x2560 run is in the table as `best2k`.
+These values are written to `engine/config/machine.json` for the render farm and stills.
 
 Raw logs and `/usr/bin/time -l` output: `engine/out/bench/` (not committed).

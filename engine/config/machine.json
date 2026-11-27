@@ -1,0 +1,9 @@
+{
+  "machine": "MacBookAir10,1",
+  "ram_gb": 8,
+  "workers": 1,
+  "concurrency": 1,
+  "scale": { "1080p": 1, "2k": "4/3" },
+  "measured_fps": { "1080p": 6.29, "2k": 2.98 },
+  "updated": "2026-11-27T23:37:55Z"
+}
