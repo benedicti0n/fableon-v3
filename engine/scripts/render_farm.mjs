@@ -7,23 +7,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
-
-const ENGINE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const remotionTmp = process.env.REMOTION_TMP || path.join(ENGINE_DIR, ".remotion-tmp");
-fs.mkdirSync(remotionTmp, { recursive: true });
-process.env.REMOTION_TMP = process.env.TEMP = process.env.TMP = process.env.TMPDIR = remotionTmp;
-
-import { bundle } from "@remotion/bundler";
-import { selectComposition } from "@remotion/renderer";
+import { ENGINE_DIR, serveBundle, createComposition } from "../lib/runner.mjs";
 
 const scale = process.argv[2] || "1";
 const workers = Math.max(1, Number(process.argv[3] || process.env.WORKERS || 1));
 const chunkFrames = Math.max(1, Number(process.argv[4] || process.env.CHUNK || 256));
 const id = process.env.COMP || "PisaShort";
-const browserExecutable = process.env.BROWSER || null;
-const chromiumOptions = { gl: process.env.GL || (process.platform === "darwin" ? "angle" : "swangle") };
-const browserOpt = browserExecutable ? { browserExecutable } : {};
+const remotionTmp = process.env.REMOTION_TMP;
 const outDir = path.join(ENGINE_DIR, "out", "pisa");
 const chunkDir = path.join(outDir, "chunks");
 fs.mkdirSync(chunkDir, { recursive: true });
@@ -82,18 +72,8 @@ async function join(ranges) {
 
 const tStart = Date.now();
 console.log(`render farm: ${id} scale=${scale} workers=${workers} chunk=${chunkFrames}`);
-const serveUrl = await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || path.join(ENGINE_DIR, "src/index.ts")), publicDir: path.join(ENGINE_DIR, "public") });
-let composition;
-for (let attempt = 1; ; attempt++) {
-  try {
-    composition = await selectComposition({ serveUrl, id, chromiumOptions, ...browserOpt });
-    break;
-  } catch (e) {
-    if (attempt >= 3) throw e;
-    console.log(`selectComposition failed (${e.message.slice(0, 120)}), retrying`);
-    await new Promise((r) => setTimeout(r, 5000));
-  }
-}
+const serveUrl = await serveBundle();
+const composition = await createComposition({ serveUrl, id });
 const duration = composition.durationInFrames;
 console.log(`composition ${id}: ${duration} frames, ${composition.width}x${composition.height}`);
 
