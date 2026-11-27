@@ -6,6 +6,7 @@ export const FPS = 30;
 export const TOTAL = 1023; // voice.wav 34.096 s
 export const D0 = 0; // ground level (m)
 export type V3 = [number, number, number];
+import { Key, Dof, pushK, dolly, zoom, rolled, kickAt as kickCore, camAt as camCore, keyEnd as keyEndCore, dofAt as dofCore, focusAt as focusCore, layersAt as layersCore } from "../../core/camera";
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
@@ -60,13 +61,6 @@ export const XFADE: Record<number, number> = { 9: 12, 15: 10 };
 export const FLASHES = [119, 626];
 
 export const shotAt = (f: number) => SHOTS.find((s) => f >= s.a && f < s.b) ?? SHOTS[SHOTS.length - 1];
-export const layersAt = (f: number): { id: number; alpha: number }[] => {
-  for (const s of SHOTS) {
-    const x = XFADE[s.id];
-    if (x && f >= s.a - x / 2 && f < s.a + x / 2) return [{ id: s.id - 1, alpha: 1 }, { id: s.id, alpha: (f - (s.a - x / 2) + 1) / (x + 1) }];
-  }
-  return [{ id: shotAt(f).id, alpha: 1 }];
-};
 
 // story beats (frames)
 export const LEAN0 = 370, LEAN1 = 396;            // the lean starts just before "झुकने" (378)
@@ -118,37 +112,7 @@ export const towerAt = (id: number, f: number): TowerState => {
 };
 
 // ---------------- camera ----------------
-export type Cam = { pos: V3; look: V3; fov: number; roll: number };
-type Shot = Partial<Cam> & { pos: V3; look: V3 };
-type Key = { f: number; dur?: number; cut?: boolean; s: (f: number) => Shot };
-export const glide = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
-const mix = (a: Cam, b: Cam, k: number): Cam => ({
-  pos: a.pos.map((v, i) => v + (b.pos[i] - v) * k) as V3, look: a.look.map((v, i) => v + (b.look[i] - v) * k) as V3,
-  fov: a.fov + (b.fov - a.fov) * k, roll: a.roll + (b.roll - a.roll) * k,
-});
-const full = (c: Shot): Cam => ({ fov: 40, roll: 0, ...c });
-const run = (keys: Key[], f: number) => {
-  let cur = full(keys[0].s(f));
-  for (let i = 1; i < keys.length; i++) {
-    const k = keys[i];
-    if (f < k.f) break;
-    cur = k.cut ? full(k.s(f)) : mix(cur, full(k.s(f)), glide((f - k.f) / (k.dur ?? 24)));
-  }
-  return cur;
-};
-const T = (f: number) => f / FPS;
-/** push-in factor since f0: the subject grows ~rate per frame; `punch` raises it (8 f soft edges) for the first n frames */
-const pushK = (f: number, f0: number, rate: number, punch = 0, n = 35) => {
-  const x = Math.max(0, f - f0);
-  let s = rate * x;
-  if (punch > rate) for (let i = 0; i < Math.min(x, n); i++) s += (punch - rate) * Math.max(0, Math.min(1, (i + 0.5) / 8, (n - i - 0.5) / 8));
-  return Math.exp(-s);
-};
-const dolly = (pos: V3, look: V3, k: number, rest: Partial<Cam> = {}): Shot =>
-  ({ pos: [look[0] + (pos[0] - look[0]) * k, look[1] + (pos[1] - look[1]) * k, look[2] + (pos[2] - look[2]) * k], look, ...rest });
-const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Cam> = {}): Shot =>
-  ({ pos, look, fov: (360 / Math.PI) * Math.atan(Math.tan((fov * Math.PI) / 360) * k), ...rest });
-const rolled = (s: (f: number) => Shot, roll: number) => (f: number): Shot => ({ ...s(f), roll });
+export type { Cam } from "../../core/camera";
 
 // tourist spots (shots 1, 2, 14, 15) and the people on the site
 export const TOURIST1: V3 = [0.9, D0, 52.3];
@@ -189,35 +153,13 @@ const CAMS: Record<number, Key[]> = {
 };
 CAMS[9] = CAMS[8];
 
-// impact kicks: the image offset flips sign every frame, decays to 0 in 7 f
+// impact kicks + the quake shake (the generic flip formula is in core/camera.ts)
 const KICKS: [number, number][] = [[LEAN0 + 2, 0.7], [LEAN1 - 4, 0.4], [427, 0.5], [HAMMER_HIT, 0.6], [IMPACT, 1.8]];
-export const kickAt = (f: number) => {
-  let a = 0;
-  for (const [f0, g] of KICKS) {
-    const n = Math.floor(f - f0 + 1e-6);
-    if (n >= 0 && n < 7) a += g * (n % 2 ? -1 : 1) * (1 - n / 7) ** 1.5;
-  }
-  // earthquake: a continuous flip shake with a slow random envelope (ground motion), plus small rolls
-  const e = quakeEnv(f);
-  if (e > 0) a += e * 1.1 * (Math.floor(f) % 2 ? -1 : 1) * (0.6 + 0.4 * Math.abs(Math.sin(f * 0.37) + Math.sin(f * 0.91)));
-  return a;
-};
-export const camAt = (id: number, f: number): Cam => {
-  const c = run(CAMS[id], f), a = kickAt(f);
-  if (!a) return c;
-  const d: V3 = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]];
-  const L = Math.hypot(...d), h = Math.hypot(d[0], d[2]) || 1;
-  const m = (3 / 640) * Math.tan((c.fov * Math.PI) / 360) * L * a;
-  return { ...c, look: [c.look[0] - (d[2] / h) * m, c.look[1] + 0.6 * m, c.look[2] + (d[0] / h) * m], roll: c.roll + a * 0.004 };
-};
-export const keyEnd = (id: number, f: number) => {
-  let e = 0;
-  for (const k of CAMS[id]) if (f >= k.f) e = k.f + (k.cut ? 0 : k.dur ?? 24);
-  return Math.max(f, e);
-};
+export const kickAt = (f: number) => kickCore(f, KICKS, quakeEnv);
+export const camAt = (id: number, f: number) => camCore(id, f, CAMS, KICKS, quakeEnv);
+export const keyEnd = (id: number, f: number) => keyEndCore(id, f, CAMS);
 
 // ---------------- lens ----------------
-export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
 export const DOF: Dof[] = [
   { f: 0, cInf: 0 },                                         // tourists + tower: both must read
   { f: 70, cInf: 5, focus: () => [TOURIST1[0], 1.6, TOURIST1[2]] }, // close tourist sharp, the tower a touch soft
@@ -228,14 +170,7 @@ export const DOF: Dof[] = [
   { f: 546, cInf: 14, focus: () => [1.4, 1.1, 9.9] },         // the old builder at the base
   { f: 626, cInf: 0 },                                       // what if, rebuild, banana, quake, ending
 ];
-export const dofAt = (f: number) => {
-  let i = 0; while (i + 1 < DOF.length && f >= DOF[i + 1].f) i++;
-  const d = DOF[i], p = DOF[Math.max(0, i - 1)];
-  const k = d.dur ? Math.min(1, (f - d.f) / d.dur) : 1;
-  return { cInf: p.cInf + (d.cInf - p.cInf) * k, focus: d.focus };
-};
-export const focusAt = (id: number, f: number): V3 => {
-  const d = dofAt(f);
-  return d.focus ? d.focus(f) : camAt(id, f).look;
-};
-export { T as secs };
+export const dofAt = (f: number) => dofCore(f, DOF);
+export const focusAt = (id: number, f: number) => focusCore(id, f, DOF, (i, g) => camAt(i, g));
+export const layersAt = (f: number) => layersCore(f, SHOTS, XFADE);
+export { secs } from "../../core/camera";
