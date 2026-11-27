@@ -10,7 +10,8 @@ import { ctex, rep, roofHD, grassHD, cobbleHD, stoneHD, cloudHD, beam, brick, rn
 import { LIGHTS, LOOK, LightPreset } from "../../core/lights";
 import { TONE, CHAR, twoTone, untone } from "../../core/shade";
 import { NOINK } from "../../core/ink";
-import { Pool, Actor, Fx, stage } from "./cast";
+import { Pool, Actor, Fx } from "../../core/cards";
+import { stage } from "./staging";
 import { D0, SHOTS, camAt, towerAt, LEVEL_H, R_BASE, CURVE_DEG, V3, ShotDef } from "./story";
 
 // ---------------- assets (Kenney CC0 kit, optional: vegetation is procedural) ----------------
