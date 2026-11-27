@@ -1,0 +1,17 @@
+Fablion V3 doctor
+date: 2026-11-28 04:02:14 IST
+
+macOS: macOS 26.5.2 (25F84)
+PASS  arch: arm64
+RAM: 8.0 GB (MacBookAir10,1)
+free disk: 8.1 GB
+WARN  free disk below 15 GB
+node: v25.9.0 (/opt/homebrew/bin/node)
+PASS  node major >= 20
+npm: 11.18.0
+ffmpeg: ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers
+PASS  ffmpeg is an arm64 build
+python: Python 3.13.13 (.venv/bin/python)
+PASS  libs: numpy 2.5.5, scipy 1.18.1, pillow 13.0.0
+
+RESULT: PASS
