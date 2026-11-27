@@ -28,6 +28,7 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 });
 
 export abstract class FilmWorld {
+  abstract update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene): THREE.Vector3;
   root = new THREE.Group();
   protected pool = new Pool();
   protected actors: Actor[] = [];
