@@ -2,7 +2,7 @@
 
 - Threshold: **0.985** (from engine/tests/golden/thresholds.json)
 - Frames: 21; failures: 0; blank: 0
-- Time: 28.6 s
+- Time: 34.4 s
 
 | frame | SSIM | luma min | luma max | blank | result |
 |---:|---:|---:|---:|:---:|:---:|
