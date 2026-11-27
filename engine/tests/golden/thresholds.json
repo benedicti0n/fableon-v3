@@ -1,0 +1,8 @@
+{
+  "pisa": {
+    "threshold": 0.985,
+    "measured_run_to_run_min": 1.0,
+    "measured_at": "2026-11-27T23:41:49Z",
+    "frames": 21
+  }
+}
