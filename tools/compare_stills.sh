@@ -6,14 +6,13 @@
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
+source tools/env.sh
 REF=${1:-$HOME/Downloads/pisa_hindi_short.mp4}
 FRAMES="30,95,160,240,300,340,395,430,480,530,600,610,650,675,685,740,785,840,920,950,1000"
 OUT=reports/phase0
 STILLS=engine/out/golden-m1
 REFS=engine/out/ref-frames
 mkdir -p "$OUT" "$STILLS" "$REFS"
-PY=.venv/bin/python
-[ -x "$PY" ] || PY=python3
 
 if [ ! -f "$REF" ]; then echo "reference video not found: $REF" >&2; exit 2; fi
 

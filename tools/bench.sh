@@ -9,15 +9,14 @@
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
-# Use Node 22 (Remotion's supported runtime) when Homebrew has it.
-if [ -x /opt/homebrew/opt/node@22/bin/node ]; then PATH="/opt/homebrew/opt/node@22/bin:$PATH"; export PATH; fi
+source tools/env.sh
 B="$ROOT/engine/out/bench"
 mkdir -p "$B" reports
 NODE=$(cd engine && node -v)
 REMOTION=$(cd engine && node -p "require('./node_modules/remotion/package.json').version")
 
-ts() { python3 -c 'import time; print(f"{time.time():.3f}")'; }
-el() { python3 -c "print(f'{$2 - $1:.2f}')"; }
+ts() { "$PY" -c 'import time; print(f"{time.time():.3f}")'; }
+el() { "$PY" -c "print(f'{$2 - $1:.2f}')"; }
 rmse() { awk '/maximum resident set size/ {print $1}' "$1"; }
 realsec() { awk '/ real / {print $1}' "$1"; }
 frames() { ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$1"; }
@@ -34,8 +33,8 @@ record() { # case processes conc scale wall_s rss_bytes...
   for t in "$@"; do rss=$((rss + $(rmse "$t"))); done
   f=$(frames "$B/$case.mp4")
   local fps gb
-  fps=$(python3 -c "print(f'{$f / $wall:.2f}')")
-  gb=$(python3 -c "print(f'{$rss / 1073741824:.2f}')")
+  fps=$("$PY" -c "print(f'{$f / $wall:.2f}')")
+  gb=$("$PY" -c "print(f'{$rss / 1073741824:.2f}')")
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$case" "$procs" "$conc" "$scale" "$f" "$wall" "$fps" "$gb" >> "$RESULTS"
   echo "case $case: $f frames in ${wall}s = $fps fps, peak RSS ${gb} GB"
 }

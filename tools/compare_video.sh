@@ -5,6 +5,7 @@
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
+source tools/env.sh
 NEW=${1:-project-pisa/pisa_hindi_short.mp4}
 REF=${2:-$HOME/Downloads/pisa_hindi_short.mp4}
 OUT=reports/phase0

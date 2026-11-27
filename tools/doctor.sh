@@ -3,6 +3,8 @@
 # Writes the same report to reports/doctor.txt (relative to the repo root).
 set -u
 cd "$(dirname "$0")/.." || exit 2
+# Node 22 + the repo venv first; fails fast with an actionable message if either is missing.
+source tools/env.sh
 mkdir -p reports
 OUT=reports/doctor.txt
 : > "$OUT"
@@ -41,13 +43,13 @@ FREE_GB=$(awk -v k="$FREE_KB" 'BEGIN { printf "%.1f", k/1048576 }')
 say "free disk: ${FREE_GB} GB"
 if [ "$FREE_KB" -lt 5242880 ]; then fail "free disk below 5 GB"; elif [ "$FREE_KB" -lt 15728640 ]; then warn "free disk below 15 GB"; fi
 
-# Node / npm
-if have node; then
-  NODE_V=$(node -v); NODE_MAJ=$(node -p 'process.versions.node.split(".")[0]')
-  say "node: $NODE_V ($(command -v node))"
-  if [ "$NODE_MAJ" -ge 20 ]; then pass "node major >= 20"; else fail "node major < 20 (Node 22 recommended)"; fi
+# Node / npm (Node 22 is put first on PATH by tools/env.sh)
+if [ -x "$NODE" ]; then
+  NODE_V=$("$NODE" -v); NODE_MAJ=$("$NODE" -p 'process.versions.node.split(".")[0]')
+  say "node: $NODE_V ($NODE)"
+  if [ "$NODE_MAJ" -eq 22 ]; then pass "node is 22.x"; else fail "node major $NODE_MAJ (Node 22 required)"; fi
 else
-  fail "node not found (install Node 22 via Homebrew)"
+  fail "Node 22 not found (brew install node@22)"
 fi
 if have npm; then say "npm: $(npm -v)"; else fail "npm not found"; fi
 
@@ -60,12 +62,10 @@ else
   fail "ffmpeg not found (install via Homebrew)"
 fi
 
-# Python + libraries (prefer the repo venv)
-PY=python3
-if [ -x .venv/bin/python ]; then PY=.venv/bin/python; fi
-if have "$PY" || [ -x "$PY" ]; then
-  say "python: $($PY --version 2>&1) ($PY)"
-  PY_LIBS=$($PY - <<'PY' 2>&1
+# Python + libraries from the repo venv
+if [ -x "$PY" ]; then
+  say "python: $("$PY" --version 2>&1) ($PY)"
+  PY_LIBS=$("$PY" - <<'PY' 2>&1
 import sys
 import numpy, scipy, PIL
 print(f"PASS  libs: numpy {numpy.__version__}, scipy {scipy.__version__}, pillow {PIL.__version__}")
@@ -77,7 +77,7 @@ PY
     *) fail "python libraries missing (need numpy, scipy, pillow in .venv)" ;;
   esac
 else
-  fail "python3 not found"
+  fail "venv python not found at $PY"
 fi
 
 say ""

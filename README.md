@@ -18,26 +18,37 @@ The exact code and data that produced `pisa_hindi_short.mp4`, the Leaning Tower 
 | `project-pisa/finish.sh` | Mux + QA |
 
 ## Phase 0: reproduce Pisa on an M1 Mac
-Install: Node 22, ffmpeg, Python 3 with `numpy scipy` (and `faster-whisper` only if you re-time a voice).
+Requirements: Homebrew `node@22`, ffmpeg (arm64), and Python 3 with the repo venv.
 
-1. Install the engine's dependencies.
+```bash
+brew install node@22 ffmpeg
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cd engine && npm ci || npm install
+npx remotion browser ensure
+```
+
+Every tool sources `tools/env.sh`, which puts Node 22 (`/opt/homebrew/opt/node@22/bin`) and `.venv/bin` first on `PATH`; the scripts then use ANGLE/Metal on macOS by default. `tools/doctor.sh` checks the whole environment.
+
+1. Check the environment and golden stills.
    ```bash
-   cd engine && npm ci || npm install
+   ./tools/doctor.sh
+   ./tools/compare_stills.sh
    ```
-2. Remotion downloads its own headless Chrome for arm64. Then switch the scripts to the GPU: in `scripts/stills.mjs` and `scripts/render.mjs`, set `GL=angle` (environment variable) and `BROWSER` to Remotion's Chrome. Or simply delete the `browserExecutable` lines so Remotion uses its default.
-3. Render a few stills and compare them with the ones in `docs/PISA_POSTMORTEM.md`.
+2. Render a few stills directly if needed.
    ```bash
-   GL=angle node scripts/stills.mjs out/check_ 30,95,340,600,685,840,1000 0.5
+   cd engine && node scripts/stills.mjs out/check_ 30,95,340,600,685,840,1000 0.5
    ```
-4. Run the full render (adjust the worker count in the script after benchmarking).
+3. Benchmark, then run the resumable render farm (it reads `engine/config/machine.json`).
    ```bash
-   GL=angle ./scripts/render_parallel.sh
+   ./tools/bench.sh
+   cd engine && node scripts/render_farm.mjs 1080p
    ```
-5. Build the mix.
+4. Build the mix.
    ```bash
-   cd ../project-pisa/audio && python3 mix_pisa.py
+   cd ../project-pisa/audio && ../../.venv/bin/python mix_pisa.py
    ```
-6. Mux and run QA.
+5. Mux and run QA (it uses the venv Python from `tools/env.sh`).
    ```bash
    cd .. && ./finish.sh
    ```
