@@ -17,7 +17,9 @@ const chromiumOptions = { gl: process.env.GL || (process.platform === "darwin" ?
 const browserOpt = browserExecutable ? { browserExecutable } : {};
 const id = process.env.COMP || "PisaShort";
 const inputProps = process.env.PROPS ? JSON.parse(process.env.PROPS) : {};
-const serveUrl = await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
+const serveUrl = process.env.SERVE_URL
+  ? process.env.SERVE_URL
+  : await bundle({ entryPoint: path.resolve(process.env.BRIDGE_ENTRY || "src/index.ts"), publicDir: path.resolve("public") });
 const composition = await selectComposition({ serveUrl, id, chromiumOptions, inputProps, ...browserOpt });
 const frameRange = range && range !== "all" ? range.split("-").map(Number) : null;
 const t0 = Date.now(); let last = 0;
