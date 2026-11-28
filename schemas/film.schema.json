@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/film.schema.json",
+  "title": "Film bundle",
+  "type": "object",
+  "required": ["clock", "beats", "shots", "tracks", "scene", "cast", "fx"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "width": { "type": "integer", "minimum": 16 },
+    "height": { "type": "integer", "minimum": 16 },
+    "clock": { "$ref": "clock.schema.json" },
+    "beats": { "$ref": "beats.schema.json" },
+    "shots": { "$ref": "shots.schema.json" },
+    "tracks": { "$ref": "tracks.schema.json" },
+    "scene": { "$ref": "scene.schema.json" },
+    "cast": { "$ref": "cast.schema.json" },
+    "fx": { "$ref": "fx.schema.json" }
+  },
+  "additionalProperties": false
+}

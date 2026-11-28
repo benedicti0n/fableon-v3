@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/fx.schema.json",
+  "title": "Effects",
+  "type": "object",
+  "required": ["version", "generator"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "generator": { "type": "string", "minLength": 1 },
+    "events": { "type": "array", "items": { "type": "object" } }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://fablion.dev/schemas/scene.schema.json",
+  "version": 1,
+  "ground": { "lawn": 0, "siteRing": 0.014, "cobbles": 0.03, "decals": 0.03 },
+  "pieces": [
+    { "id": "piazza", "type": "pisaPiazza", "params": {}, "poseFrom": "tracks" }
+  ]
+}

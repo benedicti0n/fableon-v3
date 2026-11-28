@@ -1,6 +1,6 @@
 // Golden-still regression for a video. Renders the baseline frames with the current code and compares
 // each with engine/tests/golden/<name>/ using ffmpeg SSIM.
-// usage: node tools/golden.mjs [--frames 30,340] [--name pisa] [--threshold 0.985] [--report dir]
+// usage: node tools/golden.mjs [--frames 30,340] [--name pisa] [--baseline pisa] [--comp PisaShort] [--film film.json] [--threshold 0.985] [--report dir]
 // Writes reports/phase1/golden-latest.md and reports/phase1/golden-failures*.jpg; exits nonzero on failure.
 import fs from "node:fs";
 import path from "node:path";
@@ -15,27 +15,31 @@ const opt = (name, def) => {
   return i >= 0 && argv[i + 1] ? argv[i + 1] : def;
 };
 const name = opt("--name", "pisa");
+const baseline = opt("--baseline", name);
 const subset = opt("--frames", null);
-const goldenDir = path.join(ENGINE_DIR, "tests", "golden", name);
+const goldenDir = path.join(ENGINE_DIR, "tests", "golden", baseline);
 const manifest = JSON.parse(fs.readFileSync(path.join(goldenDir, "manifest.json"), "utf8"));
 const thresholdFile = path.join(ENGINE_DIR, "tests", "golden", "thresholds.json");
 const thresholds = fs.existsSync(thresholdFile) ? JSON.parse(fs.readFileSync(thresholdFile, "utf8")) : {};
-const threshold = Number(opt("--threshold", (thresholds[name] && thresholds[name].threshold) || 0.985));
+const threshold = Number(opt("--threshold", (thresholds[baseline] && thresholds[baseline].threshold) || 0.985));
+const comp = opt("--comp", manifest.composition || "PisaShort");
+const filmArg = opt("--film", null);
+const inputProps = filmArg ? { film: JSON.parse(fs.readFileSync(path.resolve(REPO_DIR, filmArg), "utf8")) } : {};
 const frames = subset ? subset.split(",").map(Number) : manifest.frames.map((f) => f.frame);
 const outDir = path.join(ENGINE_DIR, "out", "golden", name);
-const reportDir = path.resolve(opt("--report", path.join(REPO_DIR, "reports", "phase1")));
+const reportDir = path.resolve(REPO_DIR, opt("--report", path.join(REPO_DIR, "reports", "phase1")));
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(reportDir, { recursive: true });
 
 const t0 = Date.now();
 const serveUrl = await serveBundle();
-const composition = await createComposition({ serveUrl, id: manifest.composition || "PisaShort" });
+const composition = await createComposition({ serveUrl, id: comp, inputProps });
 console.log(`golden ${name}: ${frames.length} frames, threshold ${threshold}`);
 for (const f of frames) {
   await renderStillRetry({
     composition, serveUrl, frame: f, output: path.join(outDir, `f${f}.jpg`), imageFormat: "jpeg",
     jpegQuality: manifest.quality || 90, scale: manifest.scale || 0.5,
-    chromiumOptions: chromiumOptions(), timeoutInMilliseconds: 300000, ...browserOpt(),
+    chromiumOptions: chromiumOptions(), inputProps, timeoutInMilliseconds: 300000, ...browserOpt(),
   }, `golden still ${f}`);
 }
 
@@ -77,8 +81,8 @@ const md = [
   ...rows.map((r) => `| ${r.frame} | ${Number.isFinite(r.ssim) ? r.ssim.toFixed(5) : "n/a"} | ${r.lo} | ${r.hi} | ${r.blank ? "YES" : "no"} | ${r.pass ? "PASS" : "FAIL"} |`),
   "",
 ];
-if (thresholds[name]) {
-  md.push(`Run-to-run baseline: min SSIM ${thresholds[name].measured_run_to_run_min} (${thresholds[name].measured_at}).`, "");
+if (thresholds[baseline]) {
+  md.push(`Run-to-run baseline: min SSIM ${thresholds[baseline].measured_run_to_run_min} (${thresholds[baseline].measured_at}).`, "");
 }
 fs.writeFileSync(path.join(reportDir, "golden-latest.md"), md.join("\n"));
 console.log(md.join("\n"));

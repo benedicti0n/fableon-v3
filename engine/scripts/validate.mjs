@@ -36,6 +36,7 @@ const DOCS = [
   ["06_scene/scene.json", "scene.schema.json"],
   ["07_cast/cast.json", "cast.schema.json"],
   ["07_cast/fx.json", "fx.schema.json"],
+  ["07_cast/film.json", "film.schema.json"],
 ];
 
 let errors = 0;

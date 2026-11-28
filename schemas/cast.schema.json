@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/cast.schema.json",
+  "title": "Cast",
+  "type": "object",
+  "required": ["version", "generator"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "generator": { "type": "string", "minLength": 1 },
+    "shots": { "type": "object", "additionalProperties": { "type": "object" } },
+    "actors": { "type": "array", "items": { "type": "object" } },
+    "crowds": { "type": "array", "items": { "type": "object" } }
+  },
+  "additionalProperties": true
+}

@@ -50,6 +50,7 @@ step() { # name command...  (one retry: the headless launcher occasionally dies 
 step smoke node engine/tests/smoke/run.mjs
 if [ "$MODE" != "quick" ]; then
   step golden node tools/golden.mjs
+  step datashort node tools/golden.mjs --comp DataShort --film projects/pisa/07_cast/film.json --name pisa-data --baseline pisa --threshold 0.999 --report reports/phase3/golden-data
 fi
 if [ "$MODE" = "full" ]; then
   step crossfade node engine/tests/crossfade/run.mjs

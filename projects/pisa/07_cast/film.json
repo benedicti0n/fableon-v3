@@ -1,0 +1,1542 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "clock": {
+    "fps": 30,
+    "total": 1023,
+    "voice_seconds": 34.096
+  },
+  "beats": {
+    "$schema": "https://fablion.dev/schemas/beats.schema.json",
+    "version": 1,
+    "LEAN0": {
+      "frame": 370,
+      "anchor_word": "झुकने",
+      "anchor_frame": 378,
+      "lead": 8
+    },
+    "LEAN1": {
+      "frame": 396
+    },
+    "HAMMER_HIT": {
+      "frame": 603,
+      "anchor_word": "सख़्त",
+      "anchor_frame": 605,
+      "lead": 2
+    },
+    "STACK0": {
+      "frame": 632
+    },
+    "STACK1": {
+      "frame": 662
+    },
+    "FALL0": {
+      "frame": 664
+    },
+    "IMPACT": {
+      "frame": 680,
+      "anchor_word": "गिर",
+      "anchor_frame": 682,
+      "lead": 2
+    },
+    "REW0": {
+      "frame": 690
+    },
+    "REW1": {
+      "frame": 702
+    },
+    "BANANA": {
+      "frame": 827,
+      "anchor_word": "केले",
+      "anchor_frame": 830,
+      "lead": 3
+    },
+    "QUAKE0": {
+      "frame": 929,
+      "anchor_word": "आज",
+      "anchor_frame": 932,
+      "lead": 3
+    },
+    "QUAKE1": {
+      "frame": 990
+    }
+  },
+  "shots": {
+    "$schema": "https://fablion.dev/schemas/shots.schema.json",
+    "version": 1,
+    "shots": [
+      {
+        "id": 1,
+        "a": 0,
+        "b": 70,
+        "light": "day",
+        "stage": "tourists",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 0,
+            "kind": "zoom",
+            "pos": [
+              4,
+              1.5,
+              62
+            ],
+            "look": [
+              1,
+              21,
+              0
+            ],
+            "fov": 56,
+            "push": {
+              "from": 0,
+              "rate": 0.0022
+            }
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "a": 70,
+        "b": 119,
+        "light": "day",
+        "stage": "tourist1",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 70,
+            "kind": "zoom",
+            "pos": [
+              0,
+              0.6,
+              55.6
+            ],
+            "look": [
+              8,
+              14.5,
+              0
+            ],
+            "fov": 64,
+            "push": {
+              "from": 70,
+              "rate": 0.0015,
+              "punch": 0.004,
+              "n": 30
+            },
+            "roll": -0.02
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "a": 119,
+        "b": 209,
+        "light": "day",
+        "stage": "site",
+        "sun": {
+          "az": 120
+        },
+        "fog": 3,
+        "cams": [
+          {
+            "f": 117,
+            "kind": "zoom",
+            "pos": [
+              60,
+              48,
+              90
+            ],
+            "look": [
+              -4,
+              4,
+              0
+            ],
+            "fov": 42,
+            "push": {
+              "from": 117,
+              "rate": 0.0018
+            }
+          },
+          {
+            "f": 180,
+            "dur": 26,
+            "kind": "zoom",
+            "pos": [
+              42,
+              30,
+              62
+            ],
+            "look": [
+              -2,
+              4,
+              2
+            ],
+            "fov": 42,
+            "push": {
+              "from": 180,
+              "rate": 0.0018,
+              "punch": 0.005,
+              "n": 30
+            }
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "a": 209,
+        "b": 270,
+        "light": "day",
+        "stage": "builders",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 209,
+            "kind": "dolly",
+            "pos": [
+              6.5,
+              1.5,
+              17.5
+            ],
+            "look": [
+              1,
+              3.6,
+              9.8
+            ],
+            "fov": 50,
+            "push": {
+              "from": 209,
+              "rate": 0.0025
+            }
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "a": 270,
+        "b": 314,
+        "light": "day",
+        "stage": "mud",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 270,
+            "kind": "dolly",
+            "pos": [
+              3.4,
+              1.45,
+              16
+            ],
+            "look": [
+              1.7,
+              0.45,
+              12.1
+            ],
+            "fov": 42,
+            "push": {
+              "from": 270,
+              "rate": 0.002,
+              "punch": 0.006,
+              "n": 30
+            }
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "a": 314,
+        "b": 402,
+        "light": "day",
+        "stage": "lean",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 314,
+            "kind": "zoom",
+            "pos": [
+              0,
+              11,
+              60
+            ],
+            "look": [
+              0,
+              11.5,
+              0
+            ],
+            "fov": 40,
+            "push": {
+              "from": 314,
+              "rate": 0.0018
+            }
+          },
+          {
+            "f": "@LEAN0",
+            "dur": 26,
+            "kind": "zoom",
+            "pos": [
+              0,
+              11,
+              60
+            ],
+            "look": [
+              0,
+              11.5,
+              0
+            ],
+            "fov": 40,
+            "push": {
+              "from": 314,
+              "rate": 0.0018
+            },
+            "roll": -0.05
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "a": 402,
+        "b": 457,
+        "light": "day",
+        "stage": "war",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 402,
+            "kind": "dolly",
+            "pos": [
+              16,
+              2.6,
+              41
+            ],
+            "look": [
+              0,
+              8,
+              6
+            ],
+            "fov": 46,
+            "push": {
+              "from": 402,
+              "rate": 0.0022
+            }
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "a": 457,
+        "b": 505,
+        "light": "day",
+        "stage": "none",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 457,
+            "kind": "zoom",
+            "pos": [
+              -13,
+              3.2,
+              46
+            ],
+            "look": [
+              0,
+              11,
+              0
+            ],
+            "fov": 42,
+            "push": {
+              "from": 457,
+              "rate": 0.0016
+            }
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "a": 505,
+        "b": 546,
+        "light": "golden",
+        "stage": "none",
+        "sun": {
+          "az": 150,
+          "el": 11
+        },
+        "camsFrom": 8,
+        "cams": [
+          {
+            "f": 457,
+            "kind": "zoom",
+            "pos": [
+              -13,
+              3.2,
+              46
+            ],
+            "look": [
+              0,
+              11,
+              0
+            ],
+            "fov": 42,
+            "push": {
+              "from": 457,
+              "rate": 0.0016
+            }
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "a": 546,
+        "b": 626,
+        "light": "day",
+        "stage": "oldman",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 546,
+            "kind": "dolly",
+            "pos": [
+              4.4,
+              0.9,
+              14.8
+            ],
+            "look": [
+              1.3,
+              0.6,
+              9.7
+            ],
+            "fov": 38,
+            "push": {
+              "from": 546,
+              "rate": 0.002,
+              "punch": 0.006,
+              "n": 30
+            }
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "a": 626,
+        "b": 703,
+        "light": "day",
+        "stage": "whatif",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 626,
+            "kind": "zoom",
+            "pos": [
+              10,
+              22,
+              95
+            ],
+            "look": [
+              12,
+              22,
+              0
+            ],
+            "fov": 50,
+            "push": {
+              "from": 626,
+              "rate": 0.0015
+            }
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "a": 703,
+        "b": 791,
+        "light": "day",
+        "stage": "rebuild",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 703,
+            "kind": "zoom",
+            "pos": [
+              0,
+              12,
+              72
+            ],
+            "look": [
+              0,
+              15,
+              0
+            ],
+            "fov": 46,
+            "push": {
+              "from": 703,
+              "rate": 0.0015
+            }
+          },
+          {
+            "f": 724,
+            "dur": 48,
+            "kind": "zoom",
+            "pos": [
+              0,
+              30,
+              88
+            ],
+            "look": [
+              0,
+              33,
+              0
+            ],
+            "fov": 46,
+            "push": {
+              "from": 760,
+              "rate": 0.0015
+            }
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "a": 791,
+        "b": 886,
+        "light": "day",
+        "stage": "banana",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 791,
+            "kind": "zoom",
+            "pos": [
+              8,
+              2.2,
+              76
+            ],
+            "look": [
+              2,
+              26,
+              0
+            ],
+            "fov": 52,
+            "push": {
+              "from": 791,
+              "rate": 0.0018,
+              "punch": 0.005,
+              "n": 30
+            }
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "a": 886,
+        "b": 965,
+        "light": "day",
+        "stage": "quake",
+        "sun": {
+          "az": 130
+        },
+        "cams": [
+          {
+            "f": 886,
+            "kind": "zoom",
+            "pos": [
+              -7,
+              1.6,
+              62
+            ],
+            "look": [
+              1,
+              19,
+              0
+            ],
+            "fov": 56,
+            "push": {
+              "from": 886,
+              "rate": 0.002
+            }
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "a": 965,
+        "b": 1023,
+        "light": "golden",
+        "stage": "ending",
+        "sun": {
+          "az": 150,
+          "el": 11
+        },
+        "cams": [
+          {
+            "f": 955,
+            "kind": "zoom",
+            "pos": [
+              -7,
+              1.6,
+              62
+            ],
+            "look": [
+              1,
+              19,
+              0
+            ],
+            "fov": 56,
+            "push": {
+              "from": 886,
+              "rate": 0.002
+            }
+          },
+          {
+            "f": 978,
+            "dur": 45,
+            "kind": "zoom",
+            "pos": [
+              40,
+              46,
+              96
+            ],
+            "look": [
+              -2,
+              18,
+              0
+            ],
+            "fov": 48,
+            "push": {
+              "from": 1000,
+              "rate": 0.001
+            }
+          }
+        ]
+      }
+    ],
+    "xfade": {
+      "9": 12,
+      "15": 10
+    },
+    "flashes": [
+      119,
+      626
+    ],
+    "kicks": [
+      [
+        "@LEAN0+2",
+        0.7
+      ],
+      [
+        "@LEAN1-4",
+        0.4
+      ],
+      [
+        427,
+        0.5
+      ],
+      [
+        "@HAMMER_HIT",
+        0.6
+      ],
+      [
+        "@IMPACT",
+        1.8
+      ]
+    ],
+    "shakes": [
+      {
+        "from": 929,
+        "to": 990,
+        "gain": 1,
+        "rampIn": 10,
+        "rampOut": 22
+      }
+    ],
+    "dof": [
+      {
+        "f": 0,
+        "cInf": 0
+      },
+      {
+        "f": 70,
+        "cInf": 5,
+        "focus": [
+          0.9,
+          1.6,
+          52.3
+        ]
+      },
+      {
+        "f": 119,
+        "cInf": 0
+      },
+      {
+        "f": 209,
+        "cInf": 10
+      },
+      {
+        "f": 270,
+        "cInf": 14,
+        "focus": [
+          1.7,
+          0.6,
+          12.1
+        ]
+      },
+      {
+        "f": 314,
+        "cInf": 0
+      },
+      {
+        "f": 546,
+        "cInf": 14,
+        "focus": [
+          1.4,
+          1.1,
+          9.9
+        ]
+      },
+      {
+        "f": 626,
+        "cInf": 0
+      }
+    ]
+  },
+  "tracks": {
+    "$schema": "https://fablion.dev/schemas/tracks.schema.json",
+    "version": 1,
+    "fps": 30,
+    "tracks": {
+      "3": {
+        "built": [
+          {
+            "from": 119,
+            "to": 209,
+            "kind": "linear",
+            "a": 0.3,
+            "b": 0.72
+          }
+        ],
+        "lean": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "4": {
+        "built": [
+          {
+            "from": 209,
+            "to": 270,
+            "kind": "linear",
+            "a": 0.78,
+            "b": 1.3
+          }
+        ],
+        "lean": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "5": {
+        "built": [
+          {
+            "from": 270,
+            "to": 314,
+            "kind": "linear",
+            "a": 1.55,
+            "b": 1.9
+          }
+        ],
+        "lean": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 1
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "6": {
+        "built": [
+          {
+            "from": 314,
+            "to": 316,
+            "kind": "const",
+            "a": 2.2
+          },
+          {
+            "from": 316,
+            "to": 352,
+            "kind": "smooth",
+            "a": 2.2,
+            "b": 3
+          },
+          {
+            "from": 352,
+            "kind": "const",
+            "a": 3
+          }
+        ],
+        "lean": [
+          {
+            "from": 314,
+            "to": 370,
+            "kind": "const",
+            "a": 0
+          },
+          {
+            "from": 370,
+            "to": 396,
+            "kind": "easeOutOvershoot",
+            "a": 0,
+            "b": 4.2,
+            "params": {
+              "k": 0.08
+            }
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 2
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "7": {
+        "built": [
+          {
+            "from": 402,
+            "kind": "const",
+            "a": 3
+          }
+        ],
+        "lean": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 4.2
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 2
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "8": {
+        "built": [
+          {
+            "from": 457,
+            "kind": "const",
+            "a": 3
+          }
+        ],
+        "lean": [
+          {
+            "from": 457,
+            "to": 546,
+            "kind": "linear",
+            "a": 4.2,
+            "b": 4.6
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 2
+          }
+        ],
+        "decay": [
+          {
+            "from": 457,
+            "kind": "const",
+            "a": 0,
+            "expr": "clamp((f-457)/89*1.2,0,1)*clamp((f-457)/89*1.2,0,1)*(3-2*clamp((f-457)/89*1.2,0,1))"
+          }
+        ],
+        "weeds": [
+          {
+            "from": 457,
+            "to": 546,
+            "kind": "smooth",
+            "a": 0,
+            "b": 1
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "9": {
+        "built": [
+          {
+            "from": 505,
+            "kind": "const",
+            "a": 3
+          }
+        ],
+        "lean": [
+          {
+            "from": 457,
+            "to": 546,
+            "kind": "linear",
+            "a": 4.2,
+            "b": 4.6
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 2
+          }
+        ],
+        "decay": [
+          {
+            "from": 457,
+            "kind": "const",
+            "a": 0,
+            "expr": "clamp((f-457)/89*1.2,0,1)*clamp((f-457)/89*1.2,0,1)*(3-2*clamp((f-457)/89*1.2,0,1))"
+          }
+        ],
+        "weeds": [
+          {
+            "from": 457,
+            "to": 546,
+            "kind": "smooth",
+            "a": 0,
+            "b": 1
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "10": {
+        "built": [
+          {
+            "from": 546,
+            "kind": "const",
+            "a": 3
+          }
+        ],
+        "lean": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 4.6
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": -1
+          }
+        ],
+        "weeds": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0.7
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "11": {
+        "built": [
+          {
+            "from": 626,
+            "to": 632,
+            "kind": "const",
+            "a": 3
+          },
+          {
+            "from": 632,
+            "to": 662,
+            "kind": "linear",
+            "a": 3,
+            "b": 8
+          },
+          {
+            "from": 662,
+            "to": 690,
+            "kind": "const",
+            "a": 8
+          },
+          {
+            "from": 690,
+            "to": 702,
+            "kind": "smooth",
+            "a": 8,
+            "b": 3
+          },
+          {
+            "from": 702,
+            "kind": "const",
+            "a": 3
+          }
+        ],
+        "lean": [
+          {
+            "from": 626,
+            "expr": "4.6+1.6*(built-3)"
+          },
+          {
+            "from": 690,
+            "to": 702,
+            "kind": "smooth",
+            "a": 12.6,
+            "b": 4.6
+          },
+          {
+            "from": 702,
+            "kind": "const",
+            "a": 4.6
+          }
+        ],
+        "fall": [
+          {
+            "from": 626,
+            "to": 664,
+            "kind": "const",
+            "a": 0
+          },
+          {
+            "from": 664,
+            "kind": "accelerate",
+            "params": {
+              "g": 1500,
+              "jerk": 0.6,
+              "cap": 86
+            }
+          },
+          {
+            "from": 690,
+            "to": 702,
+            "kind": "smooth",
+            "a": 86,
+            "b": 0
+          },
+          {
+            "from": 702,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 626,
+            "kind": "const",
+            "a": 3
+          },
+          {
+            "from": 638,
+            "kind": "const",
+            "a": 4
+          },
+          {
+            "from": 644,
+            "kind": "const",
+            "a": 5
+          },
+          {
+            "from": 650,
+            "kind": "const",
+            "a": 6
+          },
+          {
+            "from": 656,
+            "kind": "const",
+            "a": 7
+          },
+          {
+            "from": 662,
+            "kind": "const",
+            "a": -1
+          }
+        ],
+        "weeds": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 1
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "12": {
+        "built": [
+          {
+            "from": 703,
+            "to": 708,
+            "kind": "const",
+            "a": 3
+          },
+          {
+            "from": 708,
+            "to": 772,
+            "kind": "linear",
+            "a": 3,
+            "b": 7
+          },
+          {
+            "from": 772,
+            "to": 774,
+            "kind": "const",
+            "a": 7
+          },
+          {
+            "from": 774,
+            "to": 790,
+            "kind": "linear",
+            "a": 7,
+            "b": 8
+          },
+          {
+            "from": 790,
+            "kind": "const",
+            "a": 8
+          }
+        ],
+        "lean": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 4.6
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 1
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 703,
+            "kind": "const",
+            "a": 3
+          },
+          {
+            "from": 724,
+            "kind": "const",
+            "a": 4
+          },
+          {
+            "from": 740,
+            "kind": "const",
+            "a": 5
+          },
+          {
+            "from": 756,
+            "kind": "const",
+            "a": 6
+          },
+          {
+            "from": 772,
+            "kind": "const",
+            "a": 7
+          },
+          {
+            "from": 790,
+            "kind": "const",
+            "a": -1
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "13": {
+        "built": [
+          {
+            "from": 791,
+            "kind": "const",
+            "a": 8
+          }
+        ],
+        "lean": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 4.6
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 1
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": -1
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ]
+      },
+      "14": {
+        "sway": {
+          "segments": [
+            {
+              "from": 0,
+              "kind": "const",
+              "a": 0
+            }
+          ],
+          "osc": {
+            "amp": 1.3,
+            "hz": 0.8,
+            "from": 929,
+            "env": {
+              "from": 929,
+              "to": 990,
+              "rampIn": 10,
+              "rampOut": 22
+            }
+          }
+        }
+      },
+      "15": {
+        "sway": {
+          "segments": [
+            {
+              "from": 0,
+              "kind": "const",
+              "a": 0
+            }
+          ],
+          "osc": {
+            "amp": 1.3,
+            "hz": 0.8,
+            "from": 929,
+            "env": {
+              "from": 929,
+              "to": 990,
+              "rampIn": 10,
+              "rampOut": 22
+            }
+          }
+        }
+      },
+      "default": {
+        "built": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 8
+          }
+        ],
+        "lean": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 4.6
+          }
+        ],
+        "curve": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 1
+          }
+        ],
+        "fall": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "sway": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "scaffold": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": -1
+          }
+        ],
+        "decay": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "weeds": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "era": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 1
+          }
+        ]
+      }
+    }
+  },
+  "scene": {
+    "$schema": "https://fablion.dev/schemas/scene.schema.json",
+    "version": 1,
+    "ground": {
+      "lawn": 0,
+      "siteRing": 0.014,
+      "cobbles": 0.03,
+      "decals": 0.03
+    },
+    "pieces": [
+      {
+        "id": "piazza",
+        "type": "pisaPiazza",
+        "params": {},
+        "poseFrom": "tracks"
+      }
+    ]
+  },
+  "cast": {
+    "$schema": "https://fablion.dev/schemas/cast.schema.json",
+    "version": 1,
+    "generator": "pisaStage",
+    "shots": {
+      "1": {
+        "crowd": "tourists"
+      },
+      "2": {
+        "crowd": "tourist1"
+      },
+      "3": {
+        "crowd": "site"
+      },
+      "4": {
+        "crowd": "builders"
+      },
+      "5": {
+        "crowd": "mud"
+      },
+      "6": {
+        "crowd": "lean"
+      },
+      "7": {
+        "crowd": "war"
+      },
+      "8": {
+        "crowd": "none"
+      },
+      "9": {
+        "crowd": "none"
+      },
+      "10": {
+        "crowd": "oldman"
+      },
+      "11": {
+        "crowd": "whatif"
+      },
+      "12": {
+        "crowd": "rebuild"
+      },
+      "13": {
+        "crowd": "banana"
+      },
+      "14": {
+        "crowd": "quake"
+      },
+      "15": {
+        "crowd": "ending"
+      }
+    }
+  },
+  "fx": {
+    "$schema": "https://fablion.dev/schemas/fx.schema.json",
+    "version": 1,
+    "generator": "pisaStage",
+    "events": []
+  }
+}

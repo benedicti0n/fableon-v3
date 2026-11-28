@@ -1,0 +1,22 @@
+{
+  "$schema": "https://fablion.dev/schemas/cast.schema.json",
+  "version": 1,
+  "generator": "pisaStage",
+  "shots": {
+    "1": { "crowd": "tourists" },
+    "2": { "crowd": "tourist1" },
+    "3": { "crowd": "site" },
+    "4": { "crowd": "builders" },
+    "5": { "crowd": "mud" },
+    "6": { "crowd": "lean" },
+    "7": { "crowd": "war" },
+    "8": { "crowd": "none" },
+    "9": { "crowd": "none" },
+    "10": { "crowd": "oldman" },
+    "11": { "crowd": "whatif" },
+    "12": { "crowd": "rebuild" },
+    "13": { "crowd": "banana" },
+    "14": { "crowd": "quake" },
+    "15": { "crowd": "ending" }
+  }
+}

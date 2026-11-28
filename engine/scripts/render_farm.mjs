@@ -11,10 +11,14 @@ import { ENGINE_DIR, serveBundle, createComposition, resolveScale, machineDefaul
 
 const id = process.env.COMP || "PisaShort";
 const machine = machineDefaults();
-const scaleArg = process.argv[2] || process.env.SCALE || "1080p";
-const workers = Math.max(1, Number(process.argv[3] || process.env.WORKERS || machine.workers || 1));
-const chunkFrames = Math.max(1, Number(process.argv[4] || process.env.CHUNK || 256));
-const outArg = process.argv[5] || process.env.OUT_DIR || path.join(ENGINE_DIR, "out", id);
+const rawArgs = process.argv.slice(2);
+const filmIdx = rawArgs.indexOf("--film");
+const filmPath = filmIdx >= 0 ? rawArgs.splice(filmIdx, 2)[1] : process.env.FILM;
+const scaleArg = rawArgs[0] || process.env.SCALE || "1080p";
+const workers = Math.max(1, Number(rawArgs[1] || process.env.WORKERS || machine.workers || 1));
+const chunkFrames = Math.max(1, Number(rawArgs[2] || process.env.CHUNK || 256));
+const outArg = rawArgs[3] || process.env.OUT_DIR || path.join(ENGINE_DIR, "out", id);
+const inputProps = filmPath ? { film: JSON.parse(fs.readFileSync(filmPath, "utf8")) } : {};
 const outDir = path.resolve(outArg);
 const chunkDir = path.join(outDir, "chunks");
 fs.mkdirSync(chunkDir, { recursive: true });
@@ -39,7 +43,7 @@ async function runChunk(a, b, attempt) {
   await new Promise((resolve) => {
     const child = spawn(process.execPath, ["scripts/render.mjs", tmp, `${a}-${b}`, String(scale), String(machine.concurrency || 1)], {
       cwd: ENGINE_DIR,
-      env: { ...process.env, SERVE_URL: serveUrl, COMP: id, REMOTION_TMP: remotionTmp },
+      env: { ...process.env, SERVE_URL: serveUrl, COMP: id, REMOTION_TMP: remotionTmp, ...(filmPath ? { FILM: filmPath } : {}) },
       stdio: ["ignore", log, log],
     });
     child.on("close", resolve);
@@ -76,7 +80,7 @@ async function join(ranges) {
 const tStart = Date.now();
 console.log(`render farm: ${id} scale=${scaleArg} workers=${workers} chunk=${chunkFrames} out=${outDir}`);
 const serveUrl = await serveBundle();
-const composition = await createComposition({ serveUrl, id });
+const composition = await createComposition({ serveUrl, id, inputProps });
 const resolved = resolveScale(scaleArg, composition.width, composition.height);
 scale = resolved.scale;
 const duration = composition.durationInFrames;

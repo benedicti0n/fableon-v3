@@ -5,9 +5,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { serveBundle, createComposition, renderStillRetry, chromiumOptions, browserOpt, resolveScale } from "../lib/runner.mjs";
 
-const [prefix, frames, scaleArg = process.env.SCALE || "0.5", quality = process.env.JPEG_QUALITY || "88"] = process.argv.slice(2);
+const rawArgs = process.argv.slice(2);
+const filmIdx = rawArgs.indexOf("--film");
+const filmPath = filmIdx >= 0 ? rawArgs.splice(filmIdx, 2)[1] : process.env.FILM;
+const [prefix, frames, scaleArg = process.env.SCALE || "0.5", quality = process.env.JPEG_QUALITY || "88"] = rawArgs;
 const id = process.env.COMP || "PisaShort";
-const inputProps = process.env.PROPS ? JSON.parse(process.env.PROPS) : {};
+const inputProps = filmPath ? { film: JSON.parse(fs.readFileSync(filmPath, "utf8")) } : process.env.PROPS ? JSON.parse(process.env.PROPS) : {};
 const t00 = Date.now();
 const serveUrl = await serveBundle();
 console.log("bundle", ((Date.now() - t00) / 1000).toFixed(1) + "s");

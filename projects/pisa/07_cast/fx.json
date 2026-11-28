@@ -1,0 +1,6 @@
+{
+  "$schema": "https://fablion.dev/schemas/fx.schema.json",
+  "version": 1,
+  "generator": "pisaStage",
+  "events": []
+}

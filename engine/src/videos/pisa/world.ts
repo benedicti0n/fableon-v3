@@ -8,7 +8,7 @@ import { ctex, rep, roofHD, grassHD, cobbleHD, stoneHD, beam, brick, rng } from 
 import { LIGHTS } from "../../core/lights";
 import { FilmWorld } from "../../core/FilmWorld";
 import { stage } from "./staging";
-import { D0, SHOTS, camAt, towerAt, LEVEL_H, R_BASE, CURVE_DEG, V3 } from "./story";
+import { Cam, D0, SHOTS, TowerState, camAt, towerAt, LEVEL_H, R_BASE, CURVE_DEG, V3 } from "./story";
 
 // ---------------- assets (Kenney CC0 kit, optional: vegetation is procedural) ----------------
 const KENNEY = ["cart", "lantern"];
@@ -115,10 +115,10 @@ const disc = (r0: number, h: number, y: number, seg = 64) => new THREE.CylinderG
 type Level = { g: THREE.Group; reveal: THREE.Mesh[]; whole: THREE.Object3D[]; scaffold: THREE.Group };
 
 /** every lens position of the film looking at its subject (houses there are left out) */
-const sightLines = (): Ray[] => {
+const sightLines = (camAtFn: (id: number, f: number) => Cam = camAt): Ray[] => {
   const out: Ray[] = [];
   for (const s of SHOTS) for (let f = s.a - 8; f < s.b + 8; f += 3) {
-    const c = camAt(s.id, Math.max(0, f)), o = V(...c.pos), look = V(...c.look);
+    const c = camAtFn(s.id, Math.max(0, f)), o = V(...c.pos), look = V(...c.look);
     const fw = look.clone().sub(o), len = fw.length();
     fw.normalize();
     const rt = fw.clone().cross(V(0, 1, 0)).normalize(), up = rt.clone().cross(fw);
@@ -129,18 +129,26 @@ const sightLines = (): Ray[] => {
   return out;
 };
 
+export type WorldOptions = {
+  camAt?: (id: number, f: number) => Cam;
+  stateAt?: (id: number, f: number) => TowerState;
+  stage?: typeof stage;
+};
+
 export class World extends FilmWorld {
+  private opts: WorldOptions;
   private fallPivot = new THREE.Group(); private fallChild = new THREE.Group(); private leanG = new THREE.Group();
   private levels: Level[] = [];
   private site = new THREE.Group(); private modern = new THREE.Group();
   private weeds: { o: THREE.Object3D }[] = [];
 
-  constructor(kit: Kit) {
+  constructor(kit: Kit, opts: WorldOptions = {}) {
     super();
+    this.opts = opts;
     const R = this.root;
 
     // ---- ground + town (static batch) ----
-    setSight(sightLines());
+    setSight(sightLines(this.opts.camAt ?? camAt));
     const b = new Batch(), r = rng(1173);
     const grass = lam("grassHD", () => ({ map: grassHD() })), cob = lam("cobbleHD", () => ({ map: cobbleHD() }));
     const marble = lam("marble", () => ({ map: rep(marbleTex(), 1, 1) })), lead = lam("roofLead", () => ({ map: roofHD("#8f97a8", true), side: THREE.DoubleSide }));
@@ -278,7 +286,7 @@ export class World extends FilmWorld {
   }
 
   private poseTower(id: number, f: number) {
-    const tw = towerAt(id, f), deg = THREE.MathUtils.degToRad;
+    const tw = (this.opts.stateAt ?? towerAt)(id, f), deg = THREE.MathUtils.degToRad;
     const lean = tw.lean + tw.sway;
     this.leanG.rotation.z = -deg(lean);
     this.leanG.position.y = -R_BASE * Math.sin(deg(Math.max(0, lean))); // high side flush, low side sinks
@@ -306,14 +314,15 @@ export class World extends FilmWorld {
 
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const s = SHOTS[id - 1], L = LIGHTS[s.light];
-    const c = camAt(id, f);
+    const camAtFn = this.opts.camAt ?? camAt;
+    const c = camAtFn(id, f);
     const focus = this.setupCamera(cam, c);
-    this.applyLook(id, s, L, cam, scene, camAt, c);
+    this.applyLook(id, s, L, cam, scene, camAtFn, c);
     const tw = this.poseTower(id, f);
     this.root.updateMatrixWorld(true);
     const pt = (lvl: number, x: number, y: number, z: number): V3 => { const p = this.levels[lvl].g.localToWorld(this.v.set(x, y, z)); return [p.x, p.y, p.z]; };
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
-    const st = stage(id, f, tw, { pos: cam.position, right }, pt, this.fps);
+    const st = (this.opts.stage ?? stage)(id, f, tw, { pos: cam.position, right }, pt, this.fps);
     this.poseCards(st, cam, s.light, L.actorShadow);
     return focus;
   }
