@@ -1,6 +1,7 @@
 import ArgumentParser
 import FablionCore
 import Foundation
+import Darwin
 
 func projectURL(_ path: String) -> URL {
     if path.hasPrefix("/") { return URL(fileURLWithPath: path).standardizedFileURL }
@@ -13,7 +14,7 @@ struct Fablion: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "fablion",
         abstract: "Stage orchestrator for Fablion V3 films.",
-        subcommands: [Doctor.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
+        subcommands: [Doctor.self, Keys.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
     )
 }
 
@@ -21,9 +22,56 @@ struct Doctor: AsyncParsableCommand {
     static let configuration = CommandConfiguration(abstract: "Run the environment/engine quick checks.")
     func run() async throws {
         let paths = try Paths.detect()
+        let known = Secrets.ids()
+        print("keys: \(known.isEmpty ? "none" : known.joined(separator: ", "))")
         let sidecar = Sidecar(root: paths.repoRoot)
         let result = try await sidecar.run("bash tools/check.sh quick") { print($0) }
         if result.exitCode != 0 { Foundation.exit(1) }
+    }
+}
+
+
+
+struct Keys: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        abstract: "Manage provider API keys in the macOS Keychain (names only are ever printed).",
+        subcommands: [KeysSet.self, KeysList.self, KeysTest.self, KeysDelete.self]
+    )
+}
+
+struct KeysSet: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "set", abstract: "Store a provider key (no-echo prompt).")
+    @Argument var id: String
+    func run() async throws {
+        guard let raw = getpass("Key for \(id): ") else { throw ValidationError("no input") }
+        let value = String(cString: raw).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.isEmpty else { throw ValidationError("empty key") }
+        try Secrets.set(id, value)
+        print("stored key for \(id) (service \(Secrets.service))")
+    }
+}
+
+struct KeysList: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "list", abstract: "List key ids (never values).")
+    func run() async throws {
+        for id in Secrets.ids() { print(id) }
+    }
+}
+
+struct KeysTest: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "test", abstract: "Check that a key is present; live provider calls happen in a stage.")
+    @Argument var id: String
+    func run() async throws {
+        guard let key = Secrets.get(id), !key.isEmpty else { throw ValidationError("no key for \(id)") }
+        print("key present for \(id) (\(key.count) chars, value hidden)")
+    }
+}
+
+struct KeysDelete: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "delete", abstract: "Delete a stored provider key.")
+    @Argument var id: String
+    func run() async throws {
+        print(try Secrets.delete(id) ? "deleted key for \(id)" : "no key for \(id)")
     }
 }
 
