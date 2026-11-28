@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/mix.schema.json",
+  "title": "Mix",
+  "type": "object",
+  "required": ["version", "targets", "sections"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "targets": {
+      "type": "object",
+      "required": ["lufs", "tp_db"],
+      "properties": { "lufs": { "type": "number" }, "tp_db": { "type": "number" } },
+      "additionalProperties": false
+    },
+    "duck": { "type": "object" },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "from", "to", "music_rel_voice_lu"],
+        "properties": {
+          "name": { "type": "string" }, "from": { "type": "number" }, "to": { "type": "number" },
+          "music_rel_voice_lu": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dips": { "type": "array", "items": { "type": "array" } },
+    "hard_edges": { "type": "array", "items": { "type": "integer" } },
+    "effects": { "type": "array", "items": { "type": "object" } },
+    "sfx_events_rel_voice_db": { "type": "number" },
+    "fade_out_s": { "type": "number" }
+  },
+  "additionalProperties": true
+}

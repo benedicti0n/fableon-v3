@@ -48,6 +48,9 @@ const DOCS = [
   ["07_cast/cast.json", "cast.schema.json"],
   ["07_cast/fx.json", "fx.schema.json"],
   ["07_cast/events.json", "events.schema.json"],
+  ["10_score/score.json", "score.schema.json"],
+  ["11_sfx/cues.json", "cues.schema.json"],
+  ["12_mix/mix.json", "mix.schema.json"],
   ["07_cast/film.json", "film.schema.json"],
 ];
 

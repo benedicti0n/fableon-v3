@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/cues.schema.json",
+  "title": "Sound cues",
+  "type": "object",
+  "required": ["version", "beds", "events"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "beds": { "type": "array", "items": { "$ref": "#/$defs/cue" } },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/cue" } },
+    "derive": { "type": "array", "items": { "type": "object" } }
+  },
+  "$defs": {
+    "cue": {
+      "type": "object",
+      "required": ["at", "gen", "kind", "level"],
+      "properties": {
+        "at": { "type": "number" },
+        "name": { "type": "string" },
+        "desc": { "type": "string" },
+        "kind": { "enum": ["bed", "event"] },
+        "level": { "type": "number" },
+        "pan": { "type": "number" },
+        "send": { "type": "number" },
+        "lpf": { "type": "number" },
+        "gen": { "type": "string" },
+        "params": { "type": "object" },
+        "seeds": { "type": "array", "items": { "type": "integer" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/score.schema.json",
+  "title": "Score",
+  "type": "object",
+  "required": ["version", "tempo_bpm", "tracks", "events"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "key": { "type": "string" },
+    "tempo_bpm": { "type": "number", "exclusiveMinimum": 0 },
+    "meter": { "type": "string" },
+    "grid_offset_s": { "type": "number" },
+    "rng_seed": { "type": "integer" },
+    "duration_s": { "type": "number", "exclusiveMinimum": 0 },
+    "motifs": { "type": "object" },
+    "chords": { "type": "object" },
+    "tracks": { "type": "object", "additionalProperties": { "type": "number" } },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["op"],
+        "properties": {
+          "op": { "enum": ["note", "melody", "tremolo", "oompah", "pizz_bar", "snare_bar", "roll", "gliss", "run", "pad", "stab", "timpani", "cymbal", "triangle", "brush", "cut"] },
+          "track": { "type": "string" },
+          "at": { "type": "number" },
+          "pan": { "type": "number" },
+          "gain": { "type": "number" },
+          "fn": { "type": "string" },
+          "args": { "type": "array" },
+          "kwargs": { "type": "object" },
+          "kind": { "type": "string" },
+          "until": { "type": "number" },
+          "width": { "type": "number" },
+          "except": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
