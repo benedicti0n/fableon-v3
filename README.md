@@ -53,6 +53,18 @@ Every tool sources `tools/env.sh`, which puts Node 22 (`/opt/homebrew/opt/node@2
 
 The voice (`03_voice/voice.wav`) and timings (`04_timing/words.json`) are included, so Sarvam isn't needed for phase 0. `voice/lib/synth.py` expects the Sarvam key in the `api-subscription-key` header. In the cloud session the proxy injected it; on the Mac, add the header from the Keychain or an environment variable.
 
+## Orchestrator (Phase 2)
+
+```bash
+cd orchestrator && swift build && cd ..
+orchestrator/.build/debug/fablion status projects/pisa
+orchestrator/.build/debug/fablion run projects/pisa          # S0-S13, stops at S9 until approved
+orchestrator/.build/debug/fablion approve projects/pisa look
+orchestrator/.build/debug/fablion run projects/pisa          # continue; second run is cached
+```
+
+Stage list, cache keys, approvals and the SwiftUI-facing API are in `docs/ORCHESTRATOR.md`.
+
 ## Pinned versions (do not change without the golden-still test)
 remotion / @remotion/* 4.0.547 · react, react-dom 18.3.1 · @react-three/fiber 8.18.0 · @react-three/postprocessing 2.19.1 · postprocessing 6.39.6 · three 0.170.0. React 19 + react-three-fiber 9 + @react-three/postprocessing 3 renders blank frames inside Remotion.
 

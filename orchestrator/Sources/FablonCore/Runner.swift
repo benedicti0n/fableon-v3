@@ -16,6 +16,13 @@ public struct RunRow: Sendable {
     }
 }
 
+public enum RunEvent: Sendable {
+    case stageStarted(id: String, title: String)
+    case log(id: String, line: String)
+    case stageFinished(id: String, result: String, durationS: Double)
+    case stageFailed(id: String, message: String)
+}
+
 public struct RunSummary: Sendable {
     public let rows: [RunRow]
     public let totalSeconds: Double
@@ -58,6 +65,7 @@ public final class Runner {
     public let stages: [Stage]
     public let selection: StageSelection
     public var echo = true
+    public var onEvent: ((RunEvent) -> Void)?
 
     public init(projectRoot: URL, paths: Paths, stages: [Stage], selection: StageSelection) {
         self.projectRoot = projectRoot.standardizedFileURL
@@ -115,6 +123,7 @@ public final class Runner {
                 && record?.status == .done && record?.inputHash == inputHash && outputsExist(stage, project)
             if cached {
                 if echo { print("cached  \(stage.id)  \(stage.title)") }
+                onEvent?(.stageFinished(id: stage.id, result: "cached", durationS: 0))
                 rows.append(RunRow(id: stage.id, title: stage.title, result: "cached", durationS: 0, hash: inputHash))
                 continue
             }
@@ -122,13 +131,17 @@ public final class Runner {
             let logRelative = "logs/\(stage.id).log"
             let logURL = projectRoot.appendingPathComponent(logRelative)
             try? FileManager.default.createDirectory(at: logURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+            onEvent?(.stageStarted(id: stage.id, title: stage.title))
             let sink = try LogSink(url: logURL, echo: echo)
             let t0 = Date()
             try manifest.set(stage.id, StageRecord(status: .running, inputHash: inputHash,
                                                    startedAt: ISOTime.now(), logPath: logRelative))
             let ctx = StageContext(project: project, projectRoot: projectRoot, paths: paths, sidecar: sidecar,
                                    inputHash: inputHash, stageHashes: hashes,
-                                   log: { line in sink.write(line) })
+                                   log: { line in
+                                       sink.write(line)
+                                       self.onEvent?(.log(id: stage.id, line: line))
+                                   })
             do {
                 try await stage.run(ctx)
             } catch {
@@ -143,6 +156,7 @@ public final class Runner {
                                                         error: String(tail)))
                 rows.append(RunRow(id: stage.id, title: stage.title, result: "failed", durationS: duration, hash: inputHash))
                 print("FAILED  \(stage.id)  \(stage.title)")
+                onEvent?(.stageFailed(id: stage.id, message: "\(error)"))
                 throw RunError.stageFailed(stage.id, "\(error)")
             }
             let duration = Date().timeIntervalSince(t0)
@@ -162,6 +176,7 @@ public final class Runner {
                                                    durationS: duration, logPath: logRelative,
                                                    source: stage.source ?? record?.source))
             if echo { print("ran     \(stage.id)  \(stage.title)  \(String(format: "%.1f", duration))s") }
+            onEvent?(.stageFinished(id: stage.id, result: "ran", durationS: duration))
             rows.append(RunRow(id: stage.id, title: stage.title, result: "ran", durationS: duration, hash: inputHash))
         }
         return RunSummary(rows: rows, totalSeconds: Date().timeIntervalSince(started))
