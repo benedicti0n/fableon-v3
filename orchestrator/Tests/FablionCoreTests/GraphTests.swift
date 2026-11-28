@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import FablonCore
+@testable import FablionCore
 
 private struct Dummy: Stage {
     let id: String

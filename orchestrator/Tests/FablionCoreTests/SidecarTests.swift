@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import FablonCore
+@testable import FablionCore
 
 @Test func sidecarTimeout() async throws {
     let paths = try Paths.detect()

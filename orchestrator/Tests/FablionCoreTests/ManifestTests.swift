@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import FablonCore
+@testable import FablionCore
 
 @Test func manifestCrashRecovery() throws {
     let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

@@ -1,5 +1,5 @@
 import ArgumentParser
-import FablonCore
+import FablionCore
 import Foundation
 
 func projectURL(_ path: String) -> URL {
@@ -75,7 +75,7 @@ struct Run: AsyncParsableCommand {
             print(String(format: "total: %.1fs", summary.totalSeconds))
         } catch let error as RunError {
             print("error: \(error)")
-            if String(describing: error).lowercased().contains("not approved") { Foundation.exit(3) }
+            if case .notApproved = error { Foundation.exit(3) }
             Foundation.exit(1)
         } catch {
             print("error: \(error)")

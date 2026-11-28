@@ -2,11 +2,11 @@
 
 `orchestrator/` is a Swift 6 package:
 
-- `FablonCore` (library): project store, manifest, hashing, stage graph, runner, sidecars, stages.
+- `FablionCore` (library): project store, manifest, hashing, stage graph, runner, sidecars, stages.
 - `fablion` (executable): the CLI.
-- `FablonCoreTests`: Swift Testing tests.
+- `FablionCoreTests`: Swift Testing tests.
 
-The SwiftUI app in a later phase links `FablonCore`; the CLI is the same API with a terminal front end.
+The SwiftUI app in a later phase links `FablionCore`; the CLI is the same API with a terminal front end.
 
 ## Project layout
 
@@ -87,7 +87,7 @@ Exit codes: 0 ok, 1 stage failed, 2 usage, 3 not approved. The stage logs stream
 
 ## Adding a stage
 
-Implement `Stage` in `Sources/FablonCore/Stages`:
+Implement `Stage` in `Sources/FablionCore/Stages`:
 
 ```swift
 public struct MyStage: Stage {
@@ -111,7 +111,7 @@ forwards SIGINT and enforces a timeout). A stage can throw `StageError.notApprov
 
 ## SwiftUI API
 
-The app links `FablonCore` and drives the same runner:
+The app links `FablionCore` and drives the same runner:
 
 ```swift
 let paths = try Paths.detect()

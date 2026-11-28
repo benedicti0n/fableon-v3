@@ -13,7 +13,7 @@ The exact code and data that produced `pisa_hindi_short.mp4`, the Leaning Tower 
 | `projects/pisa/` | The Pisa project store: facts, script, voice, word timings, code, docs, outputs |
 | `audio/lib/` | Shared audio library: `dsp.py`, `instruments.py`, `sfx_gen.py`, `music.py`, `mixer.py`, `timeline.py` |
 | `voice/lib/` | Sarvam TTS (`synth.py`), assembly (`assemble.py`), Whisper word timings (`words.py`) |
-| `orchestrator/` | Swift package (FablonCore + `fablion` CLI); builds in Phase 2 |
+| `orchestrator/` | Swift package (FablionCore + `fablion` CLI); builds in Phase 2 |
 
 ## Phase 0: reproduce Pisa on an M1 Mac
 Requirements: Homebrew `node@22`, ffmpeg (arm64), and Python 3 with the repo venv.

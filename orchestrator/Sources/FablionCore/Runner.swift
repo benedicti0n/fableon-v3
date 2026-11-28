@@ -29,10 +29,12 @@ public struct RunSummary: Sendable {
 }
 
 public enum RunError: Error, CustomStringConvertible {
+    case notApproved(String)
     case stageFailed(String, String)
 
     public var description: String {
         switch self {
+        case .notApproved(let id): return "stage \(id) is not approved"
         case .stageFailed(let id, let message): return "stage \(id) failed: \(message)"
         }
     }
@@ -157,6 +159,7 @@ public final class Runner {
                 rows.append(RunRow(id: stage.id, title: stage.title, result: "failed", durationS: duration, hash: inputHash))
                 print("FAILED  \(stage.id)  \(stage.title)")
                 onEvent?(.stageFailed(id: stage.id, message: "\(error)"))
+                if case StageError.notApproved = error { throw RunError.notApproved(stage.id) }
                 throw RunError.stageFailed(stage.id, "\(error)")
             }
             let duration = Date().timeIntervalSince(t0)

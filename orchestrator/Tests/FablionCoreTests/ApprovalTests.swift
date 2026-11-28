@@ -1,6 +1,6 @@
 import Testing
 import Foundation
-@testable import FablonCore
+@testable import FablionCore
 
 @Test func s9RefusesWithoutMatchingApproval() async throws {
     let paths = try Paths.detect()

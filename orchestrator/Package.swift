@@ -5,23 +5,23 @@ let package = Package(
     name: "Fablion",
     platforms: [.macOS(.v14)],
     products: [
-        .library(name: "FablonCore", targets: ["FablonCore"]),
+        .library(name: "FablionCore", targets: ["FablionCore"]),
         .executable(name: "fablion", targets: ["fablion"]),
     ],
     dependencies: [
         .package(url: "https://github.com/apple/swift-argument-parser.git", from: "1.3.0"),
     ],
     targets: [
-        .target(name: "FablonCore"),
+        .target(name: "FablionCore"),
         .executableTarget(
             name: "fablion",
-            dependencies: ["FablonCore", .product(name: "ArgumentParser", package: "swift-argument-parser")]
+            dependencies: ["FablionCore", .product(name: "ArgumentParser", package: "swift-argument-parser")]
         ),
         // Command Line Tools ships Swift Testing outside the default search paths; Xcode toolchains
         // provide it automatically (remove these unsafe flags if the paths do not exist).
         .testTarget(
-            name: "FablonCoreTests",
-            dependencies: ["FablonCore"],
+            name: "FablionCoreTests",
+            dependencies: ["FablionCore"],
             swiftSettings: [.unsafeFlags([
                 "-F/Library/Developer/CommandLineTools/Library/Developer/Frameworks",
                 "-I/Library/Developer/CommandLineTools/Library/Developer/Frameworks/Testing.framework/Versions/A/Modules",
