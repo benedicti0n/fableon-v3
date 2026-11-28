@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/profile.schema.json",
+  "title": "Model profile",
+  "type": "object",
+  "required": ["version", "name", "routes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "routes": { "type": "object", "additionalProperties": { "$ref": "models.schema.json#/$defs/route" } }
+  },
+  "additionalProperties": false
+}

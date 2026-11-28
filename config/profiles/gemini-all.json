@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "name": "gemini-all",
+  "routes": {
+    "topics": {
+      "model": "gemini-3.6-flash",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "facts_extract": {
+      "model": "gemini-3.6-flash",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "facts_check": {
+      "model": "gemini-3.6-flash",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "script": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "script_review": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_shots": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_scene": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_cast": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "new_piece_code": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "look_review": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "look_fix": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "score": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "cues": {
+      "model": "gemini-3.6-flash",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    }
+  }
+}

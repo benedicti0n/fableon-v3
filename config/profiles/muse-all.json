@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "name": "muse-all",
+  "routes": {
+    "topics": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "facts_extract": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "facts_check": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "script": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "script_review": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_shots": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_scene": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_cast": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "new_piece_code": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "look_review": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "look_fix": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "score": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "cues": {
+      "model": "muse-spark-1.3",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    }
+  }
+}

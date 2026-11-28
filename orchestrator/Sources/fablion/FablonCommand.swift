@@ -14,7 +14,7 @@ struct Fablion: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "fablion",
         abstract: "Stage orchestrator for Fablion V3 films.",
-        subcommands: [Doctor.self, Keys.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
+        subcommands: [Doctor.self, Keys.self, Profile.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
     )
 }
 
@@ -24,6 +24,10 @@ struct Doctor: AsyncParsableCommand {
         let paths = try Paths.detect()
         let known = Secrets.ids()
         print("keys: \(known.isEmpty ? "none" : known.joined(separator: ", "))")
+        if let cfg = try? ModelRouting.loadConfig(paths) {
+            let issues = (try? ModelRouting.check(cfg.defaultProfile, paths: paths)) ?? ["config unreadable"]
+            print("profile: \(cfg.defaultProfile)\(issues.isEmpty ? " OK" : " ISSUES")")
+        } else { print("profile: config/models.json missing") }
         let sidecar = Sidecar(root: paths.repoRoot)
         let result = try await sidecar.run("bash tools/check.sh quick") { print($0) }
         if result.exitCode != 0 { Foundation.exit(1) }
@@ -72,6 +76,53 @@ struct KeysDelete: AsyncParsableCommand {
     @Argument var id: String
     func run() async throws {
         print(try Secrets.delete(id) ? "deleted key for \(id)" : "no key for \(id)")
+    }
+}
+
+
+
+struct Profile: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        abstract: "List, show, check or assign model profiles.",
+        subcommands: []
+    )
+    @Argument(parsing: .remaining) var args: [String] = []
+
+    func run() async throws {
+        let paths = try Paths.detect()
+        let cfg = try ModelRouting.loadConfig(paths)
+        if args.isEmpty || args[0] == "list" {
+            for name in ModelRouting.profileNames(paths) {
+                print(name + (name == cfg.defaultProfile ? "  (default)" : ""))
+            }
+            return
+        }
+        if args[0] == "show", args.count >= 2 {
+            let prof = try ModelRouting.loadProfile(paths, args[1])
+            print("profile \(prof.name)")
+            for task in ModelRouting.tasks {
+                if let r = prof.routes[task] { print("\(task): \(r.provider ?? "?")/\(r.model)  temp \(r.temperature)  max \(r.maxTokens)  json \(r.jsonMode)") }
+            }
+            return
+        }
+        if args[0] == "check", args.count >= 2 {
+            let issues = try ModelRouting.check(args[1], paths: paths)
+            if issues.isEmpty { print("profile \(args[1]) OK") }
+            else { for i in issues { print("FAIL \(i)") }; Foundation.exit(1) }
+            return
+        }
+        if args.count >= 3, args[1] == "set" {
+            let root = projectURL(args[0])
+            let url = root.appendingPathComponent("project.json")
+            var obj = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any] ?? [:]
+            obj["ai_profile"] = args[2]
+            let data = try JSONSerialization.data(withJSONObject: obj, options: [.prettyPrinted, .sortedKeys])
+            try data.write(to: url)
+            print("project \(args[0]) ai_profile = \(args[2])")
+            return
+        }
+        print("usage: fablion profile [list|show <name>|check <name>|<project> set <name>]")
+        Foundation.exit(2)
     }
 }
 

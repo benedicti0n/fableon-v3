@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/models.schema.json",
+  "title": "Model routing",
+  "type": "object",
+  "required": ["version", "providers", "models", "routes", "default_profile"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "providers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["kind", "base_url", "key_id"],
+        "properties": {
+          "kind": { "enum": ["openai-compatible", "anthropic", "google", "sarvam"] },
+          "base_url": { "type": "string", "format": "uri" },
+          "key_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "models": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["provider", "context", "vision", "json_schema", "prompt_caching", "thinking", "price"],
+        "properties": {
+          "provider": { "type": "string" },
+          "context": { "type": "integer", "minimum": 1 },
+          "vision": { "type": "boolean" },
+          "json_schema": { "type": "boolean" },
+          "prompt_caching": { "type": "boolean" },
+          "thinking": { "type": "boolean" },
+          "price": { "type": "object", "required": ["in", "out"], "properties": { "in": { "type": "number" }, "out": { "type": "number" } }, "additionalProperties": false }
+        },
+        "additionalProperties": false
+      }
+    },
+    "routes": { "type": "object", "additionalProperties": { "$ref": "#/$defs/route" } },
+    "default_profile": { "type": "string" },
+    "search": {
+      "type": "object",
+      "required": ["kind", "key_id", "base_url"],
+      "properties": { "kind": { "type": "string" }, "key_id": { "type": "string" }, "base_url": { "type": "string", "format": "uri" } },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "route": {
+      "type": "object",
+      "required": ["model", "temperature", "max_tokens", "json_mode"],
+      "properties": {
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "temperature": { "type": "number" },
+        "max_tokens": { "type": "integer", "minimum": 1 },
+        "json_mode": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

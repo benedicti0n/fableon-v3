@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "providers": {
+    "deepseek": {
+      "kind": "openai-compatible",
+      "base_url": "https://api.deepseek.com/v1",
+      "key_id": "deepseek"
+    },
+    "openai": {
+      "kind": "openai-compatible",
+      "base_url": "https://api.openai.com/v1",
+      "key_id": "openai"
+    },
+    "google": {
+      "kind": "google",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "key_id": "google"
+    },
+    "meta": {
+      "kind": "openai-compatible",
+      "base_url": "https://api.meta.ai/v1",
+      "key_id": "meta"
+    },
+    "sarvam": {
+      "kind": "sarvam",
+      "base_url": "https://api.sarvam.ai",
+      "key_id": "sarvam"
+    }
+  },
+  "models": {
+    "deepseek-v4-pro": {
+      "provider": "deepseek",
+      "context": 128000,
+      "vision": false,
+      "json_schema": true,
+      "prompt_caching": true,
+      "thinking": true,
+      "price": {
+        "in": 1.32,
+        "out": 3.96
+      }
+    },
+    "deepseek-flash": {
+      "provider": "deepseek",
+      "context": 128000,
+      "vision": false,
+      "json_schema": true,
+      "prompt_caching": true,
+      "thinking": false,
+      "price": {
+        "in": 0.3,
+        "out": 1.2
+      }
+    },
+    "gpt-5.5": {
+      "provider": "openai",
+      "context": 200000,
+      "vision": true,
+      "json_schema": true,
+      "prompt_caching": true,
+      "thinking": true,
+      "price": {
+        "in": 0,
+        "out": 0
+      }
+    },
+    "gpt-5.4-mini": {
+      "provider": "openai",
+      "context": 200000,
+      "vision": true,
+      "json_schema": true,
+      "prompt_caching": true,
+      "thinking": false,
+      "price": {
+        "in": 0,
+        "out": 0
+      }
+    },
+    "gemini-3.6-flash": {
+      "provider": "google",
+      "context": 1000000,
+      "vision": true,
+      "json_schema": true,
+      "prompt_caching": true,
+      "thinking": true,
+      "price": {
+        "in": 0,
+        "out": 0
+      }
+    },
+    "gemini-3.1-pro-preview": {
+      "provider": "google",
+      "context": 1000000,
+      "vision": true,
+      "json_schema": true,
+      "prompt_caching": true,
+      "thinking": true,
+      "price": {
+        "in": 0,
+        "out": 0
+      }
+    },
+    "muse-spark-1.3": {
+      "provider": "meta",
+      "context": 128000,
+      "vision": false,
+      "json_schema": true,
+      "prompt_caching": true,
+      "thinking": true,
+      "price": {
+        "in": 1.25,
+        "out": 4.25
+      }
+    },
+    "muse-spark-1.3-contributor": {
+      "provider": "meta",
+      "context": 128000,
+      "vision": false,
+      "json_schema": true,
+      "prompt_caching": true,
+      "thinking": true,
+      "price": {
+        "in": 0.1,
+        "out": 0.2
+      }
+    }
+  },
+  "routes": {
+    "topics": {
+      "model": "deepseek-flash",
+      "temperature": 0.7,
+      "max_tokens": 4000,
+      "json_mode": true
+    },
+    "facts_extract": {
+      "model": "deepseek-flash",
+      "temperature": 0.7,
+      "max_tokens": 4000,
+      "json_mode": true
+    },
+    "facts_check": {
+      "model": "gemini-3.6-flash",
+      "temperature": 0.2,
+      "max_tokens": 4000,
+      "json_mode": true
+    },
+    "script": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "script_review": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_shots": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_scene": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_cast": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "new_piece_code": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "look_review": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.2,
+      "max_tokens": 4000,
+      "json_mode": true
+    },
+    "look_fix": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "score": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "cues": {
+      "model": "deepseek-flash",
+      "temperature": 0.7,
+      "max_tokens": 4000,
+      "json_mode": true
+    }
+  },
+  "default_profile": "balanced",
+  "search": {
+    "kind": "tavily",
+    "key_id": "tavily",
+    "base_url": "https://api.tavily.com"
+  }
+}

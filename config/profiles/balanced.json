@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "name": "balanced",
+  "routes": {
+    "topics": {
+      "model": "deepseek-flash",
+      "temperature": 0.7,
+      "max_tokens": 4000,
+      "json_mode": true
+    },
+    "facts_extract": {
+      "model": "deepseek-flash",
+      "temperature": 0.7,
+      "max_tokens": 4000,
+      "json_mode": true
+    },
+    "facts_check": {
+      "model": "gemini-3.6-flash",
+      "temperature": 0.2,
+      "max_tokens": 4000,
+      "json_mode": true
+    },
+    "script": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "script_review": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_shots": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_scene": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "director_cast": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "new_piece_code": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "look_review": {
+      "model": "gemini-3.1-pro-preview",
+      "temperature": 0.2,
+      "max_tokens": 4000,
+      "json_mode": true
+    },
+    "look_fix": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "score": {
+      "model": "deepseek-v4-pro",
+      "temperature": 0.6,
+      "max_tokens": 6000,
+      "json_mode": true
+    },
+    "cues": {
+      "model": "deepseek-flash",
+      "temperature": 0.7,
+      "max_tokens": 4000,
+      "json_mode": true
+    }
+  }
+}
