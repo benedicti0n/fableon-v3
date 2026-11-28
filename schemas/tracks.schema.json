@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/tracks.schema.json",
+  "title": "State tracks",
+  "type": "object",
+  "required": [
+    "version",
+    "fps",
+    "tracks"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tracks": {
+      "type": "object",
+      "properties": {
+        "default": {
+          "$ref": "#/$defs/fields"
+        }
+      },
+      "patternProperties": {
+        "^[0-9]+$": {
+          "$ref": "#/$defs/fields"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "fields": {
+      "type": "object",
+      "properties": {
+        "built": {
+          "$ref": "#/$defs/field"
+        },
+        "lean": {
+          "$ref": "#/$defs/field"
+        },
+        "curve": {
+          "$ref": "#/$defs/field"
+        },
+        "fall": {
+          "$ref": "#/$defs/field"
+        },
+        "sway": {
+          "$ref": "#/$defs/field"
+        },
+        "scaffold": {
+          "$ref": "#/$defs/field"
+        },
+        "decay": {
+          "$ref": "#/$defs/field"
+        },
+        "weeds": {
+          "$ref": "#/$defs/field"
+        },
+        "era": {
+          "$ref": "#/$defs/field"
+        }
+      },
+      "additionalProperties": false
+    },
+    "field": {
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "segments"
+          ],
+          "properties": {
+            "segments": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/segment"
+              }
+            },
+            "osc": {
+              "$ref": "#/$defs/osc"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "frame": {
+      "type": [
+        "integer",
+        "string"
+      ]
+    },
+    "segment": {
+      "type": "object",
+      "required": [
+        "from"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/frame"
+        },
+        "to": {
+          "$ref": "#/$defs/frame"
+        },
+        "kind": {
+          "enum": [
+            "const",
+            "linear",
+            "smooth",
+            "glide",
+            "easeOut4",
+            "easeOutOvershoot",
+            "accelerate",
+            "step"
+          ]
+        },
+        "a": {
+          "type": "number"
+        },
+        "b": {
+          "type": "number"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "expr": {
+          "type": "string"
+        },
+        "osc": {
+          "$ref": "#/$defs/osc"
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "expr"
+          ]
+        },
+        {
+          "required": [
+            "kind"
+          ]
+        }
+      ]
+    },
+    "osc": {
+      "type": "object",
+      "required": [
+        "amp",
+        "hz",
+        "from"
+      ],
+      "properties": {
+        "amp": {
+          "type": "number"
+        },
+        "hz": {
+          "type": "number"
+        },
+        "from": {
+          "$ref": "#/$defs/frame"
+        },
+        "env": {
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "rampIn",
+            "rampOut"
+          ],
+          "properties": {
+            "from": {
+              "$ref": "#/$defs/frame"
+            },
+            "to": {
+              "$ref": "#/$defs/frame"
+            },
+            "rampIn": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rampOut": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

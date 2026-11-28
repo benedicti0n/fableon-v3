@@ -1,0 +1,747 @@
+{
+  "$schema": "https://fablion.dev/schemas/tracks.schema.json",
+  "version": 1,
+  "fps": 30,
+  "tracks": {
+    "default": {
+      "built": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 8
+        }
+      ],
+      "lean": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 4.6
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 1
+        }
+      ],
+      "fall": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "sway": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": -1
+        }
+      ],
+      "decay": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "weeds": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 1
+        }
+      ]
+    },
+    "3": {
+      "built": [
+        {
+          "from": 119,
+          "to": 209,
+          "kind": "linear",
+          "a": 0.3,
+          "b": 0.72
+        }
+      ],
+      "lean": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "4": {
+      "built": [
+        {
+          "from": 209,
+          "to": 270,
+          "kind": "linear",
+          "a": 0.78,
+          "b": 1.3
+        }
+      ],
+      "lean": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "5": {
+      "built": [
+        {
+          "from": 270,
+          "to": 314,
+          "kind": "linear",
+          "a": 1.55,
+          "b": 1.9
+        }
+      ],
+      "lean": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 1
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "6": {
+      "built": [
+        {
+          "from": 314,
+          "to": 316,
+          "kind": "const",
+          "a": 2.2
+        },
+        {
+          "from": 316,
+          "to": 352,
+          "kind": "smooth",
+          "a": 2.2,
+          "b": 3
+        },
+        {
+          "from": 352,
+          "kind": "const",
+          "a": 3
+        }
+      ],
+      "lean": [
+        {
+          "from": 314,
+          "to": 370,
+          "kind": "const",
+          "a": 0
+        },
+        {
+          "from": 370,
+          "to": 396,
+          "kind": "easeOutOvershoot",
+          "a": 0,
+          "b": 4.2,
+          "params": {
+            "k": 0.08
+          }
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 2
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "7": {
+      "built": [
+        {
+          "from": 402,
+          "kind": "const",
+          "a": 3
+        }
+      ],
+      "lean": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 4.2
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 2
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "8": {
+      "built": [
+        {
+          "from": 457,
+          "kind": "const",
+          "a": 3
+        }
+      ],
+      "lean": [
+        {
+          "from": 457,
+          "to": 546,
+          "kind": "linear",
+          "a": 4.2,
+          "b": 4.6
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 2
+        }
+      ],
+      "decay": [
+        {
+          "from": 457,
+          "kind": "const",
+          "a": 0,
+          "expr": "clamp((f-457)/89*1.2,0,1)*clamp((f-457)/89*1.2,0,1)*(3-2*clamp((f-457)/89*1.2,0,1))"
+        }
+      ],
+      "weeds": [
+        {
+          "from": 457,
+          "to": 546,
+          "kind": "smooth",
+          "a": 0,
+          "b": 1
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "9": {
+      "built": [
+        {
+          "from": 505,
+          "kind": "const",
+          "a": 3
+        }
+      ],
+      "lean": [
+        {
+          "from": 457,
+          "to": 546,
+          "kind": "linear",
+          "a": 4.2,
+          "b": 4.6
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 2
+        }
+      ],
+      "decay": [
+        {
+          "from": 457,
+          "kind": "const",
+          "a": 0,
+          "expr": "clamp((f-457)/89*1.2,0,1)*clamp((f-457)/89*1.2,0,1)*(3-2*clamp((f-457)/89*1.2,0,1))"
+        }
+      ],
+      "weeds": [
+        {
+          "from": 457,
+          "to": 546,
+          "kind": "smooth",
+          "a": 0,
+          "b": 1
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "10": {
+      "built": [
+        {
+          "from": 546,
+          "kind": "const",
+          "a": 3
+        }
+      ],
+      "lean": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 4.6
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": -1
+        }
+      ],
+      "weeds": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0.7
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "11": {
+      "built": [
+        {
+          "from": 626,
+          "to": 632,
+          "kind": "const",
+          "a": 3
+        },
+        {
+          "from": 632,
+          "to": 662,
+          "kind": "linear",
+          "a": 3,
+          "b": 8
+        },
+        {
+          "from": 662,
+          "to": 690,
+          "kind": "const",
+          "a": 8
+        },
+        {
+          "from": 690,
+          "to": 702,
+          "kind": "smooth",
+          "a": 8,
+          "b": 3
+        },
+        {
+          "from": 702,
+          "kind": "const",
+          "a": 3
+        }
+      ],
+      "lean": [
+        {
+          "from": 626,
+          "expr": "4.6+1.6*(built-3)"
+        },
+        {
+          "from": 690,
+          "to": 702,
+          "kind": "smooth",
+          "a": 12.6,
+          "b": 4.6
+        },
+        {
+          "from": 702,
+          "kind": "const",
+          "a": 4.6
+        }
+      ],
+      "fall": [
+        {
+          "from": 626,
+          "to": 664,
+          "kind": "const",
+          "a": 0
+        },
+        {
+          "from": 664,
+          "kind": "accelerate",
+          "params": {
+            "g": 1500,
+            "jerk": 0.6,
+            "cap": 86
+          }
+        },
+        {
+          "from": 690,
+          "to": 702,
+          "kind": "smooth",
+          "a": 86,
+          "b": 0
+        },
+        {
+          "from": 702,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 626,
+          "kind": "const",
+          "a": 3
+        },
+        {
+          "from": 638,
+          "kind": "const",
+          "a": 4
+        },
+        {
+          "from": 644,
+          "kind": "const",
+          "a": 5
+        },
+        {
+          "from": 650,
+          "kind": "const",
+          "a": 6
+        },
+        {
+          "from": 656,
+          "kind": "const",
+          "a": 7
+        },
+        {
+          "from": 662,
+          "kind": "const",
+          "a": -1
+        }
+      ],
+      "weeds": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 1
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "12": {
+      "built": [
+        {
+          "from": 703,
+          "to": 708,
+          "kind": "const",
+          "a": 3
+        },
+        {
+          "from": 708,
+          "to": 772,
+          "kind": "linear",
+          "a": 3,
+          "b": 7
+        },
+        {
+          "from": 772,
+          "to": 774,
+          "kind": "const",
+          "a": 7
+        },
+        {
+          "from": 774,
+          "to": 790,
+          "kind": "linear",
+          "a": 7,
+          "b": 8
+        },
+        {
+          "from": 790,
+          "kind": "const",
+          "a": 8
+        }
+      ],
+      "lean": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 4.6
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 1
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 703,
+          "kind": "const",
+          "a": 3
+        },
+        {
+          "from": 724,
+          "kind": "const",
+          "a": 4
+        },
+        {
+          "from": 740,
+          "kind": "const",
+          "a": 5
+        },
+        {
+          "from": 756,
+          "kind": "const",
+          "a": 6
+        },
+        {
+          "from": 772,
+          "kind": "const",
+          "a": 7
+        },
+        {
+          "from": 790,
+          "kind": "const",
+          "a": -1
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "13": {
+      "built": [
+        {
+          "from": 791,
+          "kind": "const",
+          "a": 8
+        }
+      ],
+      "lean": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 4.6
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 1
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": -1
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    },
+    "14": {
+      "sway": {
+        "segments": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "osc": {
+          "amp": 1.3,
+          "hz": 0.8,
+          "from": 929,
+          "env": {
+            "from": 929,
+            "to": 990,
+            "rampIn": 10,
+            "rampOut": 22
+          }
+        }
+      }
+    },
+    "15": {
+      "sway": {
+        "segments": [
+          {
+            "from": 0,
+            "kind": "const",
+            "a": 0
+          }
+        ],
+        "osc": {
+          "amp": 1.3,
+          "hz": 0.8,
+          "from": 929,
+          "env": {
+            "from": 929,
+            "to": 990,
+            "rampIn": 10,
+            "rampOut": 22
+          }
+        }
+      }
+    }
+  }
+}
