@@ -11,8 +11,9 @@ import type { BuiltPiece, PieceDef } from "../library/pieces";
 import { getPiece } from "../library/pieces";
 import type { LoadedShots } from "./shots";
 import type { LoadedTracks } from "./tracks";
-import type { StageFn } from "./staging";
+import type { AnchorResolver, StageFn } from "./staging";
 import type { CamInfo, Stage } from "../cards";
+import type { AnchorFrame } from "../library/crowds";
 import type { Beats } from "./refs";
 
 export type ScenePieceDoc = {
@@ -120,7 +121,21 @@ export class DataWorld extends FilmWorld {
     }
     this.root.updateMatrixWorld(true);
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
-    const st = this.opts.stage ? this.opts.stage(id, f, state, { pos: cam.position, right, look: new THREE.Vector3(...c.look) } as CamInfo, this.pt, this.fps, s.light) : EMPTY;
+    const anchors: AnchorResolver = (pieceId, name, args) => {
+      const b = this.pieces.find((p) => p.doc.id === pieceId);
+      if (!b) throw new Error(`anchor: unknown piece "${pieceId}"`);
+      const fn = b.piece.anchors[name];
+      if (!fn) throw new Error(`anchor: piece "${pieceId}" has no anchor "${name}"`);
+      const f = fn(args ?? [], state);
+      if (b.def.meta.anchorsAreWorld) return f;
+      b.piece.root.updateWorldMatrix(true, false);
+      const m = b.piece.root.matrixWorld;
+      const p = new THREE.Vector3(...f.pos).applyMatrix4(m);
+      const axis = (a: [number, number, number]) => { const v = new THREE.Vector3(...a).transformDirection(m).normalize(); return [v.x, v.y, v.z] as [number, number, number]; };
+      const out: AnchorFrame = { pos: [p.x, p.y, p.z], x: axis(f.x), y: axis(f.y), z: axis(f.z) };
+      return out;
+    };
+    const st = this.opts.stage ? this.opts.stage(id, f, state, { pos: cam.position, right, look: new THREE.Vector3(...c.look) } as CamInfo, this.pt, this.fps, s.light, anchors) : EMPTY;
     this.poseCards(st, cam, s.light, L.actorShadow);
     return focus;
   }

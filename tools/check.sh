@@ -57,6 +57,7 @@ if [ "$MODE" = "full" ]; then
   step crossfade node engine/tests/crossfade/run.mjs
   step mutation bash -c 'for i in 1 2 3; do bash tools/mutation_test.sh; c=$?; [ "$c" -eq 2 ] || exit "$c"; sleep 2; done; exit 2'
 fi
+step validate_all bash -c 'npx tsx tools/validate_all.mts'
 step env ./tools/doctor.sh
 step tsc bash -c 'cd engine && npx tsc --noEmit'
 step unit bash -c 'node --experimental-strip-types --test engine/tests/unit/*.test.ts'

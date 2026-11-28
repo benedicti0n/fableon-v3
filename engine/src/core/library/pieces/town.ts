@@ -5,7 +5,7 @@ import { boxGeo, house, prop, quad, tri, V } from "../../build";
 import { brick, roofHD, rep } from "../../paint";
 import { lam } from "../../build";
 import { duomoTex } from "../textures";
-import { num, PieceDef } from "./types";
+import { frameAt, num, PieceDef } from "./types";
 
 const STYLES = [0, 1, 4, 6];
 
@@ -243,7 +243,7 @@ export const longBuilding: PieceDef = {
       alongX: { type: "bool", default: true, description: "ridge along x" },
       tile: { type: "number", default: 8, description: "wall texture tile" },
     },
-    anchors: [],
+    anchors: [{ name: "front", description: "the centre of the long front wall" }],
   },
   build(params, ctx) {
     const [x0, x1, z0, z1, h] = (params.box as [number, number, number, number, number]) ?? [-200, -40, -62, -48, 11];
@@ -252,7 +252,7 @@ export const longBuilding: PieceDef = {
     const lead = lam("roofLead", () => ({ map: roofHD("#8f97a8", true), side: THREE.DoubleSide }));
     ctx.batch.add(boxGeo(V(x0, 0, z0), V(x1, h, z1), tile), duomo);
     gable(ctx, { x0, x1, z0, z1, h, rh, alongX }, duomo, lead);
-    return { root: new THREE.Group(), anchors: {}, params };
+    return { root: new THREE.Group(), anchors: { front: () => frameAt([(x0 + x1) / 2, h / 2, z1], [0, 0, 1]) }, params };
   },
 };
 

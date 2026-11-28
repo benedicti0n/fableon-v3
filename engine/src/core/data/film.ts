@@ -30,7 +30,7 @@ export function buildDataFilm(doc: FilmDoc): Film {
   const T = loadTracks(doc.tracks, beats);
   const tower = doc.scene.pieces.find((p) => p.type === "leaningTower");
   const heights = (tower?.params?.levels as number[] | undefined) ?? [10.5, 6.4, 6.4, 6.4, 6.4, 6.4, 6.4, 7];
-  const stage = loadStaging(doc.cast, doc.fx, { beats, levelHeights: heights, fps: doc.clock.fps, shakeAt: (_name, f) => S.shakeAt(f) });
+  const stage = loadStaging(doc.cast, doc.fx, { beats, levelHeights: heights, fps: doc.clock.fps, shakeAt: (name, f) => S.shakeNamedAt(name, f) });
   return {
     id: "DataShort",
     fps: doc.clock.fps,

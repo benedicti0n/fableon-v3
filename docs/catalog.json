@@ -410,7 +410,12 @@
           "description": "wall texture tile"
         }
       },
-      "anchors": []
+      "anchors": [
+        {
+          "name": "front",
+          "description": "the centre of the long front wall"
+        }
+      ]
     },
     {
       "type": "weeds",
@@ -450,7 +455,16 @@
           "description": "wall texture tile in metres"
         }
       },
-      "anchors": []
+      "anchors": [
+        {
+          "name": "door",
+          "description": "the front door at the south facade (world frame)"
+        },
+        {
+          "name": "apseTop",
+          "description": "the top of the apse cylinder (world frame)"
+        }
+      ]
     },
     {
       "type": "baptistery",

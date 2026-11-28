@@ -18,6 +18,8 @@ export type PieceMeta = {
   description: string;
   params: Record<string, ParamMeta>;
   anchors: AnchorInfo[];
+  /** anchor frames are already world-space (default: local to the piece root) */
+  anchorsAreWorld?: boolean;
 };
 
 export type Rng = () => number;
@@ -49,3 +51,6 @@ export const vec = (v: unknown, def: [number, number, number]): [number, number,
   return def;
 };
 export const identity = (): AnchorFrame => ({ pos: [0, 0, 0], x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] });
+export const frameAt = (pos: [number, number, number], outward: [number, number, number] = [0, 0, 1]): AnchorFrame => ({
+  pos, x: [-outward[2], 0, outward[0]], y: [0, 1, 0], z: outward,
+});

@@ -5,7 +5,7 @@ import { boxGeo, Batch, quad, tri, V } from "../../build";
 import { lam } from "../../build";
 import { rep, roofHD } from "../../paint";
 import { duomoTex, marbleTex } from "../textures";
-import type { PieceDef } from "./types";
+import { frameAt, type PieceDef } from "./types";
 
 type BoxFn = (x0: number, x1: number, z0: number, z1: number, h: number) => void;
 
@@ -51,12 +51,22 @@ export const cathedral: PieceDef = {
       at: { type: "array", items: "number", default: [0, 0], description: "piece origin [x,z]" },
       tile: { type: "number", default: 8, description: "wall texture tile in metres" },
     },
-    anchors: [],
+    anchors: [
+      { name: "door", description: "the front door at the south facade (world frame)" },
+      { name: "apseTop", description: "the top of the apse cylinder (world frame)" },
+    ],
   },
   build(params, ctx) {
     const at = (params.at as [number, number]) ?? [0, 0];
     cathedralAt(ctx.batch, at, typeof params.tile === "number" ? params.tile : 8);
-    return { root: new THREE.Group(), anchors: {}, params };
+    return {
+      root: new THREE.Group(),
+      anchors: {
+        door: () => frameAt([at[0] - 90, 0, at[1] + 9], [0, 0, 1]),
+        apseTop: () => frameAt([at[0] - 52, 20, at[1]], [1, 0, 0]),
+      },
+      params,
+    };
   },
 };
 

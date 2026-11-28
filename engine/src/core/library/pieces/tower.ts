@@ -62,6 +62,7 @@ export const leaningTower: PieceDef = {
       scaffoldPoles: { type: "int", default: 20, description: "scaffold poles per level" },
       scaffoldOffset: { type: "number", default: 0.9, description: "scaffold radius beyond the wall" },
     },
+    anchorsAreWorld: true,
     anchors: [
       { name: "levelTop", description: "top of the level currently being built (progress height)" },
       { name: "levelCentre", args: ["k"], description: "origin of level k" },

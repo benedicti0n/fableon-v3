@@ -5,7 +5,7 @@ import { CamInfo, Stage, person, blob, setLight, prepareLight, lidAt, viewOf, q 
 import { type FrontOpts, type SideOpts, type Expr, type Prop } from "../toon";
 import type { V3 } from "../camera";
 import { getOutfit } from "../library/outfits";
-import { type ActorDoc, type AnchorRef, type CrowdDoc, type KeyNum, type PoseDoc, expandCrowd } from "../library/crowds";
+import { type ActorDoc, type AnchorFrame, type AnchorRef, type CrowdDoc, type KeyNum, type PoseDoc, expandCrowd } from "../library/crowds";
 import { buildFx } from "./fx";
 import type { FXDoc } from "./fx";
 import type { Beats, FrameRef } from "./refs";
@@ -24,8 +24,9 @@ export const hammerStrike = (t: number, rate: number, offset: number) => {
   return q(u < 0.22 ? u / 0.22 : 1 - (u - 0.22) / 0.78, 30);
 };
 
+export type AnchorResolver = (piece: string, name: string, args?: number[]) => AnchorFrame;
 export type StageFn = (id: number, f: number, state: Record<string, number>, cam: CamInfo,
-  pt: (lvl: number, x: number, y: number, z: number) => V3, fps?: number, light?: "day" | "golden") => Stage;
+  pt: (lvl: number, x: number, y: number, z: number) => V3, fps?: number, light?: "day" | "golden", anchors?: AnchorResolver) => Stage;
 
 export type StagingOptions = {
   beats: Beats;
@@ -53,9 +54,17 @@ const exprAt = (v: string | { at: FrameRef; value: string }[] | undefined, f: nu
   return out as Expr;
 };
 
-const anchorPos = (a: AnchorRef, state: Record<string, number>, pt: (lvl: number, x: number, y: number, z: number) => V3, heights: number[]): V3 => {
+const anchorPos = (a: AnchorRef, state: Record<string, number>, pt: (lvl: number, x: number, y: number, z: number) => V3, heights: number[], anchors?: AnchorResolver): V3 => {
   const o = a.offset ?? [0, 0, 0];
   let p: V3;
+  if (anchors) {
+    const f = anchors(a.piece, a.name, a.args);
+    p = [f.pos[0] + f.x[0] * o[0] + f.y[0] * o[1] + f.z[0] * o[2],
+         f.pos[1] + f.x[1] * o[0] + f.y[1] * o[1] + f.z[1] * o[2],
+         f.pos[2] + f.x[2] * o[0] + f.y[2] * o[1] + f.z[2] * o[2]];
+    if (a.worldOffset) p = [p[0] + a.worldOffset[0], p[1] + a.worldOffset[1], p[2] + a.worldOffset[2]];
+    return p;
+  }
   if (a.name === "levelTop") {
     const built = state.built ?? 0, lvl = Math.max(0, Math.min(heights.length - 1, Math.floor(built)));
     const top = heights[lvl] * clamp01(built - lvl);
@@ -79,9 +88,9 @@ const DEFAULT_SIDE = ["mode", "phase", "expr", "stomp", "stride"];
 
 type Resolved = { fo: FrontOpts; so: SideOpts; p: V3; ground: V3; view: { side: boolean; mirror: boolean; fs: number }; scale: number };
 
-function resolveActor(a: ActorDoc, f: number, state: Record<string, number>, cam: CamInfo, pt: (lvl: number, x: number, y: number, z: number) => V3, heights: number[], fps: number, beats: Beats, shakeAt?: (name: string, f: number) => number): Resolved {
+function resolveActor(a: ActorDoc, f: number, state: Record<string, number>, cam: CamInfo, pt: (lvl: number, x: number, y: number, z: number) => V3, heights: number[], fps: number, beats: Beats, shakeAt?: (name: string, f: number) => number, anchors?: AnchorResolver): Resolved {
   const pose = a.pose ?? {};
-  let [x, y, z] = a.anchor ? anchorPos(a.anchor, state, pt, heights) : (a.at ?? [0, 0, 0]);
+  let [x, y, z] = a.anchor ? anchorPos(a.anchor, state, pt, heights, anchors) : (a.at ?? [0, 0, 0]);
   if (a.move) {
     const from = a.move.from === undefined ? 0 : resolveRef(a.move.from, beats);
     const go = Math.max(0, f - from);
@@ -149,21 +158,21 @@ export function loadStaging(cast: CastDoc, fx: FXDoc, opts: StagingOptions): Sta
   const heights = opts.levelHeights ?? [10.5, 6.4, 6.4, 6.4, 6.4, 6.4, 6.4, 7.0];
   const docFps = cast.fps ?? opts.fps ?? 30;
   const shakeAt = opts.shakeAt;
-  return (id, f, state, cam, pt, fpsArg, light) => {
+  return (id, f, state, cam, pt, fpsArg, light, anchors) => {
     const out: Stage = { places: [], fx: [] };
     const fps = fpsArg ?? docFps;
     setLight(light ?? "day");
     prepareLight(cam);
     const shot = cast.shots[String(id)] ?? {};
     const actors: ActorDoc[] = [];
-    for (const c of shot.crowds ?? []) actors.push(...expandCrowd(c, { f, state, fps, beats: opts.beats, pt, levelHeights: heights }));
+    for (const c of shot.crowds ?? []) actors.push(...expandCrowd(c, { f, state, fps, beats: opts.beats, pt, levelHeights: heights, anchor: anchors }));
     actors.push(...(shot.actors ?? []));
     for (const a of actors) {
       if (a.when) {
         const on = compileExpr(a.when)({ vars: state, beats: opts.beats, frame: f });
         if (!on) continue;
       }
-      const r = resolveActor(a, f, state, cam, pt, heights, fps, opts.beats, shakeAt);
+      const r = resolveActor(a, f, state, cam, pt, heights, fps, opts.beats, shakeAt, anchors);
       const outfit = getOutfit(a.outfit);
       const variant = a.variant ?? 0;
       const okey = a.okey ?? `${outfit.prefix}${variant}`;
@@ -172,7 +181,7 @@ export function loadStaging(cast: CastDoc, fx: FXDoc, opts: StagingOptions): Sta
       out.places.push(p);
       if (a.shadow !== false) blob(out, r.ground[0], r.ground[1], r.ground[2], r.scale);
     }
-    const events = buildFx(fx, id, { f, beats: opts.beats, state, cam, pt, levelHeights: heights });
+    const events = buildFx(fx, id, { f, beats: opts.beats, state, cam, pt, levelHeights: heights, anchors });
     const before = events.filter((e) => e.order < 0).map((e) => e.place);
     const after = events.filter((e) => e.order >= 0).map((e) => e.place);
     out.fx = [...before, ...out.fx, ...after];

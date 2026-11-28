@@ -76,6 +76,7 @@
         "type": "object",
         "required": ["from", "to", "gain", "rampIn", "rampOut"],
         "properties": {
+          "name": { "type": "string", "minLength": 1 },
           "from": { "type": ["integer", "string"] },
           "to": { "type": ["integer", "string"] },
           "gain": { "type": "number" },

@@ -31,7 +31,7 @@ export type ShotDoc = {
   cams: CamDoc[];
 };
 export type DofDoc = { f: number | string; dur?: number; cInf: number; focus?: V3 };
-export type ShakeDoc = { from: number | string; to: number | string; gain: number; rampIn: number; rampOut: number };
+export type ShakeDoc = { name?: string; from: number | string; to: number | string; gain: number; rampIn: number; rampOut: number };
 export type ShotsDoc = {
   version: 1;
   shots: ShotDoc[];
@@ -51,6 +51,7 @@ export type LoadedShots = {
   dof: Dof[];
   flashes: number[];
   shakeAt: (f: number) => number;
+  shakeNamedAt: (name: string | undefined, f: number) => number;
   kickAt: (f: number) => number;
   camAt: (id: number, f: number) => Cam;
   keyEnd: (id: number, f: number) => number;
@@ -91,15 +92,17 @@ export function loadShots(doc: ShotsDoc, beats: Beats): LoadedShots {
   }));
   const flashes = (doc.flashes ?? []).map((f) => resolveRef(f, beats));
 
-  const shakeAt = (f: number) => {
+  const shakeNamedAt = (name: string | undefined, f: number) => {
     let e = 0;
     for (const s of doc.shakes ?? []) {
+      if (name !== undefined && s.name !== name) continue;
       const from = resolveRef(s.from, beats), to = resolveRef(s.to, beats);
       if (f < from || f > to) continue;
       e += s.gain * smooth((f - from) / s.rampIn) * (1 - smooth((f - (to - s.rampOut)) / s.rampOut));
     }
     return e;
   };
+  const shakeAt = (f: number) => shakeNamedAt(undefined, f);
 
   const camAt = (id: number, f: number) => camCore(id, f, cams, kicks, shakeAt);
   const dofAt = (f: number) => dofCore(f, dof);
@@ -112,6 +115,7 @@ export function loadShots(doc: ShotsDoc, beats: Beats): LoadedShots {
   return {
     doc, shots, cams, kicks, dof, flashes,
     shakeAt,
+    shakeNamedAt,
     kickAt: (f) => kickCore(f, kicks, shakeAt),
     camAt,
     keyEnd: (id, f) => keyEndCore(id, f, cams),

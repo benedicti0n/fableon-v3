@@ -5,6 +5,7 @@ import { resolveRef } from "../data/refs";
 import type { Beats } from "../data/refs";
 
 export type V3 = [number, number, number];
+export type AnchorFrame = { pos: V3; x: V3; y: V3; z: V3 };
 export type AnchorRef = { piece: string; name: string; args?: number[]; offset?: V3; worldOffset?: V3 };
 export type KeyNum = { at: FrameRef; value: number };
 export type KeyStr = { at: FrameRef; value: string };
@@ -90,6 +91,7 @@ export type CrowdCtx = {
   beats: Beats;
   pt: (lvl: number, x: number, y: number, z: number) => V3;
   levelHeights: number[];
+  anchor?: (piece: string, name: string, args?: number[]) => AnchorFrame;
 };
 
 const variantOf = (v: VariantSel | undefined, i: number): number | undefined => {
@@ -159,11 +161,18 @@ export function expandCrowd(doc: CrowdDoc, ctx: CrowdCtx): ActorDoc[] {
     const lvl = Math.max(0, Math.min(ctx.levelHeights.length - 1, Math.floor(built)));
     const localTop = ctx.levelHeights[lvl] * Math.max(0, Math.min(1, built - lvl));
     const r = doc.radiusByLevel?.[String(lvl)] ?? doc.radius;
+    const frame = ctx.anchor ? ctx.anchor(doc.anchor.piece, doc.anchor.name, doc.anchor.args) : null;
     for (let i = 0; i < doc.count; i++) {
       const a = base(doc.actor, i);
       const ang = (doc.centre ?? Math.PI / 2) + (i - (doc.count - 1) / 2) * doc.step;
       const y = Math.max(doc.minY ?? 0.2, localTop + (doc.lift ?? 0));
-      a.at = ctx.pt(lvl, r * Math.cos(ang), y, r * Math.sin(ang));
+      if (frame) {
+        const lx = r * Math.cos(ang), lz = r * Math.sin(ang);
+        const ly = doc.anchor.name === "levelTop" ? Math.max(doc.minY ?? 0.2, localTop + (doc.lift ?? 0)) - localTop : (doc.lift ?? 0);
+        a.at = [frame.pos[0] + frame.x[0] * lx + frame.y[0] * ly + frame.z[0] * lz,
+                frame.pos[1] + frame.x[1] * lx + frame.y[1] * ly + frame.z[1] * lz,
+                frame.pos[2] + frame.x[2] * lx + frame.y[2] * ly + frame.z[2] * lz];
+      } else a.at = ctx.pt(lvl, r * Math.cos(ang), y, r * Math.sin(ang));
       if (doc.actor.exprCycle?.length) a.expr = doc.actor.exprCycle[i % doc.actor.exprCycle.length];
       a.blink = (doc.actor.blinkBase ?? 0) + i;
       a.shadow = false;

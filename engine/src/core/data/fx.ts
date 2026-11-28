@@ -7,7 +7,7 @@ import type { Beats } from "./refs";
 import { compileExpr } from "./expr";
 import type { V3 } from "../camera";
 import { getFx } from "../library/fx";
-import type { AnchorRef } from "../library/crowds";
+import type { AnchorFrame, AnchorRef } from "../library/crowds";
 
 export type ProgressDoc = {
   kind: "const" | "linear" | "loop" | "pop" | "rewind";
@@ -75,9 +75,17 @@ export function progressAt(p: ProgressDoc | number | undefined, f: number, beats
   return q(a + (b - a) * u, qn);
 }
 
-const anchorPos = (a: AnchorRef, state: Record<string, number>, pt: (lvl: number, x: number, y: number, z: number) => V3, heights: number[]): V3 => {
+const anchorPos = (a: AnchorRef, state: Record<string, number>, pt: (lvl: number, x: number, y: number, z: number) => V3, heights: number[], anchors?: (piece: string, name: string, args?: number[]) => AnchorFrame): V3 => {
   const o = a.offset ?? [0, 0, 0];
   let p: V3;
+  if (anchors) {
+    const f = anchors(a.piece, a.name, a.args);
+    p = [f.pos[0] + f.x[0] * o[0] + f.y[0] * o[1] + f.z[0] * o[2],
+         f.pos[1] + f.x[1] * o[0] + f.y[1] * o[1] + f.z[1] * o[2],
+         f.pos[2] + f.x[2] * o[0] + f.y[2] * o[1] + f.z[2] * o[2]];
+    if (a.worldOffset) p = [p[0] + a.worldOffset[0], p[1] + a.worldOffset[1], p[2] + a.worldOffset[2]];
+    return p;
+  }
   if (a.name === "levelTop") {
     const built = state.built ?? 0, lvl = Math.max(0, Math.min(heights.length - 1, Math.floor(built)));
     const top = heights[lvl] * clamp01(built - lvl);
@@ -98,6 +106,7 @@ export type FxContext = {
   cam: CamInfo;
   pt: (lvl: number, x: number, y: number, z: number) => V3;
   levelHeights: number[];
+  anchors?: (piece: string, name: string, args?: number[]) => AnchorFrame;
 };
 
 /** append every active effect event of this shot to the stage */
@@ -128,7 +137,7 @@ export function buildFx(doc: FXDoc, shot: number, ctx: FxContext): { place: FxPl
         P.y + (dy / len) * e.screen.dist + (e.screen.up ?? 0),
         P.z + (dz / len) * e.screen.dist + right[2] * (e.screen.right ?? 0),
       ];
-    } else if (e.anchor) pos = anchorPos(e.anchor, ctx.state, ctx.pt, ctx.levelHeights);
+    } else if (e.anchor) pos = anchorPos(e.anchor, ctx.state, ctx.pt, ctx.levelHeights, ctx.anchors);
     else pos = e.at ?? [0, 0, 0];
     const [w0, h0] = e.size ?? [1, 1];
     const k = e.pop ? u : 1;

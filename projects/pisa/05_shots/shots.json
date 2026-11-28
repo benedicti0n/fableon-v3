@@ -183,7 +183,7 @@
     ["@HAMMER_HIT", 0.6],
     ["@IMPACT", 1.8]
   ],
-  "shakes": [{ "from": 929, "to": 990, "gain": 1, "rampIn": 10, "rampOut": 22 }],
+  "shakes": [{ "name": "quake", "from": 929, "to": 990, "gain": 1, "rampIn": 10, "rampOut": 22 }],
   "dof": [
     { "f": 0, "cInf": 0 },
     { "f": 70, "cInf": 5, "focus": [0.9, 1.6, 52.3] },
