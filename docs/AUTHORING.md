@@ -1,8 +1,9 @@
 # Authoring a film
 
 A Fablion film is a folder of JSON documents plus media. `fablion` validates them, assembles
-`07_cast/film.json`, and `DataShort` renders that bundle. Camera, state tracks, scene pieces, cast and
-effects are all data: every type is looked up in a code registry with metadata in `docs/catalog.json`.
+`07_cast/film.json`, renders that bundle with `DataShort`, and derives sound from `score.json`,
+`cues.json` and `mix.json`. Picture and audio types are looked up in code registries with metadata in
+`docs/catalog.json`.
 The schemas are in `schemas/` (draft 2020-12).
 
 ## Project layout
@@ -17,8 +18,11 @@ projects/<id>/
   04_timing/{words.json, clock.json}        clock: {fps, total, voice_seconds}
   05_shots/{beats.json, shots.json}
   06_scene/{tracks.json, scene.json}
-  07_cast/{cast.json, fx.json, film.json}   film.json is assembled
-  13_qa/planned.json                         generated from shots/beats
+  07_cast/{cast.json, fx.json, film.json, events.json}  film/events are assembled
+  10_score/score.json
+  11_sfx/cues.json
+  12_mix/mix.json
+  13_qa/planned.json                         generated from shots/beats/fx
   code/{score.py, sfx.py, mix.py}
 ```
 
@@ -221,6 +225,82 @@ Crowd generators expand per frame:
 
 Pisa examples: `projects/pisa/07_cast/{cast,fx}.json`; the JSON-only demo is
 `tests/films/plaza-demo/film.json`.
+
+## Score (`10_score/score.json`)
+
+```json
+{
+  "version": 1, "key": "Bb", "tempo_bpm": 120, "meter": "4/4", "rng_seed": 1831,
+  "tracks": { "glock": 0.22, "tuba": 0.10 },
+  "events": [
+    { "op": "note", "track": "glock", "at": 0.0, "pan": -0.2, "gain": 1,
+      "fn": "glock", "args": [932.33, 0.5, { "rng_seed": 1001 }], "kwargs": { "dur": 1.0 } },
+    { "op": "cut", "kind": "hook", "at": 3.9367, "until": 3.9817, "except": [] }
+  ]
+}
+```
+
+- `tracks` maps a bus to its reverb send. Event types: `note`, `melody`, `tremolo`, `oompah`,
+  `pizz_bar`, `snare_bar`, `roll`, `gliss`, `run`, `pad`, `stab`, `timpani`, `cymbal`, `triangle`,
+  `brush`, `cut` (catalog lists every type and its params).
+- `note` calls an instrument from the catalog; `args`/`kwargs` are the instrument arguments. RNG
+  objects are written as `{ "rng_seed": n }`, so a score is reproducible without replaying RNG order.
+- `cut` mutes the tracks from `at` (a `hook`/`stop` ramp or an `end` fade).
+- Pisa's score exports 723 expanded events; the reference `score.py` is kept in `audio/reference/pisa`
+  and is used only by the parity evidence.
+- plaza-demo uses a compact 5 s theme (`projects/plaza-demo/10_score/score.json`).
+
+## Sound cues (`11_sfx/cues.json`)
+
+```json
+{
+  "version": 1, "voice": true,
+  "beds": [{ "at": 0, "kind": "bed", "level": -26, "gen": "amb",
+             "params": { "dur": 4.1, "seed": 11, "birds": 0.45 } }],
+  "events": [{ "at": 3.17, "kind": "event", "level": -16, "gen": "chisel",
+               "params": { "amount": 0.7 }, "seeds": [123456] }],
+  "derive": [{ "from": "hammer", "select": { "onScreen": true }, "gen": "chisel",
+               "params": { "amount": 0.7 }, "level_rel_voice": -18 }],
+  "expand_derive": false
+}
+```
+
+- `gen` names a generator from the catalog (`amb`, `chisel`, `boots`, `flash`, `whoosh_cam`,
+  `stone_creak`, `crash`, `quake`, `pop`, …); `params` and `seeds` are explicit.
+- Event levels are relative to the voice's integrated loudness; `kind: "bed"` is not reduced by the
+  −6 dB event rule. With `voice: false` levels are absolute dBFS and no voice file is needed.
+- `derive` rules expand from `07_cast/events.json` (hammers, footfalls, fx, kicks, flashes, named
+  shakes). Set `expand_derive: true` for a cue sheet built mostly from the picture. plaza-demo uses
+  derive rules for its hammer, boots, burst, banana and kick; Pisa uses explicit cues for parity.
+
+## Mix (`12_mix/mix.json`)
+
+```json
+{
+  "version": 1, "voice": true,
+  "targets": { "lufs": -15, "tp_db": -1.2 },
+  "duck": { "depth_db": -3, "pre": 0.08, "post": 0.12, "att": 0.07, "rel": 0.45 },
+  "sections": [{ "name": "hook", "from": 0, "to": 3.9667, "music_rel_voice_lu": -9.5 }],
+  "effects": [{ "type": "rewind", "src": { "from": 22.1, "to": 23.0 },
+                "dst": { "from": 23.0, "to": 23.4 }, "gain": 0.8 }]
+}
+```
+
+- `sections` set the music level relative to the voice per section; `duck` ducks music under speech
+  (`04_timing/words.json`); `effects` include the tape rewind.
+- The master is driven to `targets.lufs` with the limiter, and `targets.tp_db` is the ceiling.
+- `voice: null` (and no `03_voice/voice.wav`) mixes music + sfx only, as plaza-demo does.
+
+Run the runtime directly:
+
+```bash
+PYTHONPATH=. .venv/bin/python -m audio.runtime score projects/pisa
+PYTHONPATH=. .venv/bin/python -m audio.runtime sfx projects/pisa
+PYTHONPATH=. .venv/bin/python -m audio.runtime mix projects/pisa
+```
+
+`S10`/`S11`/`S12` call the same commands. `tools/audio_parity.py` null-tests all three stems against
+`engine/out/refs/phase3b` (residual −240 dBFS).
 
 ## Film bundle and DataShort (`07_cast/film.json`)
 
