@@ -185,7 +185,7 @@ struct Pick: AsyncParsableCommand {
 
 
 struct AI: AsyncParsableCommand {
-    static let configuration = CommandConfiguration(abstract: "Run an LLM task against a project.", subcommands: [AITopics.self])
+    static let configuration = CommandConfiguration(abstract: "Run an LLM task against a project.", subcommands: [AITopics.self, AIFacts.self, AIScript.self, AIVoice.self])
 }
 
 struct AITopics: AsyncParsableCommand {
@@ -204,6 +204,99 @@ struct AITopics: AsyncParsableCommand {
         try FileManager.default.createDirectory(at: root.appendingPathComponent("01_research"), withIntermediateDirectories: true)
         try result.text.write(to: root.appendingPathComponent("01_research/topics.json"), atomically: true, encoding: .utf8)
         print(result.text)
+    }
+}
+
+
+
+struct AIFacts: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "facts", abstract: "Search the web and produce 01_research/facts.json.")
+    @Argument var project: String
+
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let config = try ModelRouting.loadConfig(paths)
+        let topicData = try Data(contentsOf: root.appendingPathComponent("01_research/topic.json"))
+        guard let topicObj = try JSONSerialization.jsonObject(with: topicData) as? [String: Any],
+              let topic = topicObj["topic"] as? [String: Any], let title = topic["title"] as? String else {
+            throw ValidationError("01_research/topic.json missing; run fablion pick first")
+        }
+        let queries = [title, "\(title) cause", "\(title) engineering failure"]
+        var results: [SearchResult] = []
+        for q in queries {
+            do { results += try await WebSearch.tavily(q, config: config) } catch { print("search warning: \(error)") }
+        }
+        var seen = Set<String>(); results = results.filter { seen.insert($0.url).inserted }
+        guard !results.isEmpty else { throw ValidationError("search returned no results") }
+        let searchJSON = String(data: try JSONEncoder().encode(results), encoding: .utf8) ?? "[]"
+        let extract = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/facts_extract.md"), encoding: .utf8)
+            .replacingOccurrences(of: "{{topic}}", with: title)
+            .replacingOccurrences(of: "{{search}}", with: searchJSON)
+        let gw = try LLMGateway(paths: paths, projectRoot: root)
+        let first = try await gw.completeJSON(task: "facts_extract", messages: [LLMMessage(role: "user", text: extract)],
+                                              schema: "schemas/facts_llm.schema.json", templateHash: LLMGateway.hash(extract))
+        let check = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/facts_check.md"), encoding: .utf8)
+            .replacingOccurrences(of: "{{facts}}", with: first.text)
+            .replacingOccurrences(of: "{{search}}", with: searchJSON)
+        let second = try await gw.completeJSON(task: "facts_check", messages: [LLMMessage(role: "user", text: check)],
+                                               schema: "schemas/facts_llm.schema.json", templateHash: LLMGateway.hash(check))
+        guard let obj = try JSONSerialization.jsonObject(with: Data(second.text.utf8)) as? [String: Any],
+              let facts = obj["facts"] as? [[String: Any]] else { throw ValidationError("facts JSON missing") }
+        let sources = results.map { ["url": $0.url, "title": $0.title] }
+        let final: [String: Any] = ["topic": title, "facts": facts, "sources": sources]
+        let out = try JSONSerialization.data(withJSONObject: final, options: [.prettyPrinted, .sortedKeys])
+        try out.write(to: root.appendingPathComponent("01_research/facts.json"))
+        print("facts: \(facts.count), sources: \(sources.count)")
+    }
+}
+
+
+
+struct AIScript: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "script", abstract: "Write and review 02_script/script.json.")
+    @Argument var project: String
+
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let facts = try String(contentsOf: root.appendingPathComponent("01_research/facts.json"), encoding: .utf8)
+        let topicData = try Data(contentsOf: root.appendingPathComponent("01_research/topic.json"))
+        let topicObj = try JSONSerialization.jsonObject(with: topicData) as? [String: Any]
+        let topic = (topicObj?["topic"] as? [String: Any])?["title"] as? String ?? "engineering failure"
+        let catalog = (try? String(contentsOf: paths.repoRoot.appendingPathComponent("docs/catalog.json"), encoding: .utf8)) ?? "{}"
+        let gw = try LLMGateway(paths: paths, projectRoot: root)
+        let scriptT = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script.md"), encoding: .utf8)
+            .replacingOccurrences(of: "{{topic}}", with: topic)
+            .replacingOccurrences(of: "{{facts}}", with: facts)
+            .replacingOccurrences(of: "{{catalog}}", with: catalog)
+        let first = try await gw.completeJSON(task: "script", messages: [LLMMessage(role: "user", text: scriptT)],
+                                              schema: "schemas/script.schema.json", templateHash: LLMGateway.hash(scriptT))
+        let reviewT = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script_review.md"), encoding: .utf8)
+            .replacingOccurrences(of: "{{script}}", with: first.text)
+            .replacingOccurrences(of: "{{facts}}", with: facts)
+        let reviewed = try await gw.completeJSON(task: "script_review", messages: [LLMMessage(role: "user", text: reviewT)],
+                                                 schema: "schemas/script_review.schema.json", templateHash: LLMGateway.hash(reviewT))
+        guard let obj = try JSONSerialization.jsonObject(with: Data(reviewed.text.utf8)) as? [String: Any],
+              let lines = obj["lines"] as? [[String: Any]] else { throw ValidationError("script_review lines missing") }
+        let out = try JSONSerialization.data(withJSONObject: lines, options: [.prettyPrinted, .sortedKeys])
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("02_script"), withIntermediateDirectories: true)
+        try out.write(to: root.appendingPathComponent("02_script/script.json"))
+        print("wrote 02_script/script.json (\(lines.count) lines)")
+    }
+}
+
+
+
+struct AIVoice: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "voice", abstract: "Synthesize 03_voice/voice.wav with Sarvam.")
+    @Argument var project: String
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let sidecar = Sidecar(root: paths.repoRoot)
+        let r = try await sidecar.run("PYTHONPATH=\"\(paths.repoRoot.path)\" \"$PY\" -m audio.runtime voice \"\(root.path)\"") { print($0) }
+        if r.exitCode != 0 { Foundation.exit(1) }
     }
 }
 

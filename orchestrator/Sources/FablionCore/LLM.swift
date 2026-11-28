@@ -293,8 +293,11 @@ public final class LLMGateway {
 
     public static func extractJSON(_ text: String) -> String? {
         let t = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        if let a = t.firstIndex(of: "{"), let b = t.lastIndex(of: "}"), a < b { return String(t[a...b]) }
-        return nil
+        var candidates: [(String.Index, String.Index)] = []
+        if let a = t.firstIndex(of: "{"), let b = t.lastIndex(of: "}"), a < b { candidates.append((a, b)) }
+        if let a = t.firstIndex(of: "["), let b = t.lastIndex(of: "]"), a < b { candidates.append((a, b)) }
+        guard let best = candidates.min(by: { $0.0 < $1.0 }) else { return nil }
+        return String(t[best.0...best.1])
     }
 
     public static func hash(_ s: String) -> String {

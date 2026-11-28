@@ -1,0 +1,78 @@
+[
+ {
+  "beat": "Hook",
+  "fact_ids": [
+   "f1",
+   "f2",
+   "f3"
+  ],
+  "line": 0,
+  "meaning": "One morning in 1902, the 98-meter-tall bell tower standing in Venice's St Mark's Square suddenly collapsed in on itself.",
+  "picture": "Camera zoom on leaningTower piece as it starts to fold; fx:burst and fx:dust appear.",
+  "text": "\u0938\u0928 1902 \u0915\u0940 \u090f\u0915 \u0938\u0941\u092c\u0939, \u0935\u0947\u0928\u093f\u0938 \u0915\u0947 \u0938\u0947\u0902\u091f \u092e\u093e\u0930\u094d\u0915 \u091a\u094c\u0915 \u092a\u0930 \u0916\u0921\u093c\u093e 98 \u092e\u0940\u091f\u0930 \u090a\u0901\u091a\u093e \u0918\u0902\u091f\u093e\u0918\u0930 \u0905\u091a\u093e\u0928\u0915 \u0922\u0939 \u0917\u092f\u093e\u0964"
+ },
+ {
+  "beat": "Setting",
+  "fact_ids": [
+   "f10",
+   "f6"
+  ],
+  "line": 1,
+  "meaning": "Standing since the ninth century, this tower was the pride of Venice, having endured storms, lightning, earthquakes, and fires for centuries.",
+  "picture": "Time-lapse of leaningTower piece with changing weather fx: flashes for lightning, camera shake for earthquake, fire fx.",
+  "text": "\u0928\u094c\u0935\u0940\u0902 \u0938\u0926\u0940 \u0938\u0947 \u0916\u0921\u093c\u093e \u092f\u0939 \u091f\u093e\u0935\u0930 \u0935\u0947\u0928\u093f\u0938 \u0915\u0940 \u0936\u093e\u0928 \u0925\u093e, \u091c\u094b \u0938\u0926\u093f\u092f\u094b\u0902 \u0938\u0947 \u0906\u0902\u0927\u0940, \u092c\u093f\u091c\u0932\u0940, \u092d\u0942\u0915\u0902\u092a \u0914\u0930 \u0906\u0917 \u091d\u0947\u0932\u0924\u093e \u0906 \u0930\u0939\u093e \u0925\u093e\u0964"
+ },
+ {
+  "beat": "Problem",
+  "fact_ids": [
+   "f7",
+   "f3"
+  ],
+  "line": 2,
+  "meaning": "But on the morning of 14 July, a deep crack appeared on the tower's north wall, and at 9:47 a.m. stones began to fall.",
+  "picture": "Close-up on north face of leaningTower with fx:cracks appearing, then small stones falling.",
+  "text": "\u0932\u0947\u0915\u093f\u0928 14 \u091c\u0941\u0932\u093e\u0908 \u0915\u0940 \u0938\u0941\u092c\u0939 \u0909\u0924\u094d\u0924\u0930\u0940 \u0926\u0940\u0935\u093e\u0930 \u092a\u0930 \u0917\u0939\u0930\u0940 \u0926\u0930\u093e\u0930 \u0906\u0908 \u0914\u0930 9:47 \u092c\u091c\u0947 \u092a\u0924\u094d\u0925\u0930 \u0917\u093f\u0930\u0928\u0947 \u0932\u0917\u0947\u0964"
+ },
+ {
+  "beat": "Twist",
+  "fact_ids": [
+   "f8",
+   "f4"
+  ],
+  "line": 3,
+  "meaning": "Fortunately, authorities had already cleared the square\u2014no humans were harmed in the incident, only the custodian's cat died.",
+  "picture": "Show empty piazza with no crowds, focusing on the emptiness before collapse.",
+  "text": "\u0917\u0928\u0940\u092e\u0924 \u092f\u0939 \u0930\u0939\u0940 \u0915\u093f \u091a\u094c\u0915 \u092a\u0939\u0932\u0947 \u0939\u0940 \u0916\u093e\u0932\u0940 \u0925\u093e\u2014\u0915\u093f\u0938\u0940 \u0907\u0902\u0938\u093e\u0928 \u0915\u094b \u0928\u0941\u0915\u0938\u093e\u0928 \u0928\u0939\u0940\u0902 \u0939\u0941\u0906, \u092c\u0938 \u091a\u094c\u0915\u0940\u0926\u093e\u0930 \u0915\u0940 \u092c\u093f\u0932\u094d\u0932\u0940 \u092e\u0930\u0940\u0964"
+ },
+ {
+  "beat": "Explanation",
+  "fact_ids": [
+   "f11",
+   "f6"
+  ],
+  "line": 4,
+  "meaning": "In reality, the tower's northern load-bearing wall had separated from the main structure and could no longer support the weight due to centuries of damage.",
+  "picture": "Cutaway or close-up showing the wall separating using fx:creak and cracks.",
+  "text": "\u0905\u0938\u0932 \u092e\u0947\u0902 \u0909\u0924\u094d\u0924\u0930\u0940 \u0932\u094b\u0921-\u092c\u0947\u092f\u0930\u093f\u0902\u0917 \u0926\u0940\u0935\u093e\u0930 \u092e\u0941\u0916\u094d\u092f \u0922\u093e\u0902\u091a\u0947 \u0938\u0947 \u0905\u0932\u0917 \u0939\u094b \u0917\u0908 \u0925\u0940 \u0914\u0930 \u092a\u0941\u0930\u093e\u0928\u0947 \u0928\u0941\u0915\u0938\u093e\u0928 \u0938\u0947 \u0905\u092c \u0935\u091c\u0928 \u0928\u0939\u0940\u0902 \u0938\u0939 \u092a\u093e \u0930\u0939\u0940 \u0925\u0940\u0964"
+ },
+ {
+  "beat": "Consequence",
+  "fact_ids": [
+   "f5"
+  ],
+  "line": 5,
+  "meaning": "The tower fell straight down into a pile of rubble, but the nearby St Mark's Basilica suffered only minor damage.",
+  "picture": "Show tower collapsing with fx:crash and fx:dust, then siteBlocks pile, cathedral piece intact in background.",
+  "text": "\u091f\u093e\u0935\u0930 \u0938\u0940\u0927\u0947 \u0928\u0940\u091a\u0947 \u0917\u093f\u0930\u0915\u0930 \u092e\u0932\u092c\u0947 \u0915\u093e \u0922\u0947\u0930 \u092c\u0928 \u0917\u092f\u093e, \u0932\u0947\u0915\u093f\u0928 \u092a\u093e\u0938 \u0915\u0940 \u0938\u0947\u0902\u091f \u092e\u093e\u0930\u094d\u0915 \u092c\u093e\u0938\u0940\u0932\u0940\u0915\u093e \u0915\u094b \u092e\u093e\u092e\u0942\u0932\u0940 \u0928\u0941\u0915\u0938\u093e\u0928 \u0939\u0940 \u0939\u0941\u0906\u0964"
+ },
+ {
+  "beat": "Callback",
+  "fact_ids": [
+   "f9"
+  ],
+  "line": 6,
+  "meaning": "Today, on that very spot stands the new bell tower rebuilt in 1912\u2014looking exactly the same, as if nothing ever happened.",
+  "picture": "Show the rebuilt tower with modern crowds and bright sky.",
+  "text": "\u0906\u091c \u0909\u0938\u0940 \u091c\u0917\u0939 1912 \u092e\u0947\u0902 \u092c\u0928\u093e \u0928\u092f\u093e \u0918\u0902\u091f\u093e\u0918\u0930 \u0916\u0921\u093c\u093e \u0939\u0948\u2014\u092c\u093f\u0932\u094d\u0915\u0941\u0932 \u0935\u0948\u0938\u093e \u0939\u0940, \u092e\u093e\u0928\u094b \u0915\u0941\u091b \u0939\u0941\u0906 \u0939\u0940 \u0928 \u0939\u094b\u0964"
+ }
+]

@@ -1,0 +1,209 @@
+{
+  "facts" : [
+    {
+      "claim" : "On 14 July 1902, St Mark's Campanile in Venice collapsed by folding in on itself.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f1",
+      "sources" : [
+        "https:\/\/campanilevenice.com\/history",
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html"
+      ]
+    },
+    {
+      "claim" : "St Mark's Campanile was about 98 meters (323 feet) tall.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f2",
+      "sources" : [
+        "https:\/\/en.wikipedia.org\/wiki\/Progressive_collapse",
+        "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+      ]
+    },
+    {
+      "claim" : "The final collapse occurred in the morning; stones began falling around 9:47 a.m. and the tower went down by about 9:53 a.m.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f3",
+      "sources" : [
+        "https:\/\/iamnotmakingthisup.net\/13889\/the-campanile-of-san-marco-100-years-young",
+        "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+      ]
+    },
+    {
+      "claim" : "No people were killed in the collapse; the only casualty reported was the custodian's cat.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f4",
+      "sources" : [
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html",
+        "https:\/\/en.wikipedia.org\/wiki\/Progressive_collapse",
+        "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+      ]
+    },
+    {
+      "claim" : "The tower fell straight down into a pile of rubble and caused only minor damage to St Mark's Basilica.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f5",
+      "sources" : [
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html",
+        "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+      ]
+    },
+    {
+      "claim" : "The collapse was a structural failure after centuries of damage from lightning strikes, earthquakes, fires, and earlier repairs or interventions.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f6",
+      "sources" : [
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html",
+        "https:\/\/campanilevenice.com\/history"
+      ]
+    },
+    {
+      "claim" : "A large crack had opened on the tower's north face in the days before it fell.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f7",
+      "sources" : [
+        "https:\/\/campanilevenice.com\/history",
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html"
+      ]
+    },
+    {
+      "claim" : "Authorities cleared the Piazza San Marco area before the collapse; shops on the south side of the piazza were ordered closed at 9:30 a.m.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f8",
+      "sources" : [
+        "https:\/\/iamnotmakingthisup.net\/13889\/the-campanile-of-san-marco-100-years-young"
+      ]
+    },
+    {
+      "claim" : "The present St Mark's Campanile is a reconstruction inaugurated on 25 April 1912.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f9",
+      "sources" : [
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html"
+      ]
+    },
+    {
+      "claim" : "The original campanile's origins date to the 9th century, with one account dating its initial construction to 888.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f10",
+      "sources" : [
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html",
+        "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+      ]
+    },
+    {
+      "claim" : "The collapse has been attributed to the northern load-bearing wall separating from the main structure.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f11",
+      "sources" : [
+        "https:\/\/en.wikipedia.org\/wiki\/Progressive_collapse"
+      ]
+    },
+    {
+      "claim" : "Before the collapse, engineers had filed reassuring reports in 1892 and 1898, and a technical commission had assured the public there was no real danger.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f12",
+      "sources" : [
+        "https:\/\/www.youtube.com\/watch?v=tUzNRj-1pkY",
+        "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+      ]
+    }
+  ],
+  "sources" : [
+    {
+      "title" : "The Campanile at 100: The woman of the tower",
+      "url" : "https:\/\/www.berkeleyside.org\/2015\/03\/25\/the-campanile-at-100-the-woman-of-the-tower"
+    },
+    {
+      "title" : "Towering tribute: Campus to celebrate Campanile's 100th - Berkeley News",
+      "url" : "https:\/\/news.berkeley.edu\/2015\/01\/21\/towering-tribute-campus-to-celebrate-campaniles-100th"
+    },
+    {
+      "title" : "The Campanile (Sather Tower) at UC Berkeley - Visit Berkeley",
+      "url" : "https:\/\/www.visitberkeley.com\/directory\/campanile-sather-tower"
+    },
+    {
+      "title" : "Cal Alumni Association on Instagram: \"The Campanile chiming between classes. Golden hour on Memorial Glade. The walk past Doe that you too…\"",
+      "url" : "https:\/\/www.instagram.com\/reel\/DgLuuWmyxsp"
+    },
+    {
+      "title" : "Cal Alumni Association - UC Berkeley on Facebook: \"The Campanile chiming between classes. Golden hour on Memorial Glade. The walk past Doe that you too…\"",
+      "url" : "https:\/\/www.facebook.com\/CalAlumni\/videos\/the-campanile-chiming-between-classes-golden-hour-on-memorial-glade-the-walk-pas\/4290945187717126"
+    },
+    {
+      "title" : "History of the Campanile di San Marco | Venice Bell Tower",
+      "url" : "https:\/\/campanilevenice.com\/history"
+    },
+    {
+      "title" : "St Mark's Campanile History: The 1902 Collapse & Reconstruction",
+      "url" : "https:\/\/stmarkscampanile.venezia.it\/en\/history.html"
+    },
+    {
+      "title" : "The campanile of San Marco: 100 years young | Venice: I am not making this up",
+      "url" : "https:\/\/iamnotmakingthisup.net\/13889\/the-campanile-of-san-marco-100-years-young"
+    },
+    {
+      "title" : "Progressive collapse - Wikipedia",
+      "url" : "https:\/\/en.wikipedia.org\/wiki\/Progressive_collapse"
+    },
+    {
+      "title" : "NOVA Online | Fall of the Leaning Tower | Pisa Panorama",
+      "url" : "https:\/\/www.pbs.org\/wgbh\/nova\/pisa\/panorighttowe.html"
+    },
+    {
+      "title" : "This Is Why Saint Mark's Campanile COLLAPSED",
+      "url" : "https:\/\/www.youtube.com\/watch?v=tUzNRj-1pkY"
+    },
+    {
+      "title" : "1902 – St. Mark’s Campanile | Learning from Building Failures",
+      "url" : "https:\/\/buildingfailures.wordpress.com\/1902\/07\/14\/st-marks-campanile"
+    },
+    {
+      "title" : "When the Lion Lost Its Voice - by Crystal King",
+      "url" : "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+    },
+    {
+      "title" : "The Catastrophic Failure That Brought Down a 16-Story Tower | Massive Engineering Mistakes",
+      "url" : "https:\/\/www.youtube.com\/watch?v=ifR0ILDLz8Q"
+    },
+    {
+      "title" : "Engineering Disasters - Foundation Testing and Consulting",
+      "url" : "https:\/\/ftandc.com\/engineering-disasters"
+    }
+  ],
+  "topic" : "The Day the Campanile Folded"
+}

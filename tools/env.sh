@@ -10,6 +10,14 @@ export PATH="$NODE_HOME/bin:$ENV_ROOT/.venv/bin:$PATH"
 export REMOTION_TMP="${REMOTION_TMP:-$ENV_ROOT/engine/.remotion-tmp}"
 mkdir -p "$REMOTION_TMP"
 
+# Local API keys (gitignored). Keys are provided as FABLION_<ID>_KEY environment variables.
+if [ -f "$ENV_ROOT/.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$ENV_ROOT/.env"
+  set +a
+fi
+
 fail() { echo "env.sh: $*" >&2; exit 1; }
 
 [ -x "$NODE" ] || fail "Node 22 not found at $NODE (run: brew install node@22)"

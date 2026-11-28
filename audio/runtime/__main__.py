@@ -10,6 +10,9 @@ def main():
     elif cmd == "sfx":
         from .sfx import render
         print(json.dumps(render(project)))
+    elif cmd == "voice":
+        from .voice import synthesize
+        print(json.dumps(synthesize(project)))
     elif cmd == "mix":
         from .mix import main as mix
         rep = mix(project)

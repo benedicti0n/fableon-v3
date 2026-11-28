@@ -23,6 +23,7 @@ models/
 
 # LLM request logs / usage (may contain prompts; never keys)
 projects/*/llm/
+projects/*/03_voice/lines/
 
 # Generated film bundle / QA plan (S7 outputs)
 projects/*/07_cast/film.json
