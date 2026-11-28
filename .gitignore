@@ -21,6 +21,9 @@ models/
 # Remotion cache
 .remotion/
 
+# LLM request logs / usage (may contain prompts; never keys)
+projects/*/llm/
+
 # Generated film bundle / QA plan (S7 outputs)
 projects/*/07_cast/film.json
 projects/*/07_cast/events.json

@@ -14,7 +14,7 @@ struct Fablion: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "fablion",
         abstract: "Stage orchestrator for Fablion V3 films.",
-        subcommands: [Doctor.self, Keys.self, Profile.self, NewProject.self, Pick.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
+        subcommands: [Doctor.self, Keys.self, Profile.self, NewProject.self, Pick.self, AI.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
     )
 }
 
@@ -139,9 +139,9 @@ struct NewProject: AsyncParsableCommand {
     @Option(help: "Model profile.") var profile: String = "balanced"
 
     func run() async throws {
-        let root = projectURL(id)
+        let root = projectURL("projects/\(id)")
         let fm = FileManager.default
-        guard !fm.fileExists(atPath: root.path) else { throw ValidationError("project already exists: \(id)") }
+        guard !fm.fileExists(atPath: root.path) else { throw ValidationError("project already exists: projects/\(id)") }
         for d in ["01_research", "02_script", "03_voice", "04_timing", "05_shots", "06_scene", "07_cast", "llm"] {
             try fm.createDirectory(at: root.appendingPathComponent(d), withIntermediateDirectories: true)
         }
@@ -179,6 +179,31 @@ struct Pick: AsyncParsableCommand {
         let out = try JSONSerialization.data(withJSONObject: picked, options: [.prettyPrinted, .sortedKeys])
         try out.write(to: root.appendingPathComponent("01_research/topic.json"))
         print("picked topic \(index): \(topics[index]["title"] ?? "")")
+    }
+}
+
+
+
+struct AI: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Run an LLM task against a project.", subcommands: [AITopics.self])
+}
+
+struct AITopics: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "topics", abstract: "Generate 2–3 topic candidates from idea.txt.")
+    @Argument var project: String
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let idea = (try? String(contentsOf: root.appendingPathComponent("idea.txt"), encoding: .utf8)) ?? ""
+        let template = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/topics.md"), encoding: .utf8)
+        let catalog = (try? String(contentsOf: paths.repoRoot.appendingPathComponent("docs/catalog.json"), encoding: .utf8)) ?? "{}"
+        let prompt = template.replacingOccurrences(of: "{{idea}}", with: idea).replacingOccurrences(of: "{{catalog}}", with: catalog)
+        let gateway = try LLMGateway(paths: paths, projectRoot: root)
+        let result = try await gateway.completeJSON(task: "topics", messages: [LLMMessage(role: "user", text: prompt)],
+                                                    schema: "schemas/topics.schema.json", templateHash: LLMGateway.hash(template))
+        try FileManager.default.createDirectory(at: root.appendingPathComponent("01_research"), withIntermediateDirectories: true)
+        try result.text.write(to: root.appendingPathComponent("01_research/topics.json"), atomically: true, encoding: .utf8)
+        print(result.text)
     }
 }
 
