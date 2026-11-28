@@ -1,9 +1,9 @@
 # Authoring a film
 
 A Fablion film is a folder of JSON documents plus media. `fablion` validates them, assembles
-`07_cast/film.json`, and `DataShort` renders that bundle. Camera and state tracks are fully data-driven
-in Phase 3; scene/cast components are selected by the document and implemented as library components
-(the Pisa bridge). The schemas are in `schemas/` (draft 2020-12).
+`07_cast/film.json`, and `DataShort` renders that bundle. Camera, state tracks, scene pieces, cast and
+effects are all data: every type is looked up in a code registry with metadata in `docs/catalog.json`.
+The schemas are in `schemas/` (draft 2020-12).
 
 ## Project layout
 
@@ -122,41 +122,111 @@ An optional oscillator adds a sine on top of the base:
 ```json
 {
   "version": 1,
-  "ground": { "lawn": 0, "siteRing": 0.014, "cobbles": 0.03, "decals": 0.03 },
-  "pieces": [{ "id": "piazza", "type": "pisaPiazza", "params": {}, "poseFrom": "tracks" }]
+  "rng": { "seed": 1173 },
+  "ground": { "lawn": 0, "siteRing": 0.014, "cobbles": 0.03 },
+  "pieces": [
+    { "id": "lawn", "type": "groundPlane", "params": { "size": [900, 900], "tile": 450 } },
+    { "id": "tower", "type": "leaningTower", "params": {} },
+    { "id": "siteRing", "type": "ringDecal", "params": { "inner": 7.3, "outer": 17, "texture": "dirt" },
+      "visibleWhen": "era == 0" }
+  ]
 }
 ```
 
-Pieces have `id`, `type`, `params`, optional `position`, `visibleWhen` (`{field, equals}`), and `poseFrom`.
-The Pisa bridge exposes one composite piece, `pisaPiazza`, with anchors `levelTop(k)`, `levelCentre(k)` and
-`towerBase`. The generic pieces (`groundPlane`, `pathStrip`, `ringDecal`, `houseRows`, `treeRows`, `hills`,
-`crenellatedWall`, `longBuilding`, `siteBlocks`, `weeds`) are the Phase 4 extraction target; while the Pisa
-piece is a single library component, `scene.json` still selects it and carries the ground height table.
+- `type` names a piece from `engine/src/core/library/pieces` (catalog: `docs/catalog.json` → `pieces`).
+- `params` is the piece's parameter object; every piece's `meta.params` documents type/range/default.
+- `rng.seed` starts one shared RNG stream. Pieces consume it in declared order, so the same piece order
+  reproduces the same town. A piece may declare `"seed": n` to get its own stream instead.
+- `visibleWhen` is an expression over the state tracks (`era == 0`, `built > 2 && scaffold == 3`).
+- `position` offsets a piece's root in world space.
+- `poseFrom: "tracks"` (default) means `DataWorld` calls the piece's `pose(state, f)` every frame
+  (tower floors, lean, fall, scaffold decay, weeds scale).
+- `leaningTower` anchors: `levelTop` (the level currently being built), `levelCentre(k)`, `base`.
+  Cast/fx `anchor` placements use these.
 
-## Cast and effects (`07_cast/cast.json`, `fx.json`)
+A second film can reuse the same pieces with different params: `tests/films/plaza-demo/film.json` builds
+a four-level, straight tower, two house rows, a cathedral, a path, trees and hills from the same catalog.
+
+## Cast (`07_cast/cast.json`)
 
 ```json
 {
   "version": 1,
-  "generator": "pisaStage",
-  "shots": { "1": { "crowd": "tourists" }, "6": { "crowd": "lean" }, "11": { "crowd": "whatif" } }
+  "fps": 30,
+  "shots": {
+    "1": {
+      "actors": [{
+        "id": 300, "outfit": "tourist", "variant": 2, "at": [-0.6, 0, 42.4],
+        "expr": "grin", "blink": 302,
+        "pose": { "mode": "stand", "wave": { "amp": 1, "hz": 0.955, "quantize": 10 } }
+      }],
+      "crowds": [{
+        "type": "column", "rows": 8, "files": 2, "from": [5, 17.2], "start": 402,
+        "spacing": [1.6, 1.5], "velocity": [0.0613, 0],
+        "actor": { "outfit": "medsoldier", "variant": { "cycle": 4 }, "pose": { "mode": "march" } }
+      }]
+    }
+  }
 }
 ```
 
+Actor fields:
+
+- `outfit` + `variant` select a catalog outfit (`builder`, `oldman`, `medsoldier`, `tourist`, ...).
+- `id` is the face seed; `blink` is the eyelid seed (both feed the card canvas key).
+- `at` is `[x,y,z]`; `anchor` is `{piece, name, args?, offset?, worldOffset?}` (tower levels).
+- `view`: `front`, `side` or `auto` (`dir`, `viewFrom`). `move: {from, velocity}` moves x/z at a
+  constant speed; `scale` and `shadow: false` control size/contact shadow.
+- `pose.mode`: `stand` or `march`; `phase` is a number or `{rate, offset, from}`.
+- `pose.prop: "hammer"` with `hammer: {rate, offset}` or an expression (`{expr, quantize}`);
+  `propFrom`/`propUntil` gate it. The cycle is `hammerStrike()`; audio derives hits from the same formula.
+- `hold` (raised arm), `wave`, `tilt`/`tiltOsc`, `hop`, `sink`, `look`, `facing`, `stomp`, `stride`.
+  Keyframed numbers use `[{ "at": frame, "value": n }]`; oscillators accept `env: "shake:quake"`,
+  which follows the shake envelope named in `05_shots/shots.json`.
+- `expr` is a string or `[{at, value}]`; values are catalog expressions.
+- `order` / `sideOrder` list the canvas option order (kept explicit so canvas-pool keys stay stable;
+  normally omit it).
+
+Crowd generators expand per frame:
+
+- `spots`: an actor on each `[x,z]`.
+- `groundCrew`: spots + `exprCycle`, hammer cycles (`offsets`, `skipMod`/`skip`), `facing: "sign-x"`.
+- `column`: `rows × files` marching from `from` at `start` with `velocity`, `spacing`, `phase`.
+- `ring`: `count` actors round an anchor (e.g. `leaningTower.levelTop`), radius per level, angle span.
+
+## Effects (`07_cast/fx.json`)
+
 ```json
-{ "version": 1, "generator": "pisaStage", "events": [] }
+{
+  "version": 1,
+  "events": [{
+    "type": "burst", "shot": 10, "from": 603, "to": 609, "key": "burst{p}",
+    "progress": { "kind": "linear", "from": 603, "to": 609, "a": 0, "b": 1, "quantize": 6 },
+    "at": [1.95, 0.15, 10.2], "size": [0.9, 0.9]
+  }]
+}
 ```
 
-The stage generator is a library component (`pisaStage`) selected by the document. It contains the Pisa
-crowd behaviour and emits its effect cards; `events` is reserved for the Phase 4 cue port. The generic cast
-schema also reserves `actors` and `crowds` lists (`outfit`, `at`/`anchor`, `view`, `move`, `pose`, `expr`,
-`blinkSeed`, `scale`, `shadow`; generators `spots`, `column`, `ring`). The 60-frame placement parity test is
-`engine/tests/parity/placement.test.ts`.
+- `type` names a toon fx library id (`mud`, `mudPuff`, `creak`, `drops`, `cracks`, `burst`, `stars`,
+  `dust`, `banana`); `docs/catalog.json` → `fx` lists each type's allowed progress modes.
+- `from`/`to` bound the event (both optional); `shot` restricts it to one or more shots.
+- `progress` is a number or a curve: `const`, `linear`, `loop` (`{period}`), `pop` (banana pop), or
+  `rewind` (`{rewindFrom, forwardSpan, reverseScale}`). `quantize` rounds the value like the reference.
+- `key` may contain `{p}`; the quantized progress is substituted so changing drawings get distinct keys.
+- Placement: `at` (world), `anchor` (tower level/centre), or `screen` (`{dist,right,up}`, camera-locked
+  and push-in aware). `size` is `[w,h]`; `pop: true` multiplies it by the pop progress.
+- `flat` lies the card on the ground, `soft` makes it see-through (dust), `rot` rolls it.
+- `order < 0` draws before actor contact shadows; the default draws after them.
+- `when` is an expression over tracks/frame.
+
+Pisa examples: `projects/pisa/07_cast/{cast,fx}.json`; the JSON-only demo is
+`tests/films/plaza-demo/film.json`.
 
 ## Film bundle and DataShort (`07_cast/film.json`)
 
 `node engine/scripts/assemble_film.mjs projects/<id>` merges `width/height`, `clock`, `beats`, `shots`,
-`tracks`, `scene`, `cast`, `fx` into one bundle. Render it with:
+`tracks`, `scene`, `cast`, `fx` into one bundle. `film.json` and `13_qa/planned.json` are S7 outputs and
+are gitignored. Render the bundle with:
 
 ```bash
 cd engine
@@ -164,28 +234,30 @@ COMP=DataShort FILM=../projects/pisa/07_cast/film.json \
   node scripts/stills.mjs out/check_ 30,340,840 0.5 90
 ```
 
-`DataShort` is a Remotion composition (`engine/src/Root.tsx`); `calculateMetadata` takes
-`durationInFrames/fps/width/height` from the bundle. The stills/render/farm CLIs accept `--film <path>` or
-`FILM=<path>`.
+`DataShort` is a Remotion composition (`engine/src/Root.tsx`) built by `core/data/film.ts`;
+`calculateMetadata` takes `durationInFrames/fps/width/height` from the bundle. The stills/render/farm
+CLIs accept `--film <path>` or `FILM=<path>`. A bundle can also be validated directly:
+`node engine/scripts/validate.mjs tests/films/plaza-demo/film.json`.
 
 ## Validation and checks
 
 ```bash
 node engine/scripts/validate.mjs projects/pisa     # every JSON document against schemas/
-bash tools/check.sh quick                          # unit, parity, tsc, swift, boundaries, smoke
-bash tools/check.sh golden                         # + Pisa golden + DataShort golden
+bash tools/check.sh quick                          # unit, catalog, parity, tsc, swift, boundaries, smoke
+bash tools/check.sh golden                         # + Pisa golden + DataShort golden + plaza demo
 bash tools/check.sh full                           # + crossfade + mutation
 ```
 
-The catalog is generated from code metadata:
+The catalog is generated from the code registry metadata:
 
 ```bash
 cd engine && npx tsx scripts/catalog.mjs
 # -> docs/catalog.json  (check: npx tsx scripts/catalog.mjs --check)
 ```
 
-## What is still code
+## What is code
 
-Phase 3 makes camera, beats and tracks data. Scene geometry and cast behaviour are selected by JSON but
-implemented as the `pisaPiazza` / `pisaStage` library components; the generic piece/actor documents are the
-Phase 4/5 extraction. The report's "JSON coverage" section records this precisely.
+Only the renderer and the registries: the piece builders (`core/library/pieces`), crowd generators
+(`core/library/crowds.ts`), outfit drawings (`core/library/outfits.ts`), toon fx (`core/library/fx.ts`)
+and the data runtimes (`core/data`). The Pisa TypeScript video (`src/reference/pisa`) exists only for
+`PisaShort` and the parity tests; `DataShort` imports nothing from it.

@@ -59,6 +59,7 @@ test("placement parity at 60 sample frames", () => {
     max = Math.max(max, err);
     if (err > 1e-6 && bad.length < 5) bad.push(`frame ${f} (${err})`);
   }
+  console.log(`placement max abs error ${max} over ${samples.length} frames`);
   if (bad.length) console.log(bad.join("\n"));
   assert.ok(max < 1e-6, `placement parity failed (max ${max})`);
 });
