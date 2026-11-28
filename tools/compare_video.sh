@@ -8,7 +8,7 @@ cd "$ROOT"
 source tools/env.sh
 NEW=${1:-project-pisa/pisa_hindi_short.mp4}
 REF=${2:-$HOME/Downloads/pisa_hindi_short.mp4}
-OUT=reports/phase0
+OUT=${3:-reports/phase0}
 mkdir -p "$OUT"
 STATS="$OUT/video-ssim-stats.txt"
 

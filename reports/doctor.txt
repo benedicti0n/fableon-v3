@@ -1,10 +1,10 @@
 Fablion V3 doctor
-date: 2026-11-28 05:04:34 IST
+date: 2026-11-28 06:47:52 IST
 
 macOS: macOS 26.5.2 (25F84)
 PASS  arch: arm64
 RAM: 8.0 GB (MacBookAir10,1)
-free disk: 15.0 GB
+free disk: 11.1 GB
 WARN  free disk below 15 GB
 node: v22.23.5 (/opt/homebrew/opt/node@22/bin/node)
 PASS  node is 22.x
