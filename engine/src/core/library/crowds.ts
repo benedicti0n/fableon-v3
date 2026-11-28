@@ -76,6 +76,13 @@ export type CrowdDoc =
       actor: ActorTemplate & { hammer?: { rate: number; offsets: number[]; even?: boolean } };
     };
 
+export const CROWD_TYPES = [
+  { type: "spots", description: "an actor on each spot", params: ["spots", "y", "actor"] },
+  { type: "groundCrew", description: "ground crew on spots with hammer cycles and per-index expressions", params: ["spots", "y", "actor.exprCycle", "actor.hammer", "actor.facing", "actor.blinkBase"] },
+  { type: "column", description: "rows x files marching column with a start frame and velocity", params: ["rows", "files", "from", "start", "spacing", "fileOffsetX", "velocity", "phase"] },
+  { type: "ring", description: "a crew round a tower level anchor", params: ["anchor", "count", "radius", "radiusByLevel", "centre", "step", "lift", "minY"] },
+];
+
 export type CrowdCtx = {
   f: number;
   state: Record<string, number>;

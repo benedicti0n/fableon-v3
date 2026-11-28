@@ -136,6 +136,7 @@ export function parseExpr(src: string): Expr {
   return new Parser(tokenize(src)).parse();
 }
 
+export const EXPR_FUNCTIONS = ["min","max","clamp","sin","cos","abs","floor","ceil","round","sqrt","pow"];
 const FUNCS: Record<string, (args: number[]) => number> = {
   min: (a) => Math.min(...a),
   max: (a) => Math.max(...a),

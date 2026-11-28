@@ -2,78 +2,794 @@
   "version": 1,
   "pieces": [
     {
-      "type": "pisaPiazza",
-      "params": {},
+      "type": "groundPlane",
+      "category": "generic",
+      "description": "Flat painted lawn covering the world",
+      "params": {
+        "size": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            900,
+            900
+          ],
+          "description": "half extents [x, z] in metres"
+        },
+        "y": {
+          "type": "number",
+          "default": 0,
+          "description": "ground height"
+        },
+        "tile": {
+          "type": "number",
+          "default": 450,
+          "description": "texture repeat in metres"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "pathStrip",
+      "category": "generic",
+      "description": "Paved strips laid over the lawn; the cobble material carries a polygon offset and a layer height",
+      "params": {
+        "strips": {
+          "type": "array",
+          "items": "object",
+          "description": "list of {x0,x1,z0,z1,y,u,v}"
+        },
+        "texture": {
+          "type": "string",
+          "default": "cobble",
+          "description": "cobble | pave"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "ringDecal",
+      "category": "generic",
+      "description": "Annular ground decal (site dirt or modern pavement) at a layer height",
+      "params": {
+        "inner": {
+          "type": "number",
+          "default": 7.3,
+          "description": "inner radius"
+        },
+        "outer": {
+          "type": "number",
+          "default": 17,
+          "description": "outer radius"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.014,
+          "description": "layer height"
+        },
+        "texture": {
+          "type": "string",
+          "default": "dirt",
+          "description": "dirt | pave"
+        },
+        "segments": {
+          "type": "int",
+          "default": 72,
+          "description": "ring segments"
+        },
+        "repeat": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            4,
+            4
+          ],
+          "description": "texture repeat [u, v]"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "siteBlocks",
+      "category": "generic",
+      "description": "Stacks of marble blocks on the construction site",
+      "params": {
+        "blocks": {
+          "type": "array",
+          "items": "object",
+          "description": "list of {x,z,n} block stacks"
+        },
+        "size": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            1.05,
+            0.55,
+            0.8
+          ],
+          "description": "one block [w,h,d]"
+        },
+        "y": {
+          "type": "number",
+          "default": 0,
+          "description": "base height"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "houseRows",
+      "category": "generic",
+      "description": "Rows of gabled houses along x or z; each row consumes the shared RNG in declared order",
+      "params": {
+        "rows": {
+          "type": "array",
+          "items": "object",
+          "description": "rows [{along,at,yaw,from,to,jitter,widths,heights,styles,gapProb,gapSize,skipProb}]"
+        },
+        "widths": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            8,
+            10,
+            12
+          ],
+          "description": "house widths to pick from"
+        },
+        "heights": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            9.8,
+            11.2,
+            12.6
+          ],
+          "description": "wall heights to pick from"
+        },
+        "styles": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            0,
+            1,
+            4,
+            6
+          ],
+          "description": "facade style indices to pick from"
+        },
+        "depth": {
+          "type": "number",
+          "default": 10,
+          "description": "house depth"
+        },
+        "gapProb": {
+          "type": "number",
+          "default": 0.2,
+          "description": "chance of a wide gap after a house"
+        },
+        "gapSize": {
+          "type": "number",
+          "default": 3,
+          "description": "wide gap size"
+        },
+        "skipProb": {
+          "type": "number",
+          "default": null,
+          "description": "chance a lot is left empty; omit for no skip check"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "scatterHouses",
+      "category": "generic",
+      "description": "Houses scattered in bands beyond the piazza (the town)",
+      "params": {
+        "count": {
+          "type": "int",
+          "default": 70,
+          "description": "number of houses"
+        },
+        "xSpread": {
+          "type": "number",
+          "default": 700,
+          "description": "x range is [-xSpread/2, xSpread/2]"
+        },
+        "bands": {
+          "type": "array",
+          "items": "object",
+          "description": "z bands [{p,base,span,negate}]"
+        },
+        "widths": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            8,
+            10,
+            12
+          ],
+          "description": "house widths"
+        },
+        "heights": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            9.8,
+            11.2,
+            12.6,
+            14
+          ],
+          "description": "wall heights"
+        },
+        "yaws": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            0,
+            1.5707963267948966,
+            3.141592653589793
+          ],
+          "description": "yaw choices"
+        },
+        "styles": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            0,
+            1,
+            4,
+            6
+          ],
+          "description": "facade style indices"
+        },
+        "depth": {
+          "type": "number",
+          "default": 10,
+          "description": "house depth"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "treeRows",
+      "category": "generic",
+      "description": "Rows of cartoon trees along the lawn edges",
+      "params": {
+        "rows": {
+          "type": "array",
+          "items": "object",
+          "description": "rows [{along,at,from,to,step,jitter,height,yaw,kinds}]"
+        },
+        "kinds": {
+          "type": "array",
+          "items": "string",
+          "default": [
+            "tree_cone"
+          ],
+          "description": "tree model names"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "scatterTrees",
+      "category": "generic",
+      "description": "Trees scattered in bands on both sides of the piazza",
+      "params": {
+        "count": {
+          "type": "int",
+          "default": 26,
+          "description": "number of trees"
+        },
+        "xSpread": {
+          "type": "number",
+          "default": 600,
+          "description": "x range"
+        },
+        "bands": {
+          "type": "array",
+          "items": "object",
+          "description": "z bands [{p,base,span,negate}]"
+        },
+        "height": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            9,
+            14
+          ],
+          "description": "height range"
+        },
+        "yaw": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            0,
+            6
+          ],
+          "description": "yaw range"
+        },
+        "kinds": {
+          "type": "array",
+          "items": "string",
+          "default": [
+            "tree_fat",
+            "tree_cone",
+            "tree_cone"
+          ],
+          "description": "kind choice per index (i % len)"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "hills",
+      "category": "generic",
+      "description": "Distant half-sphere hills and blue mountains",
+      "params": {
+        "items": {
+          "type": "array",
+          "items": "array",
+          "description": "list of [x,z,sx,sy,sz,kind]"
+        },
+        "y": {
+          "type": "number",
+          "default": -2,
+          "description": "base height"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "crenellatedWall",
+      "category": "generic",
+      "description": "Brick city wall with merlons",
+      "params": {
+        "from": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            -320,
+            0,
+            -94
+          ],
+          "description": "start [x,y,z]"
+        },
+        "to": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            220,
+            11,
+            -90
+          ],
+          "description": "end [x,y,z]"
+        },
+        "merlon": {
+          "type": "object",
+          "description": "{step,width,height,start,end}"
+        },
+        "texture": {
+          "type": "string",
+          "default": "brick",
+          "description": "brick | stone"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "longBuilding",
+      "category": "generic",
+      "description": "Long marble building with a lead gable roof",
+      "params": {
+        "box": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            -200,
+            -40,
+            -62,
+            -48,
+            11
+          ],
+          "description": "x0,x1,z0,z1,height"
+        },
+        "ridge": {
+          "type": "number",
+          "default": 3.5,
+          "description": "ridge rise"
+        },
+        "alongX": {
+          "type": "bool",
+          "default": true,
+          "description": "ridge along x"
+        },
+        "tile": {
+          "type": "number",
+          "default": 8,
+          "description": "wall texture tile"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "weeds",
+      "category": "generic",
+      "description": "Bushes round the abandoned stump, scaled by the weeds track",
+      "params": {
+        "spots": {
+          "type": "array",
+          "items": "object",
+          "description": "list of {a,d,h} polar spots"
+        },
+        "kind": {
+          "type": "string",
+          "default": "plant_bush",
+          "description": "Kenney plant name"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "cathedral",
+      "category": "library",
+      "description": "Striped-marble cathedral: nave, aisles, transept, apse, dome and lantern",
+      "params": {
+        "at": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            0,
+            0
+          ],
+          "description": "piece origin [x,z]"
+        },
+        "tile": {
+          "type": "number",
+          "default": 8,
+          "description": "wall texture tile in metres"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "baptistery",
+      "category": "library",
+      "description": "Round domed baptistery with a conical lead roof",
+      "params": {
+        "at": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            0,
+            0
+          ],
+          "description": "piece origin [x,z]"
+        },
+        "radius": {
+          "type": "number",
+          "default": 17,
+          "description": "drum radius"
+        },
+        "height": {
+          "type": "number",
+          "default": 26,
+          "description": "drum height"
+        },
+        "roof": {
+          "type": "number",
+          "default": 16,
+          "description": "cone height"
+        }
+      },
+      "anchors": []
+    },
+    {
+      "type": "leaningTower",
+      "category": "library",
+      "description": "Marble tower with stacked gallery levels, arcades, cornices and a scaffold per level",
+      "params": {
+        "levels": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            10.5,
+            6.4,
+            6.4,
+            6.4,
+            6.4,
+            6.4,
+            6.4,
+            7
+          ],
+          "description": "floor heights (last is the belfry)"
+        },
+        "baseRadius": {
+          "type": "number",
+          "default": 7.5,
+          "description": "fall pivot radius from the centre"
+        },
+        "curveDeg": {
+          "type": "number",
+          "default": 1.5,
+          "description": "tilt-back per upper level when curve = 1"
+        },
+        "groundOuter": {
+          "type": "number",
+          "default": 7.4,
+          "description": "ground-floor tube radius"
+        },
+        "groundPlinth": {
+          "type": "number",
+          "default": 7.75,
+          "description": "ground-floor plinth disc radius"
+        },
+        "coreRadius": {
+          "type": "number",
+          "default": 6.3,
+          "description": "inner core radius of a gallery"
+        },
+        "shellRadius": {
+          "type": "number",
+          "default": 7.3,
+          "description": "arcade shell radius of a gallery"
+        },
+        "belfryCore": {
+          "type": "number",
+          "default": 4.9,
+          "description": "belfry core radius"
+        },
+        "belfryShell": {
+          "type": "number",
+          "default": 5.5,
+          "description": "belfry arcade radius"
+        },
+        "galleryArcade": {
+          "type": "int",
+          "default": 30,
+          "description": "arches round a gallery"
+        },
+        "belfryArcade": {
+          "type": "int",
+          "default": 12,
+          "description": "arches round the belfry"
+        },
+        "scaffoldPoles": {
+          "type": "int",
+          "default": 20,
+          "description": "scaffold poles per level"
+        },
+        "scaffoldOffset": {
+          "type": "number",
+          "default": 0.9,
+          "description": "scaffold radius beyond the wall"
+        }
+      },
       "anchors": [
-        "levelTop(k)",
-        "levelCentre(k)",
-        "towerBase"
-      ],
-      "note": "Pisa piazza, cathedral, baptistery, wall, houses, tower and site; the bridge set piece for Phase 3"
+        {
+          "name": "levelTop",
+          "description": "top of the level currently being built (progress height)"
+        },
+        {
+          "name": "levelCentre",
+          "args": [
+            "k"
+          ],
+          "description": "origin of level k"
+        },
+        {
+          "name": "base",
+          "description": "tower base centre"
+        }
+      ]
     }
   ],
-  "pieceTypesPlanned": [
-    "groundPlane",
-    "pathStrip",
-    "ringDecal",
-    "houseRows",
-    "treeRows",
-    "hills",
-    "crenellatedWall",
-    "longBuilding",
-    "siteBlocks",
-    "weeds"
+  "crowds": [
+    {
+      "type": "spots",
+      "description": "an actor on each spot",
+      "params": [
+        "spots",
+        "y",
+        "actor"
+      ]
+    },
+    {
+      "type": "groundCrew",
+      "description": "ground crew on spots with hammer cycles and per-index expressions",
+      "params": [
+        "spots",
+        "y",
+        "actor.exprCycle",
+        "actor.hammer",
+        "actor.facing",
+        "actor.blinkBase"
+      ]
+    },
+    {
+      "type": "column",
+      "description": "rows x files marching column with a start frame and velocity",
+      "params": [
+        "rows",
+        "files",
+        "from",
+        "start",
+        "spacing",
+        "fileOffsetX",
+        "velocity",
+        "phase"
+      ]
+    },
+    {
+      "type": "ring",
+      "description": "a crew round a tower level anchor",
+      "params": [
+        "anchor",
+        "count",
+        "radius",
+        "radiusByLevel",
+        "centre",
+        "step",
+        "lift",
+        "minY"
+      ]
+    }
   ],
   "outfits": [
-    "BUILDER",
-    "OLDMAN",
-    "MEDSOLDIER",
-    "TOURIST",
-    "RIFLEMAN",
-    "OFFICER",
-    "KID",
-    "PARENT"
+    {
+      "id": "builder",
+      "description": "medieval builder in a brown tunic with a cap",
+      "prefix": "b",
+      "variants": 5
+    },
+    {
+      "id": "oldman",
+      "description": "old builder with a white beard and cap",
+      "prefix": "old",
+      "variants": 1
+    },
+    {
+      "id": "medsoldier",
+      "description": "medieval soldier with helmet, spear and red/gold jacket",
+      "prefix": "m",
+      "variants": 4
+    },
+    {
+      "id": "tourist",
+      "description": "modern tourist with a hat and bright shirt",
+      "prefix": "t",
+      "variants": 8
+    },
+    {
+      "id": "rifleman",
+      "description": "Napoleonic rifleman",
+      "prefix": "r",
+      "variants": 4
+    },
+    {
+      "id": "officer",
+      "description": "Napoleonic officer",
+      "prefix": "o",
+      "variants": 1
+    },
+    {
+      "id": "kid",
+      "description": "child in a cap",
+      "prefix": "k",
+      "variants": 1
+    },
+    {
+      "id": "parent",
+      "description": "parent with long hair",
+      "prefix": "p",
+      "variants": 1
+    },
+    {
+      "id": "townsfolk",
+      "description": "townsperson in a coat",
+      "prefix": "c",
+      "variants": 8
+    }
   ],
   "poses": [
     "stand",
-    "march",
-    "hold",
-    "hammer",
-    "wave"
+    "march"
+  ],
+  "views": [
+    "front",
+    "side",
+    "auto"
+  ],
+  "props": [
+    "hammer"
   ],
   "expressions": [
     "neutral",
     "stern",
     "grin",
     "laugh",
-    "smile",
-    "smile_closed",
     "whistle",
     "nervous",
     "shock",
     "relief",
     "relief_open",
-    "dazed"
-  ],
-  "props": [
-    "hammer",
-    "rifle",
-    "sword",
-    "icecream",
-    "shako"
+    "dazed",
+    "smile",
+    "smile_closed"
   ],
   "fx": [
-    "burst",
-    "stars",
-    "creak",
-    "puff",
-    "banana",
-    "mud",
-    "drops",
-    "cracks",
-    "dust",
-    "shadow",
-    "contact"
+    {
+      "id": "mud",
+      "description": "brown mud patch with bubbles",
+      "progress": [
+        "const"
+      ]
+    },
+    {
+      "id": "mudPuff",
+      "description": "soft mud puff",
+      "progress": [
+        "linear"
+      ]
+    },
+    {
+      "id": "creak",
+      "description": "creak lines round a joint",
+      "progress": [
+        "linear"
+      ]
+    },
+    {
+      "id": "drops",
+      "description": "water drops squeezed out of the ground",
+      "progress": [
+        "linear"
+      ]
+    },
+    {
+      "id": "cracks",
+      "description": "drying cracks spreading over the ground",
+      "progress": [
+        "linear"
+      ]
+    },
+    {
+      "id": "burst",
+      "description": "impact burst rays",
+      "progress": [
+        "linear"
+      ]
+    },
+    {
+      "id": "stars",
+      "description": "dazed stars circling a head",
+      "progress": [
+        "loop"
+      ]
+    },
+    {
+      "id": "dust",
+      "description": "soft dust cloud",
+      "progress": [
+        "linear",
+        "rewind"
+      ]
+    },
+    {
+      "id": "banana",
+      "description": "the banana joke card",
+      "progress": [
+        "const",
+        "pop"
+      ]
+    }
+  ],
+  "fxProgress": [
+    "const",
+    "linear",
+    "loop",
+    "pop",
+    "rewind"
   ],
   "easing": [
     "const",
@@ -89,22 +805,28 @@
     "zoom",
     "dolly"
   ],
-  "crowds": [
-    "tourists",
-    "tourist1",
-    "site",
-    "builders",
-    "mud",
-    "lean",
-    "war",
-    "none",
-    "oldman",
-    "whatif",
-    "rebuild",
-    "banana",
-    "quake",
-    "ending"
+  "exprFunctions": [
+    "min",
+    "max",
+    "clamp",
+    "sin",
+    "cos",
+    "abs",
+    "floor",
+    "ceil",
+    "round",
+    "sqrt",
+    "pow"
   ],
-  "expressionsCount": 12,
-  "note": "Phase 3 catalog: camera/tracks are data; scene/cast components are selected by the film document and implemented in the library."
+  "anchors": [
+    "anchor",
+    "levelTop",
+    "levelCentre",
+    "base",
+    "screen"
+  ],
+  "lighting": [
+    "day",
+    "golden"
+  ]
 }

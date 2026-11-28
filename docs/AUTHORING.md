@@ -180,8 +180,8 @@ bash tools/check.sh full                           # + crossfade + mutation
 The catalog is generated from code metadata:
 
 ```bash
-cd engine && node --experimental-strip-types scripts/catalog.mjs
-# -> docs/catalog.json
+cd engine && npx tsx scripts/catalog.mjs
+# -> docs/catalog.json  (check: npx tsx scripts/catalog.mjs --check)
 ```
 
 ## What is still code
