@@ -120,7 +120,7 @@ export class DataWorld extends FilmWorld {
     }
     this.root.updateMatrixWorld(true);
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
-    const st = this.opts.stage ? this.opts.stage(id, f, state, { pos: cam.position, right } as CamInfo, this.pt, this.fps) : EMPTY;
+    const st = this.opts.stage ? this.opts.stage(id, f, state, { pos: cam.position, right, look: new THREE.Vector3(...c.look) } as CamInfo, this.pt, this.fps, s.light) : EMPTY;
     this.poseCards(st, cam, s.light, L.actorShadow);
     return focus;
   }

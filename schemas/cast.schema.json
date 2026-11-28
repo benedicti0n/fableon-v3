@@ -3,14 +3,22 @@
   "$id": "https://fablion.dev/schemas/cast.schema.json",
   "title": "Cast",
   "type": "object",
-  "required": ["version", "generator"],
+  "required": ["version", "shots"],
   "properties": {
     "$schema": { "type": "string" },
     "version": { "const": 1 },
-    "generator": { "type": "string", "minLength": 1 },
-    "shots": { "type": "object", "additionalProperties": { "type": "object" } },
-    "actors": { "type": "array", "items": { "type": "object" } },
-    "crowds": { "type": "array", "items": { "type": "object" } }
+    "fps": { "type": "integer", "minimum": 1 },
+    "shots": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "actors": { "type": "array", "items": { "type": "object", "required": ["outfit"] } },
+          "crowds": { "type": "array", "items": { "type": "object", "required": ["type"] } }
+        },
+        "additionalProperties": false
+      }
+    }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

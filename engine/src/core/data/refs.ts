@@ -1,6 +1,7 @@
 // Beat references: frames are integers or "@NAME", "@NAME+3", "@NAME-3".
 export type Beat = { frame: number; anchor_word?: string; anchor_frame?: number; lead?: number };
 export type Beats = Record<string, Beat>;
+export type FrameRef = number | string;
 
 const REF = /^@([A-Za-z_][A-Za-z0-9_]*)([+-]\d+)?$/;
 

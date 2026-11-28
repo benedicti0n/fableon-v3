@@ -5,10 +5,10 @@ import { loadTracks } from "../../core/data/tracks";
 import type { TracksDoc } from "../../core/data/tracks";
 import type { Beats } from "../../core/data/refs";
 import { DataWorld, SceneDoc } from "../../core/data/scene";
-import type { StageFn } from "../../core/data/staging";
-import type { TowerState } from "./story";
+import { loadStaging } from "../../core/data/staging";
+import type { CastDoc } from "../../core/data/staging";
+import type { FXDoc } from "../../core/data/fx";
 import { loadKit } from "./world";
-import { stage } from "./staging";
 
 export type FilmDoc = {
   width?: number;
@@ -18,16 +18,17 @@ export type FilmDoc = {
   shots: ShotsDoc;
   tracks: TracksDoc;
   scene: SceneDoc;
-  cast: { generator: string };
-  fx: { generator?: string };
+  cast: CastDoc;
+  fx: FXDoc;
 };
 
 export function buildPisaDataFilm(doc: FilmDoc): Film {
-  if (doc.cast?.generator !== "pisaStage") throw new Error("DataShort: cast generator must be pisaStage");
   const beats = doc.beats;
   const S = loadShots(doc.shots, beats);
   const T = loadTracks(doc.tracks, beats);
-  const stageFn: StageFn = (id, f, state, cam, pt, fps) => stage(id, f, state as unknown as TowerState, cam, pt, fps);
+  const tower = doc.scene.pieces.find((p) => p.type === "leaningTower");
+  const heights = (tower?.params?.levels as number[] | undefined) ?? [10.5, 6.4, 6.4, 6.4, 6.4, 6.4, 6.4, 7];
+  const stage = loadStaging(doc.cast, doc.fx, { beats, levelHeights: heights, fps: doc.clock.fps, shakeAt: (_name, f) => S.shakeAt(f) });
   return {
     id: "DataShort",
     fps: doc.clock.fps,
@@ -38,7 +39,7 @@ export function buildPisaDataFilm(doc: FilmDoc): Film {
     layersAt: S.layersAt,
     dofAt: S.dofAt,
     flashes: S.flashes,
-    createWorld: (kit) => new DataWorld(kit, { shots: S, tracks: T, scene: doc.scene, fps: doc.clock.fps, beats, stage: stageFn }),
+    createWorld: (kit) => new DataWorld(kit, { shots: S, tracks: T, scene: doc.scene, fps: doc.clock.fps, beats, stage }),
     loadKit,
   };
 }

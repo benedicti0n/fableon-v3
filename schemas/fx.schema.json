@@ -3,12 +3,37 @@
   "$id": "https://fablion.dev/schemas/fx.schema.json",
   "title": "Effects",
   "type": "object",
-  "required": ["version", "generator"],
+  "required": ["version", "events"],
   "properties": {
     "$schema": { "type": "string" },
     "version": { "const": 1 },
-    "generator": { "type": "string", "minLength": 1 },
-    "events": { "type": "array", "items": { "type": "object" } }
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string", "minLength": 1 },
+          "shot": { "type": ["integer", "array"], "items": { "type": "integer" } },
+          "from": { "type": ["integer", "string"] },
+          "to": { "type": ["integer", "string"] },
+          "progress": { "type": ["object", "number"] },
+          "key": { "type": "string" },
+          "at": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }], "items": false },
+          "anchor": { "type": "object" },
+          "screen": { "type": "object" },
+          "size": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }], "items": false },
+          "pop": { "type": "boolean" },
+          "flat": { "type": "boolean" },
+          "soft": { "type": "boolean" },
+          "rot": { "type": "number" },
+          "when": { "type": "string" },
+          "minProgress": { "type": "number" },
+          "order": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

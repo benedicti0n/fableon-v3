@@ -1951,59 +1951,2296 @@
   "cast": {
     "$schema": "https://fablion.dev/schemas/cast.schema.json",
     "version": 1,
-    "generator": "pisaStage",
+    "fps": 30,
     "shots": {
       "1": {
-        "crowd": "tourists"
+        "actors": [
+          {
+            "id": 300,
+            "outfit": "tourist",
+            "variant": 0,
+            "okey": "t0",
+            "at": [
+              -4.6,
+              0,
+              43.2
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 300,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": -4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": 1
+                }
+              ]
+            },
+            "expr": "grin"
+          },
+          {
+            "id": 301,
+            "outfit": "tourist",
+            "variant": 1,
+            "okey": "t1",
+            "at": [
+              -2.4,
+              0,
+              45.6
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 301,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": -4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": 1
+                }
+              ]
+            },
+            "expr": "smile"
+          },
+          {
+            "id": 302,
+            "outfit": "tourist",
+            "variant": 2,
+            "okey": "t2",
+            "at": [
+              -0.6,
+              0,
+              42.4
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 302,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                }
+              ],
+              "wave": {
+                "amp": 1,
+                "hz": 0.954929658551372,
+                "phase": 2,
+                "quantize": 10
+              }
+            },
+            "expr": "laugh"
+          },
+          {
+            "id": 303,
+            "outfit": "tourist",
+            "variant": 3,
+            "okey": "t3",
+            "at": [
+              1.6,
+              0,
+              44.8
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 303,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": -1
+                }
+              ]
+            },
+            "expr": "smile_closed"
+          },
+          {
+            "id": 304,
+            "outfit": "tourist",
+            "variant": 4,
+            "okey": "t4",
+            "at": [
+              3.4,
+              0,
+              42
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 304,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": -1
+                }
+              ]
+            },
+            "expr": "grin"
+          },
+          {
+            "id": 305,
+            "outfit": "tourist",
+            "variant": 5,
+            "okey": "t5",
+            "at": [
+              5.4,
+              0,
+              45.2
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 305,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                }
+              ]
+            },
+            "expr": "smile"
+          },
+          {
+            "id": 306,
+            "outfit": "tourist",
+            "variant": 6,
+            "okey": "t6",
+            "at": [
+              -6.4,
+              0,
+              46.4
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 306,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                }
+              ],
+              "wave": {
+                "amp": 1,
+                "hz": 0.954929658551372,
+                "phase": 6,
+                "quantize": 10
+              }
+            },
+            "expr": "laugh"
+          },
+          {
+            "id": 307,
+            "outfit": "tourist",
+            "variant": 7,
+            "okey": "t7",
+            "at": [
+              7.2,
+              0,
+              43
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 307,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": -1
+                }
+              ]
+            },
+            "expr": "smile_closed"
+          }
+        ]
       },
       "2": {
-        "crowd": "tourist1"
+        "actors": [
+          {
+            "id": 333,
+            "outfit": "tourist",
+            "variant": 1,
+            "okey": "t1",
+            "at": [
+              0.9,
+              0,
+              52.3
+            ],
+            "expr": [
+              {
+                "at": 0,
+                "value": "grin"
+              },
+              {
+                "at": 92,
+                "value": "laugh"
+              }
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "tilt",
+              "blink",
+              "facing"
+            ],
+            "blink": 333,
+            "pose": {
+              "mode": "stand",
+              "hold": -1,
+              "tilt": 5,
+              "facing": -1
+            }
+          }
+        ]
       },
       "3": {
-        "crowd": "site"
+        "crowds": [
+          {
+            "type": "groundCrew",
+            "spots": [
+              [
+                -6,
+                12
+              ],
+              [
+                4,
+                11.5
+              ],
+              [
+                9,
+                9
+              ],
+              [
+                -10,
+                7
+              ],
+              [
+                1,
+                14
+              ],
+              [
+                12,
+                3
+              ],
+              [
+                -12,
+                -2
+              ]
+            ],
+            "actor": {
+              "outfit": "builder",
+              "variant": {
+                "cycle": 5
+              },
+              "id": {
+                "base": 100
+              },
+              "exprCycle": [
+                "neutral",
+                "smile_closed",
+                "stern"
+              ],
+              "hammer": {
+                "rate": 1.3,
+                "offsets": [
+                  0.15891576590001932,
+                  0.44793364722136175,
+                  0.11589116882532835,
+                  0.4086285822922946,
+                  0.3446680386114167,
+                  0.679166982688912,
+                  0.9401997083477909
+                ],
+                "skipMod": 3,
+                "skip": [
+                  1
+                ]
+              },
+              "facing": "sign-x",
+              "blinkBase": 100,
+              "order": [
+                "mode",
+                "expr",
+                "prop",
+                "blink",
+                "facing"
+              ],
+              "pose": {
+                "mode": "stand"
+              }
+            }
+          },
+          {
+            "type": "ring",
+            "anchor": {
+              "piece": "tower",
+              "name": "levelTop"
+            },
+            "count": 4,
+            "radius": 8.3,
+            "centre": 1.5707963267948966,
+            "step": 0.42,
+            "lift": -0.15,
+            "minY": 0.2,
+            "actor": {
+              "outfit": "builder",
+              "variant": {
+                "cycle": 5,
+                "offset": 2
+              },
+              "id": {
+                "base": 150
+              },
+              "blinkBase": 150,
+              "order": [
+                "mode",
+                "expr",
+                "prop",
+                "blink"
+              ],
+              "pose": {
+                "mode": "stand"
+              },
+              "expr": "neutral",
+              "hammer": {
+                "rate": 1.4,
+                "offsets": [
+                  0.23221223879954778,
+                  0.8044872903469695,
+                  0.6320307339919964,
+                  0.37268530772234953
+                ],
+                "even": true
+              }
+            }
+          }
+        ]
       },
       "4": {
-        "crowd": "builders"
+        "crowds": [
+          {
+            "type": "groundCrew",
+            "spots": [
+              [
+                1.6,
+                10.6
+              ],
+              [
+                -1.9,
+                10.2
+              ],
+              [
+                3.9,
+                9.6
+              ],
+              [
+                -4.2,
+                9.4
+              ]
+            ],
+            "actor": {
+              "outfit": "builder",
+              "variant": {
+                "cycle": 5
+              },
+              "id": {
+                "base": 100
+              },
+              "exprCycle": [
+                "neutral",
+                "smile_closed",
+                "stern"
+              ],
+              "hammer": {
+                "rate": 1.3,
+                "offsets": [
+                  0.15891576590001932,
+                  0.44793364722136175,
+                  0.11589116882532835,
+                  0.4086285822922946
+                ],
+                "skipMod": 3,
+                "skip": [
+                  1
+                ]
+              },
+              "facing": "sign-x",
+              "blinkBase": 100,
+              "order": [
+                "mode",
+                "expr",
+                "prop",
+                "blink",
+                "facing"
+              ],
+              "pose": {
+                "mode": "stand"
+              }
+            }
+          },
+          {
+            "type": "ring",
+            "anchor": {
+              "piece": "tower",
+              "name": "levelTop"
+            },
+            "count": 3,
+            "radius": 8.3,
+            "centre": 1.5707963267948966,
+            "step": 0.42,
+            "lift": -0.15,
+            "minY": 0.2,
+            "actor": {
+              "outfit": "builder",
+              "variant": {
+                "cycle": 5,
+                "offset": 2
+              },
+              "id": {
+                "base": 150
+              },
+              "blinkBase": 150,
+              "order": [
+                "mode",
+                "expr",
+                "prop",
+                "blink"
+              ],
+              "pose": {
+                "mode": "stand"
+              },
+              "hammer": {
+                "rate": 1.4,
+                "offsets": [
+                  0.23221223879954778,
+                  0.8044872903469695,
+                  0.6320307339919964
+                ],
+                "even": true
+              },
+              "exprCycle": [
+                "neutral",
+                "smile_closed",
+                "neutral"
+              ]
+            }
+          }
+        ]
       },
       "5": {
-        "crowd": "mud"
+        "actors": [
+          {
+            "id": 120,
+            "outfit": "builder",
+            "variant": 0,
+            "okey": "b0",
+            "at": [
+              1.7,
+              0,
+              12.1
+            ],
+            "expr": [
+              {
+                "at": 0,
+                "value": "neutral"
+              },
+              {
+                "at": 292,
+                "value": "shock"
+              }
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "prop",
+              "blink",
+              "facing",
+              "tilt"
+            ],
+            "blink": 120,
+            "pose": {
+              "mode": "stand",
+              "prop": "hammer",
+              "hammer": {
+                "rate": 1.3,
+                "offset": 0.3
+              },
+              "propUntil": 292,
+              "facing": -1,
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 292,
+                  "value": 3
+                }
+              ],
+              "sink": {
+                "from": 287,
+                "to": 303,
+                "amount": 0.75,
+                "kind": "smooth"
+              }
+            },
+            "shadow": false
+          },
+          {
+            "id": 121,
+            "outfit": "builder",
+            "variant": 3,
+            "okey": "b3",
+            "at": [
+              -0.4,
+              0,
+              10.9
+            ],
+            "expr": [
+              {
+                "at": 0,
+                "value": "smile_closed"
+              },
+              {
+                "at": 297,
+                "value": "nervous"
+              }
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "blink",
+              "facing",
+              "look"
+            ],
+            "blink": 121,
+            "pose": {
+              "mode": "stand",
+              "facing": 1,
+              "look": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 297,
+                  "value": 1
+                }
+              ]
+            }
+          }
+        ]
       },
       "6": {
-        "crowd": "lean"
+        "crowds": [
+          {
+            "type": "ring",
+            "anchor": {
+              "piece": "tower",
+              "name": "levelTop"
+            },
+            "count": 3,
+            "radius": 8.3,
+            "centre": 1.5707963267948966,
+            "step": 0.42,
+            "lift": -0.15,
+            "minY": 0.2,
+            "actor": {
+              "outfit": "builder",
+              "variant": {
+                "cycle": 5,
+                "offset": 2
+              },
+              "id": {
+                "base": 150
+              },
+              "blinkBase": 150,
+              "order": [
+                "mode",
+                "expr",
+                "prop",
+                "blink"
+              ],
+              "pose": {
+                "mode": "stand",
+                "propUntil": 370
+              },
+              "expr": [
+                {
+                  "at": 0,
+                  "value": "neutral"
+                },
+                {
+                  "at": 374,
+                  "value": "shock"
+                }
+              ],
+              "hammer": {
+                "rate": 1.4,
+                "offsets": [
+                  0.23221223879954778,
+                  0.8044872903469695,
+                  0.6320307339919964
+                ],
+                "even": true
+              }
+            }
+          },
+          {
+            "type": "groundCrew",
+            "spots": [
+              [
+                -3.5,
+                13
+              ],
+              [
+                4.5,
+                12.5
+              ]
+            ],
+            "actor": {
+              "outfit": "builder",
+              "variant": {
+                "cycle": 5
+              },
+              "id": {
+                "base": 100
+              },
+              "exprCycle": [
+                "neutral",
+                "smile_closed",
+                "stern"
+              ],
+              "hammer": {
+                "rate": 1.3,
+                "offsets": [
+                  0.15891576590001932,
+                  0.44793364722136175
+                ],
+                "skipMod": 3,
+                "skip": [
+                  1
+                ]
+              },
+              "facing": "sign-x",
+              "blinkBase": 100,
+              "order": [
+                "mode",
+                "expr",
+                "prop",
+                "blink",
+                "facing"
+              ],
+              "pose": {
+                "mode": "stand"
+              }
+            }
+          }
+        ]
       },
       "7": {
-        "crowd": "war"
+        "crowds": [
+          {
+            "type": "column",
+            "rows": 8,
+            "files": 2,
+            "from": [
+              5,
+              17.2
+            ],
+            "start": 402,
+            "spacing": [
+              1.6,
+              1.5
+            ],
+            "fileOffsetX": 0.4,
+            "velocity": [
+              0.06133333333333334,
+              0
+            ],
+            "phase": {
+              "rate": 1,
+              "rowOffset": 0.5
+            },
+            "actor": {
+              "outfit": "medsoldier",
+              "variant": {
+                "cycle": 4
+              },
+              "variantFactor": 3,
+              "id": {
+                "base": 400
+              },
+              "expr": "stern",
+              "order": [
+                "mode",
+                "phase",
+                "expr"
+              ],
+              "sideOrder": [
+                "mode",
+                "phase",
+                "expr",
+                "stomp",
+                "stride"
+              ],
+              "pose": {
+                "mode": "march",
+                "stomp": 1,
+                "stride": {
+                  "base": 0.9,
+                  "fs": true
+                }
+              }
+            }
+          }
+        ],
+        "actors": [
+          {
+            "id": 410,
+            "outfit": "builder",
+            "variant": 0,
+            "okey": "b0",
+            "at": [
+              1.4,
+              0,
+              11.2
+            ],
+            "view": "auto",
+            "dir": [
+              1,
+              0
+            ],
+            "viewFrom": 437,
+            "move": {
+              "from": 436,
+              "velocity": [
+                0.06333333333333332,
+                0
+              ]
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "neutral"
+              },
+              {
+                "at": 426,
+                "value": "shock"
+              }
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "prop",
+              "blink",
+              "look"
+            ],
+            "sideOrder": [
+              "mode",
+              "phase",
+              "expr",
+              "stomp",
+              "stride"
+            ],
+            "blink": 410,
+            "pose": {
+              "mode": "stand",
+              "prop": "hammer",
+              "hammer": {
+                "rate": 1.3,
+                "offset": 0
+              },
+              "propUntil": 426,
+              "look": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 426,
+                  "value": 1
+                }
+              ],
+              "phase": {
+                "rate": 1.2,
+                "from": 436
+              },
+              "stomp": 0.6,
+              "stride": {
+                "base": 0.8,
+                "fs": true
+              },
+              "sideMode": "march",
+              "sideExpr": "nervous"
+            }
+          },
+          {
+            "id": 411,
+            "outfit": "builder",
+            "variant": 1,
+            "okey": "b1",
+            "at": [
+              -2.6,
+              0,
+              10.6
+            ],
+            "view": "auto",
+            "dir": [
+              1,
+              0
+            ],
+            "viewFrom": 441,
+            "move": {
+              "from": 440,
+              "velocity": [
+                0.06333333333333332,
+                0
+              ]
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "neutral"
+              },
+              {
+                "at": 426,
+                "value": "shock"
+              }
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "prop",
+              "blink",
+              "look"
+            ],
+            "sideOrder": [
+              "mode",
+              "phase",
+              "expr",
+              "stomp",
+              "stride"
+            ],
+            "blink": 411,
+            "pose": {
+              "mode": "stand",
+              "prop": "hammer",
+              "hammer": {
+                "rate": 1.3,
+                "offset": 0.3
+              },
+              "propUntil": 426,
+              "look": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 426,
+                  "value": 1
+                }
+              ],
+              "phase": {
+                "rate": 1.2,
+                "from": 440
+              },
+              "stomp": 0.6,
+              "stride": {
+                "base": 0.8,
+                "fs": true
+              },
+              "sideMode": "march",
+              "sideExpr": "nervous"
+            }
+          },
+          {
+            "id": 412,
+            "outfit": "builder",
+            "variant": 2,
+            "okey": "b2",
+            "at": [
+              3.8,
+              0,
+              10.2
+            ],
+            "view": "auto",
+            "dir": [
+              1,
+              0
+            ],
+            "viewFrom": 445,
+            "move": {
+              "from": 444,
+              "velocity": [
+                0.06333333333333332,
+                0
+              ]
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "neutral"
+              },
+              {
+                "at": 426,
+                "value": "shock"
+              }
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "prop",
+              "blink",
+              "look"
+            ],
+            "sideOrder": [
+              "mode",
+              "phase",
+              "expr",
+              "stomp",
+              "stride"
+            ],
+            "blink": 412,
+            "pose": {
+              "mode": "stand",
+              "prop": "hammer",
+              "hammer": {
+                "rate": 1.3,
+                "offset": 0.6
+              },
+              "propUntil": 426,
+              "look": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 426,
+                  "value": 1
+                }
+              ],
+              "phase": {
+                "rate": 1.2,
+                "from": 444
+              },
+              "stomp": 0.6,
+              "stride": {
+                "base": 0.8,
+                "fs": true
+              },
+              "sideMode": "march",
+              "sideExpr": "nervous"
+            }
+          }
+        ]
       },
-      "8": {
-        "crowd": "none"
-      },
-      "9": {
-        "crowd": "none"
-      },
+      "8": {},
+      "9": {},
       "10": {
-        "crowd": "oldman"
+        "actors": [
+          {
+            "id": 500,
+            "outfit": "oldman",
+            "variant": 0,
+            "okey": "old",
+            "at": [
+              1.5,
+              0,
+              9.95
+            ],
+            "expr": [
+              {
+                "at": 0,
+                "value": "stern"
+              },
+              {
+                "at": 607,
+                "value": "dazed"
+              }
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "prop",
+              "blink",
+              "facing",
+              "tilt"
+            ],
+            "blink": 500,
+            "pose": {
+              "mode": "stand",
+              "prop": "hammer",
+              "hammer": {
+                "expr": "(f>=589 && f<603)*round((f-589)/14*14)/14+(f>=603)*max(0.15,1-(f-603)/6)",
+                "quantize": 14
+              },
+              "facing": -1,
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                }
+              ],
+              "tiltOsc": {
+                "amp": 4,
+                "hz": 1.909859317102744,
+                "phase": -241.20000000000002,
+                "from": 607,
+                "quantize": 2
+              }
+            }
+          }
+        ]
       },
-      "11": {
-        "crowd": "whatif"
-      },
+      "11": {},
       "12": {
-        "crowd": "rebuild"
+        "crowds": [
+          {
+            "type": "ring",
+            "anchor": {
+              "piece": "tower",
+              "name": "levelTop"
+            },
+            "count": 3,
+            "radius": 8.3,
+            "centre": 1.5707963267948966,
+            "step": 0.42,
+            "lift": -0.15,
+            "minY": 0.2,
+            "actor": {
+              "outfit": "builder",
+              "variant": {
+                "cycle": 5,
+                "offset": 2
+              },
+              "id": {
+                "base": 150
+              },
+              "blinkBase": 150,
+              "order": [
+                "mode",
+                "expr",
+                "prop",
+                "blink"
+              ],
+              "pose": {
+                "mode": "stand"
+              },
+              "hammer": {
+                "rate": 1.4,
+                "offsets": [
+                  0.23221223879954778,
+                  0.8044872903469695,
+                  0.6320307339919964
+                ],
+                "even": true
+              },
+              "exprCycle": [
+                "stern",
+                "smile_closed",
+                "stern"
+              ]
+            },
+            "radiusByLevel": {
+              "7": 6
+            }
+          }
+        ]
       },
-      "13": {
-        "crowd": "banana"
-      },
+      "13": {},
       "14": {
-        "crowd": "quake"
+        "actors": [
+          {
+            "id": 300,
+            "outfit": "tourist",
+            "variant": 0,
+            "okey": "t0",
+            "at": [
+              -4.6,
+              0,
+              43.2
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 300,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": -4
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": 1
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "tiltOsc": {
+                "amp": 7,
+                "hz": 4.297183463481174,
+                "phase": 0,
+                "from": 932,
+                "env": "shake:quake",
+                "quantize": 2
+              },
+              "hop": {
+                "amp": 0.08,
+                "hz": 3.819718634205488,
+                "phase": 0,
+                "from": 932,
+                "env": "shake:quake",
+                "rectify": true
+              }
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "grin"
+              },
+              {
+                "at": 932,
+                "value": "shock"
+              }
+            ]
+          },
+          {
+            "id": 301,
+            "outfit": "tourist",
+            "variant": 1,
+            "okey": "t1",
+            "at": [
+              -2.4,
+              0,
+              45.6
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 301,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": -4
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": 1
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "tiltOsc": {
+                "amp": 7,
+                "hz": 4.297183463481174,
+                "phase": 1.7,
+                "from": 932,
+                "env": "shake:quake",
+                "quantize": 2
+              },
+              "hop": {
+                "amp": 0.08,
+                "hz": 3.819718634205488,
+                "phase": 1,
+                "from": 932,
+                "env": "shake:quake",
+                "rectify": true
+              }
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "smile"
+              },
+              {
+                "at": 932,
+                "value": "nervous"
+              }
+            ]
+          },
+          {
+            "id": 302,
+            "outfit": "tourist",
+            "variant": 2,
+            "okey": "t2",
+            "at": [
+              -0.6,
+              0,
+              42.4
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 302,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "wave": {
+                "amp": 1,
+                "hz": 0.954929658551372,
+                "phase": 2,
+                "quantize": 10,
+                "until": 932
+              },
+              "tiltOsc": {
+                "amp": 7,
+                "hz": 4.297183463481174,
+                "phase": 3.4,
+                "from": 932,
+                "env": "shake:quake",
+                "quantize": 2
+              },
+              "hop": {
+                "amp": 0.08,
+                "hz": 3.819718634205488,
+                "phase": 2,
+                "from": 932,
+                "env": "shake:quake",
+                "rectify": true
+              }
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "laugh"
+              },
+              {
+                "at": 932,
+                "value": "shock"
+              }
+            ]
+          },
+          {
+            "id": 303,
+            "outfit": "tourist",
+            "variant": 3,
+            "okey": "t3",
+            "at": [
+              1.6,
+              0,
+              44.8
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 303,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 4
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": -1
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "tiltOsc": {
+                "amp": 7,
+                "hz": 4.297183463481174,
+                "phase": 5.1,
+                "from": 932,
+                "env": "shake:quake",
+                "quantize": 2
+              },
+              "hop": {
+                "amp": 0.08,
+                "hz": 3.819718634205488,
+                "phase": 3,
+                "from": 932,
+                "env": "shake:quake",
+                "rectify": true
+              }
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "smile_closed"
+              },
+              {
+                "at": 932,
+                "value": "nervous"
+              }
+            ]
+          },
+          {
+            "id": 304,
+            "outfit": "tourist",
+            "variant": 4,
+            "okey": "t4",
+            "at": [
+              3.4,
+              0,
+              42
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 304,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 4
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": -1
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "tiltOsc": {
+                "amp": 7,
+                "hz": 4.297183463481174,
+                "phase": 6.8,
+                "from": 932,
+                "env": "shake:quake",
+                "quantize": 2
+              },
+              "hop": {
+                "amp": 0.08,
+                "hz": 3.819718634205488,
+                "phase": 4,
+                "from": 932,
+                "env": "shake:quake",
+                "rectify": true
+              }
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "grin"
+              },
+              {
+                "at": 932,
+                "value": "shock"
+              }
+            ]
+          },
+          {
+            "id": 305,
+            "outfit": "tourist",
+            "variant": 5,
+            "okey": "t5",
+            "at": [
+              5.4,
+              0,
+              45.2
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 305,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "tiltOsc": {
+                "amp": 7,
+                "hz": 4.297183463481174,
+                "phase": 8.5,
+                "from": 932,
+                "env": "shake:quake",
+                "quantize": 2
+              },
+              "hop": {
+                "amp": 0.08,
+                "hz": 3.819718634205488,
+                "phase": 5,
+                "from": 932,
+                "env": "shake:quake",
+                "rectify": true
+              }
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "smile"
+              },
+              {
+                "at": 932,
+                "value": "nervous"
+              }
+            ]
+          },
+          {
+            "id": 306,
+            "outfit": "tourist",
+            "variant": 6,
+            "okey": "t6",
+            "at": [
+              -6.4,
+              0,
+              46.4
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 306,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "wave": {
+                "amp": 1,
+                "hz": 0.954929658551372,
+                "phase": 6,
+                "quantize": 10,
+                "until": 932
+              },
+              "tiltOsc": {
+                "amp": 7,
+                "hz": 4.297183463481174,
+                "phase": 10.2,
+                "from": 932,
+                "env": "shake:quake",
+                "quantize": 2
+              },
+              "hop": {
+                "amp": 0.08,
+                "hz": 3.819718634205488,
+                "phase": 6,
+                "from": 932,
+                "env": "shake:quake",
+                "rectify": true
+              }
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "laugh"
+              },
+              {
+                "at": 932,
+                "value": "shock"
+              }
+            ]
+          },
+          {
+            "id": 307,
+            "outfit": "tourist",
+            "variant": 7,
+            "okey": "t7",
+            "at": [
+              7.2,
+              0,
+              43
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 307,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 4
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": -1
+                },
+                {
+                  "at": 932,
+                  "value": 0
+                }
+              ],
+              "tiltOsc": {
+                "amp": 7,
+                "hz": 4.297183463481174,
+                "phase": 11.9,
+                "from": 932,
+                "env": "shake:quake",
+                "quantize": 2
+              },
+              "hop": {
+                "amp": 0.08,
+                "hz": 3.819718634205488,
+                "phase": 7,
+                "from": 932,
+                "env": "shake:quake",
+                "rectify": true
+              }
+            },
+            "expr": [
+              {
+                "at": 0,
+                "value": "smile_closed"
+              },
+              {
+                "at": 932,
+                "value": "nervous"
+              }
+            ]
+          }
+        ]
       },
       "15": {
-        "crowd": "ending"
+        "actors": [
+          {
+            "id": 300,
+            "outfit": "tourist",
+            "variant": 0,
+            "okey": "t0",
+            "at": [
+              -4.6,
+              0,
+              43.2
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 300,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": -4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": 1
+                }
+              ]
+            },
+            "expr": "grin"
+          },
+          {
+            "id": 301,
+            "outfit": "tourist",
+            "variant": 1,
+            "okey": "t1",
+            "at": [
+              -2.4,
+              0,
+              45.6
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 301,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": -4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": 1
+                }
+              ]
+            },
+            "expr": "smile"
+          },
+          {
+            "id": 302,
+            "outfit": "tourist",
+            "variant": 2,
+            "okey": "t2",
+            "at": [
+              -0.6,
+              0,
+              42.4
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 302,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                }
+              ],
+              "wave": {
+                "amp": 1,
+                "hz": 0.954929658551372,
+                "phase": 2,
+                "quantize": 10
+              }
+            },
+            "expr": "laugh"
+          },
+          {
+            "id": 303,
+            "outfit": "tourist",
+            "variant": 3,
+            "okey": "t3",
+            "at": [
+              1.6,
+              0,
+              44.8
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 303,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": -1
+                }
+              ]
+            },
+            "expr": "smile_closed"
+          },
+          {
+            "id": 304,
+            "outfit": "tourist",
+            "variant": 4,
+            "okey": "t4",
+            "at": [
+              3.4,
+              0,
+              42
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 304,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": -1
+                }
+              ]
+            },
+            "expr": "grin"
+          },
+          {
+            "id": 305,
+            "outfit": "tourist",
+            "variant": 5,
+            "okey": "t5",
+            "at": [
+              5.4,
+              0,
+              45.2
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 305,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                }
+              ]
+            },
+            "expr": "smile"
+          },
+          {
+            "id": 306,
+            "outfit": "tourist",
+            "variant": 6,
+            "okey": "t6",
+            "at": [
+              -6.4,
+              0,
+              46.4
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 306,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 0
+                }
+              ],
+              "wave": {
+                "amp": 1,
+                "hz": 0.954929658551372,
+                "phase": 6,
+                "quantize": 10
+              }
+            },
+            "expr": "laugh"
+          },
+          {
+            "id": 307,
+            "outfit": "tourist",
+            "variant": 7,
+            "okey": "t7",
+            "at": [
+              7.2,
+              0,
+              43
+            ],
+            "order": [
+              "mode",
+              "expr",
+              "hold",
+              "wave",
+              "tilt",
+              "blink"
+            ],
+            "blink": 307,
+            "pose": {
+              "mode": "stand",
+              "tilt": [
+                {
+                  "at": 0,
+                  "value": 4
+                }
+              ],
+              "hold": [
+                {
+                  "at": 0,
+                  "value": -1
+                }
+              ]
+            },
+            "expr": "smile_closed"
+          }
+        ]
       }
     }
   },
   "fx": {
     "$schema": "https://fablion.dev/schemas/fx.schema.json",
     "version": 1,
-    "generator": "pisaStage",
-    "events": []
+    "events": [
+      {
+        "type": "mud",
+        "shot": 5,
+        "from": 270,
+        "to": 314,
+        "key": "mud",
+        "at": [
+          1.7,
+          0.03,
+          12.15
+        ],
+        "size": [
+          2.2,
+          1.4
+        ],
+        "flat": true,
+        "order": -1
+      },
+      {
+        "type": "mudPuff",
+        "shot": 5,
+        "from": 287,
+        "to": 300,
+        "key": "mudpuff{p}",
+        "progress": {
+          "kind": "linear",
+          "from": 287,
+          "to": 300,
+          "a": 0,
+          "b": 1,
+          "quantize": 15
+        },
+        "at": [
+          1.7,
+          0.35,
+          12.3
+        ],
+        "size": [
+          1.2,
+          1.2
+        ],
+        "soft": true,
+        "order": -1
+      },
+      {
+        "type": "creak",
+        "shot": 6,
+        "from": 370,
+        "to": 400,
+        "key": "creak{p}",
+        "progress": {
+          "kind": "linear",
+          "from": 370,
+          "to": 400,
+          "a": 0,
+          "b": 1,
+          "quantize": 10
+        },
+        "anchor": {
+          "piece": "tower",
+          "name": "levelCentre",
+          "args": [
+            0
+          ],
+          "offset": [
+            7.6,
+            1.2,
+            1.5
+          ],
+          "worldOffset": [
+            0.8,
+            0,
+            2
+          ]
+        },
+        "size": [
+          2.4,
+          2.4
+        ]
+      },
+      {
+        "type": "cracks",
+        "shot": 10,
+        "from": 546,
+        "to": 626,
+        "key": "cracks{p}",
+        "progress": {
+          "kind": "linear",
+          "from": 556,
+          "to": 602,
+          "a": 0,
+          "b": 1,
+          "quantize": 12
+        },
+        "at": [
+          0.6,
+          0.03,
+          9.4
+        ],
+        "size": [
+          3.4,
+          3.4
+        ],
+        "flat": true
+      },
+      {
+        "type": "drops",
+        "shot": 10,
+        "from": 552,
+        "to": 572,
+        "key": "drops{p}",
+        "progress": {
+          "kind": "linear",
+          "from": 552,
+          "to": 572,
+          "a": 0,
+          "b": 1,
+          "quantize": 20
+        },
+        "at": [
+          0.2,
+          0.3,
+          8.9
+        ],
+        "size": [
+          0.9,
+          0.7
+        ]
+      },
+      {
+        "type": "drops",
+        "shot": 10,
+        "from": 566,
+        "to": 586,
+        "key": "drops{p}",
+        "progress": {
+          "kind": "linear",
+          "from": 566,
+          "to": 586,
+          "a": 0,
+          "b": 1,
+          "quantize": 20
+        },
+        "at": [
+          2.4,
+          0.3,
+          9.1
+        ],
+        "size": [
+          0.9,
+          0.7
+        ]
+      },
+      {
+        "type": "drops",
+        "shot": 10,
+        "from": 578,
+        "to": 598,
+        "key": "drops{p}",
+        "progress": {
+          "kind": "linear",
+          "from": 578,
+          "to": 598,
+          "a": 0,
+          "b": 1,
+          "quantize": 20
+        },
+        "at": [
+          -0.8,
+          0.3,
+          9.4
+        ],
+        "size": [
+          0.9,
+          0.7
+        ]
+      },
+      {
+        "type": "burst",
+        "shot": 10,
+        "from": 603,
+        "to": 609,
+        "key": "burst{p}",
+        "progress": {
+          "kind": "linear",
+          "from": 603,
+          "to": 609,
+          "a": 0,
+          "b": 1,
+          "quantize": 6
+        },
+        "at": [
+          1.95,
+          0.15,
+          10.2
+        ],
+        "size": [
+          0.9,
+          0.9
+        ]
+      },
+      {
+        "type": "stars",
+        "shot": 10,
+        "from": 607,
+        "to": 626,
+        "key": "stars{p}",
+        "progress": {
+          "kind": "loop",
+          "from": 603,
+          "period": 20,
+          "quantize": 20
+        },
+        "at": [
+          1.5,
+          1.85,
+          9.95
+        ],
+        "size": [
+          0.8,
+          0.4
+        ]
+      },
+      {
+        "type": "dust",
+        "shot": 11,
+        "from": 680,
+        "to": 702,
+        "key": "dust{p}",
+        "progress": {
+          "kind": "rewind",
+          "from": 680,
+          "to": 702,
+          "rewindFrom": 690,
+          "forwardSpan": 14,
+          "reverseScale": 0.9,
+          "quantize": 14
+        },
+        "minProgress": 0,
+        "at": [
+          19,
+          13,
+          12
+        ],
+        "size": [
+          40,
+          27
+        ],
+        "soft": true
+      },
+      {
+        "type": "banana",
+        "shot": 13,
+        "from": 827,
+        "to": 886,
+        "key": "banana",
+        "progress": {
+          "kind": "pop",
+          "from": 827,
+          "to": 834,
+          "quantize": 30
+        },
+        "screen": {
+          "dist": 8,
+          "right": 1.3,
+          "up": 0.2
+        },
+        "size": [
+          1.2,
+          3.6
+        ],
+        "pop": true,
+        "rot": -0.03
+      }
+    ]
   }
 }
