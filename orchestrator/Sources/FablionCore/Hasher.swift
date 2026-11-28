@@ -77,7 +77,9 @@ public enum Hasher {
     }
 
     public static func audioVersion(_ paths: Paths) throws -> String {
-        try directory(paths.audioLib)
+        let lib = try expand(paths.audioLib)
+        let runtime = try expand(paths.repoRoot.appendingPathComponent("audio/runtime"))
+        return try hash(files: lib + runtime, base: paths.repoRoot)
     }
 
     public static func stageHash(id: String, version: String, inputs: [URL], config: JSONValue,
