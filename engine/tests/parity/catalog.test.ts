@@ -86,3 +86,26 @@ test("Pisa documents use only catalog ids and valid expressions", () => {
     if (e.progress && typeof e.progress === "object") assert.ok(catalog.fxProgress.includes(e.progress.kind), `fx ${e.type}: progress ${e.progress.kind}`);
   }
 });
+
+test("audio catalog covers score, cues and mix documents", () => {
+  const audio = catalog.audio;
+  assert.ok(audio && audio.instruments.length >= 10 && audio.scoreEvents.length >= 10, "audio catalog");
+  const score = read("projects/pisa/10_score/score.json");
+  const instruments = new Set(audio.instruments.map((i: { id: string }) => i.id));
+  const scoreOps = new Set(audio.scoreEvents.map((e: { type: string }) => e.type));
+  for (const e of score.events) {
+    assert.ok(scoreOps.has(e.op), `score op ${e.op}`);
+    if (e.op === "note") assert.ok(instruments.has(e.fn), `score instrument ${e.fn}`);
+  }
+  const cues = read("projects/pisa/11_sfx/cues.json");
+  const gens = new Set(audio.sfxGenerators);
+  for (const c of [...cues.beds, ...cues.events]) assert.ok(gens.has(c.gen), `sfx generator ${c.gen}`);
+  const sources = new Set(audio.deriveSources);
+  for (const d of cues.derive) {
+    const base = d.from.startsWith("fx:") ? "fx:" + d.from.split(":")[1] : d.from.startsWith("shake:") ? "shake:" + d.from.split(":")[1] : d.from;
+    assert.ok(sources.has(base), `derive source ${d.from}`);
+  }
+  const mix = read("projects/pisa/12_mix/mix.json");
+  for (const e of mix.effects) assert.ok(audio.mixEffects.includes(e.type), `mix effect ${e.type}`);
+  assert.ok(typeof audio.levels.master_lufs === "number" && typeof audio.levels.sfx_event_rel_voice_db === "number");
+});
