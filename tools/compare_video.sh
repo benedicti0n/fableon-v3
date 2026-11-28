@@ -1,14 +1,26 @@
 #!/bin/bash
-# Whole-video SSIM between the new render and the approved reference.
-# Usage: tools/compare_video.sh [new.mp4] [reference.mp4]
-# Writes reports/phase0/video-ssim.txt and video-ssim.md (mean, min, 5 worst frames).
+# Whole-video SSIM between the new render and a preserved reference final.
+# Usage: tools/compare_video.sh [--ref <phase>] [new.mp4] [outdir]
+#   --ref phase3   compares with engine/out/refs/phase3/final.mp4 (default)
+# Writes <outdir>/video-ssim.txt and video-ssim.md (mean, min, 5 worst frames).
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"
 source tools/env.sh
-NEW=${1:-projects/pisa/final.mp4}
-REF=${2:-$HOME/Downloads/pisa_hindi_short.mp4}
-OUT=${3:-reports/phase0}
+
+PHASE=phase3
+NEW=projects/pisa/final.mp4
+OUT=reports/phase3b
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --ref) PHASE=$2; shift 2 ;;
+    --ref=*) PHASE=${1#--ref=}; shift ;;
+    *) break ;;
+  esac
+done
+[ $# -ge 1 ] && NEW=$1
+[ $# -ge 2 ] && OUT=$2
+REF="engine/out/refs/$PHASE/final.mp4"
 mkdir -p "$OUT"
 STATS="$OUT/video-ssim-stats.txt"
 
@@ -22,7 +34,7 @@ echo "ref: $REF ($REFF frames)"
 ffmpeg -v error -i "$NEW" -i "$REF" -lavfi "[0:v][1:v]ssim=stats_file=$STATS" -f null -
 
 {
-  echo "# Whole-video SSIM: new render vs reference"
+  echo "# Whole-video SSIM: new render vs $PHASE reference"
   echo
   echo "- new: \`$NEW\` ($NEWF frames)"
   echo "- reference: \`$REF\` ($REFF frames)"
@@ -49,5 +61,4 @@ ffmpeg -v error -i "$NEW" -i "$REF" -lavfi "[0:v][1:v]ssim=stats_file=$STATS" -f
     | sort -k2,2n | head -5 | awk '{ printf "| %d | %s |\n", $1 - 1, $2 }'
 } | tee "$OUT/video-ssim.txt"
 
-# markdown copy (drop the header line from the txt)
-tail -n +1 "$OUT/video-ssim.txt" > "$OUT/video-ssim.md"
+cp "$OUT/video-ssim.txt" "$OUT/video-ssim.md"

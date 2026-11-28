@@ -21,6 +21,10 @@ models/
 # Remotion cache
 .remotion/
 
+# Generated film bundle / QA plan (S7 outputs)
+projects/*/07_cast/film.json
+projects/*/13_qa/planned.json
+
 # Pisa project outputs
 projects/pisa/08_look/*
 projects/pisa/09_render/*
