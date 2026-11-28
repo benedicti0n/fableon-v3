@@ -21,7 +21,7 @@ public struct RenderStage: Stage {
     public init() {}
 
     public func inputs(_ project: Project, _ paths: Paths) throws -> [URL] {
-        [projectURL(project, "project.json")]
+        [projectURL(project, "project.json"), projectURL(project, "07_cast/film.json")]
     }
 
     public func config(_ project: Project, _ paths: Paths) -> JSONValue {
@@ -46,7 +46,7 @@ public struct RenderStage: Stage {
         }
         let workers = ctx.project.render.workers ?? machineWorkers(ctx.paths)
         let out = ctx.url("09_render").path
-        try await ctx.sh("cd engine && COMP=\(ctx.project.composition) node scripts/render_farm.mjs \(ctx.project.render.scale) \(workers) 256 \"\(out)\"", timeout: 7200)
+        try await ctx.sh("cd engine && COMP=\(ctx.project.composition) FILM=\"\(ctx.url("07_cast/film.json").path)\" node scripts/render_farm.mjs \(ctx.project.render.scale) \(workers) 256 \"\(out)\"", timeout: 7200)
         ctx.log("render: \(ctx.project.render.scale), \(workers) worker(s)")
     }
 }

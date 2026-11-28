@@ -10,7 +10,7 @@ public struct LookStage: Stage {
     private let round = "08_look/round_1"
 
     public func inputs(_ project: Project, _ paths: Paths) throws -> [URL] {
-        [projectURL(project, "project.json"), compositionDir(project, paths)]
+        [projectURL(project, "project.json"), projectURL(project, "07_cast/film.json")]
     }
 
     public func config(_ project: Project, _ paths: Paths) -> JSONValue {
@@ -35,7 +35,7 @@ public struct LookStage: Stage {
         let prefix = dir.appendingPathComponent("f").path
         let sheet = dir.appendingPathComponent("sheet.jpg").path
         let checks = dir.appendingPathComponent("checks.json").path
-        try await ctx.sh("cd engine && COMP=\(ctx.project.composition) node scripts/stills.mjs \"\(prefix)\" \(frames) 0.5 90", timeout: 1800)
+        try await ctx.sh("cd engine && COMP=\(ctx.project.composition) FILM=\"\(ctx.url("07_cast/film.json").path)\" node scripts/stills.mjs \"\(prefix)\" \(frames) 0.5 90", timeout: 1800)
         try await ctx.sh("\"$PY\" engine/scripts/sheet.py \"\(prefix)\" \"\(sheet)\" \(frames)", timeout: 300)
         try await ctx.sh("\"$PY\" engine/scripts/blank_check.py \"\(prefix)\" \(frames) \"\(checks)\"", timeout: 300)
         ctx.log("look: \(ctx.project.reviewFrames.count) review frames in \(round)")

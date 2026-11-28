@@ -25,7 +25,7 @@ projects/pisa/
   10_score/music_raw.wav
   11_sfx/stem_sfx.wav cues.md
   12_mix/mix.wav stems report.json
-  13_qa/report.md sheets/ planned.json
+  13_qa/report.md sheets/ planned.json (generated)
   code/score.py code/sfx.py code/mix.py
   docs/
   logs/<stage>.log
@@ -45,11 +45,11 @@ timeline) and `voice/lib` (Sarvam TTS, assembly, Whisper helpers). The project c
 | S2 | Script (imported) | `02_script/script.json` | same | own file |
 | S3 | Voice (imported) | voice.wav, lines.json, tts_params.json, script | voice files | own files |
 | S4 | Word timings (imported) | words.json, clock.json, script | same | own files |
-| S5 | Shots (imported) | `engine/src/videos/<composition_dir>` | same | composition dir |
-| S6 | Scene (imported) | composition dir | same | composition dir |
-| S7 | Cast (imported) | composition dir | same | composition dir |
-| S8 | Look stills | project.json, composition dir | 08_look frames, sheet, checks | + engine version |
-| S9 | Full render | project.json, approval | 09_render video + farm JSON | + engine version; requires approval |
+| S5 | Shots + camera | project.json, beats.json, shots.json | same (validated) | + engine version (evaluator) |
+| S6 | Scene + tracks | project.json, tracks.json, scene.json | same (validated) | + engine version |
+| S7 | Cast + fx + film | clock, beats, shots, tracks, scene, cast, fx | cast, fx, 07_cast/film.json, 13_qa/planned.json | + engine version |
+| S8 | Look stills | project.json, 07_cast/film.json | 08_look frames, sheet, checks | + engine version |
+| S9 | Full render | project.json, film.json, approval | 09_render video + farm JSON | + engine version; requires approval |
 | S10 | Score | clock.json, project.json, code/score.py | 10_score/music_raw.wav | + audio version |
 | S11 | Sound effects | voice, words, clock, code/sfx.py | 11_sfx stem + cues | + audio version |
 | S12 | Mix | voice, words, music_raw, stem_sfx, code/mix.py | 12_mix mix, stems, report | + audio version |
@@ -77,7 +77,7 @@ fablion run projects/pisa --from S8 --to S13
 fablion run projects/pisa --only S12
 fablion run projects/pisa --force S10 --no-doctor
 fablion approve projects/pisa look
-fablion stills projects/pisa --frames 30,340 --scale 0.5
+fablion stills projects/pisa --frames 30,340 --scale 0.5   # DataShort + --film internally
 fablion clean projects/pisa --intermediates
 fablion clean --engine-tmp
 ```

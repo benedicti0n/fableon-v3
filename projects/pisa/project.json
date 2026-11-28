@@ -3,11 +3,41 @@
   "title": "टेढ़ी मीनार जिसे जंग ने बचाया",
   "language": "hi",
   "fps": 30,
-  "composition": "PisaShort",
+  "composition": "DataShort",
   "composition_dir": "pisa",
   "width": 1080,
   "height": 1920,
-  "review_frames": [30, 95, 160, 240, 300, 340, 395, 430, 480, 530, 600, 610, 650, 675, 685, 740, 785, 840, 920, 950, 1000],
-  "render": { "scale": "1080p", "workers": null },
-  "voice": { "provider": "sarvam", "model": "bulbul:v3", "speaker": "aditya", "pace": 1.12 }
+  "review_frames": [
+    30,
+    95,
+    160,
+    240,
+    300,
+    340,
+    395,
+    430,
+    480,
+    530,
+    600,
+    610,
+    650,
+    675,
+    685,
+    740,
+    785,
+    840,
+    920,
+    950,
+    1000
+  ],
+  "render": {
+    "scale": "1080p",
+    "workers": null
+  },
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "speaker": "aditya",
+    "pace": 1.12
+  }
 }

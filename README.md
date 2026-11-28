@@ -58,7 +58,7 @@ The voice (`03_voice/voice.wav`) and timings (`04_timing/words.json`) are includ
 ```bash
 cd orchestrator && swift build && cd ..
 orchestrator/.build/debug/fablion status projects/pisa
-orchestrator/.build/debug/fablion run projects/pisa          # S0-S13, stops at S9 until approved
+orchestrator/.build/debug/fablion run projects/pisa          # S0-S13 (DataShort), stops at S9 until approved
 orchestrator/.build/debug/fablion approve projects/pisa look
 orchestrator/.build/debug/fablion run projects/pisa          # continue; second run is cached
 ```
