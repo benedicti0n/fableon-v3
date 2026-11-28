@@ -51,6 +51,7 @@ step smoke node engine/tests/smoke/run.mjs
 if [ "$MODE" != "quick" ]; then
   step golden node tools/golden.mjs
   step datashort node tools/golden.mjs --comp DataShort --film projects/pisa/07_cast/film.json --name pisa-data --baseline pisa --threshold 0.999 --report reports/phase3/golden-data
+  step plaza bash -c 'node engine/scripts/validate.mjs tests/films/plaza-demo/film.json && node tools/golden.mjs --comp DataShort --film tests/films/plaza-demo/film.json --name plaza-demo --baseline plaza-demo --threshold 0.999 --report reports/phase3b/golden-plaza-demo' 
 fi
 if [ "$MODE" = "full" ]; then
   step crossfade node engine/tests/crossfade/run.mjs

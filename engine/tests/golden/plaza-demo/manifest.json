@@ -1,0 +1,35 @@
+{
+  "created_by": "phase3b",
+  "created_at": "2026-11-28T00:00:00Z",
+  "composition": "DataShort",
+  "scale": 0.5,
+  "width": 540,
+  "height": 960,
+  "quality": 90,
+  "frames": [
+    {
+      "frame": 20,
+      "file": "f20.jpg"
+    },
+    {
+      "frame": 50,
+      "file": "f50.jpg"
+    },
+    {
+      "frame": 70,
+      "file": "f70.jpg"
+    },
+    {
+      "frame": 90,
+      "file": "f90.jpg"
+    },
+    {
+      "frame": 115,
+      "file": "f115.jpg"
+    },
+    {
+      "frame": 140,
+      "file": "f140.jpg"
+    }
+  ]
+}

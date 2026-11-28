@@ -24,6 +24,17 @@ for (const file of fs.readdirSync(schemaDir).filter((f) => f.endsWith(".schema.j
   ajv.addSchema(schema, schema.$id ?? `https://fablion.dev/schemas/${file}`);
 }
 
+if (projectArg.endsWith(".json")) {
+  const data = JSON.parse(fs.readFileSync(projectDir, "utf8"));
+  const validate = ajv.getSchema("https://fablion.dev/schemas/film.schema.json");
+  if (!validate || !validate(data)) {
+    for (const err of validate?.errors ?? []) console.error(`${projectArg}: ${err.instancePath || "/"} ${err.message}`);
+    process.exit(1);
+  }
+  console.log(`validated ${path.basename(projectArg)} against film.schema.json`);
+  process.exit(0);
+}
+
 const DOCS = [
   ["project.json", "project.schema.json"],
   ["01_research/facts.json", "facts.schema.json"],
