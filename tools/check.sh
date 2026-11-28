@@ -57,6 +57,7 @@ if [ "$MODE" = "full" ]; then
 fi
 step env ./tools/doctor.sh
 step tsc bash -c 'cd engine && npx tsc --noEmit'
+step swift bash -c 'cd orchestrator && swift build && swift test'
 step boundaries node tools/check_boundaries.mjs
 
 TOTAL1=$(now)

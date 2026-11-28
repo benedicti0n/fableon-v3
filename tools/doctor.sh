@@ -53,6 +53,14 @@ else
 fi
 if have npm; then say "npm: $(npm -v)"; else fail "npm not found"; fi
 
+# Swift + Xcode Command Line Tools (orchestrator)
+if have swift; then
+  say "swift: $(swift --version 2>&1 | head -1)"
+  if xcode-select -p >/dev/null 2>&1; then pass "Xcode CLT: $(xcode-select -p)"; else fail "Xcode CLT not selected"; fi
+else
+  fail "swift not found (install Xcode Command Line Tools)"
+fi
+
 # ffmpeg (arm64 build)
 if have ffmpeg; then
   FF_V=$(ffmpeg -version 2>/dev/null | head -1)
