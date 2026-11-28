@@ -23,6 +23,7 @@ models/
 
 # Generated film bundle / QA plan (S7 outputs)
 projects/*/07_cast/film.json
+projects/*/07_cast/events.json
 projects/*/13_qa/planned.json
 
 # Pisa project outputs

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/events.schema.json",
+  "title": "Picture event timeline",
+  "type": "object",
+  "required": ["version", "fps", "total", "events"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "fps": { "type": "integer", "minimum": 1 },
+    "total": { "type": "integer", "minimum": 1 },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "frame"],
+        "properties": {
+          "kind": { "type": "string", "minLength": 1 },
+          "frame": { "type": "number" },
+          "shot": { "type": "integer" },
+          "actor": { "type": "integer" },
+          "crowd": { "type": "string" },
+          "count": { "type": "integer" },
+          "distance": { "type": "number" },
+          "onScreen": { "type": "boolean" },
+          "gain": { "type": "number" },
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "from": { "type": "number" },
+          "to": { "type": "number" },
+          "at": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }], "items": false },
+          "value": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

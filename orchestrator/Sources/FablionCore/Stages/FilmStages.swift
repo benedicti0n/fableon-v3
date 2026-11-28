@@ -55,11 +55,12 @@ public struct CastStage: Stage {
     }
     public func config(_ project: Project, _ paths: Paths) -> JSONValue { .object(["validator": .string("ajv-2020-1"), "assembler": .string("film-v1")]) }
     public func outputs(_ project: Project, _ paths: Paths) -> [URL] {
-        ["07_cast/cast.json", "07_cast/fx.json", "07_cast/film.json", "13_qa/planned.json"].map { projectURL(project, $0) }
+        ["07_cast/cast.json", "07_cast/fx.json", "07_cast/film.json", "07_cast/events.json", "13_qa/planned.json"].map { projectURL(project, $0) }
     }
     public func run(_ ctx: StageContext) async throws {
         try await validateProject(ctx)
         try await ctx.sh("node engine/scripts/assemble_film.mjs \"\(ctx.projectRoot.path)\"", timeout: 300)
+        try await ctx.sh("npx tsx engine/scripts/events.mts \"\(ctx.projectRoot.path)\"", timeout: 300)
         try await ctx.sh("node engine/scripts/planned.mjs \"\(ctx.projectRoot.path)\"", timeout: 300)
     }
 }
