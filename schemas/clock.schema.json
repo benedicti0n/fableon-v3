@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/clock.schema.json",
+  "title": "Voice clock",
+  "type": "object",
+  "required": ["fps", "total", "voice_seconds"],
+  "properties": {
+    "fps": { "type": "integer", "minimum": 1 },
+    "total": { "type": "integer", "minimum": 1 },
+    "voice_seconds": { "type": "number", "exclusiveMinimum": 0 }
+  },
+  "additionalProperties": false
+}

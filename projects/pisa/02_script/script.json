@@ -1,0 +1,51 @@
+[
+  {
+    "line": 0,
+    "beat": "Hook",
+    "text": "पीसा की टेढ़ी मीनार को, एक जंग ने गिरने से बचाया।",
+    "meaning": "A war saved the Leaning Tower of Pisa from falling.",
+    "picture": "tourists 'holding up' the tower"
+  },
+  {
+    "line": 1,
+    "beat": "Setting",
+    "text": "सन ग्यारह सौ तिहत्तर। इटली का पीसा शहर, नया घंटाघर बना रहा था।",
+    "meaning": "1173. Pisa, Italy, was building a new bell tower.",
+    "picture": "aerial town, builders at work"
+  },
+  {
+    "line": 2,
+    "beat": "Problem",
+    "text": "पर मिट्टी नरम थी। दूसरी मंज़िल बनते ही, मीनार झुकने लगी।",
+    "meaning": "But the soil was soft. As soon as the 2nd floor went up, the tower began to lean.",
+    "picture": "tower tilts, builders stare"
+  },
+  {
+    "line": 3,
+    "beat": "Twist",
+    "text": "तभी पीसा जंगों में उलझ गया, और काम लगभग सौ साल रुका रहा।",
+    "meaning": "Then Pisa got caught up in wars, and work stopped for almost 100 years.",
+    "picture": "soldiers march off, builders leave, time passes"
+  },
+  {
+    "line": 4,
+    "beat": "Explanation",
+    "text": "उन सालों में मिट्टी दबकर सख़्त हो गई। जल्दी बनाते, तो मीनार गिर जाती।",
+    "meaning": "In those years the soil packed down hard. Had they built faster, the tower would have fallen.",
+    "picture": "half tower at rest; 'what if' fall + rewind"
+  },
+  {
+    "line": 5,
+    "beat": "Consequence",
+    "text": "फिर ऊपर की मंज़िलें एक तरफ़ ऊँची बनाई गईं, इसलिए मीनार केले जैसी मुड़ी हुई है।",
+    "meaning": "Then the upper floors were built taller on one side, so the tower is curved like a banana.",
+    "picture": "floors grow, banana comparison"
+  },
+  {
+    "line": 6,
+    "beat": "Callback",
+    "text": "और वही नरम मिट्टी, आज इसे भूकंपों से बचाती है।",
+    "meaning": "And that same soft soil protects it from earthquakes today.",
+    "picture": "quake shakes the town, the tower stands, tourists again"
+  }
+]

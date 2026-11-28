@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/manifest.schema.json",
+  "title": "Project manifest",
+  "type": "object",
+  "required": ["version", "stages"],
+  "properties": {
+    "version": { "const": 1 },
+    "stages": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/stage" }
+    }
+  },
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["pending", "running", "done", "failed", "stale"] },
+        "inputHash": { "type": ["string", "null"] },
+        "outputs": { "type": "array", "items": { "type": "string" } },
+        "startedAt": { "type": ["string", "null"], "format": "date-time" },
+        "finishedAt": { "type": ["string", "null"], "format": "date-time" },
+        "durationS": { "type": ["number", "null"] },
+        "logPath": { "type": ["string", "null"] },
+        "error": { "type": ["string", "null"] },
+        "source": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

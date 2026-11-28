@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/script.schema.json",
+  "title": "Script lines",
+  "type": "array",
+  "minItems": 6,
+  "maxItems": 8,
+  "items": {
+    "type": "object",
+    "required": ["line", "beat", "text", "meaning", "picture"],
+    "properties": {
+      "line": { "type": "integer", "minimum": 0 },
+      "beat": { "type": "string", "minLength": 1 },
+      "text": { "type": "string", "minLength": 1 },
+      "meaning": { "type": "string", "minLength": 1 },
+      "picture": { "type": "string", "minLength": 1 }
+    },
+    "additionalProperties": true
+  }
+}

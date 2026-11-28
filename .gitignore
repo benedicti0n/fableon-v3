@@ -10,8 +10,6 @@ __pycache__/
 **/out/
 **/.remotion-tmp/
 *.mp4
-project-pisa/audio/*.wav
-project-pisa/audio/_cache/
 models/
 
 # macOS
@@ -22,3 +20,16 @@ models/
 
 # Remotion cache
 .remotion/
+
+# Pisa project outputs
+projects/pisa/08_look/*
+projects/pisa/09_render/*
+projects/pisa/10_score/*
+projects/pisa/11_sfx/*
+projects/pisa/12_mix/*
+projects/pisa/13_qa/*
+projects/pisa/logs/*
+projects/pisa/final.mp4
+!projects/pisa/12_mix/report.json
+!projects/pisa/13_qa/*.md
+!projects/pisa/13_qa/*.json

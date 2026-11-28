@@ -1,9 +1,16 @@
 # Sound effects + ambience of the Pisa short as a cue list timed to the picture (frames from story.ts / cast.ts at 30 fps),
 # rendered into one stereo stem with the template's rule: each EVENT's level is given relative to the voice (its max
 # momentary loudness) and placed SFX_DB = -6 dB under that; BEDS (integrated loudness) are not reduced.
+import argparse, json, os, sys
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--project", required=True)
+_ap.add_argument("--lib", required=True)
+_a = _ap.parse_args()
+sys.path.insert(0, _a.lib)
+
 import math
 import numpy as np
-from dsp import SR, ns, tt, rng, dbg, lp, hp, bp, pan, st, place, fades, widen, make_ir, convolve_st, momentary_max, integrated, colored, smooth_noise, modal
+from dsp import SR, ns, tt, rng, dbg, lp, hp, bp, pan, st, place, fades, widen, make_ir, convolve_st, momentary_max, integrated, colored, smooth_noise, modal, read_wav, write_wav
 import sfx_gen as G
 
 FPS = 30.0
@@ -176,3 +183,18 @@ def render(v_ref):
     out = hp(out, 25, 2)
     e = ns(DUR - 0.12); out[:, e:] *= np.linspace(1, 0, N - e)[None, :] ** 2
     return out, C
+
+
+if __name__ == "__main__":
+    P = os.path.abspath(_a.project)
+    x, sr = read_wav(os.path.join(P, "03_voice", "voice.wav")); assert sr == SR, sr
+    vm = x[0] if x.shape[0] == 1 else x.mean(0)
+    v = np.zeros(N); v[:min(N, len(vm))] = vm[:N]; v = st(v)
+    s, C = render(integrated(v))
+    out = os.path.join(P, "11_sfx", "stem_sfx.wav")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    write_wav(out, s)
+    rep = ["# SFX cues", f"- {N / SR:.3f} s ({int(round(DUR * FPS))} frames), {len(C)} cues", ""]
+    rep += [f"- {c.t:6.2f} s (f{c.t * FPS:5.0f})  {c.kind:5s} {c.name}: {c.desc}" for c in sorted(C, key=lambda c: c.t)]
+    open(os.path.join(P, "11_sfx", "cues.md"), "w", encoding="utf-8").write("\n".join(rep) + "\n")
+    print(json.dumps({"stage": "sfx", "output": out, "cues": len(C), "seconds": round(N / SR, 3)}))

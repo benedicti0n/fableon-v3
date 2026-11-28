@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/render.schema.json",
+  "title": "Render profile",
+  "type": "object",
+  "required": ["scale"],
+  "properties": {
+    "scale": { "type": "string", "pattern": "^(1080p|2k|\\d+/\\d+|[0-9]*\\.?[0-9]+)$" },
+    "workers": { "type": ["integer", "null"], "minimum": 1 }
+  },
+  "additionalProperties": true
+}

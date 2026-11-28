@@ -1,0 +1,14 @@
+# Generated outputs: keep small reports, drop media and logs.
+08_look/*
+!08_look/*.md
+!08_look/APPROVED
+09_render/*
+10_score/*
+11_sfx/*
+12_mix/*
+13_qa/*
+!12_mix/report.json
+!13_qa/*.md
+!13_qa/*.json
+logs/*
+final.mp4

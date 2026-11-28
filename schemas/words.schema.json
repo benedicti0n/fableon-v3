@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/words.schema.json",
+  "title": "Word timings",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["line", "w", "s", "e"],
+    "properties": {
+      "line": { "type": "integer", "minimum": 0 },
+      "w": { "type": "string", "minLength": 1 },
+      "s": { "type": "number", "minimum": 0 },
+      "e": { "type": "number", "minimum": 0 }
+    },
+    "additionalProperties": false
+  }
+}

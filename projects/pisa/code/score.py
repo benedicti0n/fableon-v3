@@ -6,6 +6,13 @@
 # "जंगों" (427) | 100 years: pad + music box | drips + star twinkles (603) | "what if": rising runs, falling slide,
 # silence for the crash (680) | theme returns for the rebuild | "ding" on the banana (827) | quake tremolo (929) |
 # final cadence after the last word.
+import argparse, json, os, sys
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--project", required=True)
+_ap.add_argument("--lib", required=True)
+_a = _ap.parse_args()
+sys.path.insert(0, _a.lib)
+
 import numpy as np
 import music as M
 import instruments as I
@@ -156,4 +163,8 @@ def render():
 
 if __name__ == "__main__":
     from dsp import write_wav, integrated
-    y = render(); write_wav("music_raw.wav", y); print("music", y.shape, round(integrated(y), 2), "LUFS")
+    y = render()
+    out = os.path.join(os.path.abspath(_a.project), "10_score", "music_raw.wav")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    write_wav(out, y)
+    print(json.dumps({"stage": "score", "output": out, "seconds": round(y.shape[1] / SR, 3), "lufs": round(integrated(y), 2)}))

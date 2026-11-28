@@ -1,0 +1,48 @@
+{
+  "topic": "The Leaning Tower of Pisa",
+  "facts": [
+    {
+      "id": "F1",
+      "claim": "Building began in 1173. The tower began to lean during construction, after the second floor (around 1178), because the soft ground could not take the weight evenly.",
+      "sources": [
+        "https://www.history.com/articles/why-does-the-leaning-tower-of-pisa-lean",
+        "https://wikipedia.com/wiki/Tower_of_Pisa"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F2",
+      "claim": "Construction stopped for almost a century because Pisa was almost continually at war with Genoa, Lucca and Florence. The pause let the soil settle; modern analysis says that without it the tower would almost certainly have toppled.",
+      "sources": [
+        "https://www.history.com/articles/why-does-the-leaning-tower-of-pisa-lean",
+        "https://www.designingbuildings.co.uk/wiki/Stabilising_the_Leaning_Tower_of_Pisa"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "F3",
+      "claim": "Work resumed in 1272. The upper floors were built with one side taller than the other to compensate, so the tower is curved.",
+      "sources": ["https://wikipedia.com/wiki/Tower_of_Pisa"],
+      "confidence": "medium",
+      "conflicts": ["Sources disagree on which side was taller; the script says only 'one side taller'."]
+    },
+    {
+      "id": "F4",
+      "claim": "The tilt reached about 5.5 degrees by 1990; work from 1993 to 2001 reduced it to about 3.97 degrees.",
+      "sources": ["https://www.designingbuildings.co.uk/wiki/Stabilising_the_Leaning_Tower_of_Pisa"],
+      "confidence": "high"
+    },
+    {
+      "id": "F5",
+      "claim": "At least four strong earthquakes have hit the region since 1280 and the tower survived undamaged. The 2018 University of Bristol study credits dynamic soil-structure interaction: the soft soil shifts the tower's natural period, so it does not resonate with ground motion.",
+      "sources": ["https://www.bristol.ac.uk/news/2018/may/tower-of-pisa.html"],
+      "confidence": "high"
+    }
+  ],
+  "sources": [
+    { "url": "https://wikipedia.com/wiki/Tower_of_Pisa", "title": "Tower of Pisa — Wikipedia" },
+    { "url": "https://www.history.com/articles/why-does-the-leaning-tower-of-pisa-lean", "title": "Why does the Leaning Tower of Pisa lean? — HISTORY" },
+    { "url": "https://www.bristol.ac.uk/news/2018/may/tower-of-pisa.html", "title": "Why the Leaning Tower of Pisa survived earthquakes — University of Bristol, 2018" },
+    { "url": "https://www.designingbuildings.co.uk/wiki/Stabilising_the_Leaning_Tower_of_Pisa", "title": "Stabilising the Leaning Tower of Pisa — Designing Buildings" }
+  ]
+}

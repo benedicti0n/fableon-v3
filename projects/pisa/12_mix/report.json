@@ -1,0 +1,26 @@
+{
+  "seconds": 34.1,
+  "frames": 1023,
+  "fps": 30.0,
+  "master_gain_db": -0.3,
+  "lufs": -15.01,
+  "true_peak_dbtp": -1.2,
+  "lufs_voice": -15.07,
+  "lufs_music": -25.41,
+  "lufs_sfx": -31.75,
+  "sections_db": {
+    "hook": -3.4,
+    "build": -3.2,
+    "soil+lean": -0.4,
+    "war": -5.3,
+    "pause+soil": -4.8,
+    "whatif": -2.6,
+    "rebuild+banana": -3.8,
+    "quake": -1.5,
+    "ending": -5.2
+  },
+  "ok": {
+    "lufs": true,
+    "true_peak": true
+  }
+}
