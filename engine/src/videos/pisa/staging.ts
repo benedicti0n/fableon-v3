@@ -60,9 +60,9 @@ const scaffoldCrew = (cam: CamInfo, f: number, out: Stage, tw: TowerState, pt: T
 const fxAt = (out: Stage, key: string, cw: number, ch: number, draw: (p: Pen) => void, x: number, y: number, z: number, w: number, h: number, extra: Partial<FxPlace> = {}) =>
   out.fx.push({ key, cw, ch, draw, x, y, z, w, h, ...extra });
 
-export const stage = (id: number, f: number, tw: TowerState, cam: CamInfo, pt: TowerPt): Stage => {
+export const stage = (id: number, f: number, tw: TowerState, cam: CamInfo, pt: TowerPt, fps = 30): Stage => {
   const out: Stage = { places: [], fx: [] };
-  const s = SHOTS[id - 1], t = f / FPS;
+  const s = SHOTS[id - 1], t = f / fps;
   setLight(s.light);
   prepareLight(cam);
   switch (s.crowd) {

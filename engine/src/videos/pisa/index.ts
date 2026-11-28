@@ -8,6 +8,8 @@ export const pisaFilm: Film = {
   id: "PisaShort",
   fps: FPS,
   total: TOTAL,
+  width: 1080,
+  height: 1920,
   shots: SHOTS,
   layersAt,
   dofAt,

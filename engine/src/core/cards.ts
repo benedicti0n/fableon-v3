@@ -6,10 +6,11 @@
 import * as THREE from "three";
 import { Pen, bodyFront, bodySide, fxShadow, fxContact, Outfit, FrontOpts, SideOpts } from "./toon";
 import { NOINK } from "./ink";
+import { clamp01 } from "./math";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
 
-const FPS = 30; // card blink timing is authored at 30 fps
-export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+let FPS = 30; // set from the Film by ShortComposition/FilmWorld
+export const setFps = (fps: number) => { FPS = fps; };
 
 // ---------------- canvas pool ----------------
 type Entry = { cv: HTMLCanvasElement; tex: THREE.CanvasTexture; w: number; h: number };
@@ -161,14 +162,12 @@ export const viewOf = (cam: CamInfo, x: number, z: number, dx: number, dz: numbe
 };
 
 // ---------------- life: blinks and reaction timing ----------------
-/** reference expression and action changes land 0-3 f before the word onset */
-const LEAD = 2 / FPS;
 /** eyelid 0 open .. 1 shut. Reference: gaps 0.5-2.3 s, 4-frame blink half / shut / shut / half, plus a blink across
  *  every expression swap (the shut frames hide the swap) */
 const LID = [0.5, 1, 1, 0.5];
 export const lidAt = (t: number, i: number, swaps: number[] = []) => {
-  const f = Math.round(t * FPS);
-  for (const ts of swaps) { const k = f - Math.round((ts - LEAD) * FPS) + 1; if (k >= 0 && k < 4) return LID[k]; }
+  const f = Math.round(t * FPS), lead = 2 / FPS;
+  for (const ts of swaps) { const k = f - Math.round((ts - lead) * FPS) + 1; if (k >= 0 && k < 4) return LID[k]; }
   let s = Math.round(-60 * hh(i, 9));
   for (let n = 0; s <= f && n < 400; n++) {
     const k = f - s;

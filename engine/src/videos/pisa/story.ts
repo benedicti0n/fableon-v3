@@ -8,9 +8,8 @@ export const D0 = 0; // ground level (m)
 export type V3 = [number, number, number];
 import { Key, Dof, pushK, dolly, zoom, rolled, kickAt as kickCore, camAt as camCore, keyEnd as keyEndCore, dofAt as dofCore, focusAt as focusCore, layersAt as layersCore } from "../../core/camera";
 
-export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-export const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
-export const easeOut = (u: number) => 1 - (1 - clamp01(u)) ** 4;
+import { clamp01, smooth, easeOut } from "../../core/math";
+export { clamp01, smooth, easeOut };
 const lerp = (a: number, b: number, u: number) => a + (b - a) * clamp01(u);
 const span = (f: number, a: number, b: number) => clamp01((f - a) / (b - a));
 

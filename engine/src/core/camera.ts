@@ -1,5 +1,6 @@
 // Generic camera grammar: keyframed glides, push-ins, dolly/zoom helpers, impact kicks, DOF and layers.
 // A film passes its own tables; nothing here knows about Pisa.
+import { clamp01 } from "./math";
 export type V3 = [number, number, number];
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Shot = Partial<Cam> & { pos: V3; look: V3 };
@@ -10,7 +11,6 @@ export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) =
 export type ShotRange = { id: number; a: number; b: number };
 export type Xfade = Record<number, number>;
 
-export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const glide = (u: number) => { const x = clamp01(u); return x * x * x * (x * (6 * x - 15) + 10); };
 const mix = (a: Cam, b: Cam, k: number): Cam => ({
   pos: a.pos.map((v, i) => v + (b.pos[i] - v) * k) as V3,

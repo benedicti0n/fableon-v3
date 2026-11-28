@@ -19,6 +19,8 @@ export type Film = {
   id: string;
   fps: number;
   total: number;
+  width: number;
+  height: number;
   shots: ShotLike[];
   layersAt: (f: number) => { id: number; alpha: number }[];
   dofAt: (f: number) => DofSample;
@@ -32,11 +34,11 @@ const toggles = (): PostToggles => ({ ink: true, lens: true, pre: true, bloom: t
 
 /** Bloom for emissive sources only. Its MIP chain always starts at 540x960 (half of 1080x1920), whatever the output
  *  size, so the glow keeps the same size relative to the frame. ADD blend: HDR-safe. */
-const makeBloom = () => {
+const makeBloom = (height: number) => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
   const mip = b.mipmapBlurPass;
   const setSize = mip.setSize.bind(mip);
-  mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920);
+  mip.setSize = (w: number, h: number) => setSize(Math.round((height * w) / Math.max(h, 1)), height);
   return b;
 };
 
@@ -52,17 +54,17 @@ const useKit = (film: Film) => {
 const Inner: React.FC<{ film: Film; id: number; kit: Kit }> = ({ film, id, kit }) => {
   const f = useCurrentFrame();
   const { camera, scene } = useThree();
-  const world = useMemo(() => film.createWorld(kit), [film, kit]);
+  const world = useMemo(() => { const w = film.createWorld(kit); w.setFps(film.fps); return w; }, [film, kit]);
   const target = useMemo(() => new THREE.Vector3(), []);
   const on = useMemo(toggles, []);
   const fx = useMemo(() => ({
     ink: new InkPass(scene, camera as THREE.PerspectiveCamera),
     lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }),
-    bloom: makeBloom(),
+    bloom: makeBloom(film.height),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }),
     grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
     grain: new GrainEffect({ amount: 0.025, cellPx: 1.5 }),
-  }), [camera, scene]);
+  }), [camera, film.height, scene]);
   // R3F v8 writes the dispose={null} prop onto the object (fx.ink.dispose === null), so call the class method
   useEffect(() => () => InkPass.prototype.dispose.call(fx.ink), [fx]);
   const post = useMemo(() => (
@@ -99,7 +101,7 @@ const Inner: React.FC<{ film: Film; id: number; kit: Kit }> = ({ film, id, kit }
 const dprOverride = () => (getInputProps() as { post?: { dpr?: number } }).post?.dpr;
 const ShotView: React.FC<{ film: Film; id: number; kit: Kit; alpha: number }> = ({ film, id, kit, alpha }) => (
   <AbsoluteFill style={{ opacity: alpha }}>
-    <ThreeCanvas width={1080} height={1920} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
+    <ThreeCanvas width={film.width} height={film.height} {...(dprOverride() ? { dpr: dprOverride() } : {})} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.2, far: 1500 }}>
       <Inner film={film} id={id} kit={kit} />
     </ThreeCanvas>

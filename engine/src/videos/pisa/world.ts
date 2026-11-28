@@ -313,7 +313,7 @@ export class World extends FilmWorld {
     this.root.updateMatrixWorld(true);
     const pt = (lvl: number, x: number, y: number, z: number): V3 => { const p = this.levels[lvl].g.localToWorld(this.v.set(x, y, z)); return [p.x, p.y, p.z]; };
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
-    const st = stage(id, f, tw, { pos: cam.position, right }, pt);
+    const st = stage(id, f, tw, { pos: cam.position, right }, pt, this.fps);
     this.poseCards(st, cam, s.light, L.actorShadow);
     return focus;
   }

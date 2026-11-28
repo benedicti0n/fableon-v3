@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { LIGHTS, LOOK, LightPreset } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
-import { Pool, Actor, Fx, Stage } from "./cards";
+import { Pool, Actor, Fx, Stage, setFps as setCardsFps } from "./cards";
 import { ctex, cloudHD } from "./paint";
 import { V } from "./build";
 
@@ -29,6 +29,8 @@ const haloTex = () => ctex("sunHalo", 256, 256, (g) => {
 
 export abstract class FilmWorld {
   abstract update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene): THREE.Vector3;
+  fps = 30;
+  setFps(fps: number) { this.fps = fps; setCardsFps(fps); }
   root = new THREE.Group();
   protected pool = new Pool();
   protected actors: Actor[] = [];
