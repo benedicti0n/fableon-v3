@@ -1,0 +1,54 @@
+{
+  "$schema": "https://fablion.dev/schemas/fx.schema.json",
+  "version": 1,
+  "events": [
+    {
+      "type": "burst",
+      "shot": 3,
+      "from": 112,
+      "to": 118,
+      "key": "burst{p}",
+      "progress": {
+        "kind": "linear",
+        "from": 112,
+        "to": 118,
+        "a": 0,
+        "b": 1,
+        "quantize": 6
+      },
+      "at": [
+        3.2,
+        1.2,
+        11.1
+      ],
+      "size": [
+        1.4,
+        1.4
+      ]
+    },
+    {
+      "type": "banana",
+      "shot": 3,
+      "from": 130,
+      "to": 150,
+      "key": "banana",
+      "progress": {
+        "kind": "pop",
+        "from": 130,
+        "to": 144,
+        "quantize": 30
+      },
+      "screen": {
+        "dist": 5,
+        "right": 0.5,
+        "up": 0.2
+      },
+      "size": [
+        1.0,
+        3.0
+      ],
+      "pop": true,
+      "rot": -0.03
+    }
+  ]
+}

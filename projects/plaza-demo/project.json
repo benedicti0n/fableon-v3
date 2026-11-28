@@ -1,0 +1,28 @@
+{
+  "id": "plaza-demo",
+  "title": "Plaza demo",
+  "language": "en",
+  "fps": 30,
+  "composition": "DataShort",
+  "composition_dir": "plaza-demo",
+  "width": 1080,
+  "height": 1920,
+  "review_frames": [
+    20,
+    50,
+    70,
+    90,
+    115,
+    140
+  ],
+  "render": {
+    "scale": "1080p",
+    "workers": 1
+  },
+  "voice": {
+    "provider": "none",
+    "model": "none",
+    "speaker": "none",
+    "pace": 1.0
+  }
+}

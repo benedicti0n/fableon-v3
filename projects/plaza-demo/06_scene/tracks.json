@@ -1,0 +1,72 @@
+{
+  "$schema": "https://fablion.dev/schemas/tracks.schema.json",
+  "version": 1,
+  "fps": 30,
+  "tracks": {
+    "default": {
+      "built": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 4
+        }
+      ],
+      "lean": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "curve": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "fall": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "sway": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "scaffold": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": -1
+        }
+      ],
+      "decay": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "weeds": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ],
+      "era": [
+        {
+          "from": 0,
+          "kind": "const",
+          "a": 0
+        }
+      ]
+    }
+  }
+}

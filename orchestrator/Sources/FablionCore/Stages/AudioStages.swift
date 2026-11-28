@@ -25,7 +25,10 @@ public struct SFXStage: Stage {
     public init() {}
 
     public func inputs(_ project: Project, _ paths: Paths) throws -> [URL] {
-        ["03_voice/voice.wav", "04_timing/clock.json", "07_cast/events.json", "11_sfx/cues.json"].map { projectURL(project, $0) }
+        var xs = ["04_timing/clock.json", "07_cast/events.json", "11_sfx/cues.json"].map { projectURL(project, $0) }
+        let voice = projectURL(project, "03_voice/voice.wav")
+        if FileManager.default.fileExists(atPath: voice.path) { xs.append(voice) }
+        return xs
     }
     public func config(_ project: Project, _ paths: Paths) -> JSONValue { .object(["runtime": .string("sfx-v1")]) }
     public func outputs(_ project: Project, _ paths: Paths) -> [URL] {
@@ -44,7 +47,12 @@ public struct MixStage: Stage {
     public init() {}
 
     public func inputs(_ project: Project, _ paths: Paths) throws -> [URL] {
-        ["03_voice/voice.wav", "04_timing/words.json", "04_timing/clock.json", "10_score/music_raw.wav", "11_sfx/stem_sfx.wav", "12_mix/mix.json"].map { projectURL(project, $0) }
+        var xs = ["04_timing/clock.json", "10_score/music_raw.wav", "11_sfx/stem_sfx.wav", "12_mix/mix.json"].map { projectURL(project, $0) }
+        for rel in ["03_voice/voice.wav", "04_timing/words.json"] {
+            let url = projectURL(project, rel)
+            if FileManager.default.fileExists(atPath: url.path) { xs.append(url) }
+        }
+        return xs
     }
     public func config(_ project: Project, _ paths: Paths) -> JSONValue {
         .object(["runtime": .string("mix-v1"), "target_lufs": .double(-15.0), "max_true_peak": .double(-1.0)])

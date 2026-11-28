@@ -18,18 +18,42 @@ def render(project):
     fps = float(clock["fps"]); DUR = float(clock["total"]) / fps
     N = ns(DUR)
     doc = json.load(open(os.path.join(project, "11_sfx", "cues.json"), encoding="utf-8"))
-    x, sr = read_wav(os.path.join(project, "03_voice", "voice.wav")); assert sr == SR, sr
-    vm = x[0] if x.shape[0] == 1 else x.mean(0)
-    v = np.zeros(N); v[:min(N, len(vm))] = vm[:N]; v = st(v)
-    v_ref = integrated(v)
+    vpath = os.path.join(project, "03_voice", "voice.wav")
+    has_voice = os.path.exists(vpath) and doc.get("voice", True) is not False
+    if has_voice:
+        x, sr = read_wav(vpath); assert sr == SR, sr
+        vm = x[0] if x.shape[0] == 1 else x.mean(0)
+        v = np.zeros(N); v[:min(N, len(vm))] = vm[:N]; v = st(v)
+        v_ref = integrated(v)
+    else:
+        v_ref = 0.0
     out, send = np.zeros((2, N)), np.zeros(N)
     rows = list(doc.get("beds", [])) + list(doc.get("events", []))
+    if doc.get("expand_derive"):
+        import numpy as _np
+        from dsp import rng as _rng
+        ev = json.load(open(os.path.join(project, "07_cast", "events.json"), encoding="utf-8"))
+        rr = _rng(int(doc.get("derive_seed", 2026)))
+        for rule in doc.get("derive", []):
+            src = rule["from"]
+            for e in ev["events"]:
+                ok = (src == e["kind"]) if ":" not in src else (src.startswith("fx:") and e["kind"] == "fx" and e.get("type") == src.split(":", 1)[1])
+                if src.startswith("shake:"):
+                    ok = e["kind"] == "shake" and e.get("name") == src.split(":", 1)[1]
+                if not ok: continue
+                sel = rule.get("select", {})
+                if sel.get("onScreen") is True and not e.get("onScreen"): continue
+                if sel.get("countMin") and (e.get("count") or 0) < sel["countMin"]: continue
+                rows.append({"at": e["frame"] / fps, "name": src, "desc": f"derived {src}",
+                             "kind": "event", "level": rule.get("level_rel_voice", -18), "pan": 0.0, "send": rule.get("send", 0.12),
+                             "gen": rule["gen"], "params": rule.get("params", {}),
+                             "seeds": [int(rr.integers(1 << 30))]})
     for c in rows:
         xx, anchor = cue(c["gen"], c.get("params", {}), c.get("seeds", []))
         xx = np.asarray(xx, float)
         if xx.ndim == 1:
             xx = pan(xx, c.get("pan", 0.0))
-        tgt = v_ref + c["level"] + (SFX_DB if c.get("kind") == "event" else 0.0)
+        tgt = (v_ref + c["level"] if has_voice else c["level"]) + (SFX_DB if c.get("kind") == "event" else 0.0)
         cur = momentary_max(xx) if c.get("kind") == "event" else integrated(xx)
         if np.isfinite(cur):
             xx = xx * dbg(tgt - cur)

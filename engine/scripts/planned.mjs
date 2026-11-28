@@ -25,6 +25,15 @@ for (const f of shotsDoc.flashes ?? []) { const a = ref(f); planned.push([a, a +
 for (const [f] of shotsDoc.kicks ?? []) { const a = ref(f); planned.push([a - 8, a + 8]); }
 for (const s of shotsDoc.shakes ?? []) planned.push([ref(s.from) - 2, ref(s.to) + 2]);
 if (beats.FALL0 && beats.REW1) planned.push([beats.FALL0.frame, beats.REW1.frame + 2]);
+const fxPath = path.join(root, "07_cast/fx.json");
+if (fs.existsSync(fxPath)) {
+  const fx = JSON.parse(fs.readFileSync(fxPath, "utf8"));
+  for (const e of fx.events ?? []) {
+    const a = e.from === undefined ? 0 : ref(e.from);
+    const b = e.to === undefined ? 0 : ref(e.to);
+    if (b > a) planned.push([Math.floor(a) - 1, Math.ceil(b) + 1]);
+  }
+}
 const out = path.join(root, "13_qa/planned.json");
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify({ shots, xfade, planned }, null, 1) + "\n");

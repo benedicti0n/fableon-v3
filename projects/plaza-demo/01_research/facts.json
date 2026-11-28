@@ -1,0 +1,19 @@
+{
+  "topic": "plaza demo",
+  "facts": [
+    {
+      "id": "f1",
+      "claim": "The demo is a silent JSON-only plaza film.",
+      "sources": [
+        "https://example.com/plaza"
+      ],
+      "confidence": "high"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://example.com/plaza",
+      "title": "Plaza demo"
+    }
+  ]
+}

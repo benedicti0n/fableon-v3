@@ -1,0 +1,17 @@
+# Generated outputs
+08_look/*
+!08_look/*.md
+09_render/*
+10_score/*
+11_sfx/*
+12_mix/*
+13_qa/*
+!13_qa/*.md
+!13_qa/*.json
+logs/*
+final.mp4
+manifest.json
+08_look/APPROVED
+07_cast/film.json
+07_cast/events.json
+13_qa/planned.json

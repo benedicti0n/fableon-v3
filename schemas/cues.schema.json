@@ -9,7 +9,10 @@
     "version": { "const": 1 },
     "beds": { "type": "array", "items": { "$ref": "#/$defs/cue" } },
     "events": { "type": "array", "items": { "$ref": "#/$defs/cue" } },
-    "derive": { "type": "array", "items": { "type": "object" } }
+    "derive": { "type": "array", "items": { "type": "object" } },
+    "voice": { "type": "boolean" },
+    "expand_derive": { "type": "boolean" },
+    "derive_seed": { "type": "integer" }
   },
   "$defs": {
     "cue": {

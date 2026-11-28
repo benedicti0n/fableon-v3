@@ -1,0 +1,147 @@
+{
+  "$schema": "https://fablion.dev/schemas/shots.schema.json",
+  "version": 1,
+  "shots": [
+    {
+      "id": 1,
+      "a": 0,
+      "b": 60,
+      "light": "day",
+      "stage": "plazaWide",
+      "sun": {
+        "az": 130
+      },
+      "cams": [
+        {
+          "f": 0,
+          "kind": "zoom",
+          "pos": [
+            0,
+            22,
+            80
+          ],
+          "look": [
+            0,
+            8,
+            0
+          ],
+          "fov": 50,
+          "push": {
+            "from": 0,
+            "rate": 0.0015
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "a": 60,
+      "b": 105,
+      "light": "day",
+      "stage": "plazaGlide",
+      "sun": {
+        "az": 130
+      },
+      "cams": [
+        {
+          "f": 60,
+          "kind": "zoom",
+          "pos": [
+            0,
+            8,
+            34
+          ],
+          "look": [
+            0,
+            5,
+            6
+          ],
+          "fov": 40,
+          "push": {
+            "from": 60,
+            "rate": 0.0015
+          }
+        },
+        {
+          "f": 72,
+          "dur": 30,
+          "kind": "zoom",
+          "pos": [
+            0,
+            6,
+            28
+          ],
+          "look": [
+            1,
+            5,
+            6
+          ],
+          "fov": 40,
+          "push": {
+            "from": 60,
+            "rate": 0.0015
+          },
+          "roll": 0.01
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "a": 105,
+      "b": 150,
+      "light": "day",
+      "stage": "plazaClose",
+      "sun": {
+        "az": 130
+      },
+      "cams": [
+        {
+          "f": 105,
+          "kind": "dolly",
+          "pos": [
+            4.5,
+            2.4,
+            16
+          ],
+          "look": [
+            2.5,
+            1.3,
+            11
+          ],
+          "fov": 36,
+          "push": {
+            "from": 105,
+            "rate": 0.002
+          }
+        }
+      ]
+    }
+  ],
+  "xfade": {
+    "2": 8,
+    "3": 8
+  },
+  "flashes": [],
+  "kicks": [
+    [
+      110,
+      0.7
+    ]
+  ],
+  "shakes": [],
+  "dof": [
+    {
+      "f": 0,
+      "cInf": 0
+    },
+    {
+      "f": 105,
+      "cInf": 18,
+      "focus": [
+        2.5,
+        1.2,
+        11
+      ]
+    }
+  ]
+}

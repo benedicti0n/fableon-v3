@@ -64,6 +64,10 @@ step unit bash -c 'node --experimental-strip-types --test engine/tests/unit/*.te
 step catalog bash -c 'cd engine && npx tsx scripts/catalog.mjs --check'
 step parity bash -c 'cd engine && npx tsx --test tests/parity/*.test.ts'
 step swift bash -c 'cd orchestrator && swift build && swift test'
+if [ "$MODE" = "full" ]; then
+  step audio bash -c 'PYTHONPATH=. "$PY" tools/audio_parity.py'
+  step plaza_audio bash tools/plaza_e2e.sh
+fi
 step boundaries node tools/check_boundaries.mjs
 
 TOTAL1=$(now)
