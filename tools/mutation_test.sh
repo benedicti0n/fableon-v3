@@ -16,13 +16,12 @@ TARGET="$MUT/src/core/FilmWorld.ts"
 grep -q "cam.updateProjectionMatrix();" "$TARGET" || { echo "mutation target not found in $TARGET" >&2; rm -rf "$MUT"; exit 2; }
 sed -i '' 's/cam\.updateProjectionMatrix();/\/\/ cam.updateProjectionMatrix();/' "$TARGET"
 
-REPORT=reports/phase1/golden-latest.md
-[ -f "$REPORT" ] && cp "$REPORT" "$REPORT.bak"
+MREP=engine/out/tests/mutation-report
+rm -rf "$MREP"; mkdir -p "$MREP"
 set +e
-BRIDGE_ENTRY=".mutant/src/index.ts" node tools/golden.mjs --frames 30,340,840 > "$LOG" 2>&1
+BRIDGE_ENTRY=".mutant/src/index.ts" node tools/golden.mjs --frames 30,340,840 --report "$MREP" > "$LOG" 2>&1
 CODE=$?
 set -e
-[ -f "$REPORT.bak" ] && mv "$REPORT.bak" "$REPORT"
 if [ "$CODE" -eq 0 ]; then
   rm -rf "$MUT"
   echo "MUTATION NOT CAUGHT: golden passed with the camera bug" >&2
@@ -30,7 +29,7 @@ if [ "$CODE" -eq 0 ]; then
 fi
 if grep -Eq "failures: [1-9]" "$LOG"; then
   rm -rf "$MUT"
-  [ -f reports/phase1/golden-failures.jpg ] && mv reports/phase1/golden-failures.jpg reports/phase1/mutation-failures.jpg
+  [ -f "$MREP/golden-failures.jpg" ] && cp "$MREP/golden-failures.jpg" reports/phase1/mutation-failures.jpg
   echo "mutation caught: golden failed with the camera bug"
   grep -E "failures:|^\| (30|340|840) " "$LOG" || true
   exit 0

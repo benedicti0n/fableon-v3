@@ -1,6 +1,6 @@
 // Golden-still regression for a video. Renders the baseline frames with the current code and compares
 // each with engine/tests/golden/<name>/ using ffmpeg SSIM.
-// usage: node tools/golden.mjs [--frames 30,340] [--name pisa] [--threshold 0.985]
+// usage: node tools/golden.mjs [--frames 30,340] [--name pisa] [--threshold 0.985] [--report dir]
 // Writes reports/phase1/golden-latest.md and reports/phase1/golden-failures*.jpg; exits nonzero on failure.
 import fs from "node:fs";
 import path from "node:path";
@@ -23,7 +23,7 @@ const thresholds = fs.existsSync(thresholdFile) ? JSON.parse(fs.readFileSync(thr
 const threshold = Number(opt("--threshold", (thresholds[name] && thresholds[name].threshold) || 0.985));
 const frames = subset ? subset.split(",").map(Number) : manifest.frames.map((f) => f.frame);
 const outDir = path.join(ENGINE_DIR, "out", "golden", name);
-const reportDir = path.join(REPO_DIR, "reports", "phase1");
+const reportDir = path.resolve(opt("--report", path.join(REPO_DIR, "reports", "phase1")));
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(reportDir, { recursive: true });
 

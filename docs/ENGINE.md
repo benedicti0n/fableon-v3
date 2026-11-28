@@ -106,9 +106,10 @@ A film keeps its tables in its own `story.ts` and wraps these with its constants
 ## Checks
 
 ```bash
-./tools/check.sh quick    # env + tsc + boundaries + smoke
-./tools/check.sh golden   # quick + golden stills
-./tools/check.sh full     # golden + crossfade + mutation
+# Use the "bash tools/check.sh" form: the kernel shebang path can make headless Chrome die on this Mac.
+bash tools/check.sh quick    # smoke + env + tsc + boundaries
+bash tools/check.sh golden   # + golden stills
+bash tools/check.sh full     # + crossfade + mutation
 ```
 
 Golden stills are compared with SSIM against `engine/tests/golden/<name>/` (threshold from

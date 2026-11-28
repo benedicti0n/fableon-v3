@@ -28,7 +28,7 @@ cd engine && npm ci || npm install
 npx remotion browser ensure
 ```
 
-Every tool sources `tools/env.sh`, which puts Node 22 (`/opt/homebrew/opt/node@22/bin`) and `.venv/bin` first on `PATH`; the scripts then use ANGLE/Metal on macOS by default. `tools/doctor.sh` checks the whole environment.
+Every tool sources `tools/env.sh`; run the check suite with `bash tools/check.sh full` (the `bash` form avoids a headless-Chrome relaunch bug on this Mac)., which puts Node 22 (`/opt/homebrew/opt/node@22/bin`) and `.venv/bin` first on `PATH`; the scripts then use ANGLE/Metal on macOS by default. `tools/doctor.sh` checks the whole environment.
 
 1. Check the environment and golden stills.
    ```bash
