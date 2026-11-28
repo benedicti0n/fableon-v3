@@ -1,5 +1,6 @@
 import { Film } from "../../core/ShortComposition";
-import { loadKit, World } from "./world";
+import { loadKit } from "../../core/library/kit";
+import { World } from "./world";
 import { FLASHES, FPS, SHOTS, TOTAL, dofAt, layersAt } from "./story";
 
 export const PISA_FRAMES = TOTAL;

@@ -1,8 +1,6 @@
 // The Piazza in Pisa as one scene: the Pisa pieces (piazza, cathedral, baptistery, houses, the tower) on
 // top of the reusable core FilmWorld. update(id, f, camera) is a pure function of shot + frame.
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { staticFile } from "remotion";
 import { Batch, boxGeo, V, lam, quad, tri, Kit, Ray, kitClone, house, prop, setSight } from "../../core/build";
 import { ctex, rep, roofHD, grassHD, cobbleHD, stoneHD, beam, brick, rng } from "../../core/paint";
 import { LIGHTS } from "../../core/lights";
@@ -10,17 +8,9 @@ import { FilmWorld } from "../../core/FilmWorld";
 import { stage } from "./staging";
 import { Cam, D0, SHOTS, TowerState, camAt, towerAt, LEVEL_H, R_BASE, CURVE_DEG, V3 } from "./story";
 
-// ---------------- assets (Kenney CC0 kit, optional: vegetation is procedural) ----------------
-const KENNEY = ["cart", "lantern"];
-let kitP: Promise<Kit> | null = null;
-export const loadKit = () => {
-  if (!kitP) {
-    const loader = new GLTFLoader();
-    kitP = Promise.all(KENNEY.map((n) => loader.loadAsync(staticFile(`bridge/kenney/${n}.glb`)).then((g) => [n, g.scene] as const).catch(() => [n, null] as const)))
-      .then((list) => Object.fromEntries(list.filter((e) => e[1]).map(([n, s]) => [n, s!])) as Kit);
-  }
-  return kitP;
-};
+// ---------------- assets ----------------
+import { loadKit } from "../../core/library/kit";
+export { loadKit };
 
 
 // ---------------- painted marble ----------------

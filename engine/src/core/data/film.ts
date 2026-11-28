@@ -1,14 +1,16 @@
-import { Film } from "../../core/ShortComposition";
-import { loadShots } from "../../core/data/shots";
-import type { ShotsDoc } from "../../core/data/shots";
-import { loadTracks } from "../../core/data/tracks";
-import type { TracksDoc } from "../../core/data/tracks";
-import type { Beats } from "../../core/data/refs";
-import { DataWorld, SceneDoc } from "../../core/data/scene";
-import { loadStaging } from "../../core/data/staging";
-import type { CastDoc } from "../../core/data/staging";
-import type { FXDoc } from "../../core/data/fx";
-import { loadKit } from "./world";
+// Generic JSON film assembly for the DataShort composition: load shots/tracks, build the piece scene, bind the
+// data cast/fx stage and expose the Film. Nothing here knows about Pisa or the reference video.
+import { Film } from "../ShortComposition";
+import { loadShots } from "./shots";
+import type { ShotsDoc } from "./shots";
+import { loadTracks } from "./tracks";
+import type { TracksDoc } from "./tracks";
+import type { Beats } from "./refs";
+import { DataWorld, SceneDoc } from "./scene";
+import { loadStaging } from "./staging";
+import type { CastDoc } from "./staging";
+import type { FXDoc } from "./fx";
+import { loadKit } from "../library/kit";
 
 export type FilmDoc = {
   width?: number;
@@ -22,7 +24,7 @@ export type FilmDoc = {
   fx: FXDoc;
 };
 
-export function buildPisaDataFilm(doc: FilmDoc): Film {
+export function buildDataFilm(doc: FilmDoc): Film {
   const beats = doc.beats;
   const S = loadShots(doc.shots, beats);
   const T = loadTracks(doc.tracks, beats);

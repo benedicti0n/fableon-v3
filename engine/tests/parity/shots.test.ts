@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import * as P from "../../src/videos/pisa/story";
+import * as P from "../../src/reference/pisa/story";
 import { loadShots } from "../../src/core/data/shots";
 import type { ShotsDoc } from "../../src/core/data/shots";
 import type { Beats } from "../../src/core/data/refs";

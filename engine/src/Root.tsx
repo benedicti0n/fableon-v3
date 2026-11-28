@@ -1,8 +1,8 @@
 import React from "react";
 import { Composition, getInputProps } from "remotion";
 import { ShortComposition } from "./core/ShortComposition";
-import { pisaFilm } from "./videos/pisa";
-import { buildPisaDataFilm, FilmDoc } from "./videos/pisa/data";
+import { buildDataFilm, FilmDoc } from "./core/data/film";
+import { pisaFilm } from "./reference/pisa";
 import { Smoke } from "./tests/smoke/Smoke";
 
 const PisaShort: React.FC = () => <ShortComposition film={pisaFilm} />;
@@ -10,7 +10,7 @@ const PisaShort: React.FC = () => <ShortComposition film={pisaFilm} />;
 const DataShort: React.FC = () => {
   const props = getInputProps() as { film?: FilmDoc };
   if (!props.film) throw new Error("DataShort requires inputProps.film (use --film <path>)");
-  return <ShortComposition film={buildPisaDataFilm(props.film)} />;
+  return <ShortComposition film={buildDataFilm(props.film)} />;
 };
 
 export const Root: React.FC = () => (
