@@ -1,5 +1,6 @@
-// Tiny safe expression language for track "expr" fields. No eval.
-// Grammar: numbers, @BEAT refs, variables, pi/f, + - * /, parentheses, min/max/clamp/sin/cos.
+// Tiny safe expression language for track "expr" and scene "visibleWhen" fields. No eval.
+// Grammar: numbers, @BEAT refs, variables, pi/f, comparisons (== != < > <= >=), logic (&& ||), + - * /,
+// parentheses, min/max/clamp/sin/cos/abs/floor/ceil/round/sqrt/pow.
 import { beatFrame } from "./refs.ts";
 import type { Beats } from "./refs.ts";
 
@@ -9,6 +10,7 @@ export type Expr =
   | { n: "var"; name: string }
   | { n: "beat"; name: string }
   | { n: "neg"; a: Expr }
+  | { n: "not"; a: Expr }
   | { n: "bin"; op: string; a: Expr; b: Expr }
   | { n: "call"; fn: string; args: Expr[] };
 
@@ -17,6 +19,7 @@ export type EvalContext = { vars?: Record<string, number>; beats: Beats; frame?:
 const isDigit = (c: string) => c >= "0" && c <= "9";
 const isIdent = (c: string) => /[A-Za-z_]/.test(c);
 const isIdentPart = (c: string) => /[A-Za-z0-9_]/.test(c);
+const TWO = ["==", "!=", "<=", ">=", "&&", "||"];
 
 export function tokenize(src: string): Tok[] {
   const out: Tok[] = [];
@@ -42,7 +45,9 @@ export function tokenize(src: string): Tok[] {
       while (j < src.length && isIdentPart(src[j])) j++;
       out.push({ t: "id", v: src.slice(i, j) }); i = j; continue;
     }
-    if ("+-*/(),".includes(c)) { out.push({ t: "op", v: c }); i++; continue; }
+    const two = src.slice(i, i + 2);
+    if (TWO.includes(two)) { out.push({ t: "op", v: two }); i += 2; continue; }
+    if ("+-*/(),<>!".includes(c)) { out.push({ t: "op", v: c }); i++; continue; }
     throw new Error(`unexpected character "${c}" at ${i}`);
   }
   return out;
@@ -58,9 +63,27 @@ class Parser {
   expectOp(v: string) { if (!this.isOp(v)) throw new Error(`expected "${v}"`); this.i++; }
 
   parse(): Expr {
-    const e = this.add();
+    const e = this.or();
     if (this.i !== this.toks.length) throw new Error(`unexpected token at ${this.i}`);
     return e;
+  }
+  or(): Expr {
+    let a = this.and();
+    while (this.isOp("||")) { this.i++; a = { n: "bin", op: "||", a, b: this.and() }; }
+    return a;
+  }
+  and(): Expr {
+    let a = this.cmp();
+    while (this.isOp("&&")) { this.i++; a = { n: "bin", op: "&&", a, b: this.cmp() }; }
+    return a;
+  }
+  cmp(): Expr {
+    let a = this.add();
+    while (this.isOp("==") || this.isOp("!=") || this.isOp("<") || this.isOp(">") || this.isOp("<=") || this.isOp(">=")) {
+      const op = (this.take() as { v: string }).v;
+      a = { n: "bin", op, a, b: this.add() };
+    }
+    return a;
   }
   add(): Expr {
     let a = this.mul();
@@ -75,6 +98,7 @@ class Parser {
   unary(): Expr {
     if (this.isOp("-")) { this.i++; return { n: "neg", a: this.unary() }; }
     if (this.isOp("+")) { this.i++; return this.unary(); }
+    if (this.isOp("!")) { this.i++; return { n: "not", a: this.unary() }; }
     return this.primary();
   }
   primary(): Expr {
@@ -82,7 +106,7 @@ class Parser {
     if (t.t === "num") return { n: "num", v: t.v };
     if (t.t === "beat") return { n: "beat", name: t.v };
     if (t.t === "op" && t.v === "(") {
-      const e = this.add();
+      const e = this.or();
       this.expectOp(")");
       return e;
     }
@@ -92,7 +116,7 @@ class Parser {
         const args: Expr[] = [];
         if (!this.isOp(")")) {
           for (;;) {
-            args.push(this.add());
+            args.push(this.or());
             if (this.isOp(",")) { this.i++; continue; }
             break;
           }
@@ -100,6 +124,8 @@ class Parser {
         this.expectOp(")");
         return { n: "call", fn: t.v, args };
       }
+      if (t.v === "true") return { n: "num", v: 1 };
+      if (t.v === "false") return { n: "num", v: 0 };
       return { n: "var", name: t.v };
     }
     throw new Error(`unexpected "${t.t}"`);
@@ -116,6 +142,12 @@ const FUNCS: Record<string, (args: number[]) => number> = {
   clamp: (a) => Math.max(a[1], Math.min(a[2], a[0])),
   sin: (a) => Math.sin(a[0]),
   cos: (a) => Math.cos(a[0]),
+  abs: (a) => Math.abs(a[0]),
+  floor: (a) => Math.floor(a[0]),
+  ceil: (a) => Math.ceil(a[0]),
+  round: (a) => Math.round(a[0]),
+  sqrt: (a) => Math.sqrt(a[0]),
+  pow: (a) => Math.pow(a[0], a[1]),
 };
 
 export function evalExpr(e: Expr, ctx: EvalContext): number {
@@ -128,12 +160,22 @@ export function evalExpr(e: Expr, ctx: EvalContext): number {
       if (ctx.vars && e.name in ctx.vars) return ctx.vars[e.name];
       throw new Error(`unknown variable "${e.name}"`);
     case "neg": return -evalExpr(e.a, ctx);
+    case "not": return evalExpr(e.a, ctx) ? 0 : 1;
     case "bin": {
+      if (e.op === "&&") return evalExpr(e.a, ctx) ? (evalExpr(e.b, ctx) ? 1 : 0) : 0;
+      if (e.op === "||") return evalExpr(e.a, ctx) ? 1 : (evalExpr(e.b, ctx) ? 1 : 0);
       const a = evalExpr(e.a, ctx), b = evalExpr(e.b, ctx);
       if (e.op === "+") return a + b;
       if (e.op === "-") return a - b;
       if (e.op === "*") return a * b;
-      return a / b;
+      if (e.op === "/") return a / b;
+      if (e.op === "==") return a === b ? 1 : 0;
+      if (e.op === "!=") return a !== b ? 1 : 0;
+      if (e.op === "<") return a < b ? 1 : 0;
+      if (e.op === ">") return a > b ? 1 : 0;
+      if (e.op === "<=") return a <= b ? 1 : 0;
+      if (e.op === ">=") return a >= b ? 1 : 0;
+      throw new Error(`unknown operator "${e.op}"`);
     }
     case "call": {
       const fn = FUNCS[e.fn];

@@ -40,7 +40,7 @@ export const houseRows: PieceDef = {
       depth: { type: "number", default: 10, description: "house depth" },
       gapProb: { type: "number", default: 0.2, description: "chance of a wide gap after a house" },
       gapSize: { type: "number", default: 3, description: "wide gap size" },
-      skipProb: { type: "number", default: 0, description: "chance a lot is left empty" },
+      skipProb: { type: "number", default: null, description: "chance a lot is left empty; omit for no skip check" },
     },
     anchors: [],
   },
@@ -48,24 +48,26 @@ export const houseRows: PieceDef = {
     const rows = (params.rows as Row[]) ?? [];
     const W = arr<number>(params.widths, [8, 10, 12]), H = arr<number>(params.heights, [9.8, 11.2, 12.6]);
     const ST = arr<number>(params.styles, STYLES), depth = num(params.depth, 10);
-    const gp = num(params.gapProb, 0.2), gs = num(params.gapSize, 3), sp = num(params.skipProb, 0);
+    const gp = num(params.gapProb, 0.2), gs = num(params.gapSize, 3);
+    const sp = typeof params.skipProb === "number" ? params.skipProb : null;
     const r = ctx.rng;
     for (const row of rows) {
       const jitter = num(row.jitter, 6);
       const widths = arr(row.widths, W), heights = arr(row.heights, H), styles = arr(row.styles, ST);
-      const gapProb = num(row.gapProb, gp), gapSize = num(row.gapSize, gs), skip = num(row.skipProb, sp);
+      const gapProb = num(row.gapProb, gp), gapSize = num(row.gapSize, gs);
+      const skip = row.skipProb !== undefined ? row.skipProb : sp;
       if (row.along === "x") {
         let x = row.from + r() * jitter;
         while (x < row.to) {
           const w = pick(r, widths), h = pick(r, heights);
-          if (r() > skip) house(ctx.batch, x + w / 2, row.at, row.yaw, w, depth, h, pick(r, styles));
+          if (skip === null || r() > skip) house(ctx.batch, x + w / 2, row.at, row.yaw, w, depth, h, pick(r, styles));
           x += w + (r() < gapProb ? gapSize : 0.3);
         }
       } else {
         let z = row.from + r() * jitter;
         while (z < row.to) {
           const w = pick(r, widths), h = pick(r, heights);
-          if (r() > skip) house(ctx.batch, row.at, z + w / 2, row.yaw, w, depth, h, pick(r, styles));
+          if (skip === null || r() > skip) house(ctx.batch, row.at, z + w / 2, row.yaw, w, depth, h, pick(r, styles));
           z += w + (r() < gapProb ? gapSize : 0.3);
         }
       }
@@ -95,7 +97,7 @@ export const scatterHouses: PieceDef = {
   },
   build(params, ctx) {
     const count = num(params.count, 70), spread = num(params.xSpread, 700), depth = num(params.depth, 10);
-    const bands = (params.bands as Band[]) ?? [{ p: 0.5, base: 160, span: 260 }, { p: 0.5, base: 130, span: 240, negate: true }];
+    const bands = (params.bands as Band[]) ?? [{ p: 0.5, base: 160, span: 260 }, { p: 1, base: 130, span: 240, negate: true }];
     const W = arr<number>(params.widths, [8, 10, 12]), H = arr<number>(params.heights, [9.8, 11.2, 12.6, 14]);
     const Y = arr<number>(params.yaws, [0, Math.PI / 2, Math.PI]), ST = arr<number>(params.styles, STYLES);
     const r = ctx.rng;
@@ -134,13 +136,14 @@ export const treeRows: PieceDef = {
     for (const row of rows) {
       const [jx, jz] = row.jitter ?? [3, 3], [h0, h1] = row.height ?? [9, 13], [y0, y1] = row.yaw ?? [0, 6];
       const kinds = arr(row.kinds, K);
+      const kind = kinds.length === 1 ? kinds[0] : null;
       for (let a = row.from; a <= row.to; a += row.step) {
         if (row.along === "x") {
           const x = a + r() * jx, z = row.at + r() * jz, h = h0 + r() * (h1 - h0), yaw = y0 + r() * (y1 - y0);
-          prop(ctx.batch, ctx.kit, pick(r, kinds), x, 0, z, h, yaw);
+          prop(ctx.batch, ctx.kit, kind ?? pick(r, kinds), x, 0, z, h, yaw);
         } else {
           const x = row.at + r() * jx, z = a + r() * jz, h = h0 + r() * (h1 - h0), yaw = y0 + r() * (y1 - y0);
-          prop(ctx.batch, ctx.kit, pick(r, kinds), x, 0, z, h, yaw);
+          prop(ctx.batch, ctx.kit, kind ?? pick(r, kinds), x, 0, z, h, yaw);
         }
       }
     }
@@ -165,7 +168,7 @@ export const scatterTrees: PieceDef = {
   },
   build(params, ctx) {
     const count = num(params.count, 26), spread = num(params.xSpread, 600);
-    const bands = (params.bands as Band[]) ?? [{ p: 0.5, base: 170, span: 250 }, { p: 0.5, base: 170, span: 250, negate: true }];
+    const bands = (params.bands as Band[]) ?? [{ p: 0.5, base: 170, span: 250 }, { p: 1, base: 170, span: 250, negate: true }];
     const [h0, h1] = (params.height as [number, number]) ?? [9, 14], [y0, y1] = (params.yaw as [number, number]) ?? [0, 6];
     const kinds = arr<string>(params.kinds, ["tree_fat", "tree_cone", "tree_cone"]);
     const r = ctx.rng;

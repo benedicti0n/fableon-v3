@@ -137,7 +137,7 @@ export const weeds: PieceDef = {
     const root = new THREE.Group();
     const items: THREE.Object3D[] = [];
     for (const { a, d, h } of spots) {
-      const o = ctx.kit[kind] ? clonePlant(ctx, kind, h) : null;
+      const o = clonePlant(ctx, kind, h);
       if (!o) continue;
       o.position.set(d * Math.cos(a), 0, d * Math.sin(a)); o.visible = false; root.add(o);
       items.push(o);
