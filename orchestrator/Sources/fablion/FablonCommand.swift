@@ -14,7 +14,7 @@ struct Fablion: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "fablion",
         abstract: "Stage orchestrator for Fablion V3 films.",
-        subcommands: [Doctor.self, Keys.self, Profile.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
+        subcommands: [Doctor.self, Keys.self, Profile.self, NewProject.self, Pick.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
     )
 }
 
@@ -123,6 +123,62 @@ struct Profile: AsyncParsableCommand {
         }
         print("usage: fablion profile [list|show <name>|check <name>|<project> set <name>]")
         Foundation.exit(2)
+    }
+}
+
+
+
+struct NewProject: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "new", abstract: "Create a new project skeleton.")
+    @Argument var id: String
+    @Option(help: "Story idea / brief.") var idea: String
+    @Option(help: "Language code (default hi).") var language: String = "hi"
+    @Option(help: "Voice provider:speaker (default sarvam:aditya).") var voice: String = "sarvam:aditya"
+    @Option(help: "Voice pace.") var pace: Double = 1.12
+    @Option(help: "Target seconds.") var target: Int = 32
+    @Option(help: "Model profile.") var profile: String = "balanced"
+
+    func run() async throws {
+        let root = projectURL(id)
+        let fm = FileManager.default
+        guard !fm.fileExists(atPath: root.path) else { throw ValidationError("project already exists: \(id)") }
+        for d in ["01_research", "02_script", "03_voice", "04_timing", "05_shots", "06_scene", "07_cast", "llm"] {
+            try fm.createDirectory(at: root.appendingPathComponent(d), withIntermediateDirectories: true)
+        }
+        let parts = voice.split(separator: ":", maxSplits: 1).map(String.init)
+        let obj: [String: Any] = [
+            "id": id, "title": idea, "language": language, "fps": 30,
+            "composition": "DataShort", "composition_dir": "pisa", "width": 1080, "height": 1920,
+            "review_frames": [30, 120, 240, 360, 480, 600, 720, 840],
+            "render": ["scale": "1080p", "workers": 1],
+            "voice": ["provider": parts.first ?? "sarvam", "model": "bulbul:v3", "speaker": parts.count > 1 ? parts[1] : "aditya", "pace": pace],
+            "ai_profile": profile,
+        ]
+        let data = try JSONSerialization.data(withJSONObject: obj, options: [.prettyPrinted, .sortedKeys])
+        try data.write(to: root.appendingPathComponent("project.json"))
+        try idea.write(to: root.appendingPathComponent("idea.txt"), atomically: true, encoding: .utf8)
+        print("created \(id) (target \(target)s, profile \(profile))")
+    }
+}
+
+struct Pick: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Record a topic pick: fablion pick <id> topic <n>.")
+    @Argument var project: String
+    @Argument var kind: String
+    @Argument var index: Int
+
+    func run() async throws {
+        let root = projectURL(project)
+        guard kind == "topic" else { throw ValidationError("only 'topic' is supported") }
+        let file = root.appendingPathComponent("01_research/topics.json")
+        guard let data = try? Data(contentsOf: file), let obj = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+              let topics = obj["topics"] as? [[String: Any]], index >= 0, index < topics.count else {
+            throw ValidationError("01_research/topics.json missing or index out of range")
+        }
+        let picked: [String: Any] = ["picked": index, "topic": topics[index], "candidates": topics]
+        let out = try JSONSerialization.data(withJSONObject: picked, options: [.prettyPrinted, .sortedKeys])
+        try out.write(to: root.appendingPathComponent("01_research/topic.json"))
+        print("picked topic \(index): \(topics[index]["title"] ?? "")")
     }
 }
 
