@@ -83,9 +83,11 @@ public struct FactsStage: Stage {
     public let title = "Research facts (imported)"
     public var source: String? { "imported" }
     public init() {}
+    public func config(_ project: Project, _ paths: Paths) -> JSONValue { .object(["validator": .string("ajv-2020-1")]) }
     public func inputs(_ project: Project, _ paths: Paths) throws -> [URL] { [projectURL(project, "01_research/facts.json")] }
     public func outputs(_ project: Project, _ paths: Paths) -> [URL] { [projectURL(project, "01_research/facts.json")] }
     public func run(_ ctx: StageContext) async throws {
+        try await ctx.sh("node engine/scripts/validate.mjs \"\(ctx.projectRoot.path)\"", timeout: 120)
         let facts: FactsFile = try decodeFile(FactsFile.self, "01_research/facts.json", ctx)
         guard !facts.topic.isEmpty, !facts.facts.isEmpty else { throw StageError.validation("facts topic and list are required") }
         for f in facts.facts {
@@ -102,9 +104,11 @@ public struct ScriptStage: Stage {
     public let title = "Script (imported)"
     public var source: String? { "imported" }
     public init() {}
+    public func config(_ project: Project, _ paths: Paths) -> JSONValue { .object(["validator": .string("ajv-2020-1")]) }
     public func inputs(_ project: Project, _ paths: Paths) throws -> [URL] { [projectURL(project, "02_script/script.json")] }
     public func outputs(_ project: Project, _ paths: Paths) -> [URL] { [projectURL(project, "02_script/script.json")] }
     public func run(_ ctx: StageContext) async throws {
+        try await ctx.sh("node engine/scripts/validate.mjs \"\(ctx.projectRoot.path)\"", timeout: 120)
         let lines: [ScriptLine] = try decodeFile([ScriptLine].self, "02_script/script.json", ctx)
         guard (6...8).contains(lines.count) else { throw StageError.validation("script needs 6-8 lines") }
         guard lines.map(\.line) == Array(0..<lines.count) else { throw StageError.validation("script line numbers must be 0..n-1") }
@@ -120,6 +124,7 @@ public struct VoiceStage: Stage {
     public let title = "Voice (imported)"
     public var source: String? { "imported" }
     public init() {}
+    public func config(_ project: Project, _ paths: Paths) -> JSONValue { .object(["validator": .string("ajv-2020-1")]) }
     public func inputs(_ project: Project, _ paths: Paths) throws -> [URL] {
         ["03_voice/voice.wav", "03_voice/lines.json", "03_voice/tts_params.json", "02_script/script.json"].map { projectURL(project, $0) }
     }
@@ -127,6 +132,7 @@ public struct VoiceStage: Stage {
         ["03_voice/voice.wav", "03_voice/lines.json", "03_voice/lines.txt", "03_voice/tts_params.json"].map { projectURL(project, $0) }
     }
     public func run(_ ctx: StageContext) async throws {
+        try await ctx.sh("node engine/scripts/validate.mjs \"\(ctx.projectRoot.path)\"", timeout: 120)
         let lines: [VoiceLine] = try decodeFile([VoiceLine].self, "03_voice/lines.json", ctx)
         let tts: TTSParams = try decodeFile(TTSParams.self, "03_voice/tts_params.json", ctx)
         let script: [ScriptLine] = try decodeFile([ScriptLine].self, "02_script/script.json", ctx)
@@ -148,6 +154,7 @@ public struct TimingStage: Stage {
     public let title = "Word timings (imported)"
     public var source: String? { "imported" }
     public init() {}
+    public func config(_ project: Project, _ paths: Paths) -> JSONValue { .object(["validator": .string("ajv-2020-1")]) }
     public func inputs(_ project: Project, _ paths: Paths) throws -> [URL] {
         ["04_timing/words.json", "04_timing/clock.json", "02_script/script.json"].map { projectURL(project, $0) }
     }
@@ -155,6 +162,7 @@ public struct TimingStage: Stage {
         ["04_timing/words.json", "04_timing/clock.json"].map { projectURL(project, $0) }
     }
     public func run(_ ctx: StageContext) async throws {
+        try await ctx.sh("node engine/scripts/validate.mjs \"\(ctx.projectRoot.path)\"", timeout: 120)
         let words: [WordTiming] = try decodeFile([WordTiming].self, "04_timing/words.json", ctx)
         let clock: Clock = try decodeFile(Clock.self, "04_timing/clock.json", ctx)
         let script: [ScriptLine] = try decodeFile([ScriptLine].self, "02_script/script.json", ctx)
