@@ -25,6 +25,7 @@
   "devDependencies": {
     "@types/react": "18.3.32",
     "@types/three": "0.170.0",
+    "tsx": "4.23.15",
     "typescript": "7.0.2"
   }
 }

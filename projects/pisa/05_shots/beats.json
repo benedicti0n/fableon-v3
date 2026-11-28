@@ -1,0 +1,16 @@
+{
+  "$schema": "https://fablion.dev/schemas/beats.schema.json",
+  "version": 1,
+  "LEAN0": { "frame": 370, "anchor_word": "झुकने", "anchor_frame": 378, "lead": 8 },
+  "LEAN1": { "frame": 396 },
+  "HAMMER_HIT": { "frame": 603, "anchor_word": "सख़्त", "anchor_frame": 605, "lead": 2 },
+  "STACK0": { "frame": 632 },
+  "STACK1": { "frame": 662 },
+  "FALL0": { "frame": 664 },
+  "IMPACT": { "frame": 680, "anchor_word": "गिर", "anchor_frame": 682, "lead": 2 },
+  "REW0": { "frame": 690 },
+  "REW1": { "frame": 702 },
+  "BANANA": { "frame": 827, "anchor_word": "केले", "anchor_frame": 830, "lead": 3 },
+  "QUAKE0": { "frame": 929, "anchor_word": "आज", "anchor_frame": 932, "lead": 3 },
+  "QUAKE1": { "frame": 990 }
+}

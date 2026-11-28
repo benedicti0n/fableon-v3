@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/beats.schema.json",
+  "title": "Beats",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 }
+  },
+  "patternProperties": {
+    "^(?!\\$schema$|version$)[A-Za-z_][A-Za-z0-9_]*$": {
+      "type": "object",
+      "required": ["frame"],
+      "properties": {
+        "frame": { "type": "integer", "minimum": 0 },
+        "anchor_word": { "type": "string" },
+        "anchor_frame": { "type": "integer", "minimum": 0 },
+        "lead": { "type": "integer" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
