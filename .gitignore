@@ -29,7 +29,14 @@ projects/pisa/11_sfx/*
 projects/pisa/12_mix/*
 projects/pisa/13_qa/*
 projects/pisa/logs/*
+projects/pisa/manifest.json
+projects/pisa/08_look/APPROVED
+projects/pisa/02_script/APPROVED
 projects/pisa/final.mp4
 !projects/pisa/12_mix/report.json
 !projects/pisa/13_qa/*.md
 !projects/pisa/13_qa/*.json
+
+# Swift
+orchestrator/.build/
+orchestrator/.swiftpm/

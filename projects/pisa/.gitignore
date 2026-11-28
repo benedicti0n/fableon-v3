@@ -1,7 +1,6 @@
 # Generated outputs: keep small reports, drop media and logs.
 08_look/*
 !08_look/*.md
-!08_look/APPROVED
 09_render/*
 10_score/*
 11_sfx/*
@@ -12,3 +11,6 @@
 !13_qa/*.json
 logs/*
 final.mp4
+manifest.json
+08_look/APPROVED
+02_script/APPROVED

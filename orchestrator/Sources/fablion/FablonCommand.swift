@@ -1,0 +1,177 @@
+import ArgumentParser
+import FablonCore
+import Foundation
+
+func projectURL(_ path: String) -> URL {
+    if path.hasPrefix("/") { return URL(fileURLWithPath: path).standardizedFileURL }
+    return URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+        .appendingPathComponent(path).standardizedFileURL
+}
+
+@main
+struct Fablion: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(
+        commandName: "fablion",
+        abstract: "Stage orchestrator for Fablion V3 films.",
+        subcommands: [Doctor.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
+    )
+}
+
+struct Doctor: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Run the environment/engine quick checks.")
+    func run() async throws {
+        let paths = try Paths.detect()
+        let sidecar = Sidecar(root: paths.repoRoot)
+        let result = try await sidecar.run("bash tools/check.sh quick") { print($0) }
+        if result.exitCode != 0 { Foundation.exit(1) }
+    }
+}
+
+struct Status: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Show stage status for a project.")
+    @Argument var project: String
+
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let p = try Project.load(root)
+        let store = try ManifestStore(projectRoot: root)
+        let graph = try StageGraph(makeStages())
+        let hasher = try StageHasher(projectRoot: root, paths: paths)
+        print("project \(p.id) — \(p.title)")
+        print("stage  status   cached  duration  hash")
+        for stage in graph.ordered {
+            let record = store.record(stage.id)
+            let hash = (try? hasher.hash(stage.id)) ?? ""
+            let outputs = stage.outputs(p, paths)
+            let cached = record?.status == .done && record?.inputHash == hash
+                && outputs.allSatisfy { FileManager.default.fileExists(atPath: $0.path) }
+            let duration = record?.durationS.map { String(format: "%.1fs", $0) } ?? "-"
+            print("\(stage.id)\t\(record?.status.rawValue ?? "pending")\t\(cached ? "yes" : "no")\t\(duration)\t\(hash.prefix(8))")
+        }
+    }
+}
+
+struct Run: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Run the stage graph for a project.")
+    @Argument var project: String
+    @Option(help: "First stage (e.g. S8).") var from: String?
+    @Option(help: "Last stage (e.g. S13).") var to: String?
+    @Option(help: "Only this stage.") var only: String?
+    @Option(parsing: .upToNextOption, help: "Force these stages to re-run.") var force: [String] = []
+    @Flag(help: "Skip S0 doctor.") var noDoctor = false
+
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let selection = StageSelection(from: from, to: to, only: only, force: Set(force), noDoctor: noDoctor)
+        let runner = Runner(projectRoot: root, paths: paths, stages: makeStages(), selection: selection)
+        do {
+            let summary = try await runner.run()
+            print("\n=== summary ===")
+            for row in summary.rows {
+                print("\(row.id)  \(row.result)  \(String(format: "%.1f", row.durationS))s  \(row.title)")
+            }
+            print(String(format: "total: %.1fs", summary.totalSeconds))
+        } catch let error as RunError {
+            print("error: \(error)")
+            if String(describing: error).lowercased().contains("not approved") { Foundation.exit(3) }
+            Foundation.exit(1)
+        } catch {
+            print("error: \(error)")
+            Foundation.exit(1)
+        }
+    }
+}
+
+enum ApprovalTarget: String, ExpressibleByArgument, CaseIterable {
+    case look, script
+}
+
+struct Approve: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Approve the look or the script.")
+    @Argument var project: String
+    @Argument var target: ApprovalTarget
+
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let hasher = try StageHasher(projectRoot: root, paths: paths)
+        let id = target == .look ? "S8" : "S2"
+        let hash = try hasher.hash(id)
+        let relative = target == .look ? "08_look/APPROVED" : "02_script/APPROVED"
+        let url = root.appendingPathComponent(relative)
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try (hash + "\n").write(to: url, atomically: true, encoding: .utf8)
+        print("approved \(target.rawValue) \(hash.prefix(12)) -> \(relative)")
+    }
+}
+
+struct Stills: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Render review stills into 08_look/stills.")
+    @Argument var project: String
+    @Option(help: "Comma-separated frame numbers.") var frames: String
+    @Option(help: "Scale preset or fraction (default 0.5).") var scale: String = "0.5"
+
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let p = try Project.load(root)
+        let dir = root.appendingPathComponent("08_look/stills")
+        try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        let prefix = dir.appendingPathComponent("f").path
+        let sidecar = Sidecar(root: paths.repoRoot)
+        let result = try await sidecar.run("cd engine && COMP=\(p.composition) node scripts/stills.mjs \"\(prefix)\" \(frames) \(scale) 90") { print($0) }
+        if result.exitCode != 0 { Foundation.exit(1) }
+    }
+}
+
+struct Clean: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Remove generated outputs or engine temp files.")
+    @Argument var project: String?
+    @Flag(help: "Also remove look rounds.") var intermediates = false
+    @Flag(help: "Remove everything generated, including manifest and approvals.") var all = false
+    @Flag(help: "Remove engine/.remotion-tmp.") var engineTmp = false
+
+    func run() async throws {
+        let paths = try Paths.detect()
+        if engineTmp {
+            let tmp = paths.engine.appendingPathComponent(".remotion-tmp")
+            try? FileManager.default.removeItem(at: tmp)
+            print("removed \(tmp.path)")
+            if project == nil { return }
+        }
+        guard let project else {
+            print("usage: fablion clean <project> [--intermediates] [--all] | fablion clean --engine-tmp")
+            Foundation.exit(2)
+        }
+        let root = projectURL(project)
+        let fm = FileManager.default
+        let generated = ["09_render", "10_score", "11_sfx", "12_mix", "13_qa", "logs", "final.mp4"]
+        for relative in generated {
+            let url = root.appendingPathComponent(relative)
+            if fm.fileExists(atPath: url.path) {
+                try? fm.removeItem(at: url)
+                print("removed \(relative)")
+            }
+        }
+        if intermediates || all {
+            let look = root.appendingPathComponent("08_look")
+            if let entries = try? fm.contentsOfDirectory(at: look, includingPropertiesForKeys: nil) {
+                for entry in entries where entry.lastPathComponent.hasPrefix("round_") {
+                    try? fm.removeItem(at: entry)
+                    print("removed 08_look/\(entry.lastPathComponent)")
+                }
+            }
+        }
+        if all {
+            for relative in ["manifest.json", "08_look/APPROVED", "02_script/APPROVED"] {
+                let url = root.appendingPathComponent(relative)
+                if fm.fileExists(atPath: url.path) {
+                    try? fm.removeItem(at: url)
+                    print("removed \(relative)")
+                }
+            }
+        }
+    }
+}
