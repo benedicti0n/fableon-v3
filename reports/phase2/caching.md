@@ -67,7 +67,7 @@ render cannot run until the new look is approved. S5–S7 and the audio stages a
 ```
 project pisa — टेढ़ी मीनार जिसे जंग ने बचाया
 stage  status   cached  duration  hash
-S0     pending  no      -         d9156520
+S0     done     no      11.1s     d9156520
 S1     done     yes     0.0s      cb08b733
 S2     done     yes     0.0s      e9146320
 S3     done     yes     0.0s      47fa76bb

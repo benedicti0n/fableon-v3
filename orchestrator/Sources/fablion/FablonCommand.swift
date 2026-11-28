@@ -44,7 +44,7 @@ struct Status: AsyncParsableCommand {
             let record = store.record(stage.id)
             let hash = (try? hasher.hash(stage.id)) ?? ""
             let outputs = stage.outputs(p, paths)
-            let cached = record?.status == .done && record?.inputHash == hash
+            let cached = stage.id != "S0" && record?.status == .done && record?.inputHash == hash
                 && outputs.allSatisfy { FileManager.default.fileExists(atPath: $0.path) }
             let duration = record?.durationS.map { String(format: "%.1fs", $0) } ?? "-"
             print("\(stage.id)\t\(record?.status.rawValue ?? "pending")\t\(cached ? "yes" : "no")\t\(duration)\t\(hash.prefix(8))")
