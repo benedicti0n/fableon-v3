@@ -35,6 +35,23 @@ if (projectArg.endsWith(".json")) {
   process.exit(0);
 }
 
+const schemaIdx = process.argv.indexOf("--schema");
+if (schemaIdx >= 0) {
+  const schemaFile = process.argv[schemaIdx + 1];
+  const schema = schemas.get(path.basename(schemaFile)) ?? schemas.get(schemaFile);
+  if (!schema) { console.error(`unknown schema ${schemaFile}`); process.exit(2); }
+  const input = fs.readFileSync(0, "utf8");
+  let data;
+  try { data = JSON.parse(input); } catch (e) { console.error(`invalid JSON: ${e.message}`); process.exit(1); }
+  const validate = ajv.getSchema(schema.$id ?? `https://fablion.dev/schemas/${path.basename(schemaFile)}`);
+  if (!validate || !validate(data)) {
+    for (const err of validate?.errors ?? []) console.error(`${err.instancePath || "/"} ${err.message}`);
+    process.exit(1);
+  }
+  console.log("valid");
+  process.exit(0);
+}
+
 const DOCS = [
   ["project.json", "project.schema.json"],
   ["01_research/facts.json", "facts.schema.json"],

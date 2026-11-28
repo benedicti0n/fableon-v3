@@ -1,0 +1,87 @@
+import Testing
+import Foundation
+@testable import FablionCore
+
+final class MockTransport: HTTPTransport, @unchecked Sendable {
+    var queue: [(Int, String)]
+    var calls = 0
+    init(_ queue: [(Int, String)]) { self.queue = queue }
+    func send(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        calls += 1
+        let (status, body) = queue.isEmpty ? (500, "{}") : queue.removeFirst()
+        return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!)
+    }
+}
+
+private func fixture(profile: String = "default") throws -> (Paths, URL, ModelsConfig, ProfileDoc) {
+    let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: root.appendingPathComponent("config/profiles"), withIntermediateDirectories: true)
+    try FileManager.default.createDirectory(at: root.appendingPathComponent("projects/test/llm"), withIntermediateDirectories: true)
+    let route = Route(provider: nil, model: "cheap", temperature: 0.2, maxTokens: 100, jsonMode: true)
+    let prof = ProfileDoc(version: 1, name: profile, routes: ["topics": route])
+    try JSONEncoder().encode(prof).write(to: root.appendingPathComponent("config/profiles/\(profile).json"))
+    let cfg = ModelsConfig(version: 1, providers: ["mock": ProviderInfo(kind: "openai-compatible", baseURL: "https://mock.local/v1", keyID: "mock")],
+                           models: ["cheap": ModelInfo(provider: "mock", context: 128000, vision: false, jsonSchema: true, promptCaching: true, thinking: false,
+                                                       price: ModelPrice(in: 1, out: 2))],
+                           routes: [:], defaultProfile: profile,
+                           search: SearchInfo(kind: "tavily", keyID: "tavily", baseURL: "https://api.tavily.com"))
+    return (Paths(repoRoot: root), root.appendingPathComponent("projects/test"), cfg, prof)
+}
+
+private func response(_ text: String, tokens: (Int, Int) = (1000, 500)) -> String {
+    let escaped = text.replacingOccurrences(of: "\"", with: "\\\"").replacingOccurrences(of: "\n", with: "\\n")
+    return "{\"choices\":[{\"message\":{\"content\":\"\(escaped)\"}}],\"usage\":{\"prompt_tokens\":\(tokens.0),\"completion_tokens\":\(tokens.1)}}"
+}
+
+@Test func gatewayRepairsInvalidJSON() async throws {
+    setenv("FABLION_MOCK_KEY", "test-key", 1)
+    defer { unsetenv("FABLION_MOCK_KEY") }
+    let (paths, project, cfg, _) = try fixture()
+    let transport = MockTransport([(200, response("not json")), (200, response("{\"ok\":true}"))])
+    let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport,
+                            validate: { json, _ in json.contains("\"ok\"") ? [] : ["missing ok"] })
+    let r = try await gw.completeJSON(task: "topics", messages: [LLMMessage(role: "user", text: "hi")], schema: "x")
+    #expect(r.text == "{\"ok\":true}")
+    #expect(r.usage.repairs == 1)
+    #expect(transport.calls == 2)
+}
+
+@Test func gatewayRetries5xxAndComputesCost() async throws {
+    setenv("FABLION_MOCK_KEY", "test-key", 1)
+    defer { unsetenv("FABLION_MOCK_KEY") }
+    let (paths, project, cfg, _) = try fixture()
+    let transport = MockTransport([(500, "boom"), (200, response("{\"ok\":true}"))])
+    let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport)
+    let r = try await gw.complete(task: "topics", messages: [LLMMessage(role: "user", text: "hi")])
+    #expect(transport.calls == 2)
+    #expect(r.usage.retries == 1)
+    #expect(abs(r.usage.costUSD - (1000.0 / 1_000_000 * 1 + 500.0 / 1_000_000 * 2)) < 1e-12)
+}
+
+@Test func gatewayCacheHitsWithoutCallingProvider() async throws {
+    setenv("FABLION_MOCK_KEY", "test-key", 1)
+    defer { unsetenv("FABLION_MOCK_KEY") }
+    let (paths, project, cfg, _) = try fixture()
+    let transport = MockTransport([(200, response("{\"ok\":true}"))])
+    let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport)
+    let a = try await gw.complete(task: "topics", messages: [LLMMessage(role: "user", text: "hi")])
+    let b = try await gw.complete(task: "topics", messages: [LLMMessage(role: "user", text: "hi")])
+    #expect(transport.calls == 1)
+    #expect(a.text == b.text)
+    #expect(b.usage.cached)
+    #expect(b.usage.costUSD == 0)
+}
+
+@Test func gatewayLogsNoAuthorizationHeader() async throws {
+    setenv("FABLION_MOCK_KEY", "super-secret-value", 1)
+    defer { unsetenv("FABLION_MOCK_KEY") }
+    let (paths, project, cfg, _) = try fixture()
+    let transport = MockTransport([(200, response("ok"))])
+    let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport)
+    _ = try await gw.complete(task: "topics", messages: [LLMMessage(role: "user", text: "hi")])
+    let dir = project.appendingPathComponent("llm/requests")
+    let files = try FileManager.default.contentsOfDirectory(atPath: dir.path)
+    let text = try String(contentsOf: dir.appendingPathComponent(files[0]), encoding: .utf8)
+    #expect(!text.contains("super-secret-value"))
+    #expect(!text.lowercased().contains("authorization"))
+}
