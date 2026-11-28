@@ -1,0 +1,21 @@
+// Set-piece registry: every scene piece is looked up by its catalog type.
+import type { PieceDef } from "./types";
+import { groundPlane, pathStrip, ringDecal, siteBlocks, weeds } from "./ground";
+import { crenellatedWall, hills, houseRows, longBuilding, scatterHouses, scatterTrees, treeRows } from "./town";
+import { baptistery, cathedral } from "./landmarks";
+import { leaningTower } from "./tower";
+
+export const PIECES: PieceDef[] = [
+  groundPlane, pathStrip, ringDecal, siteBlocks, houseRows, scatterHouses, treeRows, scatterTrees, hills,
+  crenellatedWall, longBuilding, weeds, cathedral, baptistery, leaningTower,
+];
+
+export const pieceRegistry: Record<string, PieceDef> = Object.fromEntries(PIECES.map((p) => [p.type, p]));
+
+export const getPiece = (type: string): PieceDef => {
+  const p = pieceRegistry[type];
+  if (!p) throw new Error(`unknown scene piece "${type}"`);
+  return p;
+};
+
+export type { PieceDef, ParamMeta, AnchorInfo, PieceMeta, BuildCtx, BuiltPiece } from "./types";
