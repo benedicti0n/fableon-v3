@@ -14,7 +14,7 @@ sample-by-sample:
 All three stems are sample-identical (0 residual), not merely below the −60 dBFS target.
 
 - Score: 723 expanded events, 13 tracks, 2 cuts (`10_score/score.json`).
-- SFX: 89 cues (6 beds, 83 events), 14 derived-rule templates (`11_sfx/cues.json`).
+- SFX: 89 cues (6 beds, 83 events), 7 derived-rule templates (`11_sfx/cues.json`).
 - Mix: 9 sections, speech ducking, tape rewind, −15.00 LUFS / −1.20 dBTP.
 - Hammer events in `events.json` match the reference `hammer_times` for every Pisa builder group.
 

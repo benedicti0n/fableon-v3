@@ -45,3 +45,6 @@ projects/pisa/final.mp4
 # Swift
 orchestrator/.build/
 orchestrator/.swiftpm/
+!projects/pisa/10_score/score.json
+!projects/pisa/11_sfx/cues.json
+!projects/pisa/12_mix/mix.json

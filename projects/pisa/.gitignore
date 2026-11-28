@@ -17,3 +17,6 @@ manifest.json
 07_cast/film.json
 07_cast/events.json
 13_qa/planned.json
+!10_score/score.json
+!11_sfx/cues.json
+!12_mix/mix.json

@@ -1,0 +1,806 @@
+{
+ "version": 1,
+ "key": "Bb",
+ "tempo_bpm": 120,
+ "meter": "4/4",
+ "grid_offset_s": 0,
+ "rng_seed": 1001,
+ "duration_s": 5.0,
+ "motifs": {
+  "theme": [
+   [
+    1,
+    0,
+    0.5,
+    70
+   ],
+   [
+    1,
+    0.5,
+    0.5,
+    74
+   ],
+   [
+    1,
+    1,
+    1,
+    77
+   ],
+   [
+    1,
+    1.5,
+    1,
+    82
+   ]
+  ]
+ },
+ "chords": {
+  "1": [
+   "Bb",
+   "Bb",
+   "F7",
+   "F7"
+  ]
+ },
+ "tracks": {
+  "glock": 0.22,
+  "pluck": 0.18,
+  "tuba": 0.1,
+  "pah": 0.18,
+  "snare": 0.13,
+  "timpani": 0.18,
+  "stab": 0.16,
+  "cymbal": 0.16,
+  "triangle": 0.25
+ },
+ "events": [
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 0,
+   "pan": -0.2,
+   "gain": 1.0,
+   "fn": "glock",
+   "args": [
+    466.1637615180899,
+    0.5,
+    {
+     "rng_seed": 1001
+    }
+   ],
+   "kwargs": {
+    "dur": 1.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 0.5,
+   "pan": -0.2,
+   "gain": 1.0,
+   "fn": "glock",
+   "args": [
+    587.3295358348151,
+    0.5,
+    {
+     "rng_seed": 1002
+    }
+   ],
+   "kwargs": {
+    "dur": 1.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 1,
+   "pan": -0.2,
+   "gain": 1.0,
+   "fn": "glock",
+   "args": [
+    698.4564628660078,
+    0.5,
+    {
+     "rng_seed": 1003
+    }
+   ],
+   "kwargs": {
+    "dur": 1.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 1.5,
+   "pan": -0.2,
+   "gain": 1.0,
+   "fn": "glock",
+   "args": [
+    932.3275230361799,
+    0.5,
+    {
+     "rng_seed": 1004
+    }
+   ],
+   "kwargs": {
+    "dur": 1.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 2,
+   "pan": -0.2,
+   "gain": 1.0,
+   "fn": "glock",
+   "args": [
+    880.0,
+    0.5,
+    {
+     "rng_seed": 1005
+    }
+   ],
+   "kwargs": {
+    "dur": 1.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 2.5,
+   "pan": -0.2,
+   "gain": 1.0,
+   "fn": "glock",
+   "args": [
+    698.4564628660078,
+    0.5,
+    {
+     "rng_seed": 1006
+    }
+   ],
+   "kwargs": {
+    "dur": 1.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 3,
+   "pan": -0.2,
+   "gain": 1.0,
+   "fn": "glock",
+   "args": [
+    587.3295358348151,
+    0.5,
+    {
+     "rng_seed": 1007
+    }
+   ],
+   "kwargs": {
+    "dur": 1.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 3.5,
+   "pan": -0.2,
+   "gain": 1.0,
+   "fn": "glock",
+   "args": [
+    466.1637615180899,
+    0.5,
+    {
+     "rng_seed": 1008
+    }
+   ],
+   "kwargs": {
+    "dur": 1.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pluck",
+   "at": 0,
+   "pan": -0.1,
+   "gain": 1.0,
+   "fn": "pluck",
+   "args": [
+    116.54094037952248,
+    0.5,
+    {
+     "rng_seed": 1009
+    }
+   ],
+   "kwargs": {
+    "dur": 0.6,
+    "bright": 0.5
+   }
+  },
+  {
+   "op": "note",
+   "track": "pluck",
+   "at": 1,
+   "pan": -0.1,
+   "gain": 1.0,
+   "fn": "pluck",
+   "args": [
+    87.30705785825097,
+    0.5,
+    {
+     "rng_seed": 1010
+    }
+   ],
+   "kwargs": {
+    "dur": 0.6,
+    "bright": 0.5
+   }
+  },
+  {
+   "op": "note",
+   "track": "pluck",
+   "at": 2,
+   "pan": -0.1,
+   "gain": 1.0,
+   "fn": "pluck",
+   "args": [
+    97.99885899543733,
+    0.5,
+    {
+     "rng_seed": 1011
+    }
+   ],
+   "kwargs": {
+    "dur": 0.6,
+    "bright": 0.5
+   }
+  },
+  {
+   "op": "note",
+   "track": "pluck",
+   "at": 3,
+   "pan": -0.1,
+   "gain": 1.0,
+   "fn": "pluck",
+   "args": [
+    116.54094037952248,
+    0.5,
+    {
+     "rng_seed": 1012
+    }
+   ],
+   "kwargs": {
+    "dur": 0.6,
+    "bright": 0.5
+   }
+  },
+  {
+   "op": "note",
+   "track": "tuba",
+   "at": 0,
+   "pan": -0.1,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    58.27047018976124,
+    0.3,
+    0.6,
+    {
+     "rng_seed": 1013
+    }
+   ],
+   "kwargs": {
+    "kind": "tuba",
+    "scoop": -22.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "tuba",
+   "at": 1,
+   "pan": -0.1,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    58.27047018976124,
+    0.3,
+    0.6,
+    {
+     "rng_seed": 1014
+    }
+   ],
+   "kwargs": {
+    "kind": "tuba",
+    "scoop": -22.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "tuba",
+   "at": 2,
+   "pan": -0.1,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    58.27047018976124,
+    0.3,
+    0.6,
+    {
+     "rng_seed": 1015
+    }
+   ],
+   "kwargs": {
+    "kind": "tuba",
+    "scoop": -22.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "tuba",
+   "at": 3,
+   "pan": -0.1,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    58.27047018976124,
+    0.3,
+    0.6,
+    {
+     "rng_seed": 1016
+    }
+   ],
+   "kwargs": {
+    "kind": "tuba",
+    "scoop": -22.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 0.5,
+   "pan": 0.3,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    233.08188075904496,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1017
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 0.504,
+   "pan": 0.18,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    293.6647679174076,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1018
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 0.508,
+   "pan": 0.06,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    349.2282314330039,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1019
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 1.5,
+   "pan": 0.3,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    233.08188075904496,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1020
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 1.504,
+   "pan": 0.18,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    293.6647679174076,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1021
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 1.508,
+   "pan": 0.06,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    349.2282314330039,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1022
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 2.5,
+   "pan": 0.3,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    195.99771799087463,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1023
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 2.504,
+   "pan": 0.18,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    233.08188075904496,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1024
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 2.508,
+   "pan": 0.06,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    311.1269837220809,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1025
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 3.5,
+   "pan": 0.3,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    233.08188075904496,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1026
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 3.504,
+   "pan": 0.18,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    293.6647679174076,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1027
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "pah",
+   "at": 3.508,
+   "pan": 0.06,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    349.2282314330039,
+    0.15,
+    0.3,
+    {
+     "rng_seed": 1028
+    }
+   ],
+   "kwargs": {
+    "kind": "horn",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "snare",
+   "at": 0,
+   "pan": 0.05,
+   "gain": 1.0,
+   "fn": "snare",
+   "args": [
+    0.3,
+    {
+     "rng_seed": 1029
+    }
+   ],
+   "kwargs": {}
+  },
+  {
+   "op": "note",
+   "track": "snare",
+   "at": 1,
+   "pan": 0.05,
+   "gain": 1.0,
+   "fn": "snare",
+   "args": [
+    0.3,
+    {
+     "rng_seed": 1030
+    }
+   ],
+   "kwargs": {}
+  },
+  {
+   "op": "note",
+   "track": "snare",
+   "at": 2,
+   "pan": 0.05,
+   "gain": 1.0,
+   "fn": "snare",
+   "args": [
+    0.3,
+    {
+     "rng_seed": 1031
+    }
+   ],
+   "kwargs": {}
+  },
+  {
+   "op": "note",
+   "track": "snare",
+   "at": 3,
+   "pan": 0.05,
+   "gain": 1.0,
+   "fn": "snare",
+   "args": [
+    0.3,
+    {
+     "rng_seed": 1032
+    }
+   ],
+   "kwargs": {}
+  },
+  {
+   "op": "note",
+   "track": "stab",
+   "at": 4.0,
+   "pan": -0.45454545454545453,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    116.54094037952248,
+    0.4,
+    0.6,
+    {
+     "rng_seed": 1033
+    }
+   ],
+   "kwargs": {
+    "kind": "stab",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "stab",
+   "at": 4.0,
+   "pan": -0.13636363636363635,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    174.61411571650194,
+    0.4,
+    0.6,
+    {
+     "rng_seed": 1034
+    }
+   ],
+   "kwargs": {
+    "kind": "stab",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "stab",
+   "at": 4.0,
+   "pan": 0.09090909090909091,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    233.08188075904496,
+    0.4,
+    0.6,
+    {
+     "rng_seed": 1035
+    }
+   ],
+   "kwargs": {
+    "kind": "stab",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "stab",
+   "at": 4.0,
+   "pan": 0.2727272727272727,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    293.6647679174076,
+    0.4,
+    0.6,
+    {
+     "rng_seed": 1036
+    }
+   ],
+   "kwargs": {
+    "kind": "stab",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "stab",
+   "at": 4.0,
+   "pan": 0.4090909090909091,
+   "gain": 1.0,
+   "fn": "brass",
+   "args": [
+    349.2282314330039,
+    0.4,
+    0.6,
+    {
+     "rng_seed": 1037
+    }
+   ],
+   "kwargs": {
+    "kind": "stab",
+    "scoop": -12.0
+   }
+  },
+  {
+   "op": "note",
+   "track": "timpani",
+   "at": 4.0,
+   "pan": -0.1,
+   "gain": 1.0,
+   "fn": "timpani",
+   "args": [
+    58.27047018976124,
+    0.8,
+    {
+     "rng_seed": 1038
+    }
+   ],
+   "kwargs": {}
+  },
+  {
+   "op": "note",
+   "track": "cymbal",
+   "at": 4.0,
+   "pan": 0.0,
+   "gain": 1.0,
+   "fn": "cymbal",
+   "args": [
+    0.35,
+    {
+     "rng_seed": 1039
+    }
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "triangle",
+   "at": 1.0,
+   "pan": 0.3,
+   "gain": 1.0,
+   "fn": "triangle",
+   "args": [
+    0.4,
+    {
+     "rng_seed": 1040
+    }
+   ],
+   "kwargs": {}
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "version": 1,
+ "voice": false,
+ "expand_derive": true,
+ "derive_seed": 2026,
+ "beds": [
+  {
+   "at": 0.0,
+   "name": "amb_plaza",
+   "desc": "plaza air and a few birds",
+   "kind": "bed",
+   "level": -24,
+   "pan": 0.0,
+   "send": 0.0,
+   "gen": "amb",
+   "params": {
+    "dur": 5.0,
+    "seed": 101,
+    "birds": 0.4,
+    "chatter": 0.5,
+    "site": 0.0
+   }
+  }
+ ],
+ "events": [],
+ "derive": [
+  {
+   "from": "hammer",
+   "select": {
+    "onScreen": true
+   },
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "level_rel_voice": -18,
+   "send": 0.12
+  },
+  {
+   "from": "footfall",
+   "select": {
+    "countMin": 8
+   },
+   "gen": "boots",
+   "params": {
+    "vel": 0.8,
+    "count": 8
+   },
+   "level_rel_voice": -20,
+   "send": 0.15
+  },
+  {
+   "from": "fx:burst",
+   "gen": "tok",
+   "params": {},
+   "level_rel_voice": -14,
+   "send": 0.12
+  },
+  {
+   "from": "fx:banana",
+   "gen": "pop",
+   "params": {},
+   "level_rel_voice": -16,
+   "send": 0.12
+  },
+  {
+   "from": "kick",
+   "gen": "whoosh_cam",
+   "params": {
+    "dur": 0.6
+   },
+   "level_rel_voice": -20,
+   "send": 0.1
+  }
+ ]
+}

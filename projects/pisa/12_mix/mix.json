@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "targets": {
+    "lufs": -15.0,
+    "tp_db": -1.2
+  },
+  "duck": {
+    "depth_db": -3.0,
+    "pre": 0.08,
+    "post": 0.12,
+    "att": 0.07,
+    "rel": 0.45
+  },
+  "sections": [
+    {
+      "name": "hook",
+      "from": 0.0,
+      "to": 3.966666666666667,
+      "music_rel_voice_lu": -9.5
+    },
+    {
+      "name": "build",
+      "from": 3.966666666666667,
+      "to": 9.0,
+      "music_rel_voice_lu": -11.0
+    },
+    {
+      "name": "soil+lean",
+      "from": 9.0,
+      "to": 13.4,
+      "music_rel_voice_lu": -11.0
+    },
+    {
+      "name": "war",
+      "from": 13.4,
+      "to": 15.233333333333333,
+      "music_rel_voice_lu": -9.5
+    },
+    {
+      "name": "pause+soil",
+      "from": 15.233333333333333,
+      "to": 20.866666666666667,
+      "music_rel_voice_lu": -12.0
+    },
+    {
+      "name": "whatif",
+      "from": 20.866666666666667,
+      "to": 23.433333333333334,
+      "music_rel_voice_lu": -10.0
+    },
+    {
+      "name": "rebuild+banana",
+      "from": 23.433333333333334,
+      "to": 30.966666666666665,
+      "music_rel_voice_lu": -10.5
+    },
+    {
+      "name": "quake",
+      "from": 30.966666666666665,
+      "to": 32.4,
+      "music_rel_voice_lu": -10.0
+    },
+    {
+      "name": "ending",
+      "from": 32.4,
+      "to": 34.1,
+      "music_rel_voice_lu": -10.0
+    }
+  ],
+  "dips": [],
+  "hard_edges": [
+    119,
+    626,
+    929
+  ],
+  "effects": [
+    {
+      "type": "rewind",
+      "src": {
+        "from": 22.1,
+        "to": 23.0
+      },
+      "dst": {
+        "from": 23.0,
+        "to": 23.4
+      },
+      "gain": 0.8
+    }
+  ],
+  "sfx_events_rel_voice_db": -6,
+  "fade_out_s": 0.03
+}

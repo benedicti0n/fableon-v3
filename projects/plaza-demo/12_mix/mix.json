@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "voice": null,
+ "targets": {
+  "lufs": -15.0,
+  "tp_db": -1.2
+ },
+ "duck": {
+  "depth_db": -3.0,
+  "pre": 0.08,
+  "post": 0.12,
+  "att": 0.07,
+  "rel": 0.45
+ },
+ "sections": [
+  {
+   "name": "whole",
+   "from": 0.0,
+   "to": 5.0,
+   "music_rel_voice_lu": -18.0
+  }
+ ],
+ "dips": [],
+ "hard_edges": [],
+ "effects": [],
+ "sfx_events_rel_voice_db": -6,
+ "fade_out_s": 0.03
+}
