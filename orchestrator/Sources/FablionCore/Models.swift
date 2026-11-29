@@ -13,8 +13,10 @@ public struct ModelInfo: Codable, Sendable {
     public var promptCaching: Bool
     public var thinking: Bool
     public var price: ModelPrice
+    public var priceUnknown: Bool?
     enum CodingKeys: String, CodingKey {
         case provider, context, vision, thinking, price
+        case priceUnknown = "price_unknown"
         case jsonSchema = "json_schema"
         case promptCaching = "prompt_caching"
     }

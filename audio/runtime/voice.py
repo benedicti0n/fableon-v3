@@ -104,6 +104,7 @@ def synthesize(project):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes(np.clip(np.round(out * 32767.0), -32768, 32767).astype("<i2").tobytes())
     json.dump(lines, open(os.path.join(project, "03_voice", "lines.json"), "w"), indent=1)
+    open(os.path.join(project, "03_voice", "lines.txt"), "w", encoding="utf-8").write("\n".join(l["text"] for l in script) + "\n")
     json.dump(params, open(os.path.join(project, "03_voice", "tts_params.json"), "w"), indent=2)
     json.dump(clock, open(os.path.join(project, "04_timing", "clock.json"), "w"), indent=2)
     return {"stage": "voice", "seconds": round(total, 3), "frames": frames, "lines": len(lines), "pace": params["pace"]}

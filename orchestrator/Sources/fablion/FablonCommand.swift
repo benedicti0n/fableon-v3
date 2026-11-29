@@ -14,7 +14,7 @@ struct Fablion: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "fablion",
         abstract: "Stage orchestrator for Fablion V3 films.",
-        subcommands: [Doctor.self, Keys.self, Profile.self, NewProject.self, Pick.self, AI.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
+        subcommands: [Doctor.self, Keys.self, Profile.self, NewProject.self, Pick.self, AI.self, Variant.self, Compare.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
     )
 }
 
@@ -185,7 +185,7 @@ struct Pick: AsyncParsableCommand {
 
 
 struct AI: AsyncParsableCommand {
-    static let configuration = CommandConfiguration(abstract: "Run an LLM task against a project.", subcommands: [AITopics.self, AIFacts.self, AIScript.self, AIVoice.self])
+    static let configuration = CommandConfiguration(abstract: "Run an LLM task against a project.", subcommands: [AITopics.self, AIFacts.self, AIScript.self, AIRubric.self, AIVoice.self])
 }
 
 struct AITopics: AsyncParsableCommand {
@@ -298,6 +298,30 @@ struct AIScript: AsyncParsableCommand {
 
 
 
+
+
+struct AIRubric: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "rubric", abstract: "Review the approved script and store 02_script/rubric.json.")
+    @Argument var project: String
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let script = try String(contentsOf: root.appendingPathComponent("02_script/script.json"), encoding: .utf8)
+        let facts = try String(contentsOf: root.appendingPathComponent("01_research/facts.json"), encoding: .utf8)
+        let prompt = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script_review.md"), encoding: .utf8)
+            .replacingOccurrences(of: "{{script}}", with: script)
+            .replacingOccurrences(of: "{{facts}}", with: facts)
+        let gw = try LLMGateway(paths: paths, projectRoot: root)
+        let r = try await gw.completeJSON(task: "script_review", messages: [LLMMessage(role: "user", text: prompt)],
+                                          schema: "schemas/script_review.schema.json", templateHash: LLMGateway.hash(prompt))
+        guard let obj = try JSONSerialization.jsonObject(with: Data(r.text.utf8)) as? [String: Any],
+              let rubric = obj["rubric"] else { throw ValidationError("rubric missing") }
+        let out = try JSONSerialization.data(withJSONObject: ["rubric": rubric, "notes": obj["notes"] ?? []], options: [.prettyPrinted, .sortedKeys])
+        try out.write(to: root.appendingPathComponent("02_script/rubric.json"))
+        print(String(data: out, encoding: .utf8) ?? "")
+    }
+}
+
 struct AIVoice: AsyncParsableCommand {
     static let configuration = CommandConfiguration(commandName: "voice", abstract: "Synthesize 03_voice/voice.wav with Sarvam.")
     @Argument var project: String
@@ -307,6 +331,88 @@ struct AIVoice: AsyncParsableCommand {
         let sidecar = Sidecar(root: paths.repoRoot)
         let r = try await sidecar.run("PYTHONPATH=\"\(paths.repoRoot.path)\" \"$PY\" -m audio.runtime voice \"\(root.path)\"") { print($0) }
         if r.exitCode != 0 { Foundation.exit(1) }
+    }
+}
+
+
+
+struct Variant: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Create projects/<id>@<profile> for a model comparison run.")
+    @Argument var project: String
+    @Option(help: "Model profile.") var profile: String
+    @Option(help: "Start stage: S1, S2 or S5.") var from: String = "S1"
+
+    func run() async throws {
+        let src = projectURL(project)
+        let paths = try Paths.detect()
+        let meta = try JSONSerialization.jsonObject(with: Data(contentsOf: src.appendingPathComponent("project.json"))) as? [String: Any] ?? [:]
+        let id = meta["id"] as? String ?? src.lastPathComponent
+        let dest = paths.repoRoot.appendingPathComponent("projects/\(id)@\(profile)")
+        let fm = FileManager.default
+        if fm.fileExists(atPath: dest.path) { throw ValidationError("variant exists: \(dest.path)") }
+        try fm.createDirectory(at: dest, withIntermediateDirectories: true)
+        func copy(_ rel: String) {
+            let a = src.appendingPathComponent(rel), b = dest.appendingPathComponent(rel)
+            guard fm.fileExists(atPath: a.path) else { return }
+            try? fm.createDirectory(at: b.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try? fm.copyItem(at: a, to: b)
+        }
+        var m = meta; m["ai_profile"] = profile
+        let data = try JSONSerialization.data(withJSONObject: m, options: [.prettyPrinted, .sortedKeys])
+        try data.write(to: dest.appendingPathComponent("project.json"))
+        copy("idea.txt")
+        if from == "S2" || from == "S5" {
+            for rel in ["01_research/topics.json", "01_research/topic.json", "01_research/facts.json"] { copy(rel) }
+        }
+        if from == "S5" {
+            for rel in ["02_script/script.json", "02_script/APPROVED", "03_voice/voice.wav", "03_voice/lines.json",
+                        "03_voice/lines.txt", "03_voice/tts_params.json", "04_timing/words.json", "04_timing/clock.json"] { copy(rel) }
+        }
+        print("variant \(dest.lastPathComponent) (profile \(profile), from \(from))")
+    }
+}
+
+struct Compare: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Compare a project and its variants by cost/time/provenance.")
+    @Argument var project: String
+
+    func run() async throws {
+        let paths = try Paths.detect()
+        let projects = paths.repoRoot.appendingPathComponent("projects")
+        let all = (try? FileManager.default.contentsOfDirectory(at: projects, includingPropertiesForKeys: nil)) ?? []
+        let id = projectURL(project).lastPathComponent.split(separator: "@").first.map(String.init) ?? project
+        let dirs = all.filter { $0.lastPathComponent == id || $0.lastPathComponent.hasPrefix(id + "@") }.sorted { $0.lastPathComponent < $1.lastPathComponent }
+        var rows: [[String: Any]] = []
+        for dir in dirs {
+            let usage = (try? Data(contentsOf: dir.appendingPathComponent("llm/usage.json"))).flatMap { try? JSONDecoder().decode([JSONValue].self, from: $0) } ?? []
+            var tin = 0, tout = 0, cost = 0.0, repairs = 0, retries = 0
+            var models = Set<String>()
+            for u in usage {
+                guard let o = u.objectValue else { continue }
+                tin += o["tokens_in"]?.intValueForStatus ?? 0
+                tout += o["tokens_out"]?.intValueForStatus ?? 0
+                cost += o["cost_usd"]?.doubleValueForStatus ?? 0
+                repairs += o["repairs"]?.intValueForStatus ?? 0
+                retries += o["retries"]?.intValueForStatus ?? 0
+                if let m = o["model"]?.stringValueForStatus { models.insert(m) }
+            }
+            let final = FileManager.default.fileExists(atPath: dir.appendingPathComponent("final.mp4").path)
+            rows.append(["name": dir.lastPathComponent, "models": models.sorted().joined(separator: ","),
+                         "tokens_in": tin, "tokens_out": tout, "cost": cost, "repairs": repairs, "retries": retries, "final": final])
+        }
+        let outDir = paths.repoRoot.appendingPathComponent("reports/compare")
+        try FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
+        var md = "# Model comparison: \(id)\n\n| variant | models | tokens in/out | cost | repairs | retries | final |\n|---|---|---:|---:|---:|---:|:---:|\n"
+        for r in rows {
+            md += "| \(r["name"]!) | \(r["models"]!) | \(r["tokens_in"]!)/\(r["tokens_out"]!) | $\u{0024} | \(r["repairs"]!) | \(r["retries"]!) | \(r["final"]! as! Bool ? "yes" : "no") |\n"
+            md = md.replacingOccurrences(of: "$\u{0024}", with: String(format: "$%.4f", r["cost"] as! Double))
+        }
+        md += "\n## Human ratings (fill in 1–5)\n\n| variant | facts | script/Hindi | humour | visuals | timing | overall | cost per rating point |\n|---|---:|---:|---:|---:|---:|---:|---:|\n"
+        for r in rows { md += "| \(r["name"]!) |  |  |  |  |  |  |  |\n" }
+        try md.write(to: outDir.appendingPathComponent("\(id).md"), atomically: true, encoding: .utf8)
+        let json = try JSONSerialization.data(withJSONObject: rows, options: [.prettyPrinted, .sortedKeys])
+        try json.write(to: outDir.appendingPathComponent("\(id).json"))
+        print(md)
     }
 }
 
@@ -331,6 +437,35 @@ struct Status: AsyncParsableCommand {
                 && outputs.allSatisfy { FileManager.default.fileExists(atPath: $0.path) }
             let duration = record?.durationS.map { String(format: "%.1fs", $0) } ?? "-"
             print("\(stage.id)\t\(record?.status.rawValue ?? "pending")\t\(cached ? "yes" : "no")\t\(duration)\t\(hash.prefix(8))")
+        }
+        let usageURL = root.appendingPathComponent("llm/usage.json")
+        if let data = try? Data(contentsOf: usageURL), let arr = try? JSONDecoder().decode([JSONValue].self, from: data) {
+            let stageOf: [String: String] = ["topics": "S1", "facts_extract": "S1", "facts_check": "S1", "script": "S2", "script_review": "S2"]
+            var byStage: [String: (models: Set<String>, tin: Int, tout: Int, cost: Double, unknown: Bool)] = [:]
+            for e in arr {
+                guard let o = e.objectValue, let task = o["task"]?.stringValueForStatus ?? o["task"]?.canonicalString().trimmingCharacters(in: CharacterSet(charactersIn: "\"")) else { continue }
+                let stage = stageOf[task] ?? "AI"
+                let model = o["model"]?.canonicalString().trimmingCharacters(in: CharacterSet(charactersIn: "\"")) ?? "?"
+                let tin = o["tokens_in"]?.intValueForStatus ?? 0
+                let tout = o["tokens_out"]?.intValueForStatus ?? 0
+                let cost = o["cost_usd"]?.doubleValueForStatus ?? 0
+                var v = byStage[stage] ?? (Set<String>(), 0, 0, 0, false)
+                v.models.insert(model); v.tin += tin; v.tout += tout; v.cost += cost
+                if cost == 0 && (tin + tout) > 0 { v.unknown = true }
+                byStage[stage] = v
+            }
+            if !byStage.isEmpty {
+                print("\nAI usage")
+                print("stage  model                     tokens in/out   cost")
+                var total = 0.0
+                for stage in byStage.keys.sorted() {
+                    let v = byStage[stage]!
+                    let cost = v.unknown ? "?" : String(format: "$%.4f", v.cost)
+                    print("\(stage)\t\(v.models.sorted().joined(separator: ","))\t\(v.tin)/\(v.tout)\t\(cost)")
+                    total += v.cost
+                }
+                print(String(format: "total  $%.4f", total))
+            }
         }
     }
 }

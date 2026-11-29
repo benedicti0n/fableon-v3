@@ -1,0 +1,118 @@
+{
+  "facts" : [
+    {
+      "claim" : "St Mark's Campanile in Venice collapsed on July 14, 1902.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f1",
+      "sources" : [
+        "https:\/\/www.italyonthisday.com\/2016\/07\/collapse-of-st-marks-campanile.html",
+        "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice",
+        "https:\/\/buildingfailures.wordpress.com\/1902\/07\/14\/st-marks-campanile"
+      ]
+    },
+    {
+      "claim" : "No human lives were lost during the collapse of St Mark's Campanile, though the caretaker's cat was killed.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f2",
+      "sources" : [
+        "https:\/\/www.facebook.com\/timedustfb\/posts\/one-summer-morning-in-1902-the-most-famous-bell-tower-in-venice-simply-folded-in\/1094733556869819",
+        "https:\/\/www.italyonthisday.com\/2016\/07\/collapse-of-st-marks-campanile.html",
+        "https:\/\/www.thevintagenews.com\/2017\/03\/17\/st-marks-campanile-collapsed-in-1902-killing-no-one-except-the-caretakers-cat",
+        "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+      ]
+    },
+    {
+      "claim" : "On the evening of the collapse, the Venice city council voted unanimously to rebuild the tower where it was and as it was.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f3",
+      "sources" : [
+        "https:\/\/www.facebook.com\/timedustfb\/posts\/one-summer-morning-in-1902-the-most-famous-bell-tower-in-venice-simply-folded-in\/1094733556869819",
+        "https:\/\/www.italyonthisday.com\/2016\/07\/collapse-of-st-marks-campanile.html"
+      ]
+    },
+    {
+      "claim" : "The rebuilt St Mark's Campanile was inaugurated on April 25, 1912, on the feast of St Mark.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f4",
+      "sources" : [
+        "https:\/\/www.facebook.com\/timedustfb\/posts\/one-summer-morning-in-1902-the-most-famous-bell-tower-in-venice-simply-folded-in\/1094733556869819"
+      ]
+    },
+    {
+      "claim" : "A crack in the wall of St Mark's Campanile had appeared and continued to grow in the days leading up to its collapse.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f5",
+      "sources" : [
+        "https:\/\/www.italyonthisday.com\/2016\/07\/collapse-of-st-marks-campanile.html",
+        "https:\/\/www.thevintagenews.com\/2017\/03\/17\/st-marks-campanile-collapsed-in-1902-killing-no-one-except-the-caretakers-cat",
+        "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+      ]
+    }
+  ],
+  "sources" : [
+    {
+      "title" : "Timedust on Facebook: \"One summer morning in 1902, the most famous bell tower in Venice simply folded into a heap of bricks…\"",
+      "url" : "https:\/\/www.facebook.com\/timedustfb\/posts\/one-summer-morning-in-1902-the-most-famous-bell-tower-in-venice-simply-folded-in\/1094733556869819"
+    },
+    {
+      "title" : "Berkeley Haas Origami Campanile – Taro’s Origami Studio",
+      "url" : "https:\/\/www.tarosorigami.com\/berkeley-haas-origami-campanile"
+    },
+    {
+      "title" : "The Campanile at 100: The woman of the tower",
+      "url" : "https:\/\/www.berkeleyside.org\/2015\/03\/25\/the-campanile-at-100-the-woman-of-the-tower"
+    },
+    {
+      "title" : "Campanile Movie Trivia",
+      "url" : "https:\/\/www.pauldebevec.com\/Campanile\/Production\/trivia.html"
+    },
+    {
+      "title" : "UC Berkeley's beloved Campanile: A Day in the Life",
+      "url" : "https:\/\/www.youtube.com\/watch?v=VFqmmPbdNmM"
+    },
+    {
+      "title" : "Collapse of St Mark’s Campanile | Italy On This Day",
+      "url" : "https:\/\/www.italyonthisday.com\/2016\/07\/collapse-of-st-marks-campanile.html"
+    },
+    {
+      "title" : "This Is Why Saint Mark's Campanile COLLAPSED",
+      "url" : "https:\/\/www.youtube.com\/watch?v=tUzNRj-1pkY"
+    },
+    {
+      "title" : "St. Mark’s Campanile collapsed in 1902, killing no one except the caretaker’s cat | The Vintage News",
+      "url" : "https:\/\/www.thevintagenews.com\/2017\/03\/17\/st-marks-campanile-collapsed-in-1902-killing-no-one-except-the-caretakers-cat"
+    },
+    {
+      "title" : "How Engineers Straightened the Leaning Tower of Pisa — Practical Engineering",
+      "url" : "https:\/\/practical.engineering\/blog\/2023\/12\/19\/how-engineers-straightened-the-leaning-tower-of-pisa"
+    },
+    {
+      "title" : "1902 – St. Mark’s Campanile | Learning from Building Failures",
+      "url" : "https:\/\/buildingfailures.wordpress.com\/1902\/07\/14\/st-marks-campanile"
+    },
+    {
+      "title" : "When the Lion Lost Its Voice - by Crystal King",
+      "url" : "https:\/\/crystallyn.substack.com\/p\/when-the-lion-lost-its-voice"
+    },
+    {
+      "title" : "The Catastrophic Failure That Brought Down a 16-Story Tower | Massive Engineering Mistakes",
+      "url" : "https:\/\/www.youtube.com\/watch?v=ifR0ILDLz8Q"
+    }
+  ],
+  "topic" : "The Day the Campanile Folded"
+}

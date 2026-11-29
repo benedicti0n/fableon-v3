@@ -1,0 +1,33 @@
+{
+  "ai_profile" : "gemini-all",
+  "composition" : "DataShort",
+  "composition_dir" : "pisa",
+  "fps" : 30,
+  "height" : 1920,
+  "id" : "engineering-failure",
+  "language" : "hi",
+  "render" : {
+    "scale" : "1080p",
+    "workers" : 1
+  },
+  "review_frames" : [
+    30,
+    120,
+    240,
+    360,
+    480,
+    600,
+    720,
+    840
+  ],
+  "source" : "generated",
+  "target_seconds" : 32,
+  "title" : "a surprising true engineering failure with a visible physical cause and effect, explainable to everyone",
+  "voice" : {
+    "model" : "bulbul:v3",
+    "pace" : 1.1200000000000001,
+    "provider" : "sarvam",
+    "speaker" : "aditya"
+  },
+  "width" : 1080
+}

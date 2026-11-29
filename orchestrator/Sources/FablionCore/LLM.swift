@@ -133,7 +133,7 @@ public final class LLMGateway {
             attempt += 1
             do {
                 let raw = try await call(provider: provider, route: route, key: key, messages: messages)
-                let cost = Double(raw.0) / 1_000_000 * model.price.in + Double(raw.1) / 1_000_000 * model.price.out
+                let cost = model.priceUnknown == true ? 0 : Double(raw.0) / 1_000_000 * model.price.in + Double(raw.1) / 1_000_000 * model.price.out
                 let usage = LLMUsage(task: task, provider: provider.keyID, model: route.model, profile: profile, promptTemplateHash: templateHash,
                                      tokensIn: raw.0, tokensOut: raw.1, cachedTokens: raw.2, costUSD: cost, repairs: 0, retries: retries,
                                      latencyS: Date().timeIntervalSince(t0), cached: false)

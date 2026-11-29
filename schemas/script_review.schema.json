@@ -3,10 +3,69 @@
   "$id": "https://fablion.dev/schemas/script_review.schema.json",
   "title": "Script review",
   "type": "object",
-  "required": ["lines", "notes"],
+  "required": [
+    "lines",
+    "notes"
+  ],
   "properties": {
-    "lines": { "type": "array", "minItems": 6, "maxItems": 8, "items": { "$ref": "script.schema.json#/items" } },
-    "notes": { "type": "array", "items": { "type": "string" } }
+    "lines": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 8,
+      "items": {
+        "$ref": "script.schema.json#/items"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rubric": {
+      "type": "object",
+      "required": [
+        "hook",
+        "clarity",
+        "humour",
+        "showability",
+        "fact_traceability",
+        "hindi_naturalness"
+      ],
+      "properties": {
+        "hook": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "clarity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "humour": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "showability": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "fact_traceability": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "hindi_naturalness": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "additionalProperties": false
+    }
   },
   "additionalProperties": false
 }
