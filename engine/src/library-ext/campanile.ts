@@ -132,19 +132,19 @@ export const campanile: PieceDef = {
     for (let i = 0; i < 3; i++) {
       const a = -0.6 + i * 1.9, r = 7 + i * 2.2;
       const archFrag = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.38, 8, 14, Math.PI), stone);
-      archFrag.position.set(Math.cos(a) * r, 4.2 + i * 1.1, Math.sin(a) * r);
+      archFrag.position.set(Math.cos(a) * r, 7.6 + i * 0.7, Math.sin(a) * r);
       archFrag.rotation.set(1.3 + i * 0.2, a, 0.4); archFrag.castShadow = true; frags.add(archFrag);
     }
     for (let i = 0; i < 5; i++) {
       const a = i * 1.25, r = 5 + (i % 3) * 3;
       const beam = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 8 + (i % 2) * 2), wood);
-      beam.position.set(Math.cos(a) * r, 3.5 + (i % 3) * 1.2, Math.sin(a) * r);
+      beam.position.set(Math.cos(a) * r, 8.0 + (i % 3) * 0.6, Math.sin(a) * r);
       beam.rotation.set(0.2 * i, a, 0.5 + i * 0.2); beam.castShadow = true; frags.add(beam);
     }
     for (let i = 0; i < 6; i++) {
       const a = i * 1.7, r = 4 + (i % 4) * 3.2;
       const block = new THREE.Mesh(new THREE.BoxGeometry(2.2 + (i % 2), 1.0, 1.6), stone);
-      block.position.set(Math.cos(a) * r, 3.2 + (i % 3) * 1.0, Math.sin(a) * r);
+      block.position.set(Math.cos(a) * r, 7.4 + (i % 3) * 0.6, Math.sin(a) * r);
       block.rotation.set(i * 0.3, a, i * 0.2); block.castShadow = true; frags.add(block);
     }
 
