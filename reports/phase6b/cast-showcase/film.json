@@ -1,0 +1,193 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "clock": {
+  "fps": 30,
+  "total": 60,
+  "voice_seconds": 2
+ },
+ "beats": {
+  "A": {
+   "frame": 0
+  }
+ },
+ "shots": {
+  "version": 1,
+  "shots": [
+   {
+    "id": 1,
+    "a": 0,
+    "b": 60,
+    "light": "day",
+    "stage": "cast",
+    "subjects": [
+     "venetianMan"
+    ],
+    "cams": [
+     {
+      "f": 0,
+      "kind": "zoom",
+      "pos": [
+       0,
+       1.8,
+       16
+      ],
+      "look": [
+       0,
+       1,
+       0
+      ],
+      "fov": 70,
+      "push": {
+       "from": 0,
+       "rate": 0
+      }
+     }
+    ]
+   }
+  ],
+  "dof": [
+   {
+    "f": 0,
+    "cInf": 0.1
+   }
+  ]
+ },
+ "tracks": {
+  "version": 1,
+  "fps": 30,
+  "tracks": {
+   "default": {}
+  }
+ },
+ "scene": {
+  "version": 1,
+  "pieces": [
+   {
+    "id": "ground",
+    "type": "groundPlane",
+    "params": {
+     "size": [
+      80,
+      80
+     ]
+    }
+   },
+   {
+    "id": "piazza",
+    "type": "pavedSquare",
+    "params": {
+     "size": [
+      80,
+      80
+     ]
+    }
+   }
+  ]
+ },
+ "cast": {
+  "version": 1,
+  "shots": {
+   "1": {
+    "actors": [
+     {
+      "id": 1,
+      "outfit": "venetianMan",
+      "variant": 0,
+      "okey": "vm0",
+      "at": [
+       -3,
+       0,
+       6
+      ],
+      "pose": {
+       "mode": "stand"
+      },
+      "expr": "neutral"
+     },
+     {
+      "id": 2,
+      "outfit": "venetianWoman",
+      "variant": 0,
+      "okey": "vw0",
+      "at": [
+       -1.5,
+       0,
+       6
+      ],
+      "pose": {
+       "mode": "stand"
+      },
+      "expr": "grin"
+     },
+     {
+      "id": 3,
+      "outfit": "official",
+      "variant": 0,
+      "okey": "off0",
+      "at": [
+       0,
+       0,
+       6
+      ],
+      "pose": {
+       "mode": "stand"
+      },
+      "expr": "stern"
+     },
+     {
+      "id": 4,
+      "outfit": "caretaker",
+      "variant": 0,
+      "okey": "ct0",
+      "at": [
+       1.5,
+       0,
+       6
+      ],
+      "pose": {
+       "mode": "stand"
+      },
+      "expr": "nervous"
+     },
+     {
+      "id": 5,
+      "outfit": "cat",
+      "variant": 0,
+      "okey": "cat0",
+      "at": [
+       2.5,
+       0,
+       6
+      ],
+      "view": "side",
+      "pose": {
+       "mode": "sit"
+      },
+      "expr": "neutral"
+     },
+     {
+      "id": 6,
+      "outfit": "pigeon",
+      "variant": 0,
+      "okey": "pig0",
+      "at": [
+       3.5,
+       0,
+       6
+      ],
+      "view": "side",
+      "pose": {
+       "mode": "stand"
+      },
+      "expr": "neutral"
+     }
+    ]
+   }
+  }
+ },
+ "fx": {
+  "version": 1,
+  "events": []
+ }
+}

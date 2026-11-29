@@ -879,6 +879,36 @@
       "description": "small campanile cat: sit / walk / look up / flee",
       "prefix": "cat",
       "variants": 1
+    },
+    {
+      "id": "pigeon",
+      "description": "small grey pigeon with a flap cycle",
+      "prefix": "pig",
+      "variants": 1
+    },
+    {
+      "id": "venetianMan",
+      "description": "Venetian 1902 man in a suit and boater hat",
+      "prefix": "vm",
+      "variants": 4
+    },
+    {
+      "id": "venetianWoman",
+      "description": "Venetian 1902 woman in a long dress and hat",
+      "prefix": "vw",
+      "variants": 4
+    },
+    {
+      "id": "official",
+      "description": "1902 official in a frock coat and top hat",
+      "prefix": "off",
+      "variants": 1
+    },
+    {
+      "id": "caretaker",
+      "description": "campanile caretaker in an apron and cap",
+      "prefix": "ct",
+      "variants": 1
     }
   ],
   "poses": [

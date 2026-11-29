@@ -1,7 +1,7 @@
 // Outfit catalog: named code outfits with variants. The cast document selects `outfit` + `variant`; the
 // catalog owns the drawing and the canvas-pool key prefix so two films can share an outfit.
 import {
-  BUILDER, CAT, KID, MEDSOLDIER, OFFICER, OLDMAN, PARENT, RIFLEMAN, TOURIST, townsfolk, soldier, Outfit,
+  BUILDER, CARETAKER, CAT, KID, MEDSOLDIER, OFFICER, OFFICIAL, OLDMAN, PARENT, PIGEON, RIFLEMAN, TOURIST, VENETIAN_MAN, VENETIAN_WOMAN, townsfolk, soldier, Outfit,
 } from "../toon";
 
 export type OutfitDef = {
@@ -23,6 +23,11 @@ export const OUTFITS: OutfitDef[] = [
   { id: "parent", description: "parent with long hair", prefix: "p", variants: 1, make: () => PARENT },
   { id: "townsfolk", description: "townsperson in a coat", prefix: "c", variants: 8, make: (v) => townsfolk(v) },
   { id: "cat", description: "small campanile cat: sit / walk / look up / flee", prefix: "cat", variants: 1, make: () => CAT },
+  { id: "pigeon", description: "small grey pigeon with a flap cycle", prefix: "pig", variants: 1, make: () => PIGEON },
+  { id: "venetianMan", description: "Venetian 1902 man in a suit and boater hat", prefix: "vm", variants: 4, make: () => VENETIAN_MAN },
+  { id: "venetianWoman", description: "Venetian 1902 woman in a long dress and hat", prefix: "vw", variants: 4, make: () => VENETIAN_WOMAN },
+  { id: "official", description: "1902 official in a frock coat and top hat", prefix: "off", variants: 1, make: () => OFFICIAL },
+  { id: "caretaker", description: "campanile caretaker in an apron and cap", prefix: "ct", variants: 1, make: () => CARETAKER },
 ];
 
 export const outfitRegistry: Record<string, OutfitDef> = Object.fromEntries(OUTFITS.map((o) => [o.id, o]));

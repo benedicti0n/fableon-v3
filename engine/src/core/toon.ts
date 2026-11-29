@@ -21,6 +21,8 @@ export type Outfit = {
   spear?: boolean; beard?: string;
   /** non-human card: the small campanile cat */
   cat?: boolean;
+  /** small bird card (pigeon) */
+  bird?: boolean;
   build?: Build;
 };
 type P2 = [number, number];
@@ -416,6 +418,13 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.poly(body, null, ow);
     const [bx, by] = R([[cx, yb + 1 * u]])[0];
     p.ell(bx, by, 0.45 * W, 0.05 * HH, "#1d1b22", ow, 0, 360, (a * 180) / Math.PI);
+  } else if (o.hat === "boater") {
+    const yb = crown + 0.22 * HH, deg = (a * 180) / Math.PI;
+    const [bx, by] = R([[cx, yb + 1 * u]])[0];
+    p.ell(bx, by, 0.56 * W, 0.06 * HH, "#d9c48a", ow, 0, 360, deg);
+    const body = R([...sag(yb, 0.33 * W).reverse(), [cx - 0.34 * W, yb - 0.3 * HH], [cx + 0.34 * W, yb - 0.3 * HH]]);
+    p.poly(body, "#e2cf9a", ow);
+    p.band(R([[cx - 0.35 * W, yb - 0.08 * HH], [cx + 0.35 * W, yb - 0.08 * HH]]), "#4a3426", 0.09 * HH, 1.4 * u);
   } else if (o.hat === "helmet") {
     const yb = crown + 0.3 * HH, col = "#9aa3ad", dk = "#6c7580", deg = (a * 180) / Math.PI;
     const dome = R(ellPts(cx, yb, 0.47 * W, 0.42 * HH, 180, 360));
@@ -457,6 +466,18 @@ export type FrontOpts = {
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
   if (col !== INK) p.stroke([a, b], w + 3, INK);
   p.stroke([a, b], w, col);
+};
+
+export const pigeonSide = (p: Pen, o: Outfit, opts: SideOpts) => {
+  const flap = Math.sin((opts.phase ?? 0) * Math.PI * 2) * 0.5, body = o.jacket, dark = mul(body, [0.7, 0.7, 0.75]);
+  p.ell(300, 800, 95, 62, body, 9);
+  p.shadedFill(ellPts(300, 800, 95, 62), body, dark, opts.light ?? DEF_LIGHT, 80);
+  p.ell(390, 730, 42, 40, body, 9);
+  p.poly([[418, 720], [456, 728], [418, 738]], "#d9a441", 3);
+  p.dot(398, 722, 5);
+  p.poly([[300, 760], [250, 690 - flap * 60], [335, 745]], dark, 6);
+  for (const x of [270, 330]) p.stroke([[x, 850], [x, 920]], 5, "#7a4b2a");
+  p.stroke([[240, 870], [110, 860]], 8, dark);
 };
 
 /** The campanile cat: a small side-on card in the same ink style. Poses sit/walk/look_up/flee. */
@@ -1009,6 +1030,11 @@ export const BUILDER = (v = 0): Outfit => {
 export const OLDMAN: Outfit = { jacket: "#8a6a4a", pants: "#5a4632", boots: "#4a3426", hat: "cap", cap: "#6b4a2a", skin: SKIN, beard: "#f2f0ea", moustache: "#f2f0ea", build: "stout" };
 export const MEDSOLDIER = (v = 0): Outfit => ({ jacket: ["#b8342f", "#c9a23a"][v % 2], pants: "#3b3f52", boots: "#3a2a22", hat: "helmet", belt: "#4a3426", skin: SKINS[v % 4], spear: true, moustache: v % 4 === 1 ? "#3a2a22" : undefined });
 export const CAT: Outfit = { jacket: "#c9874f", pants: "#c9874f", boots: INK, cat: true, skin: "#f4d7b0" };
+export const PIGEON: Outfit = { jacket: "#8a8f9a", pants: "#6c707a", boots: "#4a3426", bird: true };
+export const VENETIAN_MAN: Outfit = { jacket: "#3f4a5a", pants: "#2f3540", boots: "#2a201a", hat: "boater", skin: SKIN, moustache: "#4a3426" };
+export const VENETIAN_WOMAN: Outfit = { jacket: "#6a4a7a", pants: "#2f3540", boots: "#2a201a", hat: "bonnet", dress: "#8a4a5a", skin: SKIN };
+export const OFFICIAL: Outfit = { jacket: "#2f2a36", pants: "#2a2520", boots: "#1f1a18", hat: "tophat", skin: SKIN, moustache: "#2a201a", belt: "#1f1a18" };
+export const CARETAKER: Outfit = { jacket: "#6a5a44", pants: "#4a3a2a", boots: "#2a201a", hat: "cap", cap: "#4a3a2a", skin: SKIN, beard: "#d8d0c0" };
 
 export const TOURIST = (v = 0): Outfit => {
   const top = ["#e2453c", "#3f8fd9", "#f3c33a", "#36a07a", "#ef7fae", "#7b5ac9", "#f08a2c", "#2f5f6a"][v % 8];
