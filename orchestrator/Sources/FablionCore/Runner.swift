@@ -160,6 +160,7 @@ public final class Runner {
                 print("FAILED  \(stage.id)  \(stage.title)")
                 onEvent?(.stageFailed(id: stage.id, message: "\(error)"))
                 if case StageError.notApproved = error { throw RunError.notApproved(stage.id) }
+                if case StageError.gate = error { throw RunError.notApproved(stage.id) }
                 throw RunError.stageFailed(stage.id, "\(error)")
             }
             let duration = Date().timeIntervalSince(t0)

@@ -7,6 +7,7 @@ public enum StageError: Error, CustomStringConvertible {
     case command(String, Int32, [String])
     case timeout(String)
     case missingOutput(String)
+    case gate(String)
 
     public var description: String {
         switch self {
@@ -16,6 +17,7 @@ public enum StageError: Error, CustomStringConvertible {
         case .command(let c, let code, let tail): return "command failed (\(code)): \(c)\n" + tail.joined(separator: "\n")
         case .timeout(let c): return "command timed out: \(c)"
         case .missingOutput(let p): return "missing output: \(p)"
+        case .gate(let m): return m
         }
     }
 }

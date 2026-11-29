@@ -2,7 +2,7 @@
   "provider": "sarvam",
   "model": "bulbul:v3",
   "speaker": "aditya",
-  "pace": 1.248,
+  "pace": 1.234,
   "language": "hi-IN",
   "sample_rate": 48000
 }

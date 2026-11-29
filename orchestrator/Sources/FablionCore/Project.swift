@@ -45,6 +45,7 @@ public struct Project: Codable, Sendable {
     public var voice: VoiceSettings
     public var aiProfile: String?
     public var aiOverrides: [String: Route]?
+    public var source: String?
     /// Directory that contains project.json (not encoded).
     public var root: URL = URL(fileURLWithPath: ".")
 
@@ -56,6 +57,7 @@ public struct Project: Codable, Sendable {
         case render, voice
         case aiProfile = "ai_profile"
         case aiOverrides = "ai_overrides"
+        case source
     }
 
     public static func load(_ directory: URL) throws -> Project {
