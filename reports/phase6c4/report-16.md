@@ -39,7 +39,7 @@
 ## 5. B — QA and render
 
 - SPECS 1080×1920 30/1, 996 frames, 33.200 s; black []; unplanned white []; frozen []; pops [];
-  motion mean diff 5.80, held 11 %; loudness −15.0 LUFS, peak −1.2 dBFS.
+  motion mean diff 5.81, held 9 %; loudness −15.0 LUFS, peak −1.2 dBFS.
 - Render: 94.4 s at 1080p, 1 worker.
 - `check.sh full`: run after the art pass; engine tests pass at the B commit.
 
