@@ -185,7 +185,7 @@ struct Pick: AsyncParsableCommand {
 
 
 struct AI: AsyncParsableCommand {
-    static let configuration = CommandConfiguration(abstract: "Run an LLM task against a project.", subcommands: [AITopics.self, AIFacts.self, AIScript.self, AIRubric.self, AIVoice.self])
+    static let configuration = CommandConfiguration(abstract: "Run an LLM task against a project.", subcommands: [AITopics.self, AIFacts.self, AIScript.self, AIRubric.self, AIVoice.self, AIVision.self])
 }
 
 struct AITopics: AsyncParsableCommand {
@@ -413,6 +413,29 @@ struct Compare: AsyncParsableCommand {
         let json = try JSONSerialization.data(withJSONObject: rows, options: [.prettyPrinted, .sortedKeys])
         try json.write(to: outDir.appendingPathComponent("\(id).json"))
         print(md)
+    }
+}
+
+
+
+struct AIVision: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(commandName: "vision", abstract: "One live look_review call on a contact sheet.")
+    @Argument var project: String
+    @Argument var image: String
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let img = URL(fileURLWithPath: image).standardizedFileURL
+        let data = try Data(contentsOf: img)
+        let prompt = "You are reviewing a contact sheet of animated frames. Return ONLY JSON: {\"items\":[{\"frame_label\":\"f30\",\"subject\":\"tower and tourists\",\"issues\":[\"short issue\"]}]}. List each visible frame once; issues may be empty. Be concrete and brief."
+        let gw = try LLMGateway(paths: paths, projectRoot: root)
+        let r = try await gw.completeJSON(task: "look_review", messages: [LLMMessage(role: "user", text: prompt, imagePNG: data)],
+                                          schema: "schemas/vision.schema.json", templateHash: LLMGateway.hash(prompt), maxRepairs: 2)
+        let out = ["image": img.lastPathComponent, "result": r.text, "usage": ["model": r.usage.model, "tokens_in": r.usage.tokensIn, "tokens_out": r.usage.tokensOut, "cost_usd": r.usage.costUSD, "latency_s": r.usage.latencyS]] as [String: Any]
+        try FileManager.default.createDirectory(at: paths.repoRoot.appendingPathComponent("reports/phase5"), withIntermediateDirectories: true)
+        let dataOut = try JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys])
+        try dataOut.write(to: paths.repoRoot.appendingPathComponent("reports/phase5/vision-smoke.json"))
+        print(String(data: dataOut, encoding: .utf8) ?? "")
     }
 }
 

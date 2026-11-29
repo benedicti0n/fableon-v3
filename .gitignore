@@ -52,3 +52,5 @@ orchestrator/.swiftpm/
 !projects/pisa/10_score/score.json
 !projects/pisa/11_sfx/cues.json
 !projects/pisa/12_mix/mix.json
+projects/*/logs/
+projects/*/manifest.json
