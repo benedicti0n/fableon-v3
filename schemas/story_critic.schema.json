@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/story_critic.schema.json",
+  "title": "Story card critic",
+  "type": "object",
+  "required": ["scores", "mean"],
+  "properties": {
+    "mean": { "type": "number", "minimum": 1, "maximum": 5 },
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "story", "joke", "characters", "variety", "fixes"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1 },
+          "story": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "joke": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "characters": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "variety": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "fixes": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -57,6 +57,10 @@ the measured word timings. Return ONLY one JSON object, no prose, no fences.
   aftermath if it helps.
 - Use only piece types in the catalog. The campanile is the new piece; do not invent types.
 
+## The story cards (author the shots from these)
+
+{{cards}}
+
 ## The script
 
 {{script}}

@@ -42,8 +42,17 @@ struct AIDirector: AsyncParsableCommand {
 
         let session = try DirectorSession(root: root, gateway: gw, system: system)
         let wordsLines = try wordLines(Data(words.utf8))
+        let exemplar = (try? String(contentsOf: paths.repoRoot.appendingPathComponent("docs/exemplars/pisa-plan.md"), encoding: .utf8)) ?? ""
+        let cardsPrompt = try fill("director_cards", paths: paths, [
+            "script": script, "words": wordsLines, "catalog": catalog, "exemplar": exemplar,
+        ])
+        let cardsObj = try await session.step(task: "director_shots", prompt: cardsPrompt, schema: "schemas/story_cards.schema.json")
+        try writeJSON(.object(cardsObj), to: root.appendingPathComponent("05_shots/plan.json"))
+        print("director: wrote plan.json")
+
         let shotPrompt = try fill("director_shots", paths: paths, [
             "script": script, "words": wordsLines, "catalog": catalog, "total": "\(total)",
+            "cards": pretty(.object(cardsObj)),
             "examples": "Beats:\n\(pisaBeats)\n\nShots:\n\(pretty(.from(pisaShots)))",
         ])
         var shotsObj = try await session.step(task: "director_shots", prompt: shotPrompt, schema: "schemas/director_shots.schema.json")
