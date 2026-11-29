@@ -1,26 +1,26 @@
 [
   {
-    "cost": 0.40685316000000005,
-    "final": false,
-    "models": "deepseek-flash,deepseek-v4-pro,gemini-3.6-flash",
-    "name": "engineering-failure",
-    "repairs": 0,
-    "retries": 0,
-    "tokens_in": 214013,
-    "tokens_out": 95740,
-    "rating_overall": 3,
-    "cost_per_rating_point": 0.1356
+    "cost" : 0.57346626000000023,
+    "cost_per_rating_point" : 0.19115542000000008,
+    "final" : false,
+    "models" : "deepseek-flash,deepseek-v4-pro,gemini-3.1-pro-preview,gemini-3.6-flash",
+    "name" : "engineering-failure",
+    "rating_overall" : 3,
+    "repairs" : 0,
+    "retries" : 0,
+    "tokens_in" : 231294,
+    "tokens_out" : 103335
   },
   {
-    "cost": 0,
-    "final": false,
-    "models": "gemini-3.1-pro-preview,gemini-3.6-flash",
-    "name": "engineering-failure@gemini-all",
-    "repairs": 0,
-    "retries": 0,
-    "tokens_in": 50923,
-    "tokens_out": 6321,
-    "rating_overall": 4,
-    "cost_per_rating_point": null
+    "cost" : 0.09825875000000002,
+    "cost_per_rating_point" : 0.024564687500000005,
+    "final" : false,
+    "models" : "gemini-3.1-pro-preview,gemini-3.6-flash",
+    "name" : "engineering-failure@gemini-all",
+    "rating_overall" : 4,
+    "repairs" : 0,
+    "retries" : 0,
+    "tokens_in" : 50923,
+    "tokens_out" : 6321
   }
 ]
