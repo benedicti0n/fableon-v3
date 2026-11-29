@@ -35,6 +35,15 @@ test("campanile poses without NaN and collapses downward", () => {
   assert.ok(u.spire.position.y < 0);
 });
 
+test("no crack line is visible on an intact tower", () => {
+  const p = build();
+  const u = (p as unknown as { userData: { crack: THREE.Group } }).userData;
+  campanile.pose!(p, { crack: 0 }, 0);
+  assert.equal(u.crack.children.filter((m) => m.visible).length, 0);
+  campanile.pose!(p, { crack: 1 }, 0);
+  assert.equal(u.crack.children.filter((m) => m.visible).length, u.crack.children.length);
+});
+
 test("campanile anchors are finite", () => {
   const p = build();
   for (const name of ["top", "belfry", "base", "northCrack"]) {

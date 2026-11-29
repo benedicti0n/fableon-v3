@@ -6,6 +6,7 @@ import { type FrontOpts, type SideOpts, type Expr, type Prop } from "../toon";
 import type { V3 } from "../camera";
 import { getOutfit } from "../library/outfits";
 import { type ActorDoc, type AnchorFrame, type AnchorRef, type CrowdDoc, type KeyNum, type PoseDoc, expandCrowd } from "../library/crowds";
+import { hopOffset } from "../library/hop";
 import { buildFx } from "./fx";
 import type { FXDoc } from "./fx";
 import type { Beats, FrameRef } from "./refs";
@@ -104,13 +105,7 @@ function resolveActor(a: ActorDoc, f: number, state: Record<string, number>, cam
     const u = pose.sink.kind === "linear" ? clamp01((f - from) / Math.max(1, to - from)) : smooth((f - from) / Math.max(1, to - from));
     y -= pose.sink.amount * u;
   }
-  if (pose.hop) {
-    const from = pose.hop.from === undefined ? -Infinity : resolveRef(pose.hop.from, beats);
-    if (f >= from) {
-      const h = osc(pose.hop, f, fps, shakeAt);
-      y += pose.hop.rectify ? Math.max(0, h) : h;
-    }
-  }
+  if (pose.hop) y += hopOffset(pose.hop, f, fps, beats, shakeAt);
   const t = f / fps;
   let view: { side: boolean; mirror: boolean; fs: number } = { side: false, mirror: false, fs: 1 };
   if (a.view === "auto") {

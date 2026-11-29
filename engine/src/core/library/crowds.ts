@@ -25,7 +25,7 @@ export type PoseDoc = {
   gestureFrom?: FrameRef;
   tilt?: number | KeyNum[];
   tiltOsc?: { amp: number; hz: number; phase?: number; from?: FrameRef; env?: string; quantize?: number };
-  hop?: { amp: number; hz: number; phase?: number; from?: FrameRef; env?: string; rectify?: boolean };
+  hop?: { amp: number; hz: number; phase?: number; from?: FrameRef; until?: FrameRef; env?: string; rectify?: boolean };
   sink?: { from: FrameRef; to: FrameRef; amount: number; kind?: "smooth" | "linear" };
   facing?: number;
   look?: number | KeyNum[];

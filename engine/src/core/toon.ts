@@ -1111,13 +1111,15 @@ export const fxDust = (p: Pen, t: number) => {
   }
 };
 
-/** a single brick falling and tumbling, 260 x 420; t 0..1 */
+/** a brick falling down a tall card, 200 x 1600; t 0..1 (used behind actors in a 7.6 m card) */
 export const fxFallingBrick = (p: Pen, t: number) => {
-  const e = t * t, y = 70 + e * 280, x = 130 + Math.sin(t * 5.2) * 18, a = rad(-18 + t * 210);
-  const pts: P2[] = [[-36, -18], [36, -18], [36, 18], [-36, 18]].map(([px, py]) => [x + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)] as P2);
-  p.poly(pts, "#b96a44", 6);
-  p.stroke([[x - 22 * Math.cos(a), y - 22 * Math.sin(a)], [x + 16 * Math.cos(a), y + 16 * Math.sin(a)]], 2, "#6a2f1d");
-  if (t > 0.86) for (let i = 0; i < 4; i++) p.ell(x - 20 + i * 15, y + 30 + (i % 2) * 8, 14 - i * 2, 10 - i * 2, "rgba(222,205,176,0.8)", 0);
+  const fall = Math.min(1540, 80 + t * t * 2076);
+  const y = t > 0.85 ? 1540 - 26 * Math.sin(((t - 0.85) / 0.15) * Math.PI) : fall;
+  const x = 100 + Math.sin(t * 5.2) * 18, a = rad(-18 + Math.min(t, 0.85) * 210);
+  const pts: P2[] = [[-52, -26], [52, -26], [52, 26], [-52, 26]].map(([px, py]) => [x + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)] as P2);
+  p.poly(pts, "#b96a44", 7);
+  p.stroke([[x - 30 * Math.cos(a), y - 30 * Math.sin(a)], [x + 24 * Math.cos(a), y + 24 * Math.sin(a)]], 3, "#6a2f1d");
+  if (t > 0.84) for (let i = 0; i < 6; i++) p.ell(x - 40 + i * 16, 1560 + (i % 2) * 12, 20 - i * 2, 13 - i, "rgba(222,205,176,0.85)", 0);
 };
 
 /** small gold halo over a head, 280 x 160; t 0..1 pop */
