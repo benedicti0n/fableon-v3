@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/story_cards.schema.json",
+  "title": "Story cards",
+  "type": "object",
+  "required": ["version", "cards"],
+  "properties": {
+    "version": { "const": 1 },
+    "cards": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "a", "b", "line", "beat", "setting", "action", "characters", "props", "pieces", "camera", "size", "subject", "distance_m", "light", "joke", "sound_hit"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1 },
+          "a": { "type": "integer", "minimum": 0 },
+          "b": { "type": "integer", "minimum": 1 },
+          "line": { "type": "string", "pattern": "^L[0-9]+$" },
+          "beat": { "type": "string", "minLength": 1 },
+          "setting": { "type": "string", "minLength": 1 },
+          "action": { "type": "string", "minLength": 3 },
+          "characters": { "type": "array", "items": { "type": "string" } },
+          "props": { "type": "array", "items": { "type": "string" } },
+          "pieces": { "type": "array", "items": { "type": "string" } },
+          "camera": { "type": "string", "minLength": 1 },
+          "size": { "enum": ["aerial", "establishing", "wide", "medium", "close", "insert"] },
+          "subject": { "type": "string", "minLength": 1 },
+          "distance_m": { "type": "number", "exclusiveMinimum": 0 },
+          "light": { "enum": ["day", "golden"] },
+          "joke": { "type": "string" },
+          "sound_hit": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
