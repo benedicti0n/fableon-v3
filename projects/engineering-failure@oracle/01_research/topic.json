@@ -1,0 +1,25 @@
+{
+  "candidates" : [
+    {
+      "idea" : "In 1173 Pisa's builders laid a 14,500-tonne marble tower on a foundation only about three metres deep, floating on soft river silt and lagoon clay; the ground squeezed out unevenly under one side and the tower began to lean before they finished the third floor — and when they tried to fix it by making the storeys on the leaning side taller, they simply added more weight on the side that was already sinking.",
+      "title" : "Three Metres of Marble on Soft Clay",
+      "why" : "Cause is one sentence and physically visible: soft mud squashes, one side sinks, tower tips. The catalog gives the leaningTower with per-level curve, the marble siteBlocks, the ringDecal 'dirt' site, groundCrew builders with hammers, and the mud \/ mudPuff \/ drops \/ creak \/ cracks \/ settle FX and 'squelch' + 'stone_creak' SFX. Twist\/callback ending: the crooked 'correction' storeys are the reason the tower looks bent, not straight-but-tilted — so the fix became the signature. 30–35s fits: fail, sink, tilt, compensate, made worse."
+    },
+    {
+      "idea" : "Pisa's tower was abandoned at the third floor in 1178 when war broke out, and sat untouched for nearly a century; that accidental 94-year pause let the water squeeze out of the clay so it hardened under the half-built weight — had they kept building without stopping, the tower would almost certainly have toppled.",
+      "title" : "The War That Saved the Tower",
+      "why" : "Beautifully counter-intuitive: doing nothing was the engineering. Visible cause→effect chain is showable with drops \/ mudPuff \/ cracks FX (water leaving the ground) and the tower's own construction steps via the leaningTower 'levelTop' anchor and level gangs of builders. Callback ending: the tower leans today because of a war nobody remembers, and the ghosts of the pause are still holding it up. Uses only leaningTower, ringDecal dirt, scaffold crews, builder outfit, 'settle' \/ 'dry_crack' \/ 'stone_creak' SFX."
+    },
+    {
+      "idea" : "Venice's bell tower stood for a thousand years, then a crack crept up the brick shaft; in July 1902 the masonry sheared along it and the whole 98-metre campanile folded into its own square, leaving a neat pile of bricks and, famously, no one hurt but the caretaker's cat.",
+      "title" : "The Day the Campanile Folded",
+      "why" : "The most literal visible cause and effect in the catalog: crack widens → tower folds → dust. Showable with leaningTower levels + scaffold, cracks \/ dust (with 'rewind') \/ burst FX, townsfolk and tourist crowds with 'gasp' \/ 'tourist_gasp', and the crash \/ topple_creak \/ topple_air \/ quake SFX. Twist\/callback: Venice rebuilt it 'where it was, how it was' — identical brick, identical shape — so the film can rewind (mixEffects 'rewind') back to the standing tower and end on 'the replacement looks exactly the same… because nobody wanted a different tower.'"
+    }
+  ],
+  "picked" : 2,
+  "topic" : {
+    "idea" : "Venice's bell tower stood for a thousand years, then a crack crept up the brick shaft; in July 1902 the masonry sheared along it and the whole 98-metre campanile folded into its own square, leaving a neat pile of bricks and, famously, no one hurt but the caretaker's cat.",
+    "title" : "The Day the Campanile Folded",
+    "why" : "The most literal visible cause and effect in the catalog: crack widens → tower folds → dust. Showable with leaningTower levels + scaffold, cracks \/ dust (with 'rewind') \/ burst FX, townsfolk and tourist crowds with 'gasp' \/ 'tourist_gasp', and the crash \/ topple_creak \/ topple_air \/ quake SFX. Twist\/callback: Venice rebuilt it 'where it was, how it was' — identical brick, identical shape — so the film can rewind (mixEffects 'rewind') back to the standing tower and end on 'the replacement looks exactly the same… because nobody wanted a different tower.'"
+  }
+}

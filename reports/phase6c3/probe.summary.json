@@ -1,0 +1,211 @@
+{
+ "frames": 47,
+ "shots": 15,
+ "issues": [
+  {
+   "frame": 0,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 27,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 53,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 55,
+   "kind": "subject",
+   "message": "campanile inside 75% height 96.8%"
+  },
+  {
+   "frame": 55,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 75,
+   "kind": "subject",
+   "message": "campanile inside 75% height 96.8%"
+  },
+  {
+   "frame": 75,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 94,
+   "kind": "subject",
+   "message": "campanile inside 75% height 100.5%"
+  },
+  {
+   "frame": 94,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 96,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 120,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 143,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 215,
+   "kind": "subject",
+   "message": "campanile inside 75% height 96.8%"
+  },
+  {
+   "frame": 215,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 250,
+   "kind": "subject",
+   "message": "campanile inside 75% height 96.8%"
+  },
+  {
+   "frame": 250,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 284,
+   "kind": "subject",
+   "message": "campanile inside 75% height 99.9%"
+  },
+  {
+   "frame": 284,
+   "kind": "near-lens",
+   "message": "piazza"
+  },
+  {
+   "frame": 286,
+   "kind": "subject",
+   "message": "campanile.northCrack inside 0% height 1412.7%"
+  },
+  {
+   "frame": 319,
+   "kind": "subject",
+   "message": "campanile.northCrack inside 0% height 1469.8%"
+  }
+ ],
+ "issueCount": 54,
+ "sample": [
+  {
+   "frame": 0,
+   "shot": 1,
+   "cam": {
+    "pos": [
+     -120,
+     1.6,
+     -25
+    ],
+    "look": [
+     0,
+     40,
+     0
+    ],
+    "fov": 50
+   },
+   "horizon": 0.8359088456273036,
+   "insidePiece": null,
+   "clearance": 40.30000019073486,
+   "near": [
+    "piazza"
+   ],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 0.875,
+     "headInside": 0.875,
+     "height": 0.8559803234793173,
+     "distance": 126.31409263923334,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 27,
+   "shot": 1,
+   "cam": {
+    "pos": [
+     -120,
+     1.6,
+     -25
+    ],
+    "look": [
+     0,
+     40,
+     0
+    ],
+    "fov": 48.5927761568717
+   },
+   "horizon": 0.8469705237525854,
+   "insidePiece": null,
+   "clearance": 40.30000019073486,
+   "near": [
+    "piazza"
+   ],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 0.875,
+     "headInside": 0.875,
+     "height": 0.8841682647710105,
+     "distance": 126.31409263923334,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 53,
+   "shot": 1,
+   "cam": {
+    "pos": [
+     -117,
+     1.9,
+     -23
+    ],
+    "look": [
+     0,
+     46,
+     0
+    ],
+    "fov": 50
+   },
+   "horizon": 0.8965672000026026,
+   "insidePiece": null,
+   "clearance": 41.30000019073486,
+   "near": [
+    "piazza"
+   ],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8737187724302086,
+     "distance": 123.00422756669778,
+     "visible": true
+    }
+   ]
+  }
+ ]
+}

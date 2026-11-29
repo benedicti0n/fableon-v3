@@ -1,0 +1,11 @@
+{
+  "image" : "shot_06.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"abstract brick wall with blue bars and beige blob\",\"issues\":[\"not Venice campanile or piazza; reads as flat brick texture\",\"no 98 m brick tower, arcades, basilica domes, or 2D tourists\",\"no hand-painted Pisa-quality look; plain vector shapes\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00043859999999999998,
+    "latency_s" : 1.5105229616165161,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 78
+  }
+}

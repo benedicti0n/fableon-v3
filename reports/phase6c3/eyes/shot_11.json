@@ -1,0 +1,11 @@
+{
+  "image" : "shot_11.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"brick wall, tiled piazza, cartoon cat and small bird\",\"issues\":[\"No campanile, arcades, or basilica domes visible\",\"Does not read as Venice 1902 set piece\",\"Flat digital\/CG look, not Pisa-quality hand-painted\",\"Wall crop too close; no 98 m tower context\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00080939999999999994,
+    "latency_s" : 4.2268029451370239,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 387
+  }
+}

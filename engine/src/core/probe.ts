@@ -1,4 +1,8 @@
 // DOM-free film probe: camera, tracks, piece bounds and screen coverage, used before any render.
+import * as THREE from "three";
+import { getPiece } from "./library/pieces/index.ts";
+import { Batch } from "./build.ts";
+import { rng } from "./paint.ts";
 import { loadShots } from "./data/shots.ts";
 import { loadTracks } from "./data/tracks.ts";
 import { frameShot, pushK } from "./camera.ts";
@@ -23,28 +27,127 @@ const box = (cx: number, cy: number, cz: number, w: number, h: number, d: number
   min: [cx - w / 2, cy, cz - d / 2], max: [cx + w / 2, cy + h, cz + d / 2],
 });
 
-export function pieceBoxes(piece: { id: string; type: string; params?: Record<string, unknown>; position?: V3 }): Box[] {
+const boxesCache = new Map<string, Box[]>();
+const builtCache = new Map<string, import("./library/pieces/types.ts").BuiltPiece>();
+
+const pieceKey = (piece: { type: string; params?: Record<string, unknown>; position?: V3 }) =>
+  JSON.stringify([piece.type, piece.params ?? {}, piece.position ?? null]);
+
+const buildPiece = (piece: { type: string; params?: Record<string, unknown>; position?: V3 }) => {
+  const key = pieceKey(piece);
+  const hit = builtCache.get(key);
+  if (hit) return hit;
+  const def = getPiece(piece.type);
+  const batch = new Batch();
+  const built = def.build(piece.params ?? {}, {
+    batch, rng: rng(1), kit: {}, sight: [], fps: 30,
+  });
+  batch.build(built.root);
+  if (piece.position) built.root.position.set(...piece.position);
+  built.root.updateMatrixWorld(true);
+  builtCache.set(key, built);
+  return built;
+};
+
+const flatBoxes = (piece: { type: string; params?: Record<string, unknown>; position?: V3 }): Box[] | null => {
   const p = piece.position ?? [0, 0, 0];
   const pr = piece.params ?? {};
   const n = (k: string, d: number) => (typeof pr[k] === "number" ? (pr[k] as number) : d);
   switch (piece.type) {
     case "groundPlane": return [{ min: [p[0] - 450, -0.2, p[2] - 450], max: [p[0] + 450, 0, p[2] + 450] }];
-    case "leaningTower": return [box(p[0], 0, p[2], 8, 56, 8)];
-    case "campanile": return [box(p[0], 0, p[2], 12, n("height", 60), 12)];
-    case "cathedral": return [box(p[0], 0, p[2], 32, 30, 60)];
-    case "baptistery": return [box(p[0], 0, p[2], 20, 25, 20)];
-    case "longBuilding": return [box(p[0], 0, p[2], n("box", 20), n("ridge", 8), 10)];
-    case "crenellatedWall": return [box(p[0], 0, p[2], 60, 8, 2)];
+    case "pavedSquare": {
+      const [sx, sz] = (pr.size as [number, number]) ?? [90, 90], y = n("y", 0.02);
+      return [{ min: [p[0] - sx / 2, y - 0.02, p[2] - sz / 2], max: [p[0] + sx / 2, y, p[2] + sz / 2] }];
+    }
+    case "waterPlane": {
+      const [sx, sz] = (pr.size as [number, number]) ?? [160, 40], at = (pr.at as [number, number]) ?? [0, -70], y = n("y", -0.15);
+      return [{ min: [at[0] - sx / 2, y - 0.1, at[1] - sz / 2], max: [at[0] + sx / 2, y + 0.1, at[1] + sz / 2] }];
+    }
+    // scenery towns / blocks: one merged mesh per material makes a useless bounding box, and cameras are
+    // legitimately between houses. They are checked by the render and look pass, not by collision.
     case "houseRows":
     case "scatterHouses":
-    case "siteBlocks": return [box(p[0], 0, p[2], 120, 12, 120)];
+    case "siteBlocks":
+    case "hills":
     case "treeRows":
-    case "scatterTrees": return [box(p[0], 0, p[2], 60, n("height", 10), 60)];
-    case "hills": return [box(p[0], 0, p[2], 300, n("y", 30), 300)];
-    case "weeds": return [box(p[0], 0, p[2], 30, 2, 30)];
-    default: return [box(p[0], 0, p[2], 20, 10, 20)];
+    case "scatterTrees":
+    case "weeds": return [];
+    default: return null;
   }
+};
+
+/** Bounds straight from the piece library's own build() so the probe cannot drift from the set. */
+export function pieceBoxes(piece: { id: string; type: string; params?: Record<string, unknown>; position?: V3 }): Box[] {
+  const flat = flatBoxes(piece);
+  if (flat) return flat;
+  const key = pieceKey(piece);
+  const hit = boxesCache.get(key);
+  if (hit) return hit;
+  try {
+    const built = buildPiece(piece);
+    const root = built.root;
+    root.updateMatrixWorld(true);
+    const ud = (built as { userData?: Record<string, unknown> }).userData;
+    const effects = new Set<THREE.Object3D>();
+    for (const k of ["frags", "rocks", "rubble", "debris"]) {
+      const o = ud?.[k];
+      if (o instanceof THREE.Object3D) effects.add(o);
+    }
+    const groups = root.children.filter((c) => c.type === "Group" && c.children.length > 0 && !effects.has(c));
+    const parts = groups.length ? groups : [root];
+    const out: Box[] = [];
+    for (const part of parts) {
+      const b = new THREE.Box3().setFromObject(part);
+      if (!Number.isFinite(b.min.x) || b.max.x <= b.min.x) continue;
+      out.push({ min: [b.min.x, b.min.y, b.min.z], max: [b.max.x, b.max.y, b.max.z] });
+    }
+    if (out.length) { boxesCache.set(key, out); return out; }
+  } catch { /* fall through to the hand-written table */ }
+  const p = piece.position ?? [0, 0, 0];
+  const pr = piece.params ?? {};
+  const n = (k: string, d: number) => (typeof pr[k] === "number" ? (pr[k] as number) : d);
+  const fallback: Box[] = (() => {
+    switch (piece.type) {
+      case "leaningTower": return [box(p[0], 0, p[2], 8, 56, 8)];
+      case "campanile": return [box(p[0], 0, p[2], 12, n("height", 60), 12)];
+      case "cathedral": return [box(p[0], 0, p[2], 32, 30, 60)];
+      case "baptistery": return [box(p[0], 0, p[2], 20, 25, 20)];
+      case "longBuilding": return [box(p[0], 0, p[2], n("box", 20), n("ridge", 8), 10)];
+      case "crenellatedWall": return [box(p[0], 0, p[2], 60, 8, 2)];
+      case "houseRows":
+      case "scatterHouses":
+      case "siteBlocks": return [box(p[0], 0, p[2], 120, 12, 120)];
+      case "treeRows":
+      case "scatterTrees": return [box(p[0], 0, p[2], 60, n("height", 10), 60)];
+      case "hills": return [box(p[0], 0, p[2], 300, n("y", 30), 300)];
+      case "weeds": return [box(p[0], 0, p[2], 30, 2, 30)];
+      default: return [box(p[0], 0, p[2], 20, 10, 20)];
+    }
+  })();
+  boxesCache.set(key, fallback);
+  return fallback;
 }
+
+/** Union of a piece's part boxes, used to frame a whole subject (tower, basilica, arcade). */
+export const unionBox = (boxes: Box[]): Box => ({
+  min: [Math.min(...boxes.map((b) => b.min[0])), Math.min(...boxes.map((b) => b.min[1])), Math.min(...boxes.map((b) => b.min[2]))],
+  max: [Math.max(...boxes.map((b) => b.max[0])), Math.max(...boxes.map((b) => b.max[1])), Math.max(...boxes.map((b) => b.max[2]))],
+});
+
+/** The library's own anchor (top, belfry, northCrack, ...) in world metres. */
+export function pieceAnchor(piece: { id: string; type: string; params?: Record<string, unknown>; position?: V3 }, name: string, state: Record<string, number>): V3 | null {
+  try {
+    const built = buildPiece(piece);
+    const fn = built.anchors[name];
+    if (!fn) return null;
+    const f = fn([], state);
+    return [f.pos[0], f.pos[1], f.pos[2]];
+  } catch { return null; }
+}
+
+/** Buildings that a camera must never be inside and should clear by 1.5 m. */
+export const SOLID = new Set(["leaningTower", "campanile", "cathedral", "baptistery", "longBuilding",
+  "crenellatedWall", "houseRows", "scatterHouses", "siteBlocks", "arcadeRow", "basilica", "hills"]);
 
 const corners = (b: Box): V3[] => {
   const out: V3[] = [];
@@ -52,14 +155,16 @@ const corners = (b: Box): V3[] => {
   return out;
 };
 
-const anchorFor = (piece: { id: string; type: string; position?: V3 }, name: string, state: Record<string, number>): V3 => {
-  const p = piece.position ?? [0, 0, 0];
-  const h = piece.type === "leaningTower" ? 56 : piece.type === "campanile" ? 60 : piece.type === "cathedral" ? 30 : 10;
-  if (name === "top") return [p[0], h, p[2]];
-  if (name === "belfry") return [p[0], h * 0.75, p[2]];
-  if (name === "base" || name === "bottom") return [p[0], 0, p[2]];
-  if (name === "northCrack") return [p[0], h * 0.5, p[2] - 6];
-  return [p[0], h * 0.5 + (state.lean ?? 0), p[2]];
+const anchorFor = (piece: { id: string; type: string; params?: Record<string, unknown>; position?: V3 }, name: string, state: Record<string, number>): V3 => {
+  const actual = pieceAnchor(piece, name, state);
+  if (actual) return actual;
+  const b = unionBox(pieceBoxes(piece));
+  const cx = (b.min[0] + b.max[0]) / 2, cz = (b.min[2] + b.max[2]) / 2, h = b.max[1];
+  if (name === "top" || name === "domeTop") return [cx, h, cz];
+  if (name === "belfry") return [cx, h * 0.75, cz];
+  if (name === "base" || name === "bottom" || name === "centre") return [cx, b.min[1], cz];
+  if (name === "northCrack") return [cx, h * 0.5, b.min[2] - 0.2];
+  return [cx, h * 0.5 + (state.lean ?? 0), cz];
 };
 
 export function subjectPoint(subject: string, doc: FilmDoc, state: Record<string, number>, shotId?: number, frame?: number): V3 | null {
@@ -136,20 +241,19 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
         const p = projectPoint([c.pos[0] + (c.look[0] - c.pos[0]) * 1000, c.pos[1], c.pos[2] + (c.look[2] - c.pos[2]) * 1000], c, width, height);
         return (1 - p.y) / 2;
       })();
-      const solid = new Set(["leaningTower", "campanile"]);
-      const inside = doc.scene.pieces.find((p) => solid.has(p.type) && pieceBoxes(p).some((b) => c.pos[0] >= b.min[0] && c.pos[0] <= b.max[0] && c.pos[1] >= b.min[1] && c.pos[1] <= b.max[1] && c.pos[2] >= b.min[2] && c.pos[2] <= b.max[2]))?.id ?? null;
+      const inside = doc.scene.pieces.find((p) => SOLID.has(p.type) && pieceBoxes(p).some((b) => c.pos[0] >= b.min[0] && c.pos[0] <= b.max[0] && c.pos[1] >= b.min[1] && c.pos[1] <= b.max[1] && c.pos[2] >= b.min[2] && c.pos[2] <= b.max[2]))?.id ?? null;
       if (inside) issues.push({ frame: f, kind: "camera-inside", message: `camera is inside ${inside}` });
       let clearance = Infinity;
       const near: string[] = [];
       const mainPiece = (shotDoc?.subjects?.[0] ?? "").split(".")[0];
       for (const p of doc.scene.pieces) {
-        if (p.type === "groundPlane" || p.type === "pathStrip" || p.type === "ringDecal" || p.id === mainPiece) continue;
+        if (p.type === "groundPlane" || p.type === "pathStrip" || p.type === "ringDecal" || p.type === "pavedSquare" || p.type === "waterPlane" || p.id === mainPiece) continue;
         for (const b of pieceBoxes(p)) {
           const dx = Math.max(b.min[0] - c.pos[0], 0, c.pos[0] - b.max[0]);
           const dy = Math.max(b.min[1] - c.pos[1], 0, c.pos[1] - b.max[1]);
           const dz = Math.max(b.min[2] - c.pos[2], 0, c.pos[2] - b.max[2]);
           const dist = Math.hypot(dx, dy, dz);
-          if (solid.has(p.type)) clearance = Math.min(clearance, dist);
+          if (SOLID.has(p.type)) clearance = Math.min(clearance, dist);
           let area = 0;
           const ps = corners(b).map((q) => projectPoint(q, c, width, height)).filter((q) => q.z > 0);
           if (ps.length) {
@@ -167,8 +271,9 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
         const piece = doc.scene.pieces.find((p) => p.id === subject.split(".")[0]);
         const isAnchor = subject.includes(".");
         const ah = subject === "cat" ? 0.6 : subject === "pigeon" ? 0.3 : 1.75;
-        const b = isAnchor ? { min: [pt[0] - 1.5, pt[1] - 1.5, pt[2] - 1.5] as V3, max: [pt[0] + 1.5, pt[1] + 1.5, pt[2] + 1.5] as V3 } : (piece ? pieceBoxes(piece)[0] : { min: [pt[0] - 0.45, pt[1], pt[2] - 0.05] as V3, max: [pt[0] + 0.45, pt[1] + ah, pt[2] + 0.05] as V3 });
-        const hb = piece ? pieceBoxes(piece)[0] : b;
+        const pieceBox = piece ? unionBox(pieceBoxes(piece)) : null;
+        const b = isAnchor ? { min: [pt[0] - 1.5, pt[1] - 1.5, pt[2] - 1.5] as V3, max: [pt[0] + 1.5, pt[1] + 1.5, pt[2] + 1.5] as V3 } : (pieceBox ?? { min: [pt[0] - 0.45, pt[1], pt[2] - 0.05] as V3, max: [pt[0] + 0.45, pt[1] + ah, pt[2] + 0.05] as V3 });
+        const hb = isAnchor ? b : (pieceBox ?? b);
         const ps = (b ? corners(b) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
         const hps = (hb ? corners(hb) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
         const headBox = b ? { min: [b.min[0], b.max[1] - (b.max[1] - b.min[1]) * 0.25, b.min[2]] as V3, max: b.max } : null;
@@ -182,7 +287,7 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
         subjects.push({ subject, actor: !piece, inside: visible ? inCount / ps.length : 0, headInside: headIn, height: hFrac / 2,
                         distance: Math.hypot(pt[0] - c.pos[0], pt[1] - c.pos[1], pt[2] - c.pos[2]), visible });
         const main = subject === shotDoc?.subjects?.[0];
-        if (main && visible && (inCount / ps.length < 0.8 || hFrac / 2 < 0.06)) {
+        if (main && visible && (inCount / ps.length < 0.8 || (!isAnchor && hFrac / 2 < 0.06))) {
           issues.push({ frame: f, kind: "subject", message: `${subject} inside ${(inCount / ps.length * 100).toFixed(0)}% height ${(hFrac * 50).toFixed(1)}%` });
         }
         void sp;

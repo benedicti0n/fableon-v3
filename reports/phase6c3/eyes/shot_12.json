@@ -1,0 +1,11 @@
+{
+  "image" : "shot_12.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"campanile, basilica domes, arcades, small 2D characters\",\"issues\":[\"flat digital look, not Pisa-quality hand-painted\",\"piazza ground lacks paved detail\",\"basilica domes are plain grey and underspecified\",\"brick texture repeats mechanically\",\"arcade openings read as dark slots rather than arcades\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.0012389999999999999,
+    "latency_s" : 5.8145140409469604,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 745
+  }
+}

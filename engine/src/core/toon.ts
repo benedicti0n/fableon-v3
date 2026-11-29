@@ -457,6 +457,8 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 export type FrontOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall" | "look_up" | "flee"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
+  /** arm gesture: point at the tower, both arms up cheering, or a flat "no danger" palm */
+  gesture?: "point_up" | "cheer" | "no_danger";
   /** Pisa: one arm raised up and out with a flat palm, "holding up the tower" (-1 = canvas-left arm, 1 = right) */
   hold?: number;
   /** canvas angle the key light comes FROM (painted crescent + thick outline side) */
@@ -540,7 +542,7 @@ export const catFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
 };
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
-  const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, hold,
+  const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, hold, gesture,
     light = DEF_LIGHT, facing = 0, seed = 1 } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
@@ -629,6 +631,23 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   if (hold !== undefined && mode !== "sit" && mode !== "fall") {
     const s = hold < 0 ? -1 : 1, S = sh(s);
     arms[s < 0 ? 0 : 1] = { pts: [S, [tcx + s * (1.0 * T.a + 14 * u), S[1] - 0.34 * HH], [tcx + s * (1.12 * T.a + 30 * u), S[1] - 0.9 * HH]], front: false };
+  }
+  if (gesture && mode !== "sit" && mode !== "fall") {
+    const up = (side: number): [P2, P2, P2] => {
+      const S = sh(side);
+      return [S, [tcx + side * (1.12 * T.a + 14 * u), S[1] - 0.24 * HH],
+        [tcx + side * (1.3 * T.a + 24 * u), S[1] - 0.8 * HH]];
+    };
+    if (gesture === "cheer") {
+      arms[0] = { pts: up(-1), front: false };
+      arms[1] = { pts: up(1), front: false };
+    } else if (gesture === "point_up") {
+      const S = sh(1);
+      arms[1] = { pts: [S, [tcx + 1.12 * T.a + 10 * u, S[1] - 0.3 * HH], [tcx + 1.25 * T.a + 26 * u, S[1] - 0.82 * HH]], front: false };
+    } else {
+      const S = sh(1);
+      arms[1] = { pts: [S, [tcx + 1.15 * T.a + 18 * u, S[1] + 0.03 * HH], [tcx + 1.4 * T.a + 34 * u, S[1] + 0.06 * HH]], front: false };
+    }
   }
   const drawArm = (a: Arm) => { p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol); p.dot(a.pts[2][0], a.pts[2][1], hold !== undefined && a.pts[2][1] < chin ? 7.5 * u : 5.5 * u); };
   // behind the body: rifle, sword, arms
@@ -1090,4 +1109,22 @@ export const fxDust = (p: Pen, t: number) => {
     const a = rad(180 + i * 22.5), d = 40 + 210 * t, r = (60 + 28 * (i % 3)) * (0.6 + 0.6 * t);
     p.ell(300 + d * Math.cos(a), 330 + d * 0.5 * Math.sin(a), r, r * 0.75, `rgba(222,205,176,${(0.95 * (1 - t * t)).toFixed(3)})`, 0);
   }
+};
+
+/** a single brick falling and tumbling, 260 x 420; t 0..1 */
+export const fxFallingBrick = (p: Pen, t: number) => {
+  const e = t * t, y = 70 + e * 280, x = 130 + Math.sin(t * 5.2) * 18, a = rad(-18 + t * 210);
+  const pts: P2[] = [[-36, -18], [36, -18], [36, 18], [-36, 18]].map(([px, py]) => [x + px * Math.cos(a) - py * Math.sin(a), y + px * Math.sin(a) + py * Math.cos(a)] as P2);
+  p.poly(pts, "#b96a44", 6);
+  p.stroke([[x - 22 * Math.cos(a), y - 22 * Math.sin(a)], [x + 16 * Math.cos(a), y + 16 * Math.sin(a)]], 2, "#6a2f1d");
+  if (t > 0.86) for (let i = 0; i < 4; i++) p.ell(x - 20 + i * 15, y + 30 + (i % 2) * 8, 14 - i * 2, 10 - i * 2, "rgba(222,205,176,0.8)", 0);
+};
+
+/** small gold halo over a head, 280 x 160; t 0..1 pop */
+export const fxHalo = (p: Pen, t: number) => {
+  const s = 0.2 + 0.8 * Math.min(1, t * 1.6), r = 62 * s, y = 80 - 10 * s;
+  p.g.lineWidth = 10 * s; p.g.strokeStyle = "#e8c45a";
+  p.g.beginPath(); p.g.ellipse(140, y, r, r * 0.38, 0, 0, Math.PI * 2); p.g.stroke();
+  p.g.lineWidth = 4 * s; p.g.strokeStyle = "#fff3b0";
+  p.g.beginPath(); p.g.ellipse(140, y - 1, r * 0.86, r * 0.3, 0, 0, Math.PI * 2); p.g.stroke();
 };

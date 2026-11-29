@@ -1,0 +1,11 @@
+{
+  "image" : "shot_04.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"campanile, basilica domes, arcaded buildings\",\"issues\":[\"No tourists or small 2D characters visible\",\"Piazza is blank, no paved surface detail\",\"Flat low-poly look, not hand-painted Pisa-quality\",\"Campanile reads short\/boxy, not 98 m brick tower\",\"Background buildings are faint blocky placeholders\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00090419999999999997,
+    "latency_s" : 4.2074130773544312,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 466
+  }
+}

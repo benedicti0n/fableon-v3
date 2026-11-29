@@ -1,0 +1,11 @@
+{
+  "image" : "shot_07.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"brick campanile face, arcaded building, two 2D figures on paved piazza\",\"issues\":[\"campanile reduced to flat brick plane; no 98 m height, belfry, or corner detail\",\"basilica domes absent from view\",\"flat vector shading, not Pisa-quality hand-painted\",\"cloud is hard-edged white blob; paving tiles repeat uniformly with no wear\",\"arcade row is generic, thin and undetailed for Venice 1902\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.0007049999999999999,
+    "latency_s" : 3.3803349733352661,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 300
+  }
+}

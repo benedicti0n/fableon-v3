@@ -1,0 +1,11 @@
+{
+  "image" : "shot_15.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"brick wall and blue arch openings\",\"issues\":[\"Does not show Venice 1902 campanile, paved piazza, arcades, basilica domes, or small 2D tourists\",\"Flat vector fills and uniform brick pattern, not Pisa-quality hand-painted look\",\"Large blue arch areas read as blank shapes rather than architectural depth\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00065819999999999995,
+    "latency_s" : 2.9090110063552856,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 261
+  }
+}

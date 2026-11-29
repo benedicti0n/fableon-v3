@@ -1,0 +1,1384 @@
+{
+ "frames": [
+  {
+   "frame": 0,
+   "shot": 1,
+   "cam": {
+    "pos": [
+     -140,
+     1.2,
+     -25
+    ],
+    "look": [
+     0,
+     40,
+     0
+    ],
+    "fov": 50
+   },
+   "horizon": 0.7925397708522621,
+   "insidePiece": null,
+   "clearance": 40.30000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7494983054378587,
+     "distance": 145.532848523154,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 27,
+   "shot": 1,
+   "cam": {
+    "pos": [
+     -130,
+     1.7000000000000002,
+     -22.5
+    ],
+    "look": [
+     0,
+     42,
+     0
+    ],
+    "fov": 49.296388078435854
+   },
+   "horizon": 0.8328498000346036,
+   "insidePiece": null,
+   "clearance": 40.80000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8139132715961532,
+     "distance": 135.38984452046324,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 53,
+   "shot": 1,
+   "cam": {
+    "pos": [
+     -120.00123511149663,
+     2.199938244425169,
+     -20.000308777874157
+    ],
+    "look": [
+     0,
+     43.99975297770067,
+     0
+    ],
+    "fov": 49.99983115185896
+   },
+   "horizon": 0.8684156716588782,
+   "insidePiece": null,
+   "clearance": 38.300308968609016,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8595765324553786,
+     "distance": 125.27698300872876,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 55,
+   "shot": 2,
+   "cam": {
+    "pos": [
+     -125,
+     2.2,
+     -22
+    ],
+    "look": [
+     0,
+     35,
+     0
+    ],
+    "fov": 56
+   },
+   "horizon": 0.743016181887366,
+   "insidePiece": null,
+   "clearance": 40.30000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7345338347766635,
+     "distance": 130.39559041350716,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 75,
+   "shot": 2,
+   "cam": {
+    "pos": [
+     -117.5,
+     2.6,
+     -19
+    ],
+    "look": [
+     0,
+     38.5,
+     0
+    ],
+    "fov": 56
+   },
+   "horizon": 0.7836268293366504,
+   "insidePiece": null,
+   "clearance": 37.30000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7732894940633048,
+     "distance": 122.62748468143943,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 94,
+   "shot": 2,
+   "cam": {
+    "pos": [
+     -110.00225673828126,
+     2.9998796406249992,
+     -16.000902695312504
+    ],
+    "look": [
+     0,
+     41.998946855468745,
+     0
+    ],
+    "fov": 56
+   },
+   "horizon": 0.8299147079091512,
+   "insidePiece": null,
+   "clearance": 34.30090288604737,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8170531716730992,
+     "distance": 114.9057978468272,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 96,
+   "shot": 3,
+   "cam": {
+    "pos": [
+     -23,
+     0.7,
+     -14
+    ],
+    "look": [
+     -20,
+     0.6,
+     -12
+    ],
+    "fov": 40
+   },
+   "horizon": 0.46189934340760336,
+   "insidePiece": null,
+   "clearance": 17.46424919657298,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "cat",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.264328106659777,
+     "distance": 3.672873534441391,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 120,
+   "shot": 3,
+   "cam": {
+    "pos": [
+     -23.5,
+     0.85,
+     -14.5
+    ],
+    "look": [
+     -20,
+     0.6499999999999999,
+     -12
+    ],
+    "fov": 39.21761020823236
+   },
+   "horizon": 0.43473947861194573,
+   "insidePiece": null,
+   "clearance": 18.124568960391855,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "cat",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.22833021181828203,
+     "distance": 4.384347157787577,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 143,
+   "shot": 3,
+   "cam": {
+    "pos": [
+     -23.99991237970046,
+     0.9999737139101386,
+     -14.999912379700461
+    ],
+    "look": [
+     -20,
+     0.6999912379700461,
+     -12
+    ],
+    "fov": 39.99973578064792
+   },
+   "horizon": 0.41757787869532825,
+   "insidePiece": null,
+   "clearance": 18.78817763915324,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "cat",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.19336674949701194,
+     "distance": 5.0988940722153,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 145,
+   "shot": 4,
+   "cam": {
+    "pos": [
+     -60,
+     110,
+     170
+    ],
+    "look": [
+     0,
+     30,
+     0
+    ],
+    "fov": 45
+   },
+   "horizon": -0.035665894711186086,
+   "insidePiece": null,
+   "clearance": 149.16279672359644,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 179,
+   "shot": 4,
+   "cam": {
+    "pos": [
+     -45.407551623186805,
+     105.13585054106227,
+     150.54340216424907
+    ],
+    "look": [
+     0,
+     29.027170108212452,
+     0
+    ],
+    "fov": 45
+   },
+   "horizon": -0.08426559309751269,
+   "insidePiece": null,
+   "clearance": 128.8208445749484,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 213,
+   "shot": 4,
+   "cam": {
+    "pos": [
+     -30.00089347953341,
+     100.00029782651114,
+     130.00119130604455
+    ],
+    "look": [
+     0,
+     28.000059565302227,
+     0
+    ],
+    "fov": 45
+   },
+   "horizon": -0.15142615181257513,
+   "insidePiece": null,
+   "clearance": 109.36072881581504,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 215,
+   "shot": 5,
+   "cam": {
+    "pos": [
+     -125,
+     2.2,
+     -22
+    ],
+    "look": [
+     0,
+     35,
+     0
+    ],
+    "fov": 56
+   },
+   "horizon": 0.743016181887366,
+   "insidePiece": null,
+   "clearance": 40.30000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7345338347766635,
+     "distance": 130.39559041350716,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 250,
+   "shot": 5,
+   "cam": {
+    "pos": [
+     -118.5,
+     2.6,
+     -18.5
+    ],
+    "look": [
+     0,
+     38.5,
+     0
+    ],
+    "fov": 56
+   },
+   "horizon": 0.781476863846384,
+   "insidePiece": null,
+   "clearance": 36.80000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7679961495079728,
+     "distance": 123.51012103992394,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 284,
+   "shot": 5,
+   "cam": {
+    "pos": [
+     -112.0003709335396,
+     2.99997717332064,
+     -15.000199733444399
+    ],
+    "look": [
+     0,
+     41.9998002665556,
+     0
+    ],
+    "fov": 56
+   },
+   "horizon": 0.8245475379873763,
+   "insidePiece": null,
+   "clearance": 33.30019992417926,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8052750834816997,
+     "distance": 116.68719042428415,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 286,
+   "shot": 6,
+   "cam": {
+    "pos": [
+     0,
+     30,
+     -22
+    ],
+    "look": [
+     0,
+     32,
+     -6
+    ],
+    "fov": 35
+   },
+   "horizon": 0.6982246751477008,
+   "insidePiece": null,
+   "clearance": 15.799999999999994,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile.northCrack",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.3391017216774657,
+     "distance": 15.532224567009067,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 319,
+   "shot": 6,
+   "cam": {
+    "pos": [
+     0,
+     30.5,
+     -21
+    ],
+    "look": [
+     0,
+     32,
+     -6
+    ],
+    "fov": 34.35979685057224
+   },
+   "horizon": 0.6617247390104875,
+   "insidePiece": null,
+   "clearance": 15.799999999999994,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile.northCrack",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.37410955306689586,
+     "distance": 14.508618128546908,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 351,
+   "shot": 6,
+   "cam": {
+    "pos": [
+     0,
+     30.999966002641138,
+     -20.00006799471772
+    ],
+    "look": [
+     0,
+     32,
+     -6
+    ],
+    "fov": 34.99991560531183
+   },
+   "horizon": 0.6132748346105701,
+   "insidePiece": null,
+   "clearance": 15.799999999999994,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile.northCrack",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.3985025429959463,
+     "distance": 13.500067994760528,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 353,
+   "shot": 7,
+   "cam": {
+    "pos": [
+     -31,
+     1.5,
+     -21
+    ],
+    "look": [
+     -23,
+     1.3,
+     -12
+    ],
+    "fov": 45
+   },
+   "horizon": 0.47995104762433194,
+   "insidePiece": null,
+   "clearance": 27.78488797889961,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.17053714902072903,
+     "distance": 12.816005617976295,
+     "visible": true
+    },
+    {
+     "subject": "caretaker",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.2373522271379922,
+     "distance": 9.340770846134703,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 382,
+   "shot": 7,
+   "cam": {
+    "pos": [
+     -29.54766036284913,
+     1.645233963715087,
+     -19.54766036284913
+    ],
+    "look": [
+     -23,
+     1.3968226424767247,
+     -12
+    ],
+    "fov": 44.400091751369665
+   },
+   "horizon": 0.46953987639023814,
+   "insidePiece": null,
+   "clearance": 25.803890567505764,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.20723147968778588,
+     "distance": 10.80005318048061,
+     "visible": true
+    },
+    {
+     "subject": "caretaker",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.31200788740333324,
+     "distance": 7.359656586602261,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 411,
+   "shot": 7,
+   "cam": {
+    "pos": [
+     -28.000142382907033,
+     1.799985761709297,
+     -18.000142382907033
+    ],
+    "look": [
+     -23,
+     1.499990507806198,
+     -12
+    ],
+    "fov": 44.99989076069252
+   },
+   "horizon": 0.45363554314557936,
+   "insidePiece": null,
+   "clearance": 23.7067313762694,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.2586987699871792,
+     "distance": 8.674293399042412,
+     "visible": true
+    },
+    {
+     "subject": "caretaker",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.44807527882837117,
+     "distance": 5.314314832939468,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 413,
+   "shot": 8,
+   "cam": {
+    "pos": [
+     -27,
+     1.5,
+     -18
+    ],
+    "look": [
+     -22,
+     1.5,
+     -12
+    ],
+    "fov": 40
+   },
+   "horizon": 0.5,
+   "insidePiece": null,
+   "clearance": 22.825424421026653,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.32123479977329816,
+     "distance": 7.952986860293434,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 441,
+   "shot": 8,
+   "cam": {
+    "pos": [
+     -27.483556006124907,
+     1.5967112012249813,
+     -18
+    ],
+    "look": [
+     -22,
+     1.5,
+     -12
+    ],
+    "fov": 39.21396222020727
+   },
+   "horizon": 0.48329960345041767,
+   "insidePiece": null,
+   "clearance": 23.250291754213663,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.3147584670351498,
+     "distance": 8.283650954284944,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 469,
+   "shot": 8,
+   "cam": {
+    "pos": [
+     -27.99994741329949,
+     1.6999894826598985,
+     -18
+    ],
+    "look": [
+     -22,
+     1.5,
+     -12
+    ],
+    "fov": 39.99984251243095
+   },
+   "horizon": 0.4676220904745519,
+   "insidePiece": null,
+   "clearance": 23.70649259931431,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.29439648456851114,
+     "distance": 8.65386232866652,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 471,
+   "shot": 9,
+   "cam": {
+    "pos": [
+     -125,
+     2.6,
+     -16
+    ],
+    "look": [
+     0,
+     35,
+     0
+    ],
+    "fov": 56
+   },
+   "horizon": 0.7417696198410988,
+   "insidePiece": null,
+   "clearance": 34.30000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7382283904358331,
+     "distance": 129.42662013394565,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 505,
+   "shot": 9,
+   "cam": {
+    "pos": [
+     -118.67660570338094,
+     2.891848967536264,
+     -14.054340216424908
+    ],
+    "look": [
+     0,
+     38.404904621256414,
+     0
+    ],
+    "fov": 56
+   },
+   "horizon": 0.7794436973207424,
+   "insidePiece": null,
+   "clearance": 32.35434040715977,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7696263294455294,
+     "distance": 123.02348274306661,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 539,
+   "shot": 9,
+   "cam": {
+    "pos": [
+     -112.00038717446448,
+     3.199982130409332,
+     -12.000119130604455
+    ],
+    "look": [
+     0,
+     41.999791521442205,
+     0
+    ],
+    "fov": 56
+   },
+   "horizon": 0.8239120570506607,
+   "insidePiece": null,
+   "clearance": 30.300119321339317,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8067825629306391,
+     "distance": 116.28972705511127,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 541,
+   "shot": 10,
+   "cam": {
+    "pos": [
+     -128,
+     1.6,
+     -25
+    ],
+    "look": [
+     0,
+     50,
+     0
+    ],
+    "fov": 50
+   },
+   "horizon": 0.8979270180970449,
+   "insidePiece": null,
+   "clearance": 40.30000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8077806764290563,
+     "distance": 133.93748541492343,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 577,
+   "shot": 10,
+   "cam": {
+    "pos": [
+     -119,
+     1.9000000000000001,
+     -22.5
+    ],
+    "look": [
+     0,
+     49,
+     0
+    ],
+    "fov": 50
+   },
+   "horizon": 0.9170076443589632,
+   "insidePiece": null,
+   "clearance": 40.80000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8617383463023777,
+     "distance": 124.81702607929728,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 612,
+   "shot": 10,
+   "cam": {
+    "pos": [
+     -110.00047226196344,
+     2.199984257934552,
+     -20.000131183878732
+    ],
+    "look": [
+     0,
+     48.00005247355149,
+     0
+    ],
+    "fov": 50
+   },
+   "horizon": 0.9392448504957005,
+   "insidePiece": null,
+   "clearance": 38.3001313746136,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.9226079692670182,
+     "distance": 115.73296888048036,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 614,
+   "shot": 11,
+   "cam": {
+    "pos": [
+     -16,
+     0.8,
+     -10
+    ],
+    "look": [
+     -12,
+     0.7,
+     -7
+    ],
+    "fov": 50
+   },
+   "horizon": 0.4785549307949044,
+   "insidePiece": null,
+   "clearance": 9.486832980505138,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "cat",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.145731779203671,
+     "distance": 5.063595560468865,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 653,
+   "shot": 11,
+   "cam": {
+    "pos": [
+     -16,
+     0.8488134178979668,
+     -10
+    ],
+    "look": [
+     -12,
+     0.7488134178979668,
+     -7
+    ],
+    "fov": 48.96444852469845
+   },
+   "horizon": 0.4780389497935307,
+   "insidePiece": null,
+   "clearance": 9.486832980505138,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "cat",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.15085518049936394,
+     "distance": 5.0715366722921,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 692,
+   "shot": 11,
+   "cam": {
+    "pos": [
+     -16,
+     0.8999980100787226,
+     -10
+    ],
+    "look": [
+     -12,
+     0.7999980100787226,
+     -7
+    ],
+    "fov": 49.99992072546926
+   },
+   "horizon": 0.47855489206154395,
+   "insidePiece": null,
+   "clearance": 9.486832980505138,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "cat",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.14896544351526642,
+     "distance": 5.080353965832072,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 694,
+   "shot": 12,
+   "cam": {
+    "pos": [
+     -115,
+     1.7,
+     14
+    ],
+    "look": [
+     -50,
+     30,
+     6
+    ],
+    "fov": 56
+   },
+   "horizon": 0.9063535448311792,
+   "insidePiece": null,
+   "clearance": 4.300000190734863,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7805731335731682,
+     "distance": 119.77128203069051,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 726,
+   "shot": 12,
+   "cam": {
+    "pos": [
+     -113.54326240376199,
+     2.1370212788714036,
+     13.028841602507992
+    ],
+    "look": [
+     -50,
+     31.45673759623801,
+     6
+    ],
+    "fov": 56
+   },
+   "horizon": 0.9312658530588265,
+   "insidePiece": null,
+   "clearance": 5.2711585882268714,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7927084304306455,
+     "distance": 118.15076488927707,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 758,
+   "shot": 12,
+   "cam": {
+    "pos": [
+     -112.00010673446577,
+     2.599967979660269,
+     12.000071156310513
+    ],
+    "look": [
+     -50,
+     32.99989326553423,
+     6
+    ],
+    "fov": 56
+   },
+   "horizon": 0.9589353438998967,
+   "insidePiece": null,
+   "clearance": 6.29992903442435,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8069886842817322,
+     "distance": 116.44001676737243,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 760,
+   "shot": 13,
+   "cam": {
+    "pos": [
+     -128,
+     1.6,
+     -25
+    ],
+    "look": [
+     0,
+     50,
+     0
+    ],
+    "fov": 50
+   },
+   "horizon": 0.8979270180970449,
+   "insidePiece": null,
+   "clearance": 40.30000019073486,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8077806764290563,
+     "distance": 133.93748541492343,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 793,
+   "shot": 13,
+   "cam": {
+    "pos": [
+     -119.25182826927461,
+     2.03740858653627,
+     -21.597933215829013
+    ],
+    "look": [
+     0,
+     49.02798091880829,
+     0
+    ],
+    "fov": 49.26345024311224
+   },
+   "horizon": 0.9228268186528024,
+   "insidePiece": null,
+   "clearance": 39.89793340656388,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.8761824958625181,
+     "distance": 124.86484159496655,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 826,
+   "shot": 13,
+   "cam": {
+    "pos": [
+     -110.00058515910554,
+     2.499970742044723,
+     -18.00022756187438
+    ],
+    "look": [
+     0,
+     48.000065017678395,
+     0
+    ],
+    "fov": 49.99990783561422
+   },
+   "horizon": 0.937701011564507,
+   "insidePiece": null,
+   "clearance": 36.300227752609246,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "campanile",
+     "actor": false,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.9257113768943096,
+     "distance": 115.32692079038173,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 828,
+   "shot": 14,
+   "cam": {
+    "pos": [
+     -85,
+     3.5,
+     -30
+    ],
+    "look": [
+     -50,
+     6,
+     -12
+    ],
+    "fov": 50
+   },
+   "horizon": 0.5681101373712858,
+   "insidePiece": null,
+   "clearance": 35.30000019073486,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 855,
+   "shot": 14,
+   "cam": {
+    "pos": [
+     -113.5,
+     16.75,
+     -34
+    ],
+    "look": [
+     -25,
+     26,
+     -6
+    ],
+    "fov": 49.12281216236993
+   },
+   "horizon": 0.6090225242749236,
+   "insidePiece": null,
+   "clearance": 31.300000190734863,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 881,
+   "shot": 14,
+   "cam": {
+    "pos": [
+     -141.99647993223462,
+     29.99836347726697,
+     -37.99950595540135
+    ],
+    "look": [
+     -0.003087778741566183,
+     45.99752977700675,
+     -0.0007410668979765944
+    ],
+    "fov": 46.60054478652398
+   },
+   "horizon": 0.6263663808019526,
+   "insidePiece": null,
+   "clearance": 30.151535497957365,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 883,
+   "shot": 15,
+   "cam": {
+    "pos": [
+     0,
+     77.2,
+     11.5
+    ],
+    "look": [
+     0,
+     76,
+     7.5
+    ],
+    "fov": 40
+   },
+   "horizon": 0.08787838708180556,
+   "insidePiece": null,
+   "clearance": 5,
+   "near": [
+    "campanile"
+   ],
+   "subjects": []
+  },
+  {
+   "frame": 939,
+   "shot": 15,
+   "cam": {
+    "pos": [
+     17.209639053921425,
+     93.32789031338922,
+     109.10323863438295
+    ],
+    "look": [
+     0,
+     68.13273643249306,
+     3.812220202731123
+    ],
+    "fov": 41.36501932802595
+   },
+   "horizon": 0.1872257113059,
+   "insidePiece": null,
+   "clearance": 81.23120369254183,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 995,
+   "shot": 15,
+   "cam": {
+    "pos": [
+     34.99976064096856,
+     109.9997756863934,
+     209.99864249235029
+    ],
+    "look": [
+     0,
+     60.00010942127152,
+     0.000051291221022431444
+    ],
+    "fov": 40.64172317019893
+   },
+   "horizon": 0.18290613693408242,
+   "insidePiece": null,
+   "clearance": 145.73643962298078,
+   "near": [],
+   "subjects": []
+  }
+ ],
+ "issues": []
+}

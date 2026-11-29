@@ -1,0 +1,11 @@
+{
+  "image" : "shot_05.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f30\",\"subject\":\"campanile, basilica domes, tourist\",\"issues\":[\"tower looks too flat\/short for 98 m and lacks brick detail\",\"basilica\/arcades are overly simplified and not hand-painted\",\"only one tiny character visible; piazza feels empty\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00075179999999999995,
+    "latency_s" : 3.9432200193405151,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 339
+  }
+}

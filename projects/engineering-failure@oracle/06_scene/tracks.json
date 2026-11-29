@@ -1,0 +1,207 @@
+{
+ "version": 1,
+ "fps": 30,
+ "tracks": {
+  "default": {
+   "built": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ],
+   "crack": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 0
+    }
+   ],
+   "collapse": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 0
+    }
+   ],
+   "collapseTop": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 0
+    }
+   ],
+   "detach": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 0
+    }
+   ],
+   "rebuilt": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 0
+    }
+   ]
+  },
+  "2": {
+   "collapseTop": [
+    {
+     "from": 57,
+     "to": 70,
+     "kind": "smooth",
+     "a": 0,
+     "b": 1
+    }
+   ],
+   "collapse": [
+    {
+     "from": 70,
+     "to": 95,
+     "kind": "smooth",
+     "a": 0,
+     "b": 1
+    }
+   ]
+  },
+  "3": {
+   "collapseTop": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ],
+   "collapse": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ],
+   "built": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 0
+    }
+   ]
+  },
+  "6": {
+   "crack": [
+    {
+     "from": 286,
+     "to": 352,
+     "kind": "smooth",
+     "a": 0,
+     "b": 1
+    }
+   ]
+  },
+  "7": {
+   "crack": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  },
+  "8": {
+   "crack": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  },
+  "9": {
+   "crack": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  },
+  "10": {
+   "crack": [
+    {
+     "from": 541,
+     "to": 613,
+     "kind": "smooth",
+     "a": 1,
+     "b": 1
+    }
+   ]
+  },
+  "11": {
+   "crack": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ],
+   "detach": [
+    {
+     "from": 614,
+     "to": 667,
+     "kind": "smooth",
+     "a": 0,
+     "b": 1
+    }
+   ]
+  },
+  "12": {
+   "crack": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  },
+  "13": {
+   "collapseTop": [
+    {
+     "from": 760,
+     "to": 790,
+     "kind": "smooth",
+     "a": 0,
+     "b": 1
+    }
+   ],
+   "collapse": [
+    {
+     "from": 790,
+     "to": 808,
+     "kind": "smooth",
+     "a": 0,
+     "b": 1
+    }
+   ]
+  },
+  "14": {
+   "rebuilt": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  },
+  "15": {
+   "rebuilt": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  }
+ }
+}

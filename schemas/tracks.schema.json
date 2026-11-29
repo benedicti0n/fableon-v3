@@ -70,6 +70,15 @@
         },
         "collapse": {
           "$ref": "#/$defs/field"
+        },
+        "collapseTop": {
+          "$ref": "#/$defs/field"
+        },
+        "detach": {
+          "$ref": "#/$defs/field"
+        },
+        "rebuilt": {
+          "$ref": "#/$defs/field"
         }
       },
       "additionalProperties": false

@@ -1,0 +1,777 @@
+{
+ "version": 1,
+ "shots": [
+  {
+   "id": 1,
+   "a": 0,
+   "b": 54,
+   "light": "day",
+   "stage": "oracle1",
+   "subjects": [
+    "campanile"
+   ],
+   "cams": [
+    {
+     "f": 0,
+     "kind": "zoom",
+     "pos": [
+      -140,
+      1.2,
+      -25
+     ],
+     "look": [
+      0,
+      40,
+      0
+     ],
+     "fov": 50,
+     "push": {
+      "from": 0,
+      "rate": 0.0012
+     }
+    },
+    {
+     "f": 0,
+     "kind": "zoom",
+     "pos": [
+      -120,
+      2.2,
+      -20
+     ],
+     "look": [
+      0,
+      44,
+      0
+     ],
+     "fov": 50,
+     "push": {
+      "from": 0,
+      "rate": 0
+     },
+     "dur": 54
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "a": 55,
+   "b": 95,
+   "light": "day",
+   "stage": "oracle2",
+   "subjects": [
+    "campanile"
+   ],
+   "foreground": [
+    "procuratieNuove"
+   ],
+   "cams": [
+    {
+     "f": 55,
+     "kind": "zoom",
+     "pos": [
+      -125,
+      2.2,
+      -22
+     ],
+     "look": [
+      0,
+      35,
+      0
+     ],
+     "fov": 56,
+     "push": {
+      "from": 55,
+      "rate": 0.0
+     }
+    },
+    {
+     "f": 55,
+     "kind": "zoom",
+     "pos": [
+      -110,
+      3.0,
+      -16
+     ],
+     "look": [
+      0,
+      42,
+      0
+     ],
+     "fov": 56,
+     "push": {
+      "from": 55,
+      "rate": 0
+     },
+     "dur": 40
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "a": 96,
+   "b": 144,
+   "light": "day",
+   "stage": "oracle3",
+   "subjects": [
+    "cat"
+   ],
+   "foreground": [
+    "campanile"
+   ],
+   "cams": [
+    {
+     "f": 96,
+     "kind": "zoom",
+     "pos": [
+      -23,
+      0.7,
+      -14
+     ],
+     "look": [
+      -20,
+      0.6,
+      -12
+     ],
+     "fov": 40,
+     "push": {
+      "from": 96,
+      "rate": 0.0018
+     }
+    },
+    {
+     "f": 96,
+     "kind": "zoom",
+     "pos": [
+      -24,
+      1.0,
+      -15
+     ],
+     "look": [
+      -20,
+      0.7,
+      -12
+     ],
+     "fov": 40,
+     "push": {
+      "from": 96,
+      "rate": 0
+     },
+     "dur": 48
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "a": 145,
+   "b": 214,
+   "light": "day",
+   "stage": "oracle4",
+   "subjects": [],
+   "cams": [
+    {
+     "f": 145,
+     "kind": "zoom",
+     "pos": [
+      -60,
+      110,
+      170
+     ],
+     "look": [
+      0,
+      30,
+      0
+     ],
+     "fov": 45,
+     "push": {
+      "from": 145,
+      "rate": 0.0
+     }
+    },
+    {
+     "f": 145,
+     "kind": "zoom",
+     "pos": [
+      -30,
+      100,
+      130
+     ],
+     "look": [
+      0,
+      28,
+      0
+     ],
+     "fov": 45,
+     "push": {
+      "from": 145,
+      "rate": 0
+     },
+     "dur": 69
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "a": 215,
+   "b": 285,
+   "light": "day",
+   "stage": "oracle5",
+   "subjects": [
+    "campanile"
+   ],
+   "cams": [
+    {
+     "f": 215,
+     "kind": "zoom",
+     "pos": [
+      -125,
+      2.2,
+      -22
+     ],
+     "look": [
+      0,
+      35,
+      0
+     ],
+     "fov": 56,
+     "push": {
+      "from": 215,
+      "rate": 0.0
+     }
+    },
+    {
+     "f": 215,
+     "kind": "zoom",
+     "pos": [
+      -112,
+      3.0,
+      -15
+     ],
+     "look": [
+      0,
+      42,
+      0
+     ],
+     "fov": 56,
+     "push": {
+      "from": 215,
+      "rate": 0
+     },
+     "dur": 70
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "a": 286,
+   "b": 352,
+   "light": "day",
+   "stage": "oracle6",
+   "subjects": [
+    "campanile.northCrack"
+   ],
+   "cams": [
+    {
+     "f": 286,
+     "kind": "zoom",
+     "pos": [
+      0,
+      30,
+      -22
+     ],
+     "look": [
+      0,
+      32,
+      -6
+     ],
+     "fov": 35,
+     "push": {
+      "from": 286,
+      "rate": 0.0012
+     }
+    },
+    {
+     "f": 286,
+     "kind": "zoom",
+     "pos": [
+      0,
+      31,
+      -20
+     ],
+     "look": [
+      0,
+      32,
+      -6
+     ],
+     "fov": 35,
+     "push": {
+      "from": 286,
+      "rate": 0
+     },
+     "dur": 66
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "a": 353,
+   "b": 412,
+   "light": "day",
+   "stage": "oracle7",
+   "subjects": [
+    "official",
+    "caretaker"
+   ],
+   "cams": [
+    {
+     "f": 353,
+     "kind": "zoom",
+     "pos": [
+      -31,
+      1.5,
+      -21
+     ],
+     "look": [
+      -23,
+      1.3,
+      -12
+     ],
+     "fov": 45,
+     "push": {
+      "from": 353,
+      "rate": 0.001
+     }
+    },
+    {
+     "f": 353,
+     "kind": "zoom",
+     "pos": [
+      -28,
+      1.8,
+      -18
+     ],
+     "look": [
+      -23,
+      1.5,
+      -12
+     ],
+     "fov": 45,
+     "push": {
+      "from": 353,
+      "rate": 0
+     },
+     "dur": 59
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "a": 413,
+   "b": 470,
+   "light": "day",
+   "stage": "oracle8",
+   "subjects": [
+    "official"
+   ],
+   "foreground": [
+    "campanile"
+   ],
+   "cams": [
+    {
+     "f": 413,
+     "kind": "zoom",
+     "pos": [
+      -27,
+      1.5,
+      -18
+     ],
+     "look": [
+      -22,
+      1.5,
+      -12
+     ],
+     "fov": 40,
+     "push": {
+      "from": 413,
+      "rate": 0.0015
+     }
+    },
+    {
+     "f": 413,
+     "kind": "zoom",
+     "pos": [
+      -28,
+      1.7,
+      -18
+     ],
+     "look": [
+      -22,
+      1.5,
+      -12
+     ],
+     "fov": 40,
+     "push": {
+      "from": 413,
+      "rate": 0
+     },
+     "dur": 57
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "a": 471,
+   "b": 540,
+   "light": "day",
+   "stage": "oracle9",
+   "subjects": [
+    "campanile"
+   ],
+   "cams": [
+    {
+     "f": 471,
+     "kind": "zoom",
+     "pos": [
+      -125,
+      2.6,
+      -16
+     ],
+     "look": [
+      0,
+      35,
+      0
+     ],
+     "fov": 56,
+     "push": {
+      "from": 471,
+      "rate": 0.0
+     }
+    },
+    {
+     "f": 471,
+     "kind": "zoom",
+     "pos": [
+      -112,
+      3.2,
+      -12
+     ],
+     "look": [
+      0,
+      42,
+      0
+     ],
+     "fov": 56,
+     "push": {
+      "from": 471,
+      "rate": 0
+     },
+     "dur": 69
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "a": 541,
+   "b": 613,
+   "light": "day",
+   "stage": "oracle10",
+   "subjects": [
+    "campanile"
+   ],
+   "cams": [
+    {
+     "f": 541,
+     "kind": "zoom",
+     "pos": [
+      -128,
+      1.6,
+      -25
+     ],
+     "look": [
+      0,
+      50,
+      0
+     ],
+     "fov": 50,
+     "push": {
+      "from": 541,
+      "rate": 0.0
+     }
+    },
+    {
+     "f": 541,
+     "kind": "zoom",
+     "pos": [
+      -110,
+      2.2,
+      -20
+     ],
+     "look": [
+      0,
+      48,
+      0
+     ],
+     "fov": 50,
+     "push": {
+      "from": 541,
+      "rate": 0
+     },
+     "dur": 72
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "a": 614,
+   "b": 693,
+   "light": "day",
+   "stage": "oracle11",
+   "subjects": [
+    "cat"
+   ],
+   "foreground": [
+    "campanile"
+   ],
+   "cams": [
+    {
+     "f": 614,
+     "kind": "zoom",
+     "pos": [
+      -16,
+      0.8,
+      -10
+     ],
+     "look": [
+      -12,
+      0.7,
+      -7
+     ],
+     "fov": 50,
+     "push": {
+      "from": 614,
+      "rate": 0.0012
+     }
+    },
+    {
+     "f": 614,
+     "kind": "zoom",
+     "pos": [
+      -16,
+      0.9,
+      -10
+     ],
+     "look": [
+      -12,
+      0.8,
+      -7
+     ],
+     "fov": 50,
+     "push": {
+      "from": 614,
+      "rate": 0
+     },
+     "dur": 79
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "a": 694,
+   "b": 759,
+   "light": "day",
+   "stage": "oracle12",
+   "subjects": [
+    "campanile"
+   ],
+   "cams": [
+    {
+     "f": 694,
+     "kind": "zoom",
+     "pos": [
+      -115,
+      1.7,
+      14
+     ],
+     "look": [
+      -50,
+      30,
+      6
+     ],
+     "fov": 56,
+     "push": {
+      "from": 694,
+      "rate": 0.0
+     }
+    },
+    {
+     "f": 694,
+     "kind": "zoom",
+     "pos": [
+      -112,
+      2.6,
+      12
+     ],
+     "look": [
+      -50,
+      33,
+      6
+     ],
+     "fov": 56,
+     "push": {
+      "from": 694,
+      "rate": 0
+     },
+     "dur": 65
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "a": 760,
+   "b": 827,
+   "light": "day",
+   "stage": "oracle13",
+   "subjects": [
+    "campanile"
+   ],
+   "cams": [
+    {
+     "f": 760,
+     "kind": "zoom",
+     "pos": [
+      -128,
+      1.6,
+      -25
+     ],
+     "look": [
+      0,
+      50,
+      0
+     ],
+     "fov": 50,
+     "push": {
+      "from": 760,
+      "rate": 0.001
+     }
+    },
+    {
+     "f": 760,
+     "kind": "zoom",
+     "pos": [
+      -110,
+      2.5,
+      -18
+     ],
+     "look": [
+      0,
+      48,
+      0
+     ],
+     "fov": 50,
+     "push": {
+      "from": 760,
+      "rate": 0
+     },
+     "dur": 67
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "a": 828,
+   "b": 882,
+   "light": "golden",
+   "stage": "oracle14",
+   "subjects": [],
+   "cams": [
+    {
+     "f": 828,
+     "kind": "zoom",
+     "pos": [
+      -85,
+      3.5,
+      -30
+     ],
+     "look": [
+      -50,
+      6.0,
+      -12
+     ],
+     "fov": 50,
+     "push": {
+      "from": 828,
+      "rate": 0.0
+     }
+    },
+    {
+     "f": 828,
+     "kind": "zoom",
+     "pos": [
+      -142,
+      30,
+      -38
+     ],
+     "look": [
+      0,
+      46,
+      0
+     ],
+     "fov": 50,
+     "push": {
+      "from": 828,
+      "rate": 0.0015
+     },
+     "dur": 54
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "a": 883,
+   "b": 996,
+   "light": "golden",
+   "stage": "oracle15",
+   "subjects": [],
+   "cams": [
+    {
+     "f": 883,
+     "kind": "zoom",
+     "pos": [
+      0,
+      77.2,
+      11.5
+     ],
+     "look": [
+      0,
+      76.0,
+      7.5
+     ],
+     "fov": 40,
+     "push": {
+      "from": 883,
+      "rate": 0.0
+     }
+    },
+    {
+     "f": 883,
+     "kind": "zoom",
+     "pos": [
+      35,
+      110,
+      210
+     ],
+     "look": [
+      0,
+      60,
+      0
+     ],
+     "fov": 45,
+     "push": {
+      "from": 883,
+      "rate": 0.001
+     },
+     "dur": 113
+    }
+   ]
+  }
+ ]
+}

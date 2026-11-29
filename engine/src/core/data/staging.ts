@@ -83,7 +83,7 @@ const osc = (o: { amp: number; hz: number; phase?: number; env?: string; quantiz
   return o.amp * env * Math.sin((2 * Math.PI * o.hz * f) / fps + (o.phase ?? 0));
 };
 
-const DEFAULT_FRONT = ["mode", "expr", "phase", "prop", "hold", "wave", "tilt", "look", "blink", "facing"];
+const DEFAULT_FRONT = ["mode", "expr", "phase", "prop", "hold", "wave", "gesture", "tilt", "look", "blink", "facing"];
 const DEFAULT_SIDE = ["mode", "phase", "expr", "stomp", "stride"];
 
 type Resolved = { fo: FrontOpts; so: SideOpts; p: V3; ground: V3; view: { side: boolean; mirror: boolean; fs: number }; scale: number };
@@ -96,6 +96,7 @@ function resolveActor(a: ActorDoc, f: number, state: Record<string, number>, cam
     const go = Math.max(0, f - from);
     x += go * a.move.velocity[0];
     z += go * a.move.velocity[1];
+    y += go * (a.move.up ?? 0);
   }
   const ground: V3 = [x, y, z];
   if (pose.sink) {
@@ -145,7 +146,8 @@ function resolveActor(a: ActorDoc, f: number, state: Record<string, number>, cam
   const look = keyed(pose.look, f, beats);
   const blink = a.blink === undefined ? undefined : lidAt(t, a.blink);
   const stride = pose.stride === undefined ? undefined : typeof pose.stride === "number" ? pose.stride : pose.stride.base * (pose.stride.fs ? view.fs : 1);
-  const vals: Record<string, unknown> = { mode, expr, phase, prop, hold, wave, tilt, look, blink, facing: pose.facing };
+  const gestureOn = pose.gesture !== undefined && (pose.gestureFrom === undefined || f >= resolveRef(pose.gestureFrom, beats));
+  const vals: Record<string, unknown> = { mode, expr, phase, prop, hold, wave, gesture: gestureOn ? pose.gesture : undefined, tilt, look, blink, facing: pose.facing };
   const fo: Record<string, unknown> = {};
   for (const k of a.order ?? DEFAULT_FRONT) if (vals[k] !== undefined) fo[k] = vals[k];
   const svals: Record<string, unknown> = { mode: pose.sideMode ?? mode, phase, expr: exprAt(pose.sideExpr ?? a.expr, f, beats), stomp: pose.stomp, stride };

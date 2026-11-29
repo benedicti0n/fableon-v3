@@ -1,0 +1,240 @@
+{
+ "version": 1,
+ "events": [
+  {
+   "type": "stars",
+   "shot": 3,
+   "from": 116,
+   "to": 144,
+   "at": [
+    -20,
+    0.85,
+    -12
+   ],
+   "size": [
+    0.55,
+    0.28
+   ],
+   "progress": {
+    "kind": "loop",
+    "period": 18,
+    "from": 116
+   },
+   "order": 2
+  },
+  {
+   "type": "halo",
+   "shot": 3,
+   "from": 129,
+   "to": 144,
+   "at": [
+    -20,
+    0.98,
+    -12
+   ],
+   "size": [
+    0.55,
+    0.3
+   ],
+   "progress": {
+    "kind": "pop",
+    "from": 129,
+    "to": 138
+   },
+   "order": 2
+  },
+  {
+   "type": "dust",
+   "shot": 6,
+   "from": 318,
+   "to": 352,
+   "at": [
+    0,
+    30,
+    -6.4
+   ],
+   "size": [
+    3.2,
+    2.2
+   ],
+   "progress": {
+    "kind": "linear",
+    "from": 318,
+    "to": 352
+   },
+   "soft": true,
+   "order": 1
+  },
+  {
+   "type": "fallingBrick",
+   "shot": 7,
+   "from": 395,
+   "to": 411,
+   "at": [
+    -12,
+    7.5,
+    -6
+   ],
+   "size": [
+    1.2,
+    2.0
+   ],
+   "progress": {
+    "kind": "linear",
+    "from": 395,
+    "to": 411
+   },
+   "order": 1
+  },
+  {
+   "type": "creak",
+   "shot": 8,
+   "from": 413,
+   "to": 470,
+   "at": [
+    0,
+    8,
+    -6.2
+   ],
+   "size": [
+    7,
+    7
+   ],
+   "progress": {
+    "kind": "loop",
+    "period": 22,
+    "from": 413
+   },
+   "order": 1
+  },
+  {
+   "type": "burst",
+   "shot": 9,
+   "from": 506,
+   "to": 516,
+   "at": [
+    -21,
+    0.9,
+    -9
+   ],
+   "size": [
+    2.2,
+    2.2
+   ],
+   "progress": {
+    "kind": "linear",
+    "from": 506,
+    "to": 516
+   },
+   "order": -1
+  },
+  {
+   "type": "cracks",
+   "shot": 10,
+   "from": 541,
+   "to": 613,
+   "at": [
+    0,
+    30,
+    -6.6
+   ],
+   "size": [
+    9,
+    9
+   ],
+   "progress": {
+    "kind": "linear",
+    "from": 541,
+    "to": 613
+   },
+   "order": 1
+  },
+  {
+   "type": "dust",
+   "shot": 11,
+   "from": 660,
+   "to": 693,
+   "at": [
+    0,
+    1.2,
+    -7
+   ],
+   "size": [
+    5,
+    2.6
+   ],
+   "progress": {
+    "kind": "linear",
+    "from": 660,
+    "to": 693
+   },
+   "soft": true,
+   "order": 1
+  },
+  {
+   "type": "dust",
+   "shot": 13,
+   "from": 800,
+   "to": 827,
+   "at": [
+    0,
+    7,
+    -8
+   ],
+   "size": [
+    26,
+    12
+   ],
+   "progress": {
+    "kind": "linear",
+    "from": 800,
+    "to": 827
+   },
+   "soft": true,
+   "order": 1
+  },
+  {
+   "type": "dust",
+   "shot": 13,
+   "from": 806,
+   "to": 827,
+   "at": [
+    10,
+    5,
+    6
+   ],
+   "size": [
+    20,
+    10
+   ],
+   "progress": {
+    "kind": "linear",
+    "from": 806,
+    "to": 827
+   },
+   "soft": true,
+   "order": 1
+  },
+  {
+   "type": "halo",
+   "shot": 15,
+   "from": 912,
+   "to": 996,
+   "at": [
+    0,
+    77.3,
+    8.5
+   ],
+   "size": [
+    1.4,
+    0.8
+   ],
+   "progress": {
+    "kind": "pop",
+    "from": 912,
+    "to": 924
+   },
+   "order": 2
+  }
+ ]
+}

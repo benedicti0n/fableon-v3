@@ -1,0 +1,1529 @@
+{
+ "version": 1,
+ "shots": {
+  "1": {
+   "actors": [
+    {
+     "id": 1,
+     "outfit": "venetianMan",
+     "variant": 0,
+     "okey": "venetianMan1",
+     "at": [
+      -55,
+      0,
+      -18
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.7,
+       "offset": 0.1
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 2,
+     "outfit": "venetianWoman",
+     "variant": 0,
+     "okey": "venetianWoman2",
+     "at": [
+      -62,
+      0,
+      -24
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.6,
+       "offset": 0.4
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 3,
+     "outfit": "townsfolk",
+     "variant": 0,
+     "okey": "townsfolk3",
+     "at": [
+      -68,
+      0,
+      -12
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.8,
+       "offset": 0.2
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 4,
+     "outfit": "pigeon",
+     "variant": 0,
+     "okey": "pigeon4",
+     "at": [
+      -128,
+      0,
+      -24
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand"
+     }
+    },
+    {
+     "id": 5,
+     "outfit": "pigeon",
+     "variant": 0,
+     "okey": "pigeon5",
+     "at": [
+      -126,
+      0,
+      -22
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand"
+     }
+    },
+    {
+     "id": 6,
+     "outfit": "pigeon",
+     "variant": 0,
+     "okey": "pigeon6",
+     "at": [
+      -130,
+      0,
+      -20
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand"
+     }
+    },
+    {
+     "id": 7,
+     "outfit": "pigeon",
+     "variant": 0,
+     "okey": "pigeon7",
+     "at": [
+      -124,
+      0,
+      -26
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand"
+     }
+    },
+    {
+     "id": 8,
+     "outfit": "townsfolk",
+     "variant": 0,
+     "okey": "townsfolk8",
+     "at": [
+      -110,
+      0,
+      -20
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.55,
+       "offset": 0.0
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 9,
+     "outfit": "townsfolk",
+     "variant": 1,
+     "okey": "townsfolk9",
+     "at": [
+      -115,
+      0,
+      -22
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.6200000000000001,
+       "offset": 0.11
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 10,
+     "outfit": "townsfolk",
+     "variant": 2,
+     "okey": "townsfolk10",
+     "at": [
+      -120,
+      0,
+      -18
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.6900000000000001,
+       "offset": 0.22
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 11,
+     "outfit": "townsfolk",
+     "variant": 3,
+     "okey": "townsfolk11",
+     "at": [
+      -105,
+      0,
+      -24
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.76,
+       "offset": 0.33
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 12,
+     "outfit": "townsfolk",
+     "variant": 4,
+     "okey": "townsfolk12",
+     "at": [
+      -100,
+      0,
+      -20
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.8300000000000001,
+       "offset": 0.44
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 13,
+     "outfit": "townsfolk",
+     "variant": 5,
+     "okey": "townsfolk13",
+     "at": [
+      -95,
+      0,
+      -24
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.9000000000000001,
+       "offset": 0.55
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 14,
+     "outfit": "townsfolk",
+     "variant": 6,
+     "okey": "townsfolk14",
+     "at": [
+      -90,
+      0,
+      -18
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 0.9700000000000001,
+       "offset": 0.66
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 15,
+     "outfit": "townsfolk",
+     "variant": 7,
+     "okey": "townsfolk15",
+     "at": [
+      -108,
+      0,
+      -28
+     ],
+     "view": "auto",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stroll",
+      "phase": {
+       "rate": 1.04,
+       "offset": 0.77
+      }
+     },
+     "dir": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "2": {
+   "actors": [
+    {
+     "id": 10,
+     "outfit": "townsfolk",
+     "variant": 0,
+     "okey": "townsfolk10",
+     "at": [
+      -105,
+      0,
+      -12
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "facing": 1
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 11,
+     "outfit": "townsfolk",
+     "variant": 1,
+     "okey": "townsfolk11",
+     "at": [
+      -109,
+      0,
+      -16
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "facing": 1
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 12,
+     "outfit": "townsfolk",
+     "variant": 2,
+     "okey": "townsfolk12",
+     "at": [
+      -113,
+      0,
+      -20
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "facing": 1
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 13,
+     "outfit": "townsfolk",
+     "variant": 3,
+     "okey": "townsfolk13",
+     "at": [
+      -117,
+      0,
+      -13
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "facing": 1
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 14,
+     "outfit": "townsfolk",
+     "variant": 4,
+     "okey": "townsfolk14",
+     "at": [
+      -111,
+      0,
+      -24
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "facing": 1
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 15,
+     "outfit": "townsfolk",
+     "variant": 5,
+     "okey": "townsfolk15",
+     "at": [
+      -103,
+      0,
+      -26
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "facing": 1
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 16,
+     "outfit": "townsfolk",
+     "variant": 6,
+     "okey": "townsfolk16",
+     "at": [
+      -119,
+      0,
+      -18
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "facing": 1
+     },
+     "dir": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "3": {
+   "actors": [
+    {
+     "id": 20,
+     "outfit": "cat",
+     "variant": 0,
+     "okey": "cat20",
+     "at": [
+      -20,
+      0,
+      -12
+     ],
+     "view": "side",
+     "expr": [
+      {
+       "at": 0,
+       "value": "neutral"
+      },
+      {
+       "at": 116,
+       "value": "dazed"
+      }
+     ],
+     "pose": {
+      "mode": "sit"
+     }
+    }
+   ]
+  },
+  "4": {
+   "actors": []
+  },
+  "5": {
+   "actors": [
+    {
+     "id": 21,
+     "outfit": "venetianMan",
+     "variant": 0,
+     "okey": "venetianMan21",
+     "at": [
+      -112,
+      0,
+      -20
+     ],
+     "view": "front",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "gesture": "point_up",
+      "gestureFrom": 263
+     }
+    },
+    {
+     "id": 22,
+     "outfit": "venetianWoman",
+     "variant": 0,
+     "okey": "venetianWoman22",
+     "at": [
+      -118,
+      0,
+      -24
+     ],
+     "view": "front",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "gesture": "point_up",
+      "gestureFrom": 266
+     }
+    },
+    {
+     "id": 23,
+     "outfit": "kid",
+     "variant": 0,
+     "okey": "kid23",
+     "at": [
+      -109,
+      0,
+      -18
+     ],
+     "view": "front",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "gesture": "point_up",
+      "gestureFrom": 270
+     }
+    },
+    {
+     "id": 24,
+     "outfit": "townsfolk",
+     "variant": 0,
+     "okey": "townsfolk24",
+     "at": [
+      -108,
+      0,
+      -20
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "gesture": "point_up",
+      "gestureFrom": 263
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 25,
+     "outfit": "townsfolk",
+     "variant": 1,
+     "okey": "townsfolk25",
+     "at": [
+      -112,
+      0,
+      -24
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "gesture": "point_up",
+      "gestureFrom": 266
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 26,
+     "outfit": "townsfolk",
+     "variant": 2,
+     "okey": "townsfolk26",
+     "at": [
+      -116,
+      0,
+      -22
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "gesture": "point_up",
+      "gestureFrom": 269
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 27,
+     "outfit": "townsfolk",
+     "variant": 3,
+     "okey": "townsfolk27",
+     "at": [
+      -120,
+      0,
+      -28
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "gesture": "point_up",
+      "gestureFrom": 263
+     },
+     "dir": [
+      1,
+      0
+     ]
+    },
+    {
+     "id": 28,
+     "outfit": "townsfolk",
+     "variant": 4,
+     "okey": "townsfolk28",
+     "at": [
+      -105,
+      0,
+      -28
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand",
+      "gesture": "point_up",
+      "gestureFrom": 266
+     },
+     "dir": [
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "6": {
+   "actors": []
+  },
+  "7": {
+   "actors": [
+    {
+     "id": 30,
+     "outfit": "official",
+     "variant": 0,
+     "okey": "official30",
+     "at": [
+      -22,
+      0,
+      -12
+     ],
+     "view": "front",
+     "expr": "grin",
+     "pose": {
+      "mode": "stand",
+      "gesture": "no_danger",
+      "wave": {
+       "amp": 1,
+       "hz": 1.4,
+       "from": 353
+      }
+     }
+    },
+    {
+     "id": 31,
+     "outfit": "caretaker",
+     "variant": 0,
+     "okey": "caretaker31",
+     "at": [
+      -25,
+      0,
+      -14
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 3
+     }
+    }
+   ]
+  },
+  "8": {
+   "actors": [
+    {
+     "id": 30,
+     "outfit": "official",
+     "variant": 0,
+     "okey": "official30",
+     "at": [
+      -22,
+      0,
+      -12
+     ],
+     "view": "front",
+     "expr": [
+      {
+       "at": 0,
+       "value": "grin"
+      },
+      {
+       "at": 444,
+       "value": "shock"
+      }
+     ],
+     "pose": {
+      "mode": "stand",
+      "hop": {
+       "amp": 0.14,
+       "hz": 1.8,
+       "from": 444,
+       "rectify": true
+      }
+     }
+    }
+   ]
+  },
+  "9": {
+   "actors": [
+    {
+     "id": 40,
+     "outfit": "official",
+     "variant": 0,
+     "okey": "official40",
+     "at": [
+      -115,
+      0,
+      -12
+     ],
+     "view": "front",
+     "expr": "whistle",
+     "pose": {
+      "mode": "stand",
+      "gesture": "no_danger",
+      "gestureFrom": 471
+     }
+    },
+    {
+     "id": 41,
+     "outfit": "cat",
+     "variant": 0,
+     "okey": "cat41",
+     "at": [
+      -13,
+      0,
+      -8
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "sit"
+     }
+    },
+    {
+     "id": 42,
+     "outfit": "townsfolk",
+     "variant": 0,
+     "okey": "townsfolk42",
+     "at": [
+      -102,
+      0,
+      -20
+     ],
+     "view": "auto",
+     "expr": "nervous",
+     "pose": {
+      "mode": "march",
+      "phase": {
+       "rate": 1.0,
+       "offset": 0.0,
+       "from": 506
+      }
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       -1.6,
+       -0.5
+      ]
+     },
+     "dir": [
+      -0.7,
+      0.3
+     ]
+    },
+    {
+     "id": 43,
+     "outfit": "townsfolk",
+     "variant": 1,
+     "okey": "townsfolk43",
+     "at": [
+      -106,
+      0,
+      -25
+     ],
+     "view": "auto",
+     "expr": "nervous",
+     "pose": {
+      "mode": "march",
+      "phase": {
+       "rate": 1.0,
+       "offset": 0.12,
+       "from": 506
+      }
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       -1.8,
+       -0.2
+      ]
+     },
+     "dir": [
+      -0.7,
+      0.3
+     ]
+    },
+    {
+     "id": 44,
+     "outfit": "townsfolk",
+     "variant": 2,
+     "okey": "townsfolk44",
+     "at": [
+      -110,
+      0,
+      -30
+     ],
+     "view": "auto",
+     "expr": "nervous",
+     "pose": {
+      "mode": "march",
+      "phase": {
+       "rate": 1.0,
+       "offset": 0.24,
+       "from": 506
+      }
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       -2.0,
+       0.09999999999999998
+      ]
+     },
+     "dir": [
+      -0.7,
+      0.3
+     ]
+    },
+    {
+     "id": 45,
+     "outfit": "townsfolk",
+     "variant": 3,
+     "okey": "townsfolk45",
+     "at": [
+      -114,
+      0,
+      -18
+     ],
+     "view": "auto",
+     "expr": "nervous",
+     "pose": {
+      "mode": "march",
+      "phase": {
+       "rate": 1.0,
+       "offset": 0.36,
+       "from": 506
+      }
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       -1.6,
+       0.3999999999999999
+      ]
+     },
+     "dir": [
+      -0.7,
+      0.3
+     ]
+    },
+    {
+     "id": 46,
+     "outfit": "townsfolk",
+     "variant": 4,
+     "okey": "townsfolk46",
+     "at": [
+      -108,
+      0,
+      -12
+     ],
+     "view": "auto",
+     "expr": "nervous",
+     "pose": {
+      "mode": "march",
+      "phase": {
+       "rate": 1.0,
+       "offset": 0.48,
+       "from": 506
+      }
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       -1.8,
+       -0.5
+      ]
+     },
+     "dir": [
+      -0.7,
+      0.3
+     ]
+    },
+    {
+     "id": 47,
+     "outfit": "townsfolk",
+     "variant": 5,
+     "okey": "townsfolk47",
+     "at": [
+      -116,
+      0,
+      -24
+     ],
+     "view": "auto",
+     "expr": "nervous",
+     "pose": {
+      "mode": "march",
+      "phase": {
+       "rate": 1.0,
+       "offset": 0.6,
+       "from": 506
+      }
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       -2.0,
+       -0.2
+      ]
+     },
+     "dir": [
+      -0.7,
+      0.3
+     ]
+    },
+    {
+     "id": 48,
+     "outfit": "townsfolk",
+     "variant": 6,
+     "okey": "townsfolk48",
+     "at": [
+      -112,
+      0,
+      -8
+     ],
+     "view": "auto",
+     "expr": "nervous",
+     "pose": {
+      "mode": "march",
+      "phase": {
+       "rate": 1.0,
+       "offset": 0.72,
+       "from": 506
+      }
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       -1.6,
+       0.09999999999999998
+      ]
+     },
+     "dir": [
+      -0.7,
+      0.3
+     ]
+    },
+    {
+     "id": 50,
+     "outfit": "pigeon",
+     "variant": 0,
+     "okey": "pigeon50",
+     "at": [
+      -22.0,
+      0,
+      -8
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand"
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       1.4,
+       -1.0
+      ],
+      "up": 1.1
+     }
+    },
+    {
+     "id": 51,
+     "outfit": "pigeon",
+     "variant": 0,
+     "okey": "pigeon51",
+     "at": [
+      -23.5,
+      0,
+      -9
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand"
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       1.7,
+       -1.2
+      ],
+      "up": 1.1
+     }
+    },
+    {
+     "id": 52,
+     "outfit": "pigeon",
+     "variant": 0,
+     "okey": "pigeon52",
+     "at": [
+      -25.0,
+      0,
+      -10
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand"
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       2.0,
+       -1.4
+      ],
+      "up": 1.1
+     }
+    },
+    {
+     "id": 53,
+     "outfit": "pigeon",
+     "variant": 0,
+     "okey": "pigeon53",
+     "at": [
+      -26.5,
+      0,
+      -11
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand"
+     },
+     "move": {
+      "from": 506,
+      "velocity": [
+       2.3,
+       -1.6
+      ],
+      "up": 1.1
+     }
+    }
+   ]
+  },
+  "10": {
+   "actors": []
+  },
+  "11": {
+   "actors": [
+    {
+     "id": 60,
+     "outfit": "cat",
+     "variant": 0,
+     "okey": "cat60",
+     "at": [
+      -12,
+      0,
+      -7
+     ],
+     "view": "side",
+     "expr": "nervous",
+     "pose": {
+      "mode": "look_up"
+     }
+    },
+    {
+     "id": 61,
+     "outfit": "pigeon",
+     "variant": 0,
+     "okey": "pigeon61",
+     "at": [
+      -8,
+      0,
+      -4
+     ],
+     "view": "side",
+     "expr": "neutral",
+     "pose": {
+      "mode": "stand"
+     }
+    }
+   ]
+  },
+  "12": {
+   "actors": [
+    {
+     "id": 70,
+     "outfit": "townsfolk",
+     "variant": 0,
+     "okey": "townsfolk70",
+     "at": [
+      -68,
+      0,
+      6
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 2,
+      "look": 40
+     }
+    },
+    {
+     "id": 71,
+     "outfit": "townsfolk",
+     "variant": 1,
+     "okey": "townsfolk71",
+     "at": [
+      -72,
+      0,
+      3
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 2,
+      "look": 40
+     }
+    },
+    {
+     "id": 72,
+     "outfit": "townsfolk",
+     "variant": 2,
+     "okey": "townsfolk72",
+     "at": [
+      -76,
+      0,
+      7
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 2,
+      "look": 40
+     }
+    },
+    {
+     "id": 73,
+     "outfit": "townsfolk",
+     "variant": 3,
+     "okey": "townsfolk73",
+     "at": [
+      -80,
+      0,
+      2
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 2,
+      "look": 40
+     }
+    },
+    {
+     "id": 74,
+     "outfit": "townsfolk",
+     "variant": 4,
+     "okey": "townsfolk74",
+     "at": [
+      -64,
+      0,
+      2
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 2,
+      "look": 40
+     }
+    },
+    {
+     "id": 75,
+     "outfit": "townsfolk",
+     "variant": 5,
+     "okey": "townsfolk75",
+     "at": [
+      -84,
+      0,
+      5
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 2,
+      "look": 40
+     }
+    },
+    {
+     "id": 76,
+     "outfit": "townsfolk",
+     "variant": 0,
+     "okey": "townsfolk76",
+     "at": [
+      -74,
+      0,
+      7
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 2,
+      "look": 40
+     }
+    },
+    {
+     "id": 77,
+     "outfit": "townsfolk",
+     "variant": 1,
+     "okey": "townsfolk77",
+     "at": [
+      -78,
+      0,
+      4
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 2,
+      "look": 40
+     }
+    },
+    {
+     "id": 78,
+     "outfit": "townsfolk",
+     "variant": 2,
+     "okey": "townsfolk78",
+     "at": [
+      -70,
+      0,
+      9
+     ],
+     "view": "front",
+     "expr": "nervous",
+     "pose": {
+      "mode": "stand",
+      "tilt": 2,
+      "look": 40
+     }
+    }
+   ]
+  },
+  "13": {
+   "actors": []
+  },
+  "14": {
+   "actors": [
+    {
+     "id": 80,
+     "outfit": "townsfolk",
+     "variant": 0,
+     "okey": "townsfolk80",
+     "at": [
+      -45,
+      0,
+      -10
+     ],
+     "view": "front",
+     "expr": "laugh",
+     "pose": {
+      "mode": "stand",
+      "gesture": "cheer",
+      "gestureFrom": 877,
+      "hop": {
+       "amp": 0.1,
+       "hz": 1.7,
+       "from": 877,
+       "rectify": true
+      }
+     }
+    },
+    {
+     "id": 81,
+     "outfit": "townsfolk",
+     "variant": 1,
+     "okey": "townsfolk81",
+     "at": [
+      -49,
+      0,
+      -14
+     ],
+     "view": "front",
+     "expr": "laugh",
+     "pose": {
+      "mode": "stand",
+      "gesture": "cheer",
+      "gestureFrom": 877,
+      "hop": {
+       "amp": 0.1,
+       "hz": 1.7,
+       "from": 877,
+       "rectify": true
+      }
+     }
+    },
+    {
+     "id": 82,
+     "outfit": "townsfolk",
+     "variant": 2,
+     "okey": "townsfolk82",
+     "at": [
+      -53,
+      0,
+      -8
+     ],
+     "view": "front",
+     "expr": "laugh",
+     "pose": {
+      "mode": "stand",
+      "gesture": "cheer",
+      "gestureFrom": 877,
+      "hop": {
+       "amp": 0.1,
+       "hz": 1.7,
+       "from": 877,
+       "rectify": true
+      }
+     }
+    },
+    {
+     "id": 83,
+     "outfit": "townsfolk",
+     "variant": 3,
+     "okey": "townsfolk83",
+     "at": [
+      -57,
+      0,
+      -16
+     ],
+     "view": "front",
+     "expr": "laugh",
+     "pose": {
+      "mode": "stand",
+      "gesture": "cheer",
+      "gestureFrom": 877,
+      "hop": {
+       "amp": 0.1,
+       "hz": 1.7,
+       "from": 877,
+       "rectify": true
+      }
+     }
+    },
+    {
+     "id": 84,
+     "outfit": "townsfolk",
+     "variant": 4,
+     "okey": "townsfolk84",
+     "at": [
+      -61,
+      0,
+      -10
+     ],
+     "view": "front",
+     "expr": "laugh",
+     "pose": {
+      "mode": "stand",
+      "gesture": "cheer",
+      "gestureFrom": 877,
+      "hop": {
+       "amp": 0.1,
+       "hz": 1.7,
+       "from": 877,
+       "rectify": true
+      }
+     }
+    },
+    {
+     "id": 85,
+     "outfit": "townsfolk",
+     "variant": 5,
+     "okey": "townsfolk85",
+     "at": [
+      -48,
+      0,
+      -18
+     ],
+     "view": "front",
+     "expr": "laugh",
+     "pose": {
+      "mode": "stand",
+      "gesture": "cheer",
+      "gestureFrom": 877,
+      "hop": {
+       "amp": 0.1,
+       "hz": 1.7,
+       "from": 877,
+       "rectify": true
+      }
+     }
+    }
+   ]
+  },
+  "15": {
+   "actors": [
+    {
+     "id": 90,
+     "outfit": "cat",
+     "variant": 0,
+     "okey": "cat90",
+     "view": "side",
+     "expr": "neutral",
+     "anchor": {
+      "piece": "campanile",
+      "name": "belfry",
+      "offset": [
+       0,
+       12.2,
+       8.5
+      ]
+     },
+     "pose": {
+      "mode": "sit"
+     },
+     "when": "f < 912"
+    },
+    {
+     "id": 91,
+     "outfit": "cat",
+     "variant": 0,
+     "okey": "cat91",
+     "view": "front",
+     "expr": "neutral",
+     "anchor": {
+      "piece": "campanile",
+      "name": "belfry",
+      "offset": [
+       0,
+       12.2,
+       8.5
+      ]
+     },
+     "pose": {
+      "mode": "stand"
+     },
+     "when": "f >= 912"
+    }
+   ]
+  }
+ }
+}

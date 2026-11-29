@@ -1,0 +1,945 @@
+{
+ "pieces": [
+  {
+   "id": "piazza",
+   "type": "pavedSquare",
+   "boxes": [
+    {
+     "min": [
+      -200,
+      0,
+      -200
+     ],
+     "max": [
+      200,
+      0.02,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "id": "campanile",
+   "type": "campanile",
+   "boxes": [
+    {
+     "min": [
+      -7,
+      -2.384185793236071e-8,
+      -7
+     ],
+     "max": [
+      7,
+      64.2,
+      7
+     ]
+    },
+    {
+     "min": [
+      -6.5,
+      64.2,
+      -6.5
+     ],
+     "max": [
+      6.5,
+      86.10000000000001,
+      6.5
+     ]
+    },
+    {
+     "min": [
+      -12.218805664435237,
+      86.10000000000001,
+      -12.218805664435237
+     ],
+     "max": [
+      12.218805664435237,
+      100.69999998807907,
+      12.218805664435237
+     ]
+    }
+   ]
+  },
+  {
+   "id": "basilica",
+   "type": "basilica",
+   "boxes": [
+    {
+     "min": [
+      15.799999999999994,
+      0,
+      -26.45
+     ],
+     "max": [
+      51.45,
+      32.77500002741813,
+      26.45
+     ]
+    }
+   ]
+  },
+  {
+   "id": "procuratieNuove",
+   "type": "arcadeRow",
+   "boxes": [
+    {
+     "min": [
+      -150.6999969482422,
+      -9.536743128535363e-8,
+      7.300000190734863
+     ],
+     "max": [
+      0.6999969482421875,
+      17.20000001192093,
+      16.699999809265137
+     ]
+    }
+   ]
+  },
+  {
+   "id": "procuratieVecchie",
+   "type": "arcadeRow",
+   "boxes": [
+    {
+     "min": [
+      -150.6999969482422,
+      -9.536743128535363e-8,
+      -74.69999980926514
+     ],
+     "max": [
+      0.6999969482421875,
+      17.20000001192093,
+      -65.30000019073486
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dogesPalace",
+   "type": "arcadeRow",
+   "boxes": [
+    {
+     "min": [
+      30.300000190734856,
+      0,
+      19.299999237060547
+     ],
+     "max": [
+      39.699999809265144,
+      13.600000011920928,
+      100.70000076293945
+     ]
+    }
+   ]
+  },
+  {
+   "id": "loggetta",
+   "type": "arcadeRow",
+   "boxes": [
+    {
+     "min": [
+      4.300000190734863,
+      0,
+      1.2999999523162842
+     ],
+     "max": [
+      15.699999809265137,
+      10.000000011920928,
+      6.700000047683716
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lagoon",
+   "type": "waterPlane",
+   "boxes": [
+    {
+     "min": [
+      -120,
+      -0.05,
+      90
+     ],
+     "max": [
+      120,
+      0.15000000000000002,
+      170
+     ]
+    }
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "shot": 1,
+   "id": 1,
+   "outfit": "venetianMan",
+   "at": [
+    -2,
+    0,
+    7
+   ]
+  },
+  {
+   "shot": 1,
+   "id": 2,
+   "outfit": "venetianWoman",
+   "at": [
+    2,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 1,
+   "id": 3,
+   "outfit": "pigeon",
+   "at": [
+    0,
+    0,
+    5
+   ]
+  },
+  {
+   "shot": 2,
+   "id": 4,
+   "outfit": "townsfolk",
+   "at": [
+    -3,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 2,
+   "id": 5,
+   "outfit": "townsfolk",
+   "at": [
+    0,
+    0,
+    9
+   ]
+  },
+  {
+   "shot": 2,
+   "id": 6,
+   "outfit": "townsfolk",
+   "at": [
+    3,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 3,
+   "id": 7,
+   "outfit": "cat",
+   "at": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 5,
+   "id": 8,
+   "outfit": "venetianMan",
+   "at": [
+    -2,
+    0,
+    9
+   ]
+  },
+  {
+   "shot": 5,
+   "id": 9,
+   "outfit": "venetianWoman",
+   "at": [
+    1,
+    0,
+    9
+   ]
+  },
+  {
+   "shot": 5,
+   "id": 10,
+   "outfit": "kid",
+   "at": [
+    3,
+    0,
+    9
+   ]
+  },
+  {
+   "shot": 7,
+   "id": 11,
+   "outfit": "official",
+   "at": [
+    2,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 7,
+   "id": 12,
+   "outfit": "caretaker",
+   "at": [
+    -1,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 8,
+   "id": 13,
+   "outfit": "official",
+   "at": [
+    2,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 9,
+   "id": 14,
+   "outfit": "official",
+   "at": [
+    0,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 9,
+   "id": 15,
+   "outfit": "townsfolk",
+   "at": [
+    -3,
+    0,
+    10
+   ]
+  },
+  {
+   "shot": 9,
+   "id": 16,
+   "outfit": "townsfolk",
+   "at": [
+    3,
+    0,
+    10
+   ]
+  },
+  {
+   "shot": 9,
+   "id": 17,
+   "outfit": "cat",
+   "at": [
+    0,
+    0,
+    7
+   ]
+  },
+  {
+   "shot": 11,
+   "id": 18,
+   "outfit": "cat",
+   "at": [
+    0,
+    0,
+    10
+   ]
+  },
+  {
+   "shot": 12,
+   "id": 19,
+   "outfit": "townsfolk",
+   "at": [
+    -3,
+    0,
+    10
+   ]
+  },
+  {
+   "shot": 12,
+   "id": 20,
+   "outfit": "townsfolk",
+   "at": [
+    3,
+    0,
+    10
+   ]
+  },
+  {
+   "shot": 14,
+   "id": 21,
+   "outfit": "venetianMan",
+   "at": [
+    -2,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 14,
+   "id": 22,
+   "outfit": "venetianWoman",
+   "at": [
+    2,
+    0,
+    8
+   ]
+  },
+  {
+   "shot": 15,
+   "id": 23,
+   "outfit": "cat",
+   "at": [
+    0,
+    70,
+    0
+   ]
+  }
+ ],
+ "cameras": [
+  {
+   "shot": 1,
+   "pos": [
+    -50,
+    2,
+    5
+   ],
+   "look": [
+    0,
+    30,
+    0
+   ],
+   "fov": 45,
+   "hfov": 0.4578223347944152,
+   "inside": null,
+   "clearance": 2.3000001907348633
+  },
+  {
+   "shot": 2,
+   "pos": [
+    -35,
+    3,
+    0
+   ],
+   "look": [
+    0,
+    15,
+    0
+   ],
+   "fov": 45,
+   "hfov": 0.4578223347944152,
+   "inside": null,
+   "clearance": 7.300000190734863
+  },
+  {
+   "shot": 3,
+   "pos": [
+    -6,
+    1,
+    10
+   ],
+   "look": [
+    0,
+    0.5,
+    6
+   ],
+   "fov": 40,
+   "hfov": 0.403885196034274,
+   "inside": "procuratieNuove",
+   "clearance": 0
+  },
+  {
+   "shot": 4,
+   "pos": [
+    60,
+    80,
+    80
+   ],
+   "look": [
+    0,
+    10,
+    0
+   ],
+   "fov": 45,
+   "hfov": 0.4578223347944152,
+   "inside": null,
+   "clearance": 69.43378144794316
+  },
+  {
+   "shot": 5,
+   "pos": [
+    -20,
+    3,
+    0
+   ],
+   "look": [
+    0,
+    8,
+    0
+   ],
+   "fov": 50,
+   "hfov": 0.5130387936763567,
+   "inside": null,
+   "clearance": 7.300000190734863
+  },
+  {
+   "shot": 6,
+   "pos": [
+    0,
+    30,
+    -20
+   ],
+   "look": [
+    0,
+    32,
+    -6
+   ],
+   "fov": 35,
+   "hfov": 0.3510606434785267,
+   "inside": null,
+   "clearance": 13
+  },
+  {
+   "shot": 7,
+   "pos": [
+    -4,
+    2,
+    10
+   ],
+   "look": [
+    2,
+    1.2,
+    8
+   ],
+   "fov": 45,
+   "hfov": 0.4578223347944152,
+   "inside": "procuratieNuove",
+   "clearance": 0
+  },
+  {
+   "shot": 8,
+   "pos": [
+    -2,
+    2,
+    9
+   ],
+   "look": [
+    2,
+    1.4,
+    8
+   ],
+   "fov": 40,
+   "hfov": 0.403885196034274,
+   "inside": "procuratieNuove",
+   "clearance": 0
+  },
+  {
+   "shot": 9,
+   "pos": [
+    -25,
+    3,
+    0
+   ],
+   "look": [
+    0,
+    2,
+    8
+   ],
+   "fov": 50,
+   "hfov": 0.5130387936763567,
+   "inside": null,
+   "clearance": 7.300000190734863
+  },
+  {
+   "shot": 10,
+   "pos": [
+    35,
+    15,
+    5
+   ],
+   "look": [
+    0,
+    25,
+    0
+   ],
+   "fov": 45,
+   "hfov": 0.4578223347944152,
+   "inside": "basilica",
+   "clearance": 0
+  },
+  {
+   "shot": 11,
+   "pos": [
+    -3,
+    1.2,
+    8
+   ],
+   "look": [
+    0,
+    10,
+    0
+   ],
+   "fov": 50,
+   "hfov": 0.5130387936763567,
+   "inside": "procuratieNuove",
+   "clearance": 0
+  },
+  {
+   "shot": 12,
+   "pos": [
+    -30,
+    3,
+    0
+   ],
+   "look": [
+    0,
+    8,
+    0
+   ],
+   "fov": 50,
+   "hfov": 0.5130387936763567,
+   "inside": null,
+   "clearance": 7.300000190734863
+  },
+  {
+   "shot": 13,
+   "pos": [
+    -30,
+    2,
+    5
+   ],
+   "look": [
+    0,
+    18,
+    0
+   ],
+   "fov": 50,
+   "hfov": 0.5130387936763567,
+   "inside": null,
+   "clearance": 2.3000001907348633
+  },
+  {
+   "shot": 14,
+   "pos": [
+    -25,
+    3,
+    5
+   ],
+   "look": [
+    0,
+    30,
+    0
+   ],
+   "fov": 45,
+   "hfov": 0.4578223347944152,
+   "inside": null,
+   "clearance": 2.3000001907348633
+  },
+  {
+   "shot": 15,
+   "pos": [
+    10,
+    74,
+    12
+   ],
+   "look": [
+    0,
+    70,
+    0
+   ],
+   "fov": 40,
+   "hfov": 0.403885196034274,
+   "inside": null,
+   "clearance": 6.519202405202649
+  }
+ ],
+ "bounds": {
+  "min": [
+   -200,
+   -0.05,
+   -200
+  ],
+  "max": [
+   200,
+   100.69999998807907,
+   200
+  ]
+ },
+ "issues": [
+  {
+   "frame": 0,
+   "kind": "near-lens",
+   "message": "piazza, procuratieNuove"
+  },
+  {
+   "frame": 27,
+   "kind": "near-lens",
+   "message": "piazza, procuratieNuove"
+  },
+  {
+   "frame": 53,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 55,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 75,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 94,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 96,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 96,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 120,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 120,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 143,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 143,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 215,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 250,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 284,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 353,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 353,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 382,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 382,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 411,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 411,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 413,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 413,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 441,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 441,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 469,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 469,
+   "kind": "near-lens",
+   "message": "campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 471,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 505,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 539,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 541,
+   "kind": "camera-inside",
+   "message": "camera is inside basilica"
+  },
+  {
+   "frame": 541,
+   "kind": "near-lens",
+   "message": "basilica"
+  },
+  {
+   "frame": 577,
+   "kind": "camera-inside",
+   "message": "camera is inside basilica"
+  },
+  {
+   "frame": 577,
+   "kind": "near-lens",
+   "message": "basilica"
+  },
+  {
+   "frame": 612,
+   "kind": "camera-inside",
+   "message": "camera is inside basilica"
+  },
+  {
+   "frame": 612,
+   "kind": "near-lens",
+   "message": "basilica"
+  },
+  {
+   "frame": 614,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 614,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 653,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 653,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 692,
+   "kind": "camera-inside",
+   "message": "camera is inside procuratieNuove"
+  },
+  {
+   "frame": 692,
+   "kind": "near-lens",
+   "message": "piazza, campanile, procuratieNuove, loggetta"
+  },
+  {
+   "frame": 694,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 726,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 758,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 760,
+   "kind": "near-lens",
+   "message": "piazza, procuratieNuove"
+  },
+  {
+   "frame": 793,
+   "kind": "near-lens",
+   "message": "piazza, procuratieNuove"
+  },
+  {
+   "frame": 826,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 828,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 855,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 881,
+   "kind": "near-lens",
+   "message": "procuratieNuove"
+  },
+  {
+   "frame": 883,
+   "kind": "near-lens",
+   "message": "campanile, campanile"
+  },
+  {
+   "frame": 939,
+   "kind": "near-lens",
+   "message": "campanile, campanile"
+  },
+  {
+   "frame": 995,
+   "kind": "near-lens",
+   "message": "campanile, campanile, campanile"
+  }
+ ]
+}

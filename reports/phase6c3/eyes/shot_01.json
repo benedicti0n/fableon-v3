@@ -1,0 +1,11 @@
+{
+  "image" : "shot_01.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"campanile, domed basilica, piazza with stick-figure tourists\",\"issues\":[\"flat vector fills, no hand-painted texture (Pisa-quality look missing)\",\"tower shaft too thin\/tapered; reads lanky, not 98 m brick campanile\",\"brick color washed pink-violet, lacking fired-brick tonality\",\"belfry\/cornice detail oversimplified; arch is flat cutout\",\"basilica domes and façade reduced to plain gray blobs with no arcade rhythm\",\"characters are oversized-headed stick figures, not small 2D period figures\",\"piazza floor is uniform tile pattern; no paving perspective, shadow, or crowd depth\",\"sky is flat gradient with a single pasted cartoon cloud; no atmospheric light\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00085139999999999999,
+    "latency_s" : 4.1612509489059448,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 422
+  }
+}

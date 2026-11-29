@@ -156,7 +156,7 @@ export function buildFx(doc: FXDoc, shot: number, ctx: FxContext): { place: FxPl
 
 const CANVAS: Record<string, [number, number]> = {
   mud: [400, 260], mudPuff: [300, 300], creak: [300, 300], drops: [400, 300], cracks: [600, 600],
-  burst: [500, 500], stars: [420, 210], dust: [600, 400], banana: [300, 900],
+  burst: [500, 500], stars: [420, 210], dust: [600, 400], banana: [300, 900], fallingBrick: [260, 420], halo: [280, 160],
 };
 const widthOf = (e: FXEventDoc) => CANVAS[e.type]?.[0] ?? 300;
 const heightOf = (e: FXEventDoc) => CANVAS[e.type]?.[1] ?? 300;

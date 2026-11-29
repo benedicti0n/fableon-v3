@@ -1,0 +1,786 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "clock": {
+  "fps": 30,
+  "total": 996,
+  "voice_seconds": 33.171
+ },
+ "beats": {
+  "version": 1
+ },
+ "shots": {
+  "version": 1,
+  "shots": [
+   {
+    "id": 1,
+    "a": 0,
+    "b": 60,
+    "light": "day",
+    "stage": "pose1",
+    "subjects": [],
+    "cams": [
+     {
+      "f": 0,
+      "kind": "zoom",
+      "pos": [
+       -24,
+       1.0,
+       -14
+      ],
+      "look": [
+       -20,
+       0.5,
+       -10
+      ],
+      "fov": 40,
+      "push": {
+       "from": 0,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "a": 60,
+    "b": 120,
+    "light": "day",
+    "stage": "pose2",
+    "subjects": [],
+    "cams": [
+     {
+      "f": 60,
+      "kind": "zoom",
+      "pos": [
+       -24,
+       1.0,
+       -14
+      ],
+      "look": [
+       -20,
+       0.6,
+       -10
+      ],
+      "fov": 40,
+      "push": {
+       "from": 60,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "a": 120,
+    "b": 180,
+    "light": "day",
+    "stage": "pose3",
+    "subjects": [],
+    "cams": [
+     {
+      "f": 120,
+      "kind": "zoom",
+      "pos": [
+       -24,
+       1.0,
+       -14
+      ],
+      "look": [
+       -20,
+       0.5,
+       -10
+      ],
+      "fov": 40,
+      "push": {
+       "from": 120,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "a": 180,
+    "b": 240,
+    "light": "day",
+    "stage": "pose4",
+    "subjects": [],
+    "cams": [
+     {
+      "f": 180,
+      "kind": "zoom",
+      "pos": [
+       -20,
+       1.3,
+       -12
+      ],
+      "look": [
+       -15,
+       1.2,
+       -8
+      ],
+      "fov": 42,
+      "push": {
+       "from": 180,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "a": 240,
+    "b": 300,
+    "light": "day",
+    "stage": "pose5",
+    "subjects": [],
+    "cams": [
+     {
+      "f": 240,
+      "kind": "zoom",
+      "pos": [
+       -20,
+       1.3,
+       -12
+      ],
+      "look": [
+       -15,
+       1.3,
+       -8
+      ],
+      "fov": 42,
+      "push": {
+       "from": 240,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "a": 300,
+    "b": 360,
+    "light": "day",
+    "stage": "pose6",
+    "subjects": [],
+    "cams": [
+     {
+      "f": 300,
+      "kind": "zoom",
+      "pos": [
+       -20,
+       1.4,
+       -12
+      ],
+      "look": [
+       -15,
+       1.4,
+       -8
+      ],
+      "fov": 42,
+      "push": {
+       "from": 300,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "a": 360,
+    "b": 420,
+    "light": "day",
+    "stage": "pose7",
+    "subjects": [],
+    "cams": [
+     {
+      "f": 360,
+      "kind": "zoom",
+      "pos": [
+       -20,
+       1.4,
+       -12
+      ],
+      "look": [
+       -15,
+       1.4,
+       -8
+      ],
+      "fov": 42,
+      "push": {
+       "from": 360,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "a": 420,
+    "b": 480,
+    "light": "day",
+    "stage": "pose8",
+    "subjects": [],
+    "cams": [
+     {
+      "f": 420,
+      "kind": "zoom",
+      "pos": [
+       -17,
+       0.6,
+       -10
+      ],
+      "look": [
+       -15,
+       0.25,
+       -8
+      ],
+      "fov": 40,
+      "push": {
+       "from": 420,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "a": 480,
+    "b": 540,
+    "light": "day",
+    "stage": "pose9",
+    "subjects": [],
+    "cams": [
+     {
+      "f": 480,
+      "kind": "zoom",
+      "pos": [
+       -17,
+       0.7,
+       -10
+      ],
+      "look": [
+       -15,
+       0.5,
+       -8
+      ],
+      "fov": 40,
+      "push": {
+       "from": 480,
+       "rate": 0
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "tracks": {
+  "version": 1,
+  "fps": 30,
+  "tracks": {
+   "default": {
+    "built": [
+     {
+      "from": 0,
+      "kind": "const",
+      "a": 1
+     }
+    ],
+    "crack": [
+     {
+      "from": 0,
+      "kind": "const",
+      "a": 0
+     }
+    ],
+    "collapse": [
+     {
+      "from": 0,
+      "kind": "const",
+      "a": 0
+     }
+    ],
+    "collapseTop": [
+     {
+      "from": 0,
+      "kind": "const",
+      "a": 0
+     }
+    ],
+    "detach": [
+     {
+      "from": 0,
+      "kind": "const",
+      "a": 0
+     }
+    ],
+    "rebuilt": [
+     {
+      "from": 0,
+      "kind": "const",
+      "a": 0
+     }
+    ]
+   }
+  }
+ },
+ "scene": {
+  "version": 1,
+  "pieces": [
+   {
+    "id": "lagoonBase",
+    "type": "waterPlane",
+    "params": {
+     "size": [
+      2000,
+      2000
+     ],
+     "at": [
+      0,
+      0
+     ],
+     "y": -0.06
+    }
+   },
+   {
+    "id": "piazza",
+    "type": "pavedSquare",
+    "params": {
+     "size": [
+      420,
+      420
+     ],
+     "tile": 12
+    }
+   },
+   {
+    "id": "cityWest",
+    "type": "houseRows",
+    "params": {
+     "depth": 10,
+     "heights": [
+      10,
+      13,
+      16
+     ],
+     "widths": [
+      10,
+      12,
+      14
+     ],
+     "rows": [
+      {
+       "along": "z",
+       "at": -235,
+       "yaw": 90,
+       "from": -230,
+       "to": 230,
+       "skipProb": 0.1
+      }
+     ]
+    }
+   },
+   {
+    "id": "cityEast",
+    "type": "houseRows",
+    "params": {
+     "depth": 10,
+     "heights": [
+      10,
+      13,
+      16
+     ],
+     "widths": [
+      10,
+      12,
+      14
+     ],
+     "rows": [
+      {
+       "along": "z",
+       "at": 235,
+       "yaw": 90,
+       "from": -230,
+       "to": 230,
+       "skipProb": 0.1
+      }
+     ]
+    }
+   },
+   {
+    "id": "cityNorth",
+    "type": "houseRows",
+    "params": {
+     "depth": 10,
+     "heights": [
+      10,
+      13,
+      16
+     ],
+     "widths": [
+      10,
+      12,
+      14
+     ],
+     "rows": [
+      {
+       "along": "x",
+       "at": -235,
+       "yaw": 0,
+       "from": -230,
+       "to": 230,
+       "skipProb": 0.1
+      }
+     ]
+    }
+   },
+   {
+    "id": "citySouth",
+    "type": "houseRows",
+    "params": {
+     "depth": 10,
+     "heights": [
+      10,
+      13,
+      16
+     ],
+     "widths": [
+      10,
+      12,
+      14
+     ],
+     "rows": [
+      {
+       "along": "x",
+       "at": 235,
+       "yaw": 180,
+       "from": -230,
+       "to": 230,
+       "skipProb": 0.1
+      }
+     ]
+    }
+   },
+   {
+    "id": "campanile",
+    "type": "campanile",
+    "params": {
+     "width": 12,
+     "height": 62,
+     "belfry": 11,
+     "attic": 10,
+     "spire": 13,
+     "plinth": 14,
+     "steps": 3
+    }
+   },
+   {
+    "id": "basilica",
+    "type": "basilica",
+    "params": {
+     "at": [
+      25,
+      0
+     ],
+     "rotate": -90,
+     "scale": 1.15
+    }
+   },
+   {
+    "id": "procuratieNuove",
+    "type": "arcadeRow",
+    "params": {
+     "at": [
+      -88,
+      23
+     ],
+     "length": 150,
+     "depth": 8,
+     "storeys": 3,
+     "arches": 18,
+     "rotate": 0
+    }
+   },
+   {
+    "id": "procuratieVecchie",
+    "type": "arcadeRow",
+    "params": {
+     "at": [
+      -75,
+      -70
+     ],
+     "length": 150,
+     "depth": 8,
+     "storeys": 3,
+     "arches": 18,
+     "rotate": 0
+    }
+   },
+   {
+    "id": "dogesPalace",
+    "type": "arcadeRow",
+    "params": {
+     "at": [
+      35,
+      60
+     ],
+     "length": 80,
+     "depth": 8,
+     "storeys": 2,
+     "arches": 10,
+     "rotate": 90
+    }
+   },
+   {
+    "id": "loggetta",
+    "type": "arcadeRow",
+    "params": {
+     "at": [
+      10,
+      4
+     ],
+     "length": 10,
+     "depth": 4,
+     "storeys": 1,
+     "arches": 3,
+     "rotate": 0
+    }
+   },
+   {
+    "id": "lagoon",
+    "type": "waterPlane",
+    "params": {
+     "size": [
+      300,
+      110
+     ],
+     "at": [
+      0,
+      175
+     ],
+     "y": 0.04
+    }
+   },
+   {
+    "id": "lagoonNorth",
+    "type": "waterPlane",
+    "params": {
+     "size": [
+      420,
+      130
+     ],
+     "at": [
+      0,
+      -190
+     ],
+     "y": 0.04
+    }
+   }
+  ]
+ },
+ "cast": {
+  "version": 1,
+  "shots": {
+   "1": {
+    "actors": [
+     {
+      "id": 1,
+      "outfit": "cat",
+      "variant": 0,
+      "okey": "cat1",
+      "at": [
+       -20,
+       0,
+       -10
+      ],
+      "view": "side",
+      "expr": "neutral",
+      "pose": {
+       "mode": "sit"
+      }
+     }
+    ]
+   },
+   "2": {
+    "actors": [
+     {
+      "id": 2,
+      "outfit": "cat",
+      "variant": 0,
+      "okey": "cat2",
+      "at": [
+       -20,
+       0,
+       -10
+      ],
+      "view": "side",
+      "expr": "nervous",
+      "pose": {
+       "mode": "look_up"
+      }
+     }
+    ]
+   },
+   "3": {
+    "actors": [
+     {
+      "id": 3,
+      "outfit": "cat",
+      "variant": 0,
+      "okey": "cat3",
+      "at": [
+       -20,
+       0,
+       -10
+      ],
+      "view": "front",
+      "expr": "dazed",
+      "pose": {
+       "mode": "stand"
+      }
+     }
+    ]
+   },
+   "4": {
+    "actors": [
+     {
+      "id": 4,
+      "outfit": "official",
+      "variant": 0,
+      "okey": "off4",
+      "at": [
+       -15,
+       0,
+       -8
+      ],
+      "view": "front",
+      "expr": "grin",
+      "pose": {
+       "mode": "stand",
+       "gesture": "no_danger"
+      }
+     }
+    ]
+   },
+   "5": {
+    "actors": [
+     {
+      "id": 5,
+      "outfit": "official",
+      "variant": 0,
+      "okey": "off5",
+      "at": [
+       -15,
+       0,
+       -8
+      ],
+      "view": "front",
+      "expr": "shock",
+      "pose": {
+       "mode": "stand",
+       "hop": {
+        "amp": 0.1,
+        "hz": 1.8,
+        "from": 0,
+        "rectify": true
+       }
+      }
+     }
+    ]
+   },
+   "6": {
+    "actors": [
+     {
+      "id": 6,
+      "outfit": "venetianMan",
+      "variant": 0,
+      "okey": "vm6",
+      "at": [
+       -15,
+       0,
+       -8
+      ],
+      "view": "front",
+      "expr": "grin",
+      "pose": {
+       "mode": "stand",
+       "gesture": "point_up"
+      }
+     }
+    ]
+   },
+   "7": {
+    "actors": [
+     {
+      "id": 7,
+      "outfit": "townsfolk",
+      "variant": 2,
+      "okey": "c7",
+      "at": [
+       -15,
+       0,
+       -8
+      ],
+      "view": "front",
+      "expr": "laugh",
+      "pose": {
+       "mode": "stand",
+       "gesture": "cheer"
+      }
+     }
+    ]
+   },
+   "8": {
+    "actors": [
+     {
+      "id": 8,
+      "outfit": "pigeon",
+      "variant": 0,
+      "okey": "pig8",
+      "at": [
+       -15,
+       0,
+       -8
+      ],
+      "view": "side",
+      "pose": {
+       "mode": "stand"
+      }
+     }
+    ]
+   },
+   "9": {
+    "actors": [
+     {
+      "id": 9,
+      "outfit": "pigeon",
+      "variant": 0,
+      "okey": "pig9",
+      "at": [
+       -15,
+       0,
+       -8
+      ],
+      "view": "side",
+      "move": {
+       "from": 0,
+       "velocity": [
+        0.8,
+        0.4
+       ],
+       "up": 1.4
+      },
+      "pose": {
+       "mode": "stand"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "fx": {
+  "version": 1,
+  "events": []
+ }
+}

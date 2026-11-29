@@ -1,0 +1,11 @@
+{
+  "image" : "shot_14.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"tower and tourists\",\"issues\":[\"Campanile reads flat gray, not red brick\",\"Piazza is plain blue ground, not paved\",\"Background arcades and domes are overly simplified\/flat\",\"Style looks vector\/flat, not Pisa-quality hand-painted\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00082379999999999997,
+    "latency_s" : 4.1504379510879517,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 399
+  }
+}

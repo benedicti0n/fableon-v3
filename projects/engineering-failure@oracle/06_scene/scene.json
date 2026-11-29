@@ -1,0 +1,254 @@
+{
+ "version": 1,
+ "pieces": [
+  {
+   "id": "lagoonBase",
+   "type": "waterPlane",
+   "params": {
+    "size": [
+     2000,
+     2000
+    ],
+    "at": [
+     0,
+     0
+    ],
+    "y": -0.06
+   }
+  },
+  {
+   "id": "piazza",
+   "type": "pavedSquare",
+   "params": {
+    "size": [
+     420,
+     420
+    ],
+    "tile": 12
+   }
+  },
+  {
+   "id": "cityWest",
+   "type": "houseRows",
+   "params": {
+    "depth": 10,
+    "heights": [
+     10,
+     13,
+     16
+    ],
+    "widths": [
+     10,
+     12,
+     14
+    ],
+    "rows": [
+     {
+      "along": "z",
+      "at": -235,
+      "yaw": 90,
+      "from": -230,
+      "to": 230,
+      "skipProb": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "cityEast",
+   "type": "houseRows",
+   "params": {
+    "depth": 10,
+    "heights": [
+     10,
+     13,
+     16
+    ],
+    "widths": [
+     10,
+     12,
+     14
+    ],
+    "rows": [
+     {
+      "along": "z",
+      "at": 235,
+      "yaw": 90,
+      "from": -230,
+      "to": 230,
+      "skipProb": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "cityNorth",
+   "type": "houseRows",
+   "params": {
+    "depth": 10,
+    "heights": [
+     10,
+     13,
+     16
+    ],
+    "widths": [
+     10,
+     12,
+     14
+    ],
+    "rows": [
+     {
+      "along": "x",
+      "at": -235,
+      "yaw": 0,
+      "from": -230,
+      "to": 230,
+      "skipProb": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "citySouth",
+   "type": "houseRows",
+   "params": {
+    "depth": 10,
+    "heights": [
+     10,
+     13,
+     16
+    ],
+    "widths": [
+     10,
+     12,
+     14
+    ],
+    "rows": [
+     {
+      "along": "x",
+      "at": 235,
+      "yaw": 180,
+      "from": -230,
+      "to": 230,
+      "skipProb": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "campanile",
+   "type": "campanile",
+   "params": {
+    "width": 12,
+    "height": 62,
+    "belfry": 11,
+    "attic": 10,
+    "spire": 13,
+    "plinth": 14,
+    "steps": 3
+   }
+  },
+  {
+   "id": "basilica",
+   "type": "basilica",
+   "params": {
+    "at": [
+     25,
+     0
+    ],
+    "rotate": -90,
+    "scale": 1.15
+   }
+  },
+  {
+   "id": "procuratieNuove",
+   "type": "arcadeRow",
+   "params": {
+    "at": [
+     -88,
+     23
+    ],
+    "length": 150,
+    "depth": 8,
+    "storeys": 3,
+    "arches": 18,
+    "rotate": 0
+   }
+  },
+  {
+   "id": "procuratieVecchie",
+   "type": "arcadeRow",
+   "params": {
+    "at": [
+     -75,
+     -70
+    ],
+    "length": 150,
+    "depth": 8,
+    "storeys": 3,
+    "arches": 18,
+    "rotate": 0
+   }
+  },
+  {
+   "id": "dogesPalace",
+   "type": "arcadeRow",
+   "params": {
+    "at": [
+     35,
+     60
+    ],
+    "length": 80,
+    "depth": 8,
+    "storeys": 2,
+    "arches": 10,
+    "rotate": 90
+   }
+  },
+  {
+   "id": "loggetta",
+   "type": "arcadeRow",
+   "params": {
+    "at": [
+     10,
+     4
+    ],
+    "length": 10,
+    "depth": 4,
+    "storeys": 1,
+    "arches": 3,
+    "rotate": 0
+   }
+  },
+  {
+   "id": "lagoon",
+   "type": "waterPlane",
+   "params": {
+    "size": [
+     300,
+     110
+    ],
+    "at": [
+     0,
+     175
+    ],
+    "y": 0.04
+   }
+  },
+  {
+   "id": "lagoonNorth",
+   "type": "waterPlane",
+   "params": {
+    "size": [
+     420,
+     130
+    ],
+    "at": [
+     0,
+     -190
+    ],
+    "y": 0.04
+   }
+  }
+ ]
+}

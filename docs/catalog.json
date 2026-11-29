@@ -631,6 +631,11 @@
           "type": "number",
           "default": 12,
           "description": "base plinth width (m)"
+        },
+        "steps": {
+          "type": "int",
+          "default": 3,
+          "description": "collapse steps (house of cards)"
         }
       },
       "anchors": [
@@ -649,6 +654,10 @@
         {
           "name": "northCrack",
           "description": "middle of the north-wall crack"
+        },
+        {
+          "name": "northWallBase",
+          "description": "bottom centre of the detachable north wall"
         }
       ]
     },
@@ -1034,6 +1043,22 @@
       "progress": [
         "linear",
         "rewind"
+      ]
+    },
+    {
+      "id": "fallingBrick",
+      "description": "a brick falling and tumbling from an anchor",
+      "progress": [
+        "linear",
+        "pop"
+      ]
+    },
+    {
+      "id": "halo",
+      "description": "a small gold halo popping over a head",
+      "progress": [
+        "pop",
+        "linear"
       ]
     },
     {

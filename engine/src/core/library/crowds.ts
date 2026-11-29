@@ -11,8 +11,8 @@ export type KeyNum = { at: FrameRef; value: number };
 export type KeyStr = { at: FrameRef; value: string };
 
 export type PoseDoc = {
-  mode?: "stand" | "march" | "sit" | "look_up" | "flee";
-  sideMode?: "stand" | "march";
+  mode?: "stand" | "march" | "stroll" | "sit" | "look_up" | "fall" | "flee";
+  sideMode?: "stand" | "march" | "stroll" | "push" | "swing";
   sideExpr?: string | KeyStr[];
   phase?: number | { rate: number; offset?: number; from?: FrameRef };
   prop?: "hammer" | null;
@@ -21,6 +21,8 @@ export type PoseDoc = {
   hammer?: { rate?: number; offset?: number; expr?: string; quantize?: number };
   hold?: number | KeyNum[];
   wave?: { amp: number; hz: number; phase?: number; from?: FrameRef; until?: FrameRef; env?: string; quantize?: number };
+  gesture?: "point_up" | "cheer" | "no_danger";
+  gestureFrom?: FrameRef;
   tilt?: number | KeyNum[];
   tiltOsc?: { amp: number; hz: number; phase?: number; from?: FrameRef; env?: string; quantize?: number };
   hop?: { amp: number; hz: number; phase?: number; from?: FrameRef; env?: string; rectify?: boolean };
@@ -42,7 +44,7 @@ export type ActorDoc = {
   view?: "front" | "side" | "auto";
   dir?: [number, number];
   viewFrom?: FrameRef;
-  move?: { from?: FrameRef; velocity: [number, number] };
+  move?: { from?: FrameRef; velocity: [number, number]; up?: number };
   pose?: PoseDoc;
   expr?: string | KeyStr[];
   blink?: number;

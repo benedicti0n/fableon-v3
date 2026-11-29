@@ -1,0 +1,11 @@
+{
+  "image" : "shot_03.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"cartoon cat on paved ground below fractured geometry\",\"issues\":[\"no Venice 1902 campanile, piazza arcades or basilica domes\",\"no small 2D tourists\",\"flat vector low-poly art, not Pisa-quality hand-painted\",\"shard\/star FX and cat unrelated to set description\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00060779999999999992,
+    "latency_s" : 2.7604269981384277,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 219
+  }
+}

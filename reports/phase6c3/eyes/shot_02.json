@@ -1,0 +1,11 @@
+{
+  "image" : "shot_02.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"scene\",\"subject\":\"tower and tourists\",\"issues\":[\"Tower lacks belfry\/spire, flat-topped\",\"Ground is featureless sand, not paved\",\"Style is flat digital, not hand-painted\",\"Arcades are flat drawings, no depth\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00095579999999999992,
+    "latency_s" : 4.3101300001144409,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1150,
+    "tokens_out" : 509
+  }
+}
