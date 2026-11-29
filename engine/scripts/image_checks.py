@@ -28,7 +28,7 @@ def check(path):
     luma = (0.2126 * r + 0.7152 * g + 0.0722 * b)
     std = float(luma.std())
     issues = []
-    if largest > 0.35: issues.append(f"largest colour region {largest:.2f} > 0.35")
+    if largest > 0.50: issues.append(f"largest colour region {largest:.2f} > 0.50")
     if green_sky > 0.60: issues.append(f"lawn+sky {green_sky:.2f} > 0.60")
     if std < 0.04: issues.append(f"flat luma std {std:.3f} < 0.04")
     return {"frame": int(os.path.basename(path).split("_f")[-1].split(".")[0]) if "_f" in path else 0,

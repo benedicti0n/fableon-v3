@@ -1,0 +1,105 @@
+[
+  {
+    "failures" : [
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "subject-scale frame the cat larger",
+      "head-cut keep the subject fully in frame",
+      "critic 3\/3\/3\/3\/3 pisa=true"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 1
+  },
+  {
+    "failures" : [
+      "largest colour region 0.52 > 0.50",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 2
+  },
+  {
+    "failures" : [
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "subject-scale frame the venetianMan larger",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 3
+  },
+  {
+    "failures" : [
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 4
+  },
+  {
+    "failures" : [
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 5
+  },
+  {
+    "failures" : [
+      "subject-scale frame the pigeon larger",
+      "subject-scale frame the pigeon larger",
+      "camera-inside camera is inside campanile",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 6
+  },
+  {
+    "failures" : [
+      "lawn+sky 0.62 > 0.60",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 7
+  },
+  {
+    "failures" : [
+      "head-cut keep the subject fully in frame",
+      "subject-scale frame the builder larger",
+      "clearance pull the camera off the wall",
+      "camera-inside camera is inside campanile",
+      "critic 2\/3\/2\/2\/4 pisa=true"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 8
+  },
+  {
+    "failures" : [
+      "lawn+sky 0.93 > 0.60",
+      "shot-length shorten the shot or add a real action beat",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "subject-scale frame the cat larger",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 9
+  }
+]

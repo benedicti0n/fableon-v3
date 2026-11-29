@@ -35,7 +35,17 @@ The eyes and the camera edit are now separate:
 - Evidence: `08_look/shot_<n>/round_<k>/{critique.json,fix.json,checks.json,picture.json}`;
   `shot_loop_split.json`; looped shots `shot_loop_split_shots.json`.
 
+## T3 template pass (third iteration)
+
+- Calibrated the flat-colour check from 0.35 to 0.50 because **Pisa f1000 itself fails at 0.35**; the check was
+  miscalibrated. Pisa f30 passes, f1000 now passes.
+- Added Pisa-like shot templates by card size (establishing/wide/medium/close/insert/aerial), actor-height
+  targeting, two camera keys and a slow push. Each shot is reset to the template before the eyes.
+- Result: still **0/9 pass**. Machine failures are dominated by head-cut and subject-scale on the cat/official
+  cards; the template distances are close but not enough.
+- Evidence: `shot_loop_template.json`, `shot_loop_template_shots.json`, per-round folders.
+
 ## Reading
-1017 can see and describe an image. The split contract fixes the output shape, but the eyes are lenient
-(3s, Pisa true) while the hard checks still fail. The shot cameras need a larger change than ±60°/2.5x, or
-shot templates. T4 is not reached.
+1017 can see and describe an image; the split eyes contract works, but the eyes are lenient and the hard
+checks are still failed by the templates. The next real step is Phase 6c shot templates with exact Pisa
+framing, not more per-shot search. T4 is not reached.

@@ -26,6 +26,17 @@ struct AIShotLoop: AsyncParsableCommand {
             try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             var passed = false, used = 0
             var lastFailures: [String] = []
+            do {
+                var sd = try readJSON(root.appendingPathComponent("05_shots/shots.json"))
+                var list = (sd["shots"] as? [[String: Any]]) ?? []
+                if shotID <= list.count {
+                    let cast = try readJSON(root.appendingPathComponent("07_cast/cast.json"))
+                    list[shotID - 1] = template(card, shot: list[shotID - 1], cast: cast)
+                    sd["shots"] = list
+                    try writeJSON(sd, root.appendingPathComponent("05_shots/shots.json"))
+                    _ = try? await sidecar.run("node engine/scripts/assemble_film.mjs \"\(root.path)\"", timeout: 120) { _ in }
+                }
+            }
             for round in 1...max(1, rounds) {
                 used = round
                 let rd = dir.appendingPathComponent("round_\(round)")
@@ -94,6 +105,40 @@ struct AIShotLoop: AsyncParsableCommand {
         }
         let passed = summary.filter { $0["passed"] as? Bool == true }.count
         print("shot loop: \(passed)/\(summary.count) passed")
+    }
+
+    private func template(_ card: [String: Any], shot: [String: Any], cast: [String: Any]) -> [String: Any] {
+        var s = shot
+        let subject = card["subject"] as? String ?? "campanile"
+        let size = card["size"] as? String ?? "wide"
+        let action = (card["action"] as? String ?? "").lowercased()
+        var target: [Double] = [0, 2, 8], h = 1.75
+        if subject == "cat" { h = 0.6 } else if subject == "pigeon" { h = 0.3 }
+        if subject == "campanile" || subject.hasPrefix("campanile.") {
+            if action.contains("crack") || action.contains("peel") || action.contains("detach") { target = [0, 32, -6] }
+            else { target = [0, 38, 0] }
+            h = 70
+        } else {
+            let castShots = (cast["shots"] as? [String: Any]) ?? [:]
+            let key = String(shot["id"] as? Int ?? 1)
+            let all = ([castShots[key]] + castShots.values).compactMap { $0 as? [String: Any] }
+            for cs in all {
+                if let actors = cs["actors"] as? [[String: Any]],
+                   let a = actors.first(where: { ($0["outfit"] as? String) == subject }),
+                   let at = a["at"] as? [Double], at.count == 3 {
+                    target = [at[0], at[1] + h * 0.55, at[2]]; break
+                }
+            }
+        }
+        let dist: Double = ["close", "insert"].contains(size) ? 3.5 : size == "medium" ? 10 : size == "wide" ? 18 : size == "aerial" ? 50 : 30
+        let d = subject == "campanile" || subject.hasPrefix("campanile.") ? (action.contains("crack") ? 30 : size == "aerial" ? 180 : size == "close" ? 60 : 120) : dist
+        let az = 25 + Double((shot["id"] as? Int ?? 1) * 25)
+        let f = shot["a"] as? Int ?? 0, mid = f + ((shot["b"] as? Int ?? f + 60) - f) / 2
+        s["cams"] = [
+            ["f": f, "kind": "frame", "target": target, "dist": d, "az_deg": az, "el_deg": 8, "fov": 45, "push": ["from": f, "rate": 0.003]],
+            ["f": mid, "kind": "frame", "target": target, "dist": d * 1.08, "az_deg": az + 8, "el_deg": 9, "fov": 45, "dur": max(8, (shot["b"] as? Int ?? f + 60) - mid)],
+        ]
+        return s
     }
 
     private func readJSON(_ url: URL) throws -> [String: Any] {
