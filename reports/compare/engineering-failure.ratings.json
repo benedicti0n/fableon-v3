@@ -1,8 +1,5 @@
 {
-  "preferred": "engineering-failure@gemini-all",
-  "ratings": {
-    "engineering-failure": { "overall": 3 },
-    "engineering-failure@gemini-all": { "overall": 4 }
-  },
-  "note": "User: 'gemini is better' — overall only; other criteria left for a later review."
+  "preferred": null,
+  "ratings": {},
+  "note": "Phase 5 ratings retired. The Phase 6b main and gemini-all films are a new pair; user rating pending."
 }
