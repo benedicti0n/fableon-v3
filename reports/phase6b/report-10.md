@@ -77,7 +77,9 @@ last card extended to the full 996-frame clock, golden allowed for the callback.
 
 - `projects/engineering-failure/final.mp4`: 1080x1920, 30 fps, 996 frames, 33.2 s, AAC 48 kHz.
 - QA: **clean**; no black/frozen/pops/unplanned whites; motion 4.97; **-15.0 LUFS / -1.2 dBFS**.
-- Render S9 ~? s (final run 166 s including audio), S13 ~13 s.
+- Render S9 **143.7 s**, S13 **13.5 s**; total S9–S13 166.4 s.
+- LLM spend through the remake: **$5.0318** — S1 $0.0755, S2 $0.5138, S5 $1.7085, S6 $1.2940,
+  S7 $1.2577, S8 $0.1823. Most of S5–S7 is repeated director/critic repair rounds.
 - Comparison sheet: `reports/phase6b/vs-pisa.jpg`.
 
 ## 7. Score
