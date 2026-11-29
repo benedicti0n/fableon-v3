@@ -1,29 +1,12 @@
 {
-  "COLLAPSE" : {
-    "anchor" : "L5W11",
-    "frame" : 797,
-    "lead" : 0,
-    "ramp" : true
-  },
-  "CRACK" : {
-    "anchor" : "L2W3",
-    "frame" : 316,
-    "lead" : 2
-  },
-  "DETACH" : {
-    "anchor" : "L4W9",
-    "frame" : 648,
-    "lead" : 2
-  },
-  "EVACUATE" : {
-    "anchor" : "L3W9",
-    "frame" : 505,
-    "lead" : 1
-  },
-  "REBUILD" : {
-    "anchor" : "L6W4",
-    "frame" : 868,
-    "lead" : 2
-  },
-  "version" : 1
+ "COLLAPSE": {
+  "anchor": "L5W2",
+  "lead": 0,
+  "ramp": true
+ },
+ "CRACK": {
+  "anchor": "L2W3",
+  "lead": 2
+ },
+ "version": 1
 }

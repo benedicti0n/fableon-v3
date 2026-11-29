@@ -40,6 +40,10 @@ wide shots, no visible crack, copied score, failed variant. Phase 6b makes story
 - The failed variant folders were deleted before Prompt 10; do not delete future failures.
 - Phase 5 tag remains `phase5-done`.
 
-## Next
+## Progress
 
-F6b.1: add the exemplar table, rubric doc, card schema/validator and tests.
+- F6b.1 done: exemplar, rubric, card schema, validator, tests, plan_md/story_check.
+- F6b.2 done: cat, pavedSquare, basilica, arcadeRow, Venetian outfits, pigeon, waterPlane; showcases.
+- F6b.3 started: director card step. The first Venice plan.json has 9 cards and passes the rubric:
+  cat hook + ghost, aerial setting, crack/pigeon, blind official, evacuation, wall peel, collapse, cat callback.
+  Shot JSON exists; text critic/consistency checks are next.

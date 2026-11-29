@@ -1,11 +1,13 @@
 # Shot plan
 
-| shot | frames | words | camera | subjects |
-|---:|---|---|---|---|
-| 1 | 0–140 | L0 hook | frame · campanile.top · d160 · az45 · el10 · fov45 | campanile.top |
-| 2 | 140–280 | L1 setting | frame · campanile.base · d320 · az20 · el3 · fov50 | campanile, cathedral |
-| 3 | 280–420 | L2 crack | frame · campanile.top · d110 · az180 · fov45 | campanile.northCrack |
-| 4 | 420–570 | L3 evacuate | frame · [0,40,0] · d240 · az15 · fov40 | campanile |
-| 5 | 570–720 | L4 detachment | frame · [0,40,0] · d180 · az0 · fov45 | campanile.northCrack |
-| 6 | 720–880 | L5 collapse | frame · campanile.top · d180 · az25 · el5 · fov45 · follow | campanile.top |
-| 7 | 880–996 | L6 callback | frame · campanile.base · d40 · az25 · fov50 | campanile.base |
+| # | frames | line (beat) | what we see (setting · characters & action) | camera | visual joke / reaction | sound hit |
+|---|---|---|---|---|---|---|
+| 1 | 0–80 | L0 Hook | St Mark's Square, 1902, paved · the caretaker sweeps the paved square; the cat sits peacefully on the campanile plinth as a deep rumble begins | low wide, slow push (establishing, 8 m) | the cat is completely unbothered by the terrifying rumble | broom swish, low rumble |
+| 2 | 80–150 | L0 Hook | St Mark's Square, 1902, paved · the campanile drops into a massive dust cloud; a cartoon cat ghost with a halo floats up from the rubble | low close, punch in (close, 2 m) | the cat ghost looks extremely annoyed rather than dead | dust whoosh, harp glissando |
+| 3 | 150–260 | L1 Setting | St Mark's Square, 1902, paved · a pristine campanile stands tall beside the basilica; venetian men and women stroll peacefully across the square | high aerial, slow pan (aerial, 30 m) | idyllic postcard perfection right before the disaster | orchestral swell, pigeon coos |
+| 4 | 260–340 | L2 Problem | St Mark's Square, 1902, paved · a large crack violently splits the campanile's brick wall; a pigeon takes off in a panic | medium, tilt up (medium, 6 m) | the crack literally chases the pigeon up the wall | stone creak, wing flaps |
+| 5 | 340–420 | L2 Problem | St Mark's Square, 1902, paved · an official in a top hat stands in front of the cracked wall, waving his hands with a big grin to dismiss the danger | low medium, static (medium, 4 m) | the official smiles blindly while a loose brick falls behind him | nervous chuckle, brick thud |
+| 6 | 420–500 | L3 Twist | St Mark's Square, 1902, paved · the square is evacuated; a nervous officer directs a crowd of townsfolk running away from the tower | wide, dolly back (wide, 12 m) | the officer is running away faster than the crowd | running boots, whistles |
+| 7 | 500–580 | L4 Explanation | St Mark's Square, 1902, paved · close up on the northern wall; creak lines appear as the heavy brickwork visibly leans and detaches from the core | close, push in (insert, 3 m) | the wall peels away like a sticker | loud stone creak, snap |
+| 8 | 580–660 | L5 Consequence | St Mark's Square, 1902, paved · the entire campanile collapses straight down into a massive dust cloud like a house of cards | wide, shake (wide, 20 m) | it folds perfectly neatly into a pile of bricks | massive crash, quake rumble |
+| 9 | 660–750 | L6 Callback | St Mark's Square, 1902, paved · builders finish the rebuilt tower ten years later; the cat sits proudly on the new plinth, winking | low wide, crane up (establishing, 8 m) | the cat is back and claims the new tower as its own | triumphant brass chord, meow |

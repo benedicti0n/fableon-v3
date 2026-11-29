@@ -1,0 +1,220 @@
+{
+ "cards": [
+  {
+   "a": 0,
+   "action": "the caretaker sweeps the paved square; the cat sits peacefully on the campanile plinth as a deep rumble begins",
+   "b": 80,
+   "beat": "Hook",
+   "camera": "low wide, slow push",
+   "characters": [
+    "caretaker",
+    "cat"
+   ],
+   "distance_m": 8,
+   "id": 1,
+   "joke": "the cat is completely unbothered by the terrifying rumble",
+   "light": "day",
+   "line": "L0",
+   "pieces": [
+    "pavedSquare",
+    "campanile"
+   ],
+   "props": [],
+   "setting": "St Mark's Square, 1902, paved",
+   "size": "establishing",
+   "sound_hit": "broom swish, low rumble",
+   "subject": "cat"
+  },
+  {
+   "a": 80,
+   "action": "the campanile drops into a massive dust cloud; a cartoon cat ghost with a halo floats up from the rubble",
+   "b": 150,
+   "beat": "Hook",
+   "camera": "low close, punch in",
+   "characters": [
+    "cat"
+   ],
+   "distance_m": 2,
+   "id": 2,
+   "joke": "the cat ghost looks extremely annoyed rather than dead",
+   "light": "day",
+   "line": "L0",
+   "pieces": [
+    "campanile"
+   ],
+   "props": [],
+   "setting": "St Mark's Square, 1902, paved",
+   "size": "close",
+   "sound_hit": "dust whoosh, harp glissando",
+   "subject": "cat"
+  },
+  {
+   "a": 150,
+   "action": "a pristine campanile stands tall beside the basilica; venetian men and women stroll peacefully across the square",
+   "b": 260,
+   "beat": "Setting",
+   "camera": "high aerial, slow pan",
+   "characters": [
+    "venetianMan",
+    "venetianWoman"
+   ],
+   "distance_m": 30,
+   "id": 3,
+   "joke": "idyllic postcard perfection right before the disaster",
+   "light": "day",
+   "line": "L1",
+   "pieces": [
+    "pavedSquare",
+    "campanile",
+    "basilica"
+   ],
+   "props": [],
+   "setting": "St Mark's Square, 1902, paved",
+   "size": "aerial",
+   "sound_hit": "orchestral swell, pigeon coos",
+   "subject": "campanile"
+  },
+  {
+   "a": 260,
+   "action": "a large crack violently splits the campanile's brick wall; a pigeon takes off in a panic",
+   "b": 340,
+   "beat": "Problem",
+   "camera": "medium, tilt up",
+   "characters": [
+    "pigeon"
+   ],
+   "distance_m": 6,
+   "id": 4,
+   "joke": "the crack literally chases the pigeon up the wall",
+   "light": "day",
+   "line": "L2",
+   "pieces": [
+    "campanile"
+   ],
+   "props": [],
+   "setting": "St Mark's Square, 1902, paved",
+   "size": "medium",
+   "sound_hit": "stone creak, wing flaps",
+   "subject": "campanile"
+  },
+  {
+   "a": 340,
+   "action": "an official in a top hat stands in front of the cracked wall, waving his hands with a big grin to dismiss the danger",
+   "b": 420,
+   "beat": "Problem",
+   "camera": "low medium, static",
+   "characters": [
+    "official"
+   ],
+   "distance_m": 4,
+   "id": 5,
+   "joke": "the official smiles blindly while a loose brick falls behind him",
+   "light": "day",
+   "line": "L2",
+   "pieces": [
+    "campanile"
+   ],
+   "props": [],
+   "setting": "St Mark's Square, 1902, paved",
+   "size": "medium",
+   "sound_hit": "nervous chuckle, brick thud",
+   "subject": "official"
+  },
+  {
+   "a": 420,
+   "action": "the square is evacuated; a nervous officer directs a crowd of townsfolk running away from the tower",
+   "b": 500,
+   "beat": "Twist",
+   "camera": "wide, dolly back",
+   "characters": [
+    "officer",
+    "townsfolk"
+   ],
+   "distance_m": 12,
+   "id": 6,
+   "joke": "the officer is running away faster than the crowd",
+   "light": "day",
+   "line": "L3",
+   "pieces": [
+    "pavedSquare",
+    "campanile"
+   ],
+   "props": [],
+   "setting": "St Mark's Square, 1902, paved",
+   "size": "wide",
+   "sound_hit": "running boots, whistles",
+   "subject": "townsfolk"
+  },
+  {
+   "a": 500,
+   "action": "close up on the northern wall; creak lines appear as the heavy brickwork visibly leans and detaches from the core",
+   "b": 580,
+   "beat": "Explanation",
+   "camera": "close, push in",
+   "characters": [],
+   "distance_m": 3,
+   "id": 7,
+   "joke": "the wall peels away like a sticker",
+   "light": "day",
+   "line": "L4",
+   "pieces": [
+    "campanile"
+   ],
+   "props": [],
+   "setting": "St Mark's Square, 1902, paved",
+   "size": "insert",
+   "sound_hit": "loud stone creak, snap",
+   "subject": "campanile"
+  },
+  {
+   "a": 580,
+   "action": "the entire campanile collapses straight down into a massive dust cloud like a house of cards",
+   "b": 660,
+   "beat": "Consequence",
+   "camera": "wide, shake",
+   "characters": [],
+   "distance_m": 20,
+   "id": 8,
+   "joke": "it folds perfectly neatly into a pile of bricks",
+   "light": "day",
+   "line": "L5",
+   "pieces": [
+    "campanile",
+    "pavedSquare"
+   ],
+   "props": [],
+   "setting": "St Mark's Square, 1902, paved",
+   "size": "wide",
+   "sound_hit": "massive crash, quake rumble",
+   "subject": "campanile"
+  },
+  {
+   "a": 660,
+   "action": "builders finish the rebuilt tower ten years later; the cat sits proudly on the new plinth, winking",
+   "b": 750,
+   "beat": "Callback",
+   "camera": "low wide, crane up",
+   "characters": [
+    "builder",
+    "cat"
+   ],
+   "distance_m": 8,
+   "id": 9,
+   "joke": "the cat is back and claims the new tower as its own",
+   "light": "golden",
+   "line": "L6",
+   "pieces": [
+    "campanile",
+    "siteBlocks"
+   ],
+   "props": [
+    "hammer"
+   ],
+   "setting": "St Mark's Square, 1902, paved",
+   "size": "establishing",
+   "sound_hit": "triumphant brass chord, meow",
+   "subject": "cat"
+  }
+ ],
+ "version": true
+}
