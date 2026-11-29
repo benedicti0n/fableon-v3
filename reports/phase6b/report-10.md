@@ -96,10 +96,20 @@ time-scaled Pisa arrangement. Cues derive from the event timeline; mix targets -
 
 ## 9. Checks
 
-`bash tools/check.sh full`: **pending final run** (updated after). `swift test` 26 tests (beat auto-ramp test
-updated). Pisa/plaza golden must stay green.
+`bash tools/check.sh full`: **18/18 passed in 445 s** (Pisa golden 1.00000, plaza, probe). `swift test`:
+**26 tests**; `npx tsx --test engine/tests/unit/*.test.ts`: **26 tests**; `tsc` clean.
 
-## 10. Deviations
+## 10. User rating
+
+Both films are ready:
+- Main: `projects/engineering-failure/final.mp4` (33.2 s)
+- Variant: `projects/engineering-failure@gemini-all/final.mp4` (34.067 s)
+- Contact sheets: `reports/phase6b/vs-variants.jpg`, `reports/phase6b/vs-pisa.jpg`.
+
+Awaiting the user's overall rating (1–5) and preference. The old compare file still carries the Phase 5
+"gemini is better" rating; it has not been applied to the new pair.
+
+## 11. Deviations
 
 - The story film is mechanically clean but one collapse shot is foggy/empty and some cards are simple.
 - The variant failed QA; no ratings.
