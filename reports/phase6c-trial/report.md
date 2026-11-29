@@ -65,6 +65,15 @@ The eyes and the camera edit are now separate:
 - Result: still **0/9**, but the failure mix changed: head-cut on shots 1/4, flat/lawn/colour on 5/6/9,
   and low eyes scores. No trial final.mp4. Evidence: `shot_loop_actorfix.json`, `shot_loop_actorfix_shots.json`.
 
+## G1/G5: probe and eyes defaults
+
+- `subjectPoint` now uses the actor in the **current shot** at frame f (track-aware), returns the feet, and the
+  actor box is flat (0.1 m deep) and feet-anchored with a per-species height. On the current story film this cuts
+  head-cut failures to **2** (shots 1 and 6); subject-scale remains on 3 shots.
+- ShotLoop no longer lets a default 3 pass: an eyes failure is recorded as `eyes-error`, the round fails, and no
+  camera fix is applied from the fake scores. A missing/invalid score cannot be a gate pass.
+- Prompt 13 saved at `reports/phase6c-trial/prompt-13.md`.
+
 ## Reading
 The cache fix proves the critic was measuring one cached image; after it, the eyes genuinely discriminate
 bad (6/6 ≤2) from Pisa (mostly 3). The ≥4/Pisa gate is miscalibrated against the models, and the templates

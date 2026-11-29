@@ -62,18 +62,25 @@ const anchorFor = (piece: { id: string; type: string; position?: V3 }, name: str
   return [p[0], h * 0.5 + (state.lean ?? 0), p[2]];
 };
 
-export function subjectPoint(subject: string, doc: FilmDoc, state: Record<string, number>): V3 | null {
+export function subjectPoint(subject: string, doc: FilmDoc, state: Record<string, number>, shotId?: number, frame?: number): V3 | null {
   const [id, anchor] = subject.split(".");
   const piece = doc.scene.pieces.find((p) => p.id === id);
   if (piece) {
     if (!anchor) { const b = pieceBoxes(piece)[0]; return [(b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2]; }
     return anchorFor(piece, anchor, state);
   }
-  for (const cs of Object.values(doc.cast.shots)) {
-    const actor = cs.actors?.find((a) => String(a.id) === id || a.outfit === id);
+  const shots = doc.cast.shots as Record<string, { actors?: { id?: number; outfit: string; at?: V3; move?: { from?: number; velocity: [number, number] } }[] }>;
+  const ordered = shotId !== undefined ? [shots[String(shotId)], ...Object.values(shots)].filter(Boolean) : Object.values(shots);
+  for (const cs of ordered) {
+    const actor = cs?.actors?.find((a) => String(a.id) === id || a.outfit === id);
     if (actor) {
-      const at = actor.at ?? [0, 0, 0];
-      return [at[0], at[1] + 1.2, at[2]];
+      let at = actor.at ?? [0, 0, 0];
+      if (actor.move && frame !== undefined) {
+        const from = typeof actor.move.from === "number" ? actor.move.from : 0;
+        const dt = Math.max(0, frame - from) / doc.clock.fps;
+        at = [at[0] + actor.move.velocity[0] * dt, at[1], at[2] + actor.move.velocity[1] * dt];
+      }
+      return [at[0], at[1], at[2]];
     }
   }
   return null;
@@ -155,12 +162,12 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
       }
       const subjects: SubjectProbe[] = [];
       for (const subject of shotDoc?.subjects ?? []) {
-        const pt = subjectPoint(subject, doc, state);
+        const pt = subjectPoint(subject, doc, state, shot.id, f);
         if (!pt) { issues.push({ frame: f, kind: "subject", message: `unknown subject ${subject}` }); continue; }
         const piece = doc.scene.pieces.find((p) => p.id === subject.split(".")[0]);
         const isAnchor = subject.includes(".");
         const ah = subject === "cat" ? 0.6 : subject === "pigeon" ? 0.3 : 1.75;
-        const b = isAnchor ? { min: [pt[0] - 1.5, pt[1] - 1.5, pt[2] - 1.5] as V3, max: [pt[0] + 1.5, pt[1] + 1.5, pt[2] + 1.5] as V3 } : (piece ? pieceBoxes(piece)[0] : { min: [pt[0] - 0.45, pt[1] - ah * 0.1, pt[2] - 0.45] as V3, max: [pt[0] + 0.45, pt[1] + ah, pt[2] + 0.45] as V3 });
+        const b = isAnchor ? { min: [pt[0] - 1.5, pt[1] - 1.5, pt[2] - 1.5] as V3, max: [pt[0] + 1.5, pt[1] + 1.5, pt[2] + 1.5] as V3 } : (piece ? pieceBoxes(piece)[0] : { min: [pt[0] - 0.45, pt[1], pt[2] - 0.05] as V3, max: [pt[0] + 0.45, pt[1] + ah, pt[2] + 0.05] as V3 });
         const hb = piece ? pieceBoxes(piece)[0] : b;
         const ps = (b ? corners(b) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
         const hps = (hb ? corners(hb) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));

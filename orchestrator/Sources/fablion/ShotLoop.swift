@@ -65,6 +65,7 @@ struct AIShotLoop: AsyncParsableCommand {
                 let prompt = "Shot \(shotID). Story card:\n\(jsonText(card))\n\nCamera:\n\(jsonText(shot["cams"] ?? []))\n\nMachine checks:\n\(imageIssues.joined(separator: "\n"))\n\(picText)\n\nReturn ONLY the JSON."
                 let eyesPrompt = "Shot \(shotID). Story card:\n\(jsonText(card))\n\nJudge the strip against this card and the Pisa reference. Return ONLY the score JSON."
                 let eyes: ShotEyesScore
+                var eyesFailed = false
                 do {
                     let result = try await gw.completeJSON(task: "look_review", messages: [
                         LLMMessage(role: "user", text: eyesPrompt, imagePNG: try Data(contentsOf: URL(fileURLWithPath: strip))),
@@ -74,15 +75,17 @@ struct AIShotLoop: AsyncParsableCommand {
                     eyes = try JSONDecoder().decode(ShotEyesScore.self, from: Data(result.text.utf8))
                 } catch {
                     try Data("\(error)".utf8).write(to: rd.appendingPathComponent("critique.error.txt"))
+                    eyesFailed = true
                     eyes = ShotEyesScore(shot: shotID, story: 3, characters: 3, setting: 3, framing: 3, light: 3,
                                          pisaQuality: false, reasons: ["eyes failed: \(error)"])
                 }
                 let scoresOK = min(eyes.story, eyes.characters, eyes.setting, eyes.framing, eyes.light) >= 4
-                passed = imageIssues.isEmpty && picIssues.isEmpty && scoresOK && eyes.pisaQuality
-                lastFailures = imageIssues + picIssues.map { "\($0["check"] ?? "?") \($0["hint"] ?? "")" } + (passed ? [] : ["critic \(eyes.story)/\(eyes.characters)/\(eyes.setting)/\(eyes.framing)/\(eyes.light) pisa=\(eyes.pisaQuality)"])
+                passed = !eyesFailed && imageIssues.isEmpty && picIssues.isEmpty && scoresOK && eyes.pisaQuality
+                lastFailures = imageIssues + picIssues.map { "\($0["check"] ?? "?") \($0["hint"] ?? "")" } + (eyesFailed ? ["eyes-error"] : (passed ? [] : ["critic \(eyes.story)/\(eyes.characters)/\(eyes.setting)/\(eyes.framing)/\(eyes.light) pisa=\(eyes.pisaQuality)"]))
                 print("shot \(shotID) round \(round): \(passed ? "PASS" : "fail")")
                 if passed { break }
                 var edit: CameraEdit? = nil
+                if eyesFailed { continue }
                 if let fixTemplate = try? String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/shot_fix.md"), encoding: .utf8) {
                     let fixPrompt = fixTemplate
                         .replacingOccurrences(of: "{{shot}}", with: jsonText(shot))
