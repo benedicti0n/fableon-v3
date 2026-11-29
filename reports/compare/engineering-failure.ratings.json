@@ -1,0 +1,8 @@
+{
+  "preferred": "engineering-failure@gemini-all",
+  "ratings": {
+    "engineering-failure": { "overall": 3 },
+    "engineering-failure@gemini-all": { "overall": 4 }
+  },
+  "note": "User: 'gemini is better' — overall only; other criteria left for a later review."
+}
