@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "calibrated_from": "projects/pisa",
+  "pace": 1.12,
+  "hindi_chars_per_speech_second": 13.686,
+  "pause_table_s": [0.45, 0.30, 0.35, 0.35, 0.30, 0.40],
+  "lead_s": 0.25,
+  "tail_s": 1.304,
+  "target_seconds": 32,
+  "pace_min": 1.0,
+  "pace_max": 1.25,
+  "length_tolerance": 0.08
+}
