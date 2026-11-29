@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/director_scene.schema.json",
+  "title": "Director scene step",
+  "type": "object",
+  "required": ["scene", "tracks"],
+  "properties": {
+    "scene": { "$ref": "https://fablion.dev/schemas/scene.schema.json" },
+    "tracks": { "$ref": "https://fablion.dev/schemas/tracks.schema.json" }
+  },
+  "additionalProperties": false
+}

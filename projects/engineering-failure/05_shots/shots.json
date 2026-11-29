@@ -1,0 +1,200 @@
+{
+ "flashes": [
+  140,
+  880
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 140,
+   "cams": [
+    {
+     "az_deg": 45,
+     "dist": 160,
+     "el_deg": 10,
+     "f": 0,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 0,
+      "rate": 0.0015
+     },
+     "target": "campanile.top"
+    }
+   ],
+   "id": 1,
+   "light": "day",
+   "stage": "hook",
+   "subjects": [
+    "campanile.top"
+   ]
+  },
+  {
+   "a": 140,
+   "b": 280,
+   "cams": [
+    {
+     "az_deg": -30,
+     "dist": 320,
+     "el_deg": 5,
+     "f": 140,
+     "fov": 50,
+     "kind": "frame",
+     "push": {
+      "from": 140,
+      "rate": 0.001
+     },
+     "target": "campanile.base"
+    }
+   ],
+   "id": 2,
+   "light": "golden",
+   "stage": "past",
+   "subjects": [
+    "campanile",
+    "cathedral"
+   ]
+  },
+  {
+   "a": 280,
+   "b": 420,
+   "cams": [
+    {
+     "f": 280,
+     "kind": "frame",
+     "target": [
+      0,
+      40,
+      0
+     ],
+     "dist": 160,
+     "az_deg": 180,
+     "el_deg": 0,
+     "fov": 45,
+     "push": {
+      "from": 280,
+      "rate": 0.001
+     }
+    }
+   ],
+   "id": 3,
+   "light": "day",
+   "stage": "crack",
+   "subjects": [
+    "campanile.northCrack"
+   ],
+   "foreground": [
+    "cathedral"
+   ]
+  },
+  {
+   "a": 420,
+   "b": 570,
+   "cams": [
+    {
+     "az_deg": 15,
+     "dist": 240,
+     "el_deg": 2,
+     "f": 420,
+     "fov": 40,
+     "kind": "frame",
+     "push": {
+      "from": 420,
+      "rate": 0.0015
+     },
+     "target": [
+      0,
+      37,
+      0
+     ]
+    }
+   ],
+   "id": 4,
+   "light": "day",
+   "stage": "evacuate",
+   "subjects": [
+    "campanile"
+   ]
+  },
+  {
+   "a": 570,
+   "b": 720,
+   "cams": [
+    {
+     "az_deg": 190,
+     "dist": 120,
+     "el_deg": 0,
+     "f": 570,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 570,
+      "rate": 0.0025
+     },
+     "target": "campanile.top"
+    }
+   ],
+   "id": 5,
+   "light": "day",
+   "stage": "detach",
+   "subjects": [
+    "campanile.northCrack"
+   ]
+  },
+  {
+   "a": 720,
+   "b": 880,
+   "cams": [
+    {
+     "az_deg": 25,
+     "dist": 180,
+     "el_deg": 5,
+     "f": 720,
+     "follow": true,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 720,
+      "rate": 0.001
+     },
+     "target": "campanile.top"
+    }
+   ],
+   "id": 6,
+   "light": "day",
+   "stage": "collapse",
+   "subjects": [
+    "campanile.top"
+   ]
+  },
+  {
+   "a": 880,
+   "b": 1020,
+   "cams": [
+    {
+     "az_deg": 40,
+     "dist": 90,
+     "el_deg": 2,
+     "f": 880,
+     "fov": 40,
+     "kind": "frame",
+     "push": {
+      "from": 880,
+      "rate": 0.0015
+     },
+     "target": "campanile.base"
+    }
+   ],
+   "foreground": [
+    "siteBlocks"
+   ],
+   "id": 7,
+   "light": "day",
+   "stage": "rebuilt",
+   "subjects": [
+    "campanile.base"
+   ]
+  }
+ ],
+ "version": 1
+}

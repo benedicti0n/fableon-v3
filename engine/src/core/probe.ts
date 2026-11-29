@@ -1,7 +1,7 @@
 // DOM-free film probe: camera, tracks, piece bounds and screen coverage, used before any render.
 import { loadShots } from "./data/shots.ts";
 import { loadTracks } from "./data/tracks.ts";
-import { frameShot } from "./camera.ts";
+import { frameShot, pushK } from "./camera.ts";
 import type { FrameCamDoc, V3 } from "./camera.ts";
 import type { FilmDoc } from "./data/film.ts";
 
@@ -112,7 +112,18 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
     const foreground = new Set(shotDoc?.foreground ?? []);
     for (const f of points) {
       const state = T.stateAt(shot.id, f);
-      const c = S.camAt(shot.id, f);
+      const resolve = (frameDoc: FrameCamDoc, ff: number) => {
+        let target: V3 = [0, 0, 0];
+        if (Array.isArray(frameDoc.target)) target = frameDoc.target;
+        else {
+          const p = frameDoc.target.split(".");
+          const piece = doc.scene.pieces.find((q) => q.id === p[0]);
+          if (piece) target = anchorFor(piece, p[1] ?? "", state);
+        }
+        const k = frameDoc.push ? pushK(ff, frameDoc.push.from, frameDoc.push.rate, frameDoc.push.punch ?? 0, frameDoc.push.n ?? 35) : 1;
+        return frameShot(target, frameDoc.dist * k, frameDoc.az_deg, frameDoc.el_deg, frameDoc.height, frameDoc.fov, frameDoc.lookOffset, frameDoc.roll ?? 0);
+      };
+      const c = S.camAtWith(resolve)(shot.id, f);
       const horizon = (() => {
         const p = projectPoint([c.pos[0] + (c.look[0] - c.pos[0]) * 1000, c.pos[1], c.pos[2] + (c.look[2] - c.pos[2]) * 1000], c, width, height);
         return (1 - p.y) / 2;
@@ -121,8 +132,9 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
       const inside = doc.scene.pieces.find((p) => solid.has(p.type) && pieceBoxes(p).some((b) => c.pos[0] >= b.min[0] && c.pos[0] <= b.max[0] && c.pos[1] >= b.min[1] && c.pos[1] <= b.max[1] && c.pos[2] >= b.min[2] && c.pos[2] <= b.max[2]))?.id ?? null;
       if (inside) issues.push({ frame: f, kind: "camera-inside", message: `camera is inside ${inside}` });
       const near: string[] = [];
+      const mainPiece = (shotDoc?.subjects?.[0] ?? "").split(".")[0];
       for (const p of doc.scene.pieces) {
-        if (p.type === "groundPlane" || p.type === "pathStrip" || p.type === "ringDecal") continue;
+        if (p.type === "groundPlane" || p.type === "pathStrip" || p.type === "ringDecal" || p.id === mainPiece) continue;
         for (const b of pieceBoxes(p)) {
           const dx = Math.max(b.min[0] - c.pos[0], 0, c.pos[0] - b.max[0]);
           const dy = Math.max(b.min[1] - c.pos[1], 0, c.pos[1] - b.max[1]);
@@ -135,7 +147,7 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
             const y0 = Math.min(...ps.map((q) => q.y)), y1 = Math.max(...ps.map((q) => q.y));
             area = Math.max(0, Math.min(2, x1) - Math.max(-2, x0)) * Math.max(0, Math.min(2, y1) - Math.max(-2, y0)) / 4;
           }
-          if (!foreground.has(p.id) && (dist < 2.5 || area > 0.15)) near.push(p.id);
+          if (!foreground.has(p.id) && (dist < 2.5 || (dist < 15 && area > 0.15))) near.push(p.id);
         }
       }
       const subjects: SubjectProbe[] = [];
@@ -143,11 +155,14 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
         const pt = subjectPoint(subject, doc, state);
         if (!pt) { issues.push({ frame: f, kind: "subject", message: `unknown subject ${subject}` }); continue; }
         const piece = doc.scene.pieces.find((p) => p.id === subject.split(".")[0]);
-        const b = piece ? pieceBoxes(piece)[0] : null;
+        const isAnchor = subject.includes(".");
+        const b = isAnchor ? { min: [pt[0] - 1.5, pt[1] - 1.5, pt[2] - 1.5] as V3, max: [pt[0] + 1.5, pt[1] + 1.5, pt[2] + 1.5] as V3 } : (piece ? pieceBoxes(piece)[0] : null);
+        const hb = piece ? pieceBoxes(piece)[0] : b;
         const ps = (b ? corners(b) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
+        const hps = (hb ? corners(hb) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
         const visible = ps.some((q) => q.z > 0);
         const inCount = ps.filter((q) => q.z > 0 && Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1).length;
-        const ys = ps.filter((q) => q.z > 0).map((q) => q.y);
+        const ys = hps.filter((q) => q.z > 0).map((q) => q.y);
         const hFrac = ys.length ? Math.max(...ys) - Math.min(...ys) : 0;
         const sp = projectPoint(pt, c, width, height);
         subjects.push({ subject, inside: visible ? inCount / ps.length : 0, height: hFrac / 2,

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/director_cast.schema.json",
+  "title": "Director cast step",
+  "type": "object",
+  "required": ["cast", "fx"],
+  "properties": {
+    "cast": { "$ref": "https://fablion.dev/schemas/cast.schema.json" },
+    "fx": { "$ref": "https://fablion.dev/schemas/fx.schema.json" }
+  },
+  "additionalProperties": false
+}

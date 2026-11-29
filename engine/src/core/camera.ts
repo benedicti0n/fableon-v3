@@ -108,6 +108,7 @@ export const keyEnd = (id: number, f: number, cams: Cams) => {
 
 /** lens: interpolate cInf and use the current key's focus function */
 export const dofAt = (f: number, dof: Dof[]) => {
+  if (!dof.length) return { cInf: 0.1, focus: undefined };
   let i = 0; while (i + 1 < dof.length && f >= dof[i + 1].f) i++;
   const d = dof[i], p = dof[Math.max(0, i - 1)];
   const k = d.dur ? Math.min(1, (f - d.f) / d.dur) : 1;

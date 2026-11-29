@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/director_shots.schema.json",
+  "title": "Director shots step",
+  "type": "object",
+  "required": ["beats", "shots"],
+  "properties": {
+    "beats": { "$ref": "https://fablion.dev/schemas/beats.schema.json" },
+    "shots": { "$ref": "https://fablion.dev/schemas/shots.schema.json" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,41 @@
+{
+ "shots": {
+  "1": {
+   "actors": []
+  },
+  "2": {
+   "actors": []
+  },
+  "3": {
+   "actors": [
+    {
+     "at": [
+      0,
+      0,
+      15
+     ],
+     "expr": "nervous",
+     "id": 1,
+     "outfit": "oldman",
+     "pose": {
+      "mode": "stand"
+     },
+     "variant": false
+    }
+   ]
+  },
+  "4": {
+   "actors": []
+  },
+  "5": {
+   "actors": []
+  },
+  "6": {
+   "actors": []
+  },
+  "7": {
+   "actors": []
+  }
+ },
+ "version": 1
+}
