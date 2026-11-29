@@ -48,6 +48,9 @@ struct AIDirector: AsyncParsableCommand {
         ])
         var cardsObj = try await session.step(task: "director_shots", prompt: cardsPrompt, schema: "schemas/story_cards.schema.json")
         fixCards(&cardsObj)
+        if total > 0, case .array(var cards)? = cardsObj["cards"], let last = cards.indices.last, case .object(var lc) = cards[last] {
+            lc["b"] = .int(total); cards[last] = .object(lc); cardsObj["cards"] = .array(cards)
+        }
         try writeJSON(.object(cardsObj), to: root.appendingPathComponent("05_shots/plan.json"))
         print("director: wrote plan.json")
         let story = try await sidecar.run("npx tsx engine/scripts/story_check.mts \"\(root.appendingPathComponent("05_shots/plan.json").path)\"", timeout: 120) { print($0) }
@@ -86,6 +89,7 @@ struct AIDirector: AsyncParsableCommand {
         normalize(&sceneObj, keys: ["scene", "tracks"])
         fixNumbers(&sceneObj)
         fixTracks(&sceneObj)
+        fixTracksFromCards(&sceneObj, cards: cardsObj)
         try writeJSON(sceneObj["scene"], to: root.appendingPathComponent("06_scene/scene.json"))
         try writeJSON(sceneObj["tracks"], to: root.appendingPathComponent("06_scene/tracks.json"))
         print("director: wrote scene.json and tracks.json")
@@ -97,15 +101,16 @@ struct AIDirector: AsyncParsableCommand {
         var castObj = try await session.step(task: "director_cast", prompt: castPrompt, schema: "schemas/director_cast.schema.json")
         normalize(&castObj, keys: ["cast", "fx"])
         fixNumbers(&castObj)
+        fixCast(&castObj)
         try writeJSON(castObj["cast"], to: root.appendingPathComponent("07_cast/cast.json"))
         try writeJSON(castObj["fx"], to: root.appendingPathComponent("07_cast/fx.json"))
         print("director: wrote cast.json and fx.json")
 
         try writePlan(root: root, shots: shotsObj["shots"])
+        try rewriteCameras(root: root, cards: cardsObj, shots: &shotsObj, total: total)
         var consistency = try await sidecar.run("npx tsx engine/scripts/consistency_check.mts \"\(root.appendingPathComponent("05_shots/plan.json").path)\" \"\(root.appendingPathComponent("05_shots/shots.json").path)\" \"\(root.appendingPathComponent("07_cast/cast.json").path)\" \"\(root.appendingPathComponent("06_scene/scene.json").path)\"", timeout: 120) { print($0) }
         if consistency.exitCode != 0 {
             try repairConsistency(root: root, cards: cardsObj)
-            try rewriteCameras(root: root, cards: cardsObj, shots: &shotsObj)
             consistency = try await sidecar.run("npx tsx engine/scripts/consistency_check.mts \"\(root.appendingPathComponent("05_shots/plan.json").path)\" \"\(root.appendingPathComponent("05_shots/shots.json").path)\" \"\(root.appendingPathComponent("07_cast/cast.json").path)\" \"\(root.appendingPathComponent("06_scene/scene.json").path)\"", timeout: 120) { print($0) }
         }
         guard consistency.exitCode == 0 else { throw ValidationError("film data does not match the story cards") }
@@ -114,17 +119,17 @@ struct AIDirector: AsyncParsableCommand {
         print("director: validated")
     }
 
-    private func rewriteCameras(root: URL, cards: [String: JSONValue], shots: inout [String: JSONValue]) throws {
+    private func rewriteCameras(root: URL, cards: [String: JSONValue], shots: inout [String: JSONValue], total: Int) throws {
         guard case .object(var sdoc)? = shots["shots"], case .array(var list)? = sdoc["shots"] else { return }
         let cardsList = (cards["cards"]?.arrayValue ?? []).compactMap(\.objectValue)
         let castDoc = (try? JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent("07_cast/cast.json")))) as? [String: Any] ?? [:]
         for i in list.indices {
             guard case .object(var sh) = list[i], let a = sh["a"]?.intValueForStatus, let b = sh["b"]?.intValueForStatus else { continue }
-            let overlap = { (c: [String: JSONValue]) -> Int in
-                let ca = c["a"]?.intValueForStatus ?? 0, cb = c["b"]?.intValueForStatus ?? 0
-                return max(0, min(b, cb) - max(a, ca))
-            }
-            guard let card = cardsList.max(by: { overlap($0) < overlap($1) }), overlap(card) > 0 else { continue }
+            guard i < cardsList.count else { continue }
+            let card = cardsList[i]
+            if let ca = card["a"]?.intValueForStatus { sh["a"] = .int(ca) }
+            if let cb = card["b"]?.intValueForStatus { sh["b"] = .int(cb) }
+            if i == cardsList.count - 1, total > 0 { sh["b"] = .int(total) }
             let subject = card["subject"]?.stringValueForStatus ?? "campanile"
             let size = card["size"]?.stringValueForStatus ?? "wide"
             let dist0 = card["distance_m"]?.intValueForStatus ?? 40
@@ -138,7 +143,16 @@ struct AIDirector: AsyncParsableCommand {
             }
             let fill: Double = ["close","insert"].contains(size) ? 0.55 : size == "medium" ? 0.34 : size == "aerial" ? 0.08 : 0.2
             var target: JSONValue = .array([.int(0), .int(2), .int(8)])
-            if subject == "campanile" { target = .array([.int(0), .int(40), .int(0)]) }
+            let action = (card["action"]?.stringValueForStatus ?? "").lowercased()
+            if subject == "campanile" {
+                if action.contains("crack") || action.contains("peel") || action.contains("lean") || action.contains("detach") {
+                    target = .string("campanile.northCrack"); dist = max(24, dist * 2)
+                } else if action.contains("collapse") || action.contains("fall") || action.contains("drop") || action.contains("rubble") || action.contains("dust") {
+                    target = .string("campanile.top"); dist = max(90, dist * 4)
+                } else {
+                    target = .array([.int(0), .int(25), .int(0)]); dist = max(100, dist * 3)
+                }
+            }
             else if subject.hasPrefix("campanile.") { target = .string(subject) }
             else if subject == "basilica" { target = .array([.int(-48), .int(18), .int(-32)]) }
             else if subject == "pavedSquare" || subject == "piazza" { target = .array([.int(0), .int(0), .int(12)]) }
@@ -159,11 +173,14 @@ struct AIDirector: AsyncParsableCommand {
             let chars = (card["characters"]?.arrayValue ?? []).compactMap(\.stringValueForStatus)
             sh["subjects"] = .array(([subject] + chars).map { .string($0) })
             let az = 20 + (sh["id"]?.intValueForStatus ?? i + 1) * 28
-            sh["cams"] = .array([.object([
-                "f": .int(a), "kind": .string("frame"), "target": target, "dist": .double(dist),
-                "az_deg": .int(az), "el_deg": .int(5), "fov": .int(45),
-                "push": .object(["from": .int(a), "rate": .double(0.001)]),
-            ])])
+            let mid = a + max(8, (b - a) / 2)
+            sh["cams"] = .array([
+                .object(["f": .int(a), "kind": .string("frame"), "target": target, "dist": .double(dist),
+                         "az_deg": .int(az), "el_deg": .int(5), "fov": .int(45),
+                         "push": .object(["from": .int(a), "rate": .double(0.004)])]),
+                .object(["f": .int(mid), "kind": .string("frame"), "target": target, "dist": .double(dist * 1.12),
+                         "az_deg": .int(az + 10), "el_deg": .int(7), "fov": .int(45), "dur": .int(max(8, b - mid))]),
+            ])
             list[i] = .object(sh)
         }
         for card in cardsList {
@@ -187,6 +204,12 @@ struct AIDirector: AsyncParsableCommand {
                 list[first] = .object(sh)
             }
         }
+        var shakes: [JSONValue] = []
+        for item in list {
+            guard case .object(let sh) = item, let a = sh["a"]?.intValueForStatus, let b = sh["b"]?.intValueForStatus else { continue }
+            shakes.append(.object(["from": .int(a), "to": .int(b), "gain": .double(0.05), "rampIn": .int(2), "rampOut": .int(2)]))
+        }
+        sdoc["shakes"] = .array(shakes)
         sdoc["shots"] = .array(list); shots["shots"] = .object(sdoc)
         let enc = JSONEncoder(); enc.outputFormatting = [.prettyPrinted, .sortedKeys]
         try enc.encode(shots["shots"] ?? .object([:])).write(to: root.appendingPathComponent("05_shots/shots.json"), options: .atomic)
@@ -261,6 +284,24 @@ struct AIDirector: AsyncParsableCommand {
         for (k, v) in obj { obj[k] = walk(v, k) }
     }
 
+    private func fixCast(_ obj: inout [String: JSONValue]) {
+        guard case .object(var doc)? = obj["cast"], case .object(var shots)? = doc["shots"] else { return }
+        for (key, value) in shots {
+            guard case .object(var cs) = value, case .array(var actors)? = cs["actors"] else { continue }
+            for i in actors.indices {
+                guard case .object(var a) = actors[i] else { continue }
+                if case .array(let at)? = a["at"], at.count == 3 {
+                    var x = at[0].doubleValueForStatus ?? 0, z = at[2].doubleValueForStatus ?? 8
+                    x = max(-6, min(6, x)); z = max(6, min(14, z))
+                    a["at"] = .array([.double(x), .double(0), .double(z)])
+                }
+                actors[i] = .object(a)
+            }
+            cs["actors"] = .array(actors); shots[key] = .object(cs)
+        }
+        doc["shots"] = .object(shots); obj["cast"] = .object(doc)
+    }
+
     private func fixShots(_ obj: inout [String: JSONValue]) {
         let nums: Set<String> = ["id", "a", "b", "f", "lead", "dist", "az_deg", "el_deg", "height", "fov", "rate", "punch", "n", "dur", "from", "to"]
         func coerce(_ v: JSONValue) -> JSONValue {
@@ -315,6 +356,29 @@ struct AIDirector: AsyncParsableCommand {
             if doc["version"] == nil { doc["version"] = .int(1) }
             obj[key] = .object(doc)
         }
+    }
+
+    private func fixTracksFromCards(_ obj: inout [String: JSONValue], cards: [String: JSONValue]) {
+        guard case .object(var tracksDoc)? = obj["tracks"], case .object(var byShot)? = tracksDoc["tracks"] else { return }
+        let list = cards["cards"]?.arrayValue ?? []
+        for (i, card) in list.enumerated() {
+            guard let o = card.objectValue else { continue }
+            let action = (o["action"]?.stringValueForStatus ?? "").lowercased()
+            let a = o["a"]?.intValueForStatus ?? 0, b = o["b"]?.intValueForStatus ?? (a + 80)
+            var fields: [String: JSONValue] = [
+                "built": .array([.object(["from": .int(0), "kind": .string("const"), "a": .int(1)])]),
+                "lean": .array([.object(["from": .int(0), "kind": .string("const"), "a": .int(0)])]),
+            ]
+            let ghost = action.contains("ghost") || action.contains("rubble") || action.contains("after")
+            let falls = action.contains("collapse") || action.contains("fall") || action.contains("drop") || action.contains("dust")
+            if ghost { fields["collapse"] = .array([.object(["from": .int(a), "kind": .string("const"), "a": .int(1)])]) }
+            else if falls { fields["collapse"] = .array([.object(["from": .int(a), "kind": .string("smooth"), "to": .int(b), "a": .int(0), "b": .int(1)])]) }
+            else { fields["collapse"] = .array([.object(["from": .int(a), "kind": .string("const"), "a": .int(0)])]) }
+            if action.contains("crack") { fields["crack"] = .array([.object(["from": .int(a), "kind": .string("smooth"), "to": .int(b), "a": .int(0), "b": .int(1)])]) }
+            else { fields["crack"] = .array([.object(["from": .int(a), "kind": .string("const"), "a": .int(0)])]) }
+            byShot[String(i + 1)] = .object(fields)
+        }
+        tracksDoc["tracks"] = .object(byShot); obj["tracks"] = .object(tracksDoc)
     }
 
     private func fixTracks(_ obj: inout [String: JSONValue]) {

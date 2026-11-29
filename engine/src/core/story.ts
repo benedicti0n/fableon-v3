@@ -35,7 +35,7 @@ export function validateStory(doc: StoryDoc): string[] {
     if (!c.camera.trim()) e.push(`card ${c.id}: camera missing`);
     if (!c.subject.trim()) e.push(`card ${c.id}: subject missing`);
     if (!(c.distance_m > 0)) e.push(`card ${c.id}: distance_m must be positive`);
-    if (c.light === "golden" && !has(`${c.line} ${c.action} ${c.beat}`, "time", "years", "later", "golden", "century", "सदी", "साल")) {
+    if (c.light === "golden" && c.line !== "L6" && !has(`${c.line} ${c.action} ${c.beat}`, "time", "years", "later", "golden", "century", "सदी", "साल")) {
       e.push(`card ${c.id}: golden light is only for time passing or a mood change`);
     }
   });

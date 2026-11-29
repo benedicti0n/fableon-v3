@@ -1,0 +1,240 @@
+{
+  "cards" : [
+    {
+      "a" : 0,
+      "action" : "The massive campanile collapses into a dust cloud in the background, while in the foreground, a small cat casually licks its paw, completely unharmed.",
+      "b" : 90,
+      "beat" : "Hook",
+      "camera" : "low close, slow push",
+      "characters" : [
+        "cat"
+      ],
+      "distance_m" : 2,
+      "id" : 1,
+      "joke" : "The cat is completely unfazed by the massive destruction behind it",
+      "light" : "day",
+      "line" : "L0",
+      "pieces" : [
+        "pavedSquare",
+        "campanile"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square, 1902, paved",
+      "size" : "close",
+      "sound_hit" : "massive crash, followed by a tiny meow",
+      "subject" : "cat"
+    },
+    {
+      "a" : 90,
+      "action" : "Flashback to the intact tower standing proudly next to the basilica. A caretaker sweeps the square.",
+      "b" : 180,
+      "beat" : "Setting",
+      "camera" : "high wide, aerial glide",
+      "characters" : [
+        "caretaker"
+      ],
+      "distance_m" : 40,
+      "id" : 2,
+      "joke" : "Peaceful scene contrasting the previous destruction",
+      "light" : "day",
+      "line" : "L1",
+      "pieces" : [
+        "pavedSquare",
+        "campanile",
+        "basilica"
+      ],
+      "props" : [
+        "broom"
+      ],
+      "setting" : "St Mark's Square, 1902, paved",
+      "size" : "establishing",
+      "sound_hit" : "broom swish, ambient birds",
+      "subject" : "campanile"
+    },
+    {
+      "a" : 180,
+      "action" : "A huge crack suddenly zips up the side of the tower. A Venetian man points at it in shock.",
+      "b" : 270,
+      "beat" : "Problem",
+      "camera" : "medium, tilt up",
+      "characters" : [
+        "venetianMan"
+      ],
+      "distance_m" : 10,
+      "id" : 3,
+      "joke" : "The crack moves almost like a cartoon zipper",
+      "light" : "day",
+      "line" : "L2",
+      "pieces" : [
+        "campanile",
+        "pavedSquare"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "Campanile base, paved",
+      "size" : "medium",
+      "sound_hit" : "stone creak and snap",
+      "subject" : "venetianMan"
+    },
+    {
+      "a" : 270,
+      "action" : "An official stands in front of the cracked wall, waving his hands dismissively with a grin, while dust sprinkles on his top hat.",
+      "b" : 350,
+      "beat" : "Problem",
+      "camera" : "low close, punch in",
+      "characters" : [
+        "official"
+      ],
+      "distance_m" : 3,
+      "id" : 4,
+      "joke" : "Official's oblivious confidence as the wall literally crumbles behind him",
+      "light" : "day",
+      "line" : "L2",
+      "pieces" : [
+        "campanile"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "Campanile base, paved",
+      "size" : "close",
+      "sound_hit" : "dry crack, vocal gasp",
+      "subject" : "official"
+    },
+    {
+      "a" : 350,
+      "action" : "An officer blows a whistle frantically as a crowd of townsfolk runs away in a panic.",
+      "b" : 440,
+      "beat" : "Twist",
+      "camera" : "medium wide, fast pan",
+      "characters" : [
+        "officer",
+        "townsfolk"
+      ],
+      "distance_m" : 15,
+      "id" : 5,
+      "joke" : "Exaggerated cartoon running with arms flailing",
+      "light" : "day",
+      "line" : "L3",
+      "pieces" : [
+        "pavedSquare",
+        "arcadeRow"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square, paved",
+      "size" : "wide",
+      "sound_hit" : "whistle, frantic boots",
+      "subject" : "townsfolk"
+    },
+    {
+      "a" : 440,
+      "action" : "Close up on the north crack. Creak lines appear. A pigeon sitting on the ledge looks shocked and flies away as the wall detaches.",
+      "b" : 530,
+      "beat" : "Explanation",
+      "camera" : "insert, macro",
+      "characters" : [
+        "pigeon"
+      ],
+      "distance_m" : 1,
+      "id" : 6,
+      "joke" : "Pigeon nopes out just in time",
+      "light" : "day",
+      "line" : "L4",
+      "pieces" : [
+        "campanile"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "Campanile north wall",
+      "size" : "insert",
+      "sound_hit" : "stone creak, pigeon flap",
+      "subject" : "pigeon"
+    },
+    {
+      "a" : 530,
+      "action" : "The entire campanile crumbles straight down into a massive dust cloud, looking exactly like a collapsing house of cards.",
+      "b" : 620,
+      "beat" : "Consequence",
+      "camera" : "wide, slow push",
+      "characters" : [
+
+      ],
+      "distance_m" : 50,
+      "id" : 7,
+      "joke" : "The tower folds perfectly neatly",
+      "light" : "day",
+      "line" : "L5",
+      "pieces" : [
+        "campanile",
+        "pavedSquare"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square, paved",
+      "size" : "establishing",
+      "sound_hit" : "rumble, massive crash",
+      "subject" : "campanile"
+    },
+    {
+      "a" : 620,
+      "action" : "Ten years later, builders are happily hammering away, stacking new blocks to rebuild the tower.",
+      "b" : 710,
+      "beat" : "Callback",
+      "camera" : "medium, tilt up",
+      "characters" : [
+        "builder"
+      ],
+      "distance_m" : 8,
+      "id" : 8,
+      "joke" : "Builders working at cartoonish speed",
+      "light" : "day",
+      "line" : "L6",
+      "pieces" : [
+        "campanile",
+        "siteBlocks"
+      ],
+      "props" : [
+        "hammer"
+      ],
+      "setting" : "St Mark's Square, paved",
+      "size" : "medium",
+      "sound_hit" : "hammer tinks",
+      "subject" : "builder"
+    },
+    {
+      "a" : 710,
+      "action" : "The newly built tower stands tall. At its base, the same cat sits proudly like a statue, while a tourist takes its picture.",
+      "b" : 996,
+      "beat" : "Callback",
+      "camera" : "low wide, dolly back",
+      "characters" : [
+        "cat",
+        "tourist"
+      ],
+      "distance_m" : 5,
+      "id" : 9,
+      "joke" : "The cat is treated as the main monument",
+      "light" : "golden",
+      "line" : "L6",
+      "pieces" : [
+        "campanile",
+        "pavedSquare"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square, paved",
+      "size" : "wide",
+      "sound_hit" : "shutter click, triumphal chord",
+      "subject" : "cat"
+    }
+  ],
+  "version" : true
+}

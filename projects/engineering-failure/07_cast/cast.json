@@ -1,41 +1,197 @@
 {
- "shots": {
-  "1": {
-   "actors": []
-  },
-  "2": {
-   "actors": []
-  },
-  "3": {
-   "actors": [
-    {
-     "at": [
-      0,
-      0,
-      15
-     ],
-     "expr": "nervous",
-     "id": 1,
-     "outfit": "oldman",
-     "pose": {
-      "mode": "stand"
-     },
-     "variant": false
+  "fps" : 30,
+  "shots" : {
+    "1" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            13
+          ],
+          "id" : 101,
+          "outfit" : "cat",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ]
+    },
+    "2" : {
+      "actors" : [
+        {
+          "at" : [
+            6,
+            0,
+            14
+          ],
+          "id" : 201,
+          "outfit" : "caretaker",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ]
+    },
+    "3" : {
+      "actors" : [
+        {
+          "at" : [
+            5,
+            0,
+            10
+          ],
+          "expr" : "shock",
+          "id" : 301,
+          "outfit" : "venetianMan",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 1
+        }
+      ]
+    },
+    "4" : {
+      "actors" : [
+        {
+          "at" : [
+            2,
+            0,
+            6
+          ],
+          "expr" : "grin",
+          "id" : 401,
+          "outfit" : "official",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ]
+    },
+    "5" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            14
+          ],
+          "expr" : "nervous",
+          "id" : 501,
+          "outfit" : "officer",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ],
+      "crowds" : [
+        {
+          "actor" : {
+            "outfit" : "townsfolk",
+            "pose" : {
+              "mode" : "march"
+            }
+          },
+          "files" : 6,
+          "from" : [
+            0,
+            15
+          ],
+          "rows" : 4,
+          "spacing" : [
+            1.5,
+            1.5
+          ],
+          "start" : 350,
+          "type" : "column",
+          "velocity" : [
+            0,
+            0.08
+          ]
+        }
+      ]
+    },
+    "6" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            6
+          ],
+          "expr" : "shock",
+          "id" : 601,
+          "outfit" : "pigeon",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ]
+    },
+    "7" : {
+      "actors" : [
+
+      ]
+    },
+    "8" : {
+      "actors" : [
+        {
+          "at" : [
+            6,
+            0,
+            8
+          ],
+          "expr" : "smile",
+          "hammer" : {
+            "offset" : false,
+            "rate" : 1
+          },
+          "id" : 801,
+          "outfit" : "builder",
+          "pose" : {
+            "mode" : "stand",
+            "prop" : "hammer"
+          },
+          "variant" : 2
+        }
+      ]
+    },
+    "9" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            8
+          ],
+          "id" : 901,
+          "outfit" : "cat",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        },
+        {
+          "at" : [
+            3,
+            0,
+            10
+          ],
+          "expr" : "smile",
+          "id" : 902,
+          "outfit" : "tourist",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 3
+        }
+      ]
     }
-   ]
   },
-  "4": {
-   "actors": []
-  },
-  "5": {
-   "actors": []
-  },
-  "6": {
-   "actors": []
-  },
-  "7": {
-   "actors": []
-  }
- },
- "version": 1
+  "version" : 1
 }

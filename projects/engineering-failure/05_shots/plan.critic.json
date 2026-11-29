@@ -1,0 +1,99 @@
+{
+  "mean": 4.14,
+  "scores": [
+    {
+      "id": 1,
+      "story": 5,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Add a falling brick crashing near the cat to visually emphasize the danger and contrast."
+      ]
+    },
+    {
+      "id": 2,
+      "story": 4,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Have the caretaker sweep a single tiny pebble that makes a loud, echoing 'clack' to hint at the building's fragility."
+      ]
+    },
+    {
+      "id": 3,
+      "story": 4,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting to 'St Mark's Square, 1902, paved' to adhere to the strict setting rule."
+      ]
+    },
+    {
+      "id": 4,
+      "story": 5,
+      "joke": 5,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting to 'St Mark's Square, 1902, paved'.",
+        "Have a heavy chunk of stone fall directly onto the official's top hat to heighten the physical comedy."
+      ]
+    },
+    {
+      "id": 5,
+      "story": 4,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting to 'St Mark's Square, 1902, paved'."
+      ]
+    },
+    {
+      "id": 6,
+      "story": 4,
+      "joke": 5,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting to 'St Mark's Square, 1902, paved'."
+      ]
+    },
+    {
+      "id": 7,
+      "story": 4,
+      "joke": 4,
+      "characters": 3,
+      "variety": 4,
+      "fixes": [
+        "Add the official character in the foreground watching the collapse to fix the missing character penalty.",
+        "Change setting to 'St Mark's Square, 1902, paved'."
+      ]
+    },
+    {
+      "id": 8,
+      "story": 4,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting to 'St Mark's Square, 1902, paved'.",
+        "Add a large '1912' calendar prop in the foreground to show the time jump instead of changing the text of the setting."
+      ]
+    },
+    {
+      "id": 9,
+      "story": 4,
+      "joke": 5,
+      "characters": 5,
+      "variety": 4,
+      "fixes": [
+        "Change setting to 'St Mark's Square, 1902, paved'.",
+        "Have the tourist use a large old-fashioned flash camera with a visible puff of smoke."
+      ]
+    }
+  ]
+}

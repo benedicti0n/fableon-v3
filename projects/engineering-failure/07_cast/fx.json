@@ -1,4 +1,127 @@
 {
- "events": [],
- "version": 1
+  "events" : [
+    {
+      "at" : [
+        0,
+        5,
+        5
+      ],
+      "from" : "@CRACK",
+      "key" : "creak1{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : "@CRACK",
+        "kind" : "linear",
+        "quantize" : 10,
+        "to" : 270
+      },
+      "shot" : 3,
+      "size" : [
+        3,
+        3
+      ],
+      "to" : 270,
+      "type" : "creak"
+    },
+    {
+      "at" : [
+        0,
+        15,
+        5
+      ],
+      "from" : 440,
+      "key" : "creak2{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : 440,
+        "kind" : "linear",
+        "quantize" : 12,
+        "to" : 530
+      },
+      "shot" : 6,
+      "size" : [
+        4,
+        4
+      ],
+      "to" : 530,
+      "type" : "creak"
+    },
+    {
+      "at" : [
+        0,
+        5,
+        0
+      ],
+      "from" : "@IMPACT",
+      "key" : "dust{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : "@IMPACT",
+        "kind" : "linear",
+        "quantize" : 15,
+        "to" : 620
+      },
+      "shot" : 7,
+      "size" : [
+        45,
+        35
+      ],
+      "soft" : true,
+      "to" : 620,
+      "type" : "dust"
+    },
+    {
+      "at" : [
+        0,
+        2,
+        0
+      ],
+      "from" : "@IMPACT",
+      "key" : "burst{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : "@IMPACT",
+        "kind" : "linear",
+        "quantize" : 8,
+        "to" : "@IMPACT+8"
+      },
+      "shot" : 7,
+      "size" : [
+        20,
+        20
+      ],
+      "to" : "@IMPACT+8",
+      "type" : "burst"
+    },
+    {
+      "at" : [
+        0,
+        0.03,
+        0
+      ],
+      "flat" : true,
+      "from" : "@IMPACT",
+      "key" : "cracks{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : "@IMPACT",
+        "kind" : "linear",
+        "quantize" : 12,
+        "to" : "@IMPACT+30"
+      },
+      "shot" : 7,
+      "size" : [
+        25,
+        25
+      ],
+      "to" : 620,
+      "type" : "cracks"
+    }
+  ],
+  "version" : 1
 }

@@ -1,66 +1,70 @@
 {
- "pieces": [
-  {
-   "id": "ground",
-   "params": {
-    "size": [
-     400,
-     400
-    ]
-   },
-   "type": "groundPlane"
-  },
-  {
-   "id": "campanile",
-   "params": {},
-   "type": "campanile"
-  },
-  {
-   "id": "cathedral",
-   "params": {
-    "at": [
-     -110,
-     10
-    ]
-   },
-   "type": "cathedral"
-  },
-  {
-   "id": "square_path",
-   "params": {
-    "strips": [
-     {
-      "u": 10,
-      "v": 10,
-      "x0": -40,
-      "x1": 40,
-      "y": 0.02,
-      "z0": 15,
-      "z1": 65
-     }
-    ],
-    "texture": "pave"
-   },
-   "type": "pathStrip"
-  },
-  {
-   "id": "siteBlocks",
-   "params": {
-    "blocks": [
-     {
-      "n": 4,
-      "x": -12,
-      "z": 18
-     },
-     {
-      "n": 2,
-      "x": -9,
-      "z": 20
-     }
-    ]
-   },
-   "type": "siteBlocks"
-  }
- ],
- "version": 1
+  "pieces" : [
+    {
+      "id" : "ground",
+      "params" : {
+        "size" : [
+          400,
+          400
+        ]
+      },
+      "type" : "groundPlane"
+    },
+    {
+      "id" : "pavedSquare",
+      "params" : {
+        "size" : [
+          120,
+          120
+        ]
+      },
+      "type" : "pavedSquare"
+    },
+    {
+      "id" : "campanile",
+      "params" : {
+
+      },
+      "type" : "campanile"
+    },
+    {
+      "id" : "basilica",
+      "params" : {
+        "at" : [
+          40,
+          0
+        ]
+      },
+      "type" : "basilica"
+    },
+    {
+      "id" : "arcadeRow",
+      "params" : {
+        "at" : [
+          -40,
+          30
+        ]
+      },
+      "type" : "arcadeRow"
+    },
+    {
+      "id" : "siteBlocks",
+      "params" : {
+        "blocks" : [
+          {
+            "n" : 4,
+            "x" : 8,
+            "z" : 8
+          },
+          {
+            "n" : 2,
+            "x" : 10,
+            "z" : 7
+          }
+        ]
+      },
+      "type" : "siteBlocks"
+    }
+  ],
+  "version" : 1
 }

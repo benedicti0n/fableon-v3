@@ -185,7 +185,7 @@ struct Pick: AsyncParsableCommand {
 
 
 struct AI: AsyncParsableCommand {
-    static let configuration = CommandConfiguration(abstract: "Run an LLM task against a project.", subcommands: [AITopics.self, AIFacts.self, AIScript.self, AIRubric.self, AIVoice.self, AIVision.self, AIDirector.self])
+    static let configuration = CommandConfiguration(abstract: "Run an LLM task against a project.", subcommands: [AITopics.self, AIFacts.self, AIScript.self, AIRubric.self, AIVoice.self, AIVision.self, AIDirector.self, AICritic.self])
 }
 
 struct AITopics: AsyncParsableCommand {

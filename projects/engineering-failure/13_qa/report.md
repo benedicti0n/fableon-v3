@@ -3,13 +3,15 @@ LOUDNESS I:         -15.0 LUFS | LRA:         2.8 LU | Peak:       -1.2 dBFS
 SILENCES none
 FRAMES 996; black []; unplanned white []; frozen spans >=12f []
 POPS (unplanned frame-diff spikes > 3x local median): []
-MOTION mean diff 1.30; frames with diff<0.3 (held): 26 (3%)
+MOTION mean diff 4.97; frames with diff<0.3 (held): 2 (0%)
 
 PER SHOT  (luma mean / std / p2 / p98 / saturation mean, medians over the shot)
-  shot  1 f0-139: 0.725 / 0.122 / 0.451 / 0.951 / 0.526
-  shot  2 f140-279: 0.583 / 0.166 / 0.289 / 0.877 / 0.657
-  shot  3 f280-419: 0.697 / 0.131 / 0.466 / 0.907 / 0.403
-  shot  4 f420-569: 0.731 / 0.109 / 0.539 / 0.942 / 0.373
-  shot  5 f570-719: 0.702 / 0.118 / 0.507 / 0.906 / 0.418
-  shot  6 f720-879: 0.746 / 0.120 / 0.512 / 0.872 / 0.288
-  shot  7 f880-995: 0.635 / 0.185 / 0.180 / 0.944 / 0.691
+  shot  1 f0-89: 0.473 / 0.152 / 0.123 / 0.833 / 0.306
+  shot  2 f90-179: 0.736 / 0.097 / 0.543 / 0.884 / 0.397
+  shot  3 f180-269: 0.646 / 0.212 / 0.151 / 0.908 / 0.259
+  shot  4 f270-349: 0.496 / 0.210 / 0.037 / 0.886 / 0.592
+  shot  5 f350-439: 0.691 / 0.191 / 0.290 / 0.912 / 0.297
+  shot  6 f440-529: 0.725 / 0.166 / 0.282 / 0.912 / 0.257
+  shot  7 f530-619: 0.738 / 0.091 / 0.548 / 0.879 / 0.487
+  shot  8 f620-709: 0.796 / 0.141 / 0.490 / 0.905 / 0.265
+  shot  9 f710-995: 0.598 / 0.146 / 0.335 / 0.869 / 0.680
