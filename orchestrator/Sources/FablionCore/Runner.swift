@@ -86,6 +86,12 @@ public final class Runner {
         stage.outputs(project, paths).allSatisfy { FileManager.default.fileExists(atPath: $0.path) }
     }
 
+    private func usageEntries() -> [LLMUsage] {
+        let url = projectRoot.appendingPathComponent("llm/usage.json")
+        guard let data = try? Data(contentsOf: url) else { return [] }
+        return (try? JSONDecoder().decode([LLMUsage].self, from: data)) ?? []
+    }
+
     private func hash(for stage: Stage, project: Project, engine: String, audio: String) throws -> String {
         let inputs = try stage.inputs(project, paths)
         return try Hasher.stageHash(id: stage.id, version: stage.version, inputs: inputs,
@@ -136,6 +142,7 @@ public final class Runner {
             onEvent?(.stageStarted(id: stage.id, title: stage.title))
             let sink = try LogSink(url: logURL, echo: echo)
             let t0 = Date()
+            let callsBefore = usageEntries().count
             try manifest.set(stage.id, StageRecord(status: .running, inputHash: inputHash,
                                                    startedAt: ISOTime.now(), logPath: logRelative))
             let ctx = StageContext(project: project, projectRoot: projectRoot, paths: paths, sidecar: sidecar,
@@ -175,10 +182,12 @@ public final class Runner {
                 rows.append(RunRow(id: stage.id, title: stage.title, result: "failed", durationS: duration, hash: inputHash))
                 throw RunError.stageFailed(stage.id, "missing output: \(missing.path)")
             }
+            let calls = Array(usageEntries().dropFirst(callsBefore))
             try manifest.set(stage.id, StageRecord(status: .done, inputHash: inputHash, outputs: outs,
                                                    startedAt: ISOTime.now(), finishedAt: ISOTime.now(),
                                                    durationS: duration, logPath: logRelative,
-                                                   source: stage.source ?? record?.source))
+                                                   source: stage.source ?? record?.source,
+                                                   usage: calls.isEmpty ? record?.usage : calls))
             if echo { print("ran     \(stage.id)  \(stage.title)  \(String(format: "%.1f", duration))s") }
             onEvent?(.stageFinished(id: stage.id, result: "ran", durationS: duration))
             rows.append(RunRow(id: stage.id, title: stage.title, result: "ran", durationS: duration, hash: inputHash))

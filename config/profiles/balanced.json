@@ -6,79 +6,118 @@
       "model": "deepseek-flash",
       "temperature": 0.7,
       "max_tokens": 4000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.6-flash"
+      ]
     },
     "facts_extract": {
       "model": "deepseek-flash",
       "temperature": 0.7,
       "max_tokens": 4000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.6-flash"
+      ]
     },
     "facts_check": {
       "model": "gemini-3.6-flash",
       "temperature": 0.2,
       "max_tokens": 4000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-flash"
+      ]
     },
     "script": {
       "model": "gemini-3.6-flash",
       "temperature": 0.7,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "script_review": {
       "model": "gemini-3.6-flash",
       "temperature": 0.2,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "director_shots": {
       "model": "deepseek-v4-pro",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.1-pro-preview"
+      ]
     },
     "director_scene": {
       "model": "deepseek-v4-pro",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.1-pro-preview"
+      ]
     },
     "director_cast": {
       "model": "deepseek-v4-pro",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.1-pro-preview"
+      ]
     },
     "new_piece_code": {
       "model": "deepseek-v4-pro",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.1-pro-preview"
+      ]
     },
     "look_review": {
       "model": "gemini-3.1-pro-preview",
       "temperature": 0.2,
       "max_tokens": 4000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.6-flash"
+      ]
     },
     "look_fix": {
       "model": "deepseek-v4-pro",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.1-pro-preview"
+      ]
     },
     "score": {
       "model": "deepseek-v4-pro",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.1-pro-preview"
+      ]
     },
     "cues": {
       "model": "deepseek-flash",
       "temperature": 0.7,
       "max_tokens": 4000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.6-flash"
+      ]
     }
   }
 }

@@ -22,13 +22,17 @@ public struct LLMUsage: Codable, Sendable {
     public var retries: Int
     public var latencyS: Double
     public var cached: Bool
+    public var stage: String?
+    public var fallbackFrom: String?
     enum CodingKeys: String, CodingKey {
-        case task, provider, model, profile, repairs, retries, latencyS, cached
+        case task, provider, model, profile, repairs, retries, cached, stage
         case promptTemplateHash = "prompt_template_hash"
+        case fallbackFrom = "fallback_from"
         case tokensIn = "tokens_in"
         case tokensOut = "tokens_out"
         case cachedTokens = "cached_tokens"
         case costUSD = "cost_usd"
+        case latencyS = "latency_s"
     }
 }
 
@@ -55,6 +59,7 @@ public enum LLMError: Error, CustomStringConvertible {
     case transport(String)
     case http(Int, String)
     case badResponse(String)
+    case emptyContent(String)
     case invalidJSON(String)
     case validation(String)
     public var description: String {
@@ -63,8 +68,18 @@ public enum LLMError: Error, CustomStringConvertible {
         case .transport(let m): return "transport: \(m)"
         case .http(let s, let b): return "HTTP \(s): \(b.prefix(300))"
         case .badResponse(let m): return "bad response: \(m)"
+        case .emptyContent(let m): return "empty content: \(m)"
         case .invalidJSON(let m): return "invalid JSON: \(m)"
         case .validation(let m): return "validation: \(m)"
+        }
+    }
+
+    /// Errors worth trying a fallback model for. Validation/invalid-JSON happen
+    /// after a response arrives and are handled by completeJSON, not here.
+    public var isFallbackWorthy: Bool {
+        switch self {
+        case .missingKey, .transport, .http, .badResponse, .emptyContent: return true
+        case .invalidJSON, .validation: return false
         }
     }
 }
@@ -110,53 +125,73 @@ public final class LLMGateway {
         }
     }
 
-    public func complete(task: String, messages: [LLMMessage], templateHash: String = "") async throws -> LLMResult {
+    public func complete(task: String, messages: [LLMMessage], templateHash: String = "", useCache: Bool = true) async throws -> LLMResult {
         let route = try ModelRouting.resolve(task, profile: profile, paths: paths, config: config)
-        guard let provider = config.providers[route.provider ?? ""] else { throw LLMError.badResponse("provider missing") }
-        guard let model = config.models[route.model] else { throw LLMError.badResponse("model missing") }
+        let candidates = [route.model] + (route.fallbacks ?? [])
+        var errors: [String] = []
+        for (index, modelName) in candidates.enumerated() {
+            do {
+                return try await complete(task: task, messages: messages, templateHash: templateHash,
+                                          route: route, modelName: modelName,
+                                          fallbackFrom: index == 0 ? nil : route.model, useCache: useCache)
+            } catch let error as LLMError where error.isFallbackWorthy {
+                errors.append("\(modelName): \(error)")
+                continue
+            }
+        }
+        throw LLMError.badResponse("all models failed for \(task): " + errors.joined(separator: " | "))
+    }
+
+    private func complete(task: String, messages: [LLMMessage], templateHash: String,
+                          route: Route, modelName: String, fallbackFrom: String?, useCache: Bool) async throws -> LLMResult {
+        guard let model = config.models[modelName] else { throw LLMError.badResponse("model \(modelName) missing") }
+        guard let provider = config.providers[model.provider] else { throw LLMError.badResponse("provider \(model.provider) missing") }
         guard let key = Secrets.get(provider.keyID), !key.isEmpty else { throw LLMError.missingKey(provider.keyID) }
-        let cacheKey = Self.hash(([provider.keyID, route.model, String(route.temperature), String(route.maxTokens)]
+        var routed = route
+        routed.model = modelName
+        routed.provider = provider.kind
+        let cacheKey = Self.hash(([provider.keyID, modelName, String(route.temperature), String(route.maxTokens)]
                                   + messages.map { "\($0.role):\($0.text)" }).joined(separator: "\n"))
         let cacheURL = root.appendingPathComponent("cache/\(cacheKey).json")
         let t0 = Date()
         var retries = 0
-        if let data = try? Data(contentsOf: cacheURL),
+        if useCache, let data = try? Data(contentsOf: cacheURL),
            let obj = try? JSONDecoder().decode([String: JSONValue].self, from: data),
            let tv = obj["text"], case .string(let text) = tv {
-            let usage = LLMUsage(task: task, provider: provider.keyID, model: route.model, profile: profile, promptTemplateHash: templateHash,
+            let usage = LLMUsage(task: task, provider: provider.keyID, model: modelName, profile: profile, promptTemplateHash: templateHash,
                                  tokensIn: 0, tokensOut: 0, cachedTokens: 0, costUSD: 0, repairs: 0, retries: 0,
-                                 latencyS: Date().timeIntervalSince(t0), cached: true)
+                                 latencyS: Date().timeIntervalSince(t0), cached: true,
+                                 stage: ModelRouting.stage(for: task), fallbackFrom: fallbackFrom)
             return LLMResult(text: text, usage: usage)
         }
         var attempt = 0
         while true {
             attempt += 1
             do {
-                let raw = try await call(provider: provider, route: route, key: key, messages: messages)
-                let cost = model.priceUnknown == true ? 0 : Double(raw.0) / 1_000_000 * model.price.in + Double(raw.1) / 1_000_000 * model.price.out
-                let usage = LLMUsage(task: task, provider: provider.keyID, model: route.model, profile: profile, promptTemplateHash: templateHash,
+                let raw = try await call(provider: provider, route: routed, key: key, messages: messages)
+                let cost = Double(raw.0) / 1_000_000 * model.price.in + Double(raw.1) / 1_000_000 * model.price.out
+                let usage = LLMUsage(task: task, provider: provider.keyID, model: modelName, profile: profile, promptTemplateHash: templateHash,
                                      tokensIn: raw.0, tokensOut: raw.1, cachedTokens: raw.2, costUSD: cost, repairs: 0, retries: retries,
-                                     latencyS: Date().timeIntervalSince(t0), cached: false)
+                                     latencyS: Date().timeIntervalSince(t0), cached: false,
+                                     stage: ModelRouting.stage(for: task), fallbackFrom: fallbackFrom)
                 try writeCache(cacheURL, text: raw.3)
-                try log(task: task, route: route, provider: provider, messages: messages, out: raw.3, usage: usage)
+                try log(task: task, route: routed, provider: provider, messages: messages, out: raw.3, usage: usage)
                 return LLMResult(text: raw.3, usage: usage)
             } catch let LLMError.http(status, body) where (status == 429 || status >= 500) && attempt < 4 {
                 retries += 1
                 try? await Task.sleep(nanoseconds: UInt64(250_000_000 * (1 << (attempt - 1))))
                 _ = body
                 continue
-            } catch {
-                throw error
             }
         }
     }
 
     /// Call, extract JSON, validate, and repair up to `maxRepairs` times.
-    public func completeJSON(task: String, messages: [LLMMessage], schema: String, templateHash: String = "", maxRepairs: Int = 3) async throws -> LLMResult {
+    public func completeJSON(task: String, messages: [LLMMessage], schema: String, templateHash: String = "", maxRepairs: Int = 3, useCache: Bool = true) async throws -> LLMResult {
         var msgs = messages
         var repairs = 0
         while true {
-            var result = try await complete(task: task, messages: msgs, templateHash: templateHash)
+            var result = try await complete(task: task, messages: msgs, templateHash: templateHash, useCache: useCache)
             let text = result.text
             guard let json = Self.extractJSON(text) else {
                 if repairs >= maxRepairs { throw LLMError.invalidJSON("no JSON object after \(repairs) repairs") }
@@ -213,8 +248,15 @@ public final class LLMGateway {
         let (data, http) = try await transport.send(req)
         guard (200..<300).contains(http.statusCode) else { throw LLMError.http(http.statusCode, String(data: data, encoding: .utf8) ?? "") }
         guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let choices = obj["choices"] as? [[String: Any]], let msg = choices.first?["message"] as? [String: Any],
-              let text = msg["content"] as? String else { throw LLMError.badResponse(String(data: data, encoding: .utf8) ?? "") }
+              let choices = obj["choices"] as? [[String: Any]], let choice = choices.first,
+              let msg = choice["message"] as? [String: Any] else { throw LLMError.badResponse(String(data: data, encoding: .utf8) ?? "") }
+        let text = msg["content"] as? String ?? ""
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            let finish = choice["finish_reason"] as? String ?? "?"
+            let reasoning = (msg["reasoning_content"] as? String)?.isEmpty == false || (msg["reasoning"] as? String)?.isEmpty == false
+            let refusal = msg["refusal"] as? String
+            throw LLMError.emptyContent("model \(route.model) finish=\(finish) reasoning=\(reasoning)" + (refusal.map { " refusal=\($0.prefix(120))" } ?? ""))
+        }
         let usage = obj["usage"] as? [String: Any]
         return (usage?["prompt_tokens"] as? Int ?? 0, usage?["completion_tokens"] as? Int ?? 0,
                 (usage?["prompt_tokens_details"] as? [String: Any])?["cached_tokens"] as? Int ?? 0, text)
@@ -257,10 +299,15 @@ public final class LLMGateway {
         guard (200..<300).contains(http.statusCode) else { throw LLMError.http(http.statusCode, String(data: data, encoding: .utf8) ?? "") }
         guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let cands = obj["candidates"] as? [[String: Any]],
-              let content = cands.first?["content"] as? [String: Any],
-              let parts = content["parts"] as? [[String: Any]] else { throw LLMError.badResponse(String(data: data, encoding: .utf8) ?? "") }
-        let text = parts.compactMap({ $0["text"] as? String }).joined()
-        guard !text.isEmpty else { throw LLMError.badResponse(String(data: data, encoding: .utf8) ?? "") }
+              let cand = cands.first else { throw LLMError.badResponse(String(data: data, encoding: .utf8) ?? "") }
+        let content = cand["content"] as? [String: Any] ?? [:]
+        let parts = content["parts"] as? [[String: Any]] ?? []
+        let text = parts.filter { ($0["thought"] as? Bool) != true }.compactMap({ $0["text"] as? String }).joined()
+        guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+            let finish = cand["finishReason"] as? String ?? "?"
+            let blocked = (obj["promptFeedback"] as? [String: Any])?["blockReason"] as? String
+            throw LLMError.emptyContent("model \(route.model) finish=\(finish)" + (blocked.map { " blocked=\($0)" } ?? ""))
+        }
         let usage = obj["usageMetadata"] as? [String: Any]
         return (usage?["promptTokenCount"] as? Int ?? 0, usage?["candidatesTokenCount"] as? Int ?? 0, usage?["cachedContentTokenCount"] as? Int ?? 0, text)
     }
@@ -278,6 +325,7 @@ public final class LLMGateway {
             "task": .string(task), "provider": .string(provider.keyID), "model": .string(route.model),
             "messages": .array(messages.map { .object(["role": .string($0.role), "text": .string($0.text)]) }),
             "response": .string(out), "usage": .object(["tokens_in": .int(usage.tokensIn), "tokens_out": .int(usage.tokensOut), "cost_usd": .double(usage.costUSD)]),
+            "stage": .string(usage.stage ?? ""), "fallback_from": .string(usage.fallbackFrom ?? ""),
         ]
         try JSONEncoder().encode(body).write(to: dir.appendingPathComponent(name), options: .atomic)
         let usageURL = root.appendingPathComponent("usage.json")
@@ -288,6 +336,7 @@ public final class LLMGateway {
             "prompt_template_hash": .string(usage.promptTemplateHash), "tokens_in": .int(usage.tokensIn), "tokens_out": .int(usage.tokensOut),
             "cached_tokens": .int(usage.cachedTokens), "cost_usd": .double(usage.costUSD), "repairs": .int(usage.repairs),
             "retries": .int(usage.retries), "latency_s": .double(usage.latencyS), "cached": .bool(usage.cached),
+            "stage": .string(usage.stage ?? ""), "fallback_from": .string(usage.fallbackFrom ?? ""),
         ]))
         try JSONEncoder().encode(list).write(to: usageURL, options: .atomic)
     }

@@ -87,16 +87,36 @@
             ],
             "properties": {
               "in": {
-                "type": "number"
+                "type": "number",
+                "exclusiveMinimum": 0
               },
               "out": {
-                "type": "number"
+                "type": "number",
+                "exclusiveMinimum": 0
               }
             },
             "additionalProperties": false
           },
-          "price_unknown": {
-            "type": "boolean"
+          "price_source": {
+            "type": "object",
+            "required": [
+              "url",
+              "date"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "additionalProperties": false

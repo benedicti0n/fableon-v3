@@ -24,6 +24,12 @@ struct ScriptLine: Codable, Sendable {
     var picture: String
 }
 
+struct ScriptMeta: Codable, Sendable {
+    var script_sha256: String
+    var rubric: [String: Int]?
+    var notes: [String]?
+}
+
 struct VoiceLine: Codable, Sendable {
     var i: Int
     var a: Double
@@ -168,6 +174,13 @@ public struct ScriptStage: Stage {
         guard lines.map(\.line) == Array(0..<lines.count) else { throw StageError.validation("script line numbers must be 0..n-1") }
         for l in lines where l.text.isEmpty || l.beat.isEmpty || l.meaning.isEmpty || l.picture.isEmpty {
             throw StageError.validation("line \(l.line) has an empty field")
+        }
+        if ctx.exists("02_script/script.meta.json") {
+            let meta: ScriptMeta = try decodeFile(ScriptMeta.self, "02_script/script.meta.json", ctx)
+            let current = try Hasher.sha256(file: ctx.url("02_script/script.json"))
+            guard meta.script_sha256 == current else {
+                throw StageError.validation("02_script/script.meta.json is stale; run `fablion ai rubric \(ctx.project.id)`")
+            }
         }
         ctx.log("script: \(lines.count) lines")
     }

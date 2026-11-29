@@ -14,10 +14,14 @@ public struct StageRecord: Codable, Sendable {
     public var logPath: String?
     public var error: String?
     public var source: String?
+    /// Every LLM call this stage made: task, provider, model, profile, tokens,
+    /// cost, latency, cache state, prompt-template hash, fallback origin.
+    public var usage: [LLMUsage]?
 
     public init(status: StageStatus = .pending, inputHash: String? = nil, outputs: [String] = [],
                 startedAt: String? = nil, finishedAt: String? = nil, durationS: Double? = nil,
-                logPath: String? = nil, error: String? = nil, source: String? = nil) {
+                logPath: String? = nil, error: String? = nil, source: String? = nil,
+                usage: [LLMUsage]? = nil) {
         self.status = status
         self.inputHash = inputHash
         self.outputs = outputs
@@ -27,6 +31,7 @@ public struct StageRecord: Codable, Sendable {
         self.logPath = logPath
         self.error = error
         self.source = source
+        self.usage = usage
     }
 }
 

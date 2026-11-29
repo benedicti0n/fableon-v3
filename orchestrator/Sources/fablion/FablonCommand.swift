@@ -14,7 +14,7 @@ struct Fablion: AsyncParsableCommand {
     static let configuration = CommandConfiguration(
         commandName: "fablion",
         abstract: "Stage orchestrator for Fablion V3 films.",
-        subcommands: [Doctor.self, Keys.self, Profile.self, NewProject.self, Pick.self, AI.self, Variant.self, Compare.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
+        subcommands: [Doctor.self, Keys.self, Profile.self, NewProject.self, Pick.self, AI.self, Variant.self, Compare.self, Provenance.self, Status.self, Run.self, Approve.self, Stills.self, Clean.self]
     )
 }
 
@@ -301,7 +301,7 @@ struct AIScript: AsyncParsableCommand {
 
 
 struct AIRubric: AsyncParsableCommand {
-    static let configuration = CommandConfiguration(commandName: "rubric", abstract: "Review the approved script and store 02_script/rubric.json.")
+    static let configuration = CommandConfiguration(commandName: "rubric", abstract: "Review the approved script and store its rubric in 02_script/script.meta.json.")
     @Argument var project: String
     func run() async throws {
         let root = projectURL(project)
@@ -316,9 +316,14 @@ struct AIRubric: AsyncParsableCommand {
                                           schema: "schemas/script_review.schema.json", templateHash: LLMGateway.hash(prompt))
         guard let obj = try JSONSerialization.jsonObject(with: Data(r.text.utf8)) as? [String: Any],
               let rubric = obj["rubric"] else { throw ValidationError("rubric missing") }
-        let out = try JSONSerialization.data(withJSONObject: ["rubric": rubric, "notes": obj["notes"] ?? []], options: [.prettyPrinted, .sortedKeys])
-        try out.write(to: root.appendingPathComponent("02_script/rubric.json"))
-        print(String(data: out, encoding: .utf8) ?? "")
+        let notes = obj["notes"] ?? []
+        let rubricOut = try JSONSerialization.data(withJSONObject: ["rubric": rubric, "notes": notes], options: [.prettyPrinted, .sortedKeys])
+        try rubricOut.write(to: root.appendingPathComponent("02_script/rubric.json"))
+        let scriptURL = root.appendingPathComponent("02_script/script.json")
+        let meta: [String: Any] = ["script_sha256": try Hasher.sha256(file: scriptURL), "rubric": rubric, "notes": notes]
+        let metaOut = try JSONSerialization.data(withJSONObject: meta, options: [.prettyPrinted, .sortedKeys])
+        try metaOut.write(to: root.appendingPathComponent("02_script/script.meta.json"))
+        print(String(data: metaOut, encoding: .utf8) ?? "")
     }
 }
 
@@ -343,32 +348,9 @@ struct Variant: AsyncParsableCommand {
     @Option(help: "Start stage: S1, S2 or S5.") var from: String = "S1"
 
     func run() async throws {
-        let src = projectURL(project)
         let paths = try Paths.detect()
-        let meta = try JSONSerialization.jsonObject(with: Data(contentsOf: src.appendingPathComponent("project.json"))) as? [String: Any] ?? [:]
-        let id = meta["id"] as? String ?? src.lastPathComponent
-        let dest = paths.repoRoot.appendingPathComponent("projects/\(id)@\(profile)")
-        let fm = FileManager.default
-        if fm.fileExists(atPath: dest.path) { throw ValidationError("variant exists: \(dest.path)") }
-        try fm.createDirectory(at: dest, withIntermediateDirectories: true)
-        func copy(_ rel: String) {
-            let a = src.appendingPathComponent(rel), b = dest.appendingPathComponent(rel)
-            guard fm.fileExists(atPath: a.path) else { return }
-            try? fm.createDirectory(at: b.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try? fm.copyItem(at: a, to: b)
-        }
-        var m = meta; m["ai_profile"] = profile
-        let data = try JSONSerialization.data(withJSONObject: m, options: [.prettyPrinted, .sortedKeys])
-        try data.write(to: dest.appendingPathComponent("project.json"))
-        copy("idea.txt")
-        if from == "S2" || from == "S5" {
-            for rel in ["01_research/topics.json", "01_research/topic.json", "01_research/facts.json"] { copy(rel) }
-        }
-        if from == "S5" {
-            for rel in ["02_script/script.json", "02_script/APPROVED", "03_voice/voice.wav", "03_voice/lines.json",
-                        "03_voice/lines.txt", "03_voice/tts_params.json", "04_timing/words.json", "04_timing/clock.json"] { copy(rel) }
-        }
-        print("variant \(dest.lastPathComponent) (profile \(profile), from \(from))")
+        let v = try VariantTool.create(repoRoot: paths.repoRoot, project: project, profile: profile, from: from)
+        print("variant \(v.directory.lastPathComponent) (profile \(v.profile), from \(v.from))")
     }
 }
 
@@ -378,50 +360,16 @@ struct Compare: AsyncParsableCommand {
 
     func run() async throws {
         let paths = try Paths.detect()
-        let projects = paths.repoRoot.appendingPathComponent("projects")
-        let all = (try? FileManager.default.contentsOfDirectory(at: projects, includingPropertiesForKeys: nil)) ?? []
-        let id = projectURL(project).lastPathComponent.split(separator: "@").first.map(String.init) ?? project
-        let dirs = all.filter { $0.lastPathComponent == id || $0.lastPathComponent.hasPrefix(id + "@") }.sorted { $0.lastPathComponent < $1.lastPathComponent }
-        var rows: [[String: Any]] = []
-        for dir in dirs {
-            let usage = (try? Data(contentsOf: dir.appendingPathComponent("llm/usage.json"))).flatMap { try? JSONDecoder().decode([JSONValue].self, from: $0) } ?? []
-            var tin = 0, tout = 0, cost = 0.0, repairs = 0, retries = 0
-            var models = Set<String>()
-            for u in usage {
-                guard let o = u.objectValue else { continue }
-                tin += o["tokens_in"]?.intValueForStatus ?? 0
-                tout += o["tokens_out"]?.intValueForStatus ?? 0
-                cost += o["cost_usd"]?.doubleValueForStatus ?? 0
-                repairs += o["repairs"]?.intValueForStatus ?? 0
-                retries += o["retries"]?.intValueForStatus ?? 0
-                if let m = o["model"]?.stringValueForStatus { models.insert(m) }
-            }
-            let final = FileManager.default.fileExists(atPath: dir.appendingPathComponent("final.mp4").path)
-            rows.append(["name": dir.lastPathComponent, "models": models.sorted().joined(separator: ","),
-                         "tokens_in": tin, "tokens_out": tout, "cost": cost, "repairs": repairs, "retries": retries, "final": final])
-        }
-        let outDir = paths.repoRoot.appendingPathComponent("reports/compare")
-        try FileManager.default.createDirectory(at: outDir, withIntermediateDirectories: true)
-        var md = "# Model comparison: \(id)\n\n| variant | models | tokens in/out | cost | repairs | retries | final |\n|---|---|---:|---:|---:|---:|:---:|\n"
-        for r in rows {
-            md += "| \(r["name"]!) | \(r["models"]!) | \(r["tokens_in"]!)/\(r["tokens_out"]!) | $\u{0024} | \(r["repairs"]!) | \(r["retries"]!) | \(r["final"]! as! Bool ? "yes" : "no") |\n"
-            md = md.replacingOccurrences(of: "$\u{0024}", with: String(format: "$%.4f", r["cost"] as! Double))
-        }
-        md += "\n## Human ratings (fill in 1–5)\n\n| variant | facts | script/Hindi | humour | visuals | timing | overall | cost per rating point |\n|---|---:|---:|---:|---:|---:|---:|---:|\n"
-        for r in rows { md += "| \(r["name"]!) |  |  |  |  |  |  |  |\n" }
-        try md.write(to: outDir.appendingPathComponent("\(id).md"), atomically: true, encoding: .utf8)
-        let json = try JSONSerialization.data(withJSONObject: rows, options: [.prettyPrinted, .sortedKeys])
-        try json.write(to: outDir.appendingPathComponent("\(id).json"))
-        print(md)
+        let result = try VariantTool.compare(repoRoot: paths.repoRoot, project: project)
+        print(result.markdown)
     }
 }
-
-
 
 struct AIVision: AsyncParsableCommand {
     static let configuration = CommandConfiguration(commandName: "vision", abstract: "One live look_review call on a contact sheet.")
     @Argument var project: String
     @Argument var image: String
+    @Flag(help: "Bypass the LLM cache for this call.") var fresh = false
     func run() async throws {
         let root = projectURL(project)
         let paths = try Paths.detect()
@@ -430,7 +378,8 @@ struct AIVision: AsyncParsableCommand {
         let prompt = "You are reviewing a contact sheet of animated frames. Return ONLY JSON: {\"items\":[{\"frame_label\":\"f30\",\"subject\":\"tower and tourists\",\"issues\":[\"short issue\"]}]}. List each visible frame once; issues may be empty. Be concrete and brief."
         let gw = try LLMGateway(paths: paths, projectRoot: root)
         let r = try await gw.completeJSON(task: "look_review", messages: [LLMMessage(role: "user", text: prompt, imagePNG: data)],
-                                          schema: "schemas/vision.schema.json", templateHash: LLMGateway.hash(prompt), maxRepairs: 2)
+                                          schema: "schemas/vision.schema.json", templateHash: LLMGateway.hash(prompt), maxRepairs: 2,
+                                          useCache: !fresh)
         let out = ["image": img.lastPathComponent, "result": r.text, "usage": ["model": r.usage.model, "tokens_in": r.usage.tokensIn, "tokens_out": r.usage.tokensOut, "cost_usd": r.usage.costUSD, "latency_s": r.usage.latencyS]] as [String: Any]
         try FileManager.default.createDirectory(at: paths.repoRoot.appendingPathComponent("reports/phase5"), withIntermediateDirectories: true)
         let dataOut = try JSONSerialization.data(withJSONObject: out, options: [.prettyPrinted, .sortedKeys])
@@ -439,9 +388,56 @@ struct AIVision: AsyncParsableCommand {
     }
 }
 
+struct Provenance: AsyncParsableCommand {
+    static let configuration = CommandConfiguration(abstract: "Recompute usage costs from current prices and backfill manifest provenance.")
+    @Argument var project: String
+
+    func run() async throws {
+        let root = projectURL(project)
+        let paths = try Paths.detect()
+        let cfg = try ModelRouting.loadConfig(paths)
+        let usageURL = root.appendingPathComponent("llm/usage.json")
+        guard let data = try? Data(contentsOf: usageURL) else {
+            print("no \(usageURL.path)")
+            return
+        }
+        guard var list = try? JSONDecoder().decode([LLMUsage].self, from: data) else {
+            print("cannot decode \(usageURL.path)")
+            return
+        }
+        for i in list.indices {
+            var u = list[i]
+            u.stage = ModelRouting.stage(for: u.task)
+            if let m = cfg.models[u.model] {
+                u.costUSD = u.cached ? 0 : Double(u.tokensIn) / 1_000_000 * m.price.in + Double(u.tokensOut) / 1_000_000 * m.price.out
+            }
+            list[i] = u
+        }
+        try JSONEncoder().encode(list).write(to: usageURL, options: .atomic)
+
+        let store = try ManifestStore(projectRoot: root)
+        var filled: [String: Int] = [:]
+        for id in Set(list.compactMap(\.stage)) {
+            guard var record = store.record(id), record.usage == nil else { continue }
+            let calls = list.filter { $0.stage == id }
+            guard !calls.isEmpty else { continue }
+            record.usage = calls
+            try store.set(id, record)
+            filled[id] = calls.count
+        }
+        for id in filled.keys.sorted() {
+            let calls = filled[id]!
+            let cost = list.filter { $0.stage == id }.reduce(0) { $0 + $1.costUSD }
+            print("\(id)\t\(calls) call(s)\t" + String(format: "$%.4f", cost))
+        }
+        if filled.isEmpty { print("manifest provenance already complete") }
+    }
+}
+
 struct Status: AsyncParsableCommand {
     static let configuration = CommandConfiguration(abstract: "Show stage status for a project.")
     @Argument var project: String
+    @Flag(help: "Print one line per LLM call.") var provenance = false
 
     func run() async throws {
         let root = projectURL(project)
@@ -461,30 +457,80 @@ struct Status: AsyncParsableCommand {
             let duration = record?.durationS.map { String(format: "%.1fs", $0) } ?? "-"
             print("\(stage.id)\t\(record?.status.rawValue ?? "pending")\t\(cached ? "yes" : "no")\t\(duration)\t\(hash.prefix(8))")
         }
-        let usageURL = root.appendingPathComponent("llm/usage.json")
-        if let data = try? Data(contentsOf: usageURL), let arr = try? JSONDecoder().decode([JSONValue].self, from: data) {
-            let stageOf: [String: String] = ["topics": "S1", "facts_extract": "S1", "facts_check": "S1", "script": "S2", "script_review": "S2"]
-            var byStage: [String: (models: Set<String>, tin: Int, tout: Int, cost: Double, unknown: Bool)] = [:]
+        let records = graph.ordered.compactMap { stage in store.record(stage.id).map { (stage.id, $0) } }
+        var manifestUsage: [LLMUsage] = []
+        var byStage: [String: (models: Set<String>, tin: Int, tout: Int, cost: Double)] = [:]
+        for (stageID, r) in records {
+            for u in r.usage ?? [] {
+                manifestUsage.append(u)
+                var v = byStage[stageID] ?? (Set<String>(), 0, 0, 0)
+                v.models.insert(u.model); v.tin += u.tokensIn; v.tout += u.tokensOut; v.cost += u.costUSD
+                byStage[stageID] = v
+            }
+        }
+        var legacyCalls: [LLMUsage] = []
+        if let data = try? Data(contentsOf: root.appendingPathComponent("llm/usage.json")),
+           let list = try? JSONDecoder().decode([LLMUsage].self, from: data) {
+            let represented = Set(byStage.keys)
+            let extras = list.filter { !represented.contains($0.stage ?? ModelRouting.stage(for: $0.task)) }
+            for u in extras {
+                legacyCalls.append(u)
+                let stage = u.stage ?? ModelRouting.stage(for: u.task)
+                var v = byStage[stage] ?? (Set<String>(), 0, 0, 0)
+                v.models.insert(u.model); v.tin += u.tokensIn; v.tout += u.tokensOut; v.cost += u.costUSD
+                byStage[stage] = v
+            }
+        }
+        if !manifestUsage.isEmpty {
+            print("\nAI usage (manifest; unrecorded probes from llm/usage.json)")
+            print("stage  model                     tokens in/out   cost")
+            var total = 0.0
+            for stage in graph.ordered.map(\.id) where byStage[stage] != nil {
+                let v = byStage[stage]!
+                print("\(stage)\t\(v.models.sorted().joined(separator: ","))\t\(v.tin)/\(v.tout)\t\t" + String(format: "$%.4f", v.cost))
+                total += v.cost
+            }
+            print(String(format: "total  $%.4f", total))
+            if provenance {
+                print("\nPer-call provenance")
+                for (stageID, r) in records {
+                    for u in r.usage ?? [] {
+                        let cost = u.cached ? "cached" : String(format: "$%.6f", u.costUSD)
+                        let latency = String(format: "%.1fs", u.latencyS)
+                        var line = "\(stageID)\t\(u.task)\t\(u.provider)/\(u.model)\t\(u.profile)"
+                        line += "\t\(u.tokensIn)/\(u.tokensOut)\t\(cost)\t\(latency)\t\(u.promptTemplateHash.prefix(8))"
+                        if let from = u.fallbackFrom { line += "\tfallback from \(from)" }
+                        print(line)
+                    }
+                }
+                for u in legacyCalls {
+                    let stageID = u.stage ?? ModelRouting.stage(for: u.task)
+                    let cost = u.cached ? "cached" : String(format: "$%.6f", u.costUSD)
+                    print("\(stageID)\t\(u.task)\t\(u.provider)/\(u.model)\t\(u.profile)\t\(u.tokensIn)/\(u.tokensOut)\t\(cost)\t" +
+                          String(format: "%.1fs", u.latencyS) + "\t\(u.promptTemplateHash.prefix(8))\t(unrecorded)")
+                }
+            }
+        } else if let data = try? Data(contentsOf: root.appendingPathComponent("llm/usage.json")),
+                  let arr = try? JSONDecoder().decode([JSONValue].self, from: data) {
+            var legacy: [String: (models: Set<String>, tin: Int, tout: Int, cost: Double)] = [:]
             for e in arr {
-                guard let o = e.objectValue, let task = o["task"]?.stringValueForStatus ?? o["task"]?.canonicalString().trimmingCharacters(in: CharacterSet(charactersIn: "\"")) else { continue }
-                let stage = stageOf[task] ?? "AI"
-                let model = o["model"]?.canonicalString().trimmingCharacters(in: CharacterSet(charactersIn: "\"")) ?? "?"
+                guard let o = e.objectValue, let task = o["task"]?.stringValueForStatus,
+                      let model = o["model"]?.stringValueForStatus else { continue }
+                let stage = o["stage"]?.stringValueForStatus ?? ModelRouting.stage(for: task)
                 let tin = o["tokens_in"]?.intValueForStatus ?? 0
                 let tout = o["tokens_out"]?.intValueForStatus ?? 0
                 let cost = o["cost_usd"]?.doubleValueForStatus ?? 0
-                var v = byStage[stage] ?? (Set<String>(), 0, 0, 0, false)
+                var v = legacy[stage] ?? (Set<String>(), 0, 0, 0)
                 v.models.insert(model); v.tin += tin; v.tout += tout; v.cost += cost
-                if cost == 0 && (tin + tout) > 0 { v.unknown = true }
-                byStage[stage] = v
+                legacy[stage] = v
             }
-            if !byStage.isEmpty {
-                print("\nAI usage")
+            if !legacy.isEmpty {
+                print("\nAI usage (llm/usage.json; run the stage again to store it in the manifest)")
                 print("stage  model                     tokens in/out   cost")
                 var total = 0.0
-                for stage in byStage.keys.sorted() {
-                    let v = byStage[stage]!
-                    let cost = v.unknown ? "?" : String(format: "$%.4f", v.cost)
-                    print("\(stage)\t\(v.models.sorted().joined(separator: ","))\t\(v.tin)/\(v.tout)\t\(cost)")
+                for stage in graph.ordered.map(\.id).filter({ legacy[$0] != nil }) {
+                    let v = legacy[stage]!
+                    print("\(stage)\t\(v.models.sorted().joined(separator: ","))\t\(v.tin)/\(v.tout)\t\t" + String(format: "$%.4f", v.cost))
                     total += v.cost
                 }
                 print(String(format: "total  $%.4f", total))

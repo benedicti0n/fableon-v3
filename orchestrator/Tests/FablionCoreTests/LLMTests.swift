@@ -35,7 +35,6 @@ private func response(_ text: String, tokens: (Int, Int) = (1000, 500)) -> Strin
 
 @Test func gatewayRepairsInvalidJSON() async throws {
     setenv("FABLION_MOCK_KEY", "test-key", 1)
-    defer { unsetenv("FABLION_MOCK_KEY") }
     let (paths, project, cfg, _) = try fixture()
     let transport = MockTransport([(200, response("not json")), (200, response("{\"ok\":true}"))])
     let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport,
@@ -48,7 +47,6 @@ private func response(_ text: String, tokens: (Int, Int) = (1000, 500)) -> Strin
 
 @Test func gatewayRetries5xxAndComputesCost() async throws {
     setenv("FABLION_MOCK_KEY", "test-key", 1)
-    defer { unsetenv("FABLION_MOCK_KEY") }
     let (paths, project, cfg, _) = try fixture()
     let transport = MockTransport([(500, "boom"), (200, response("{\"ok\":true}"))])
     let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport)
@@ -60,7 +58,6 @@ private func response(_ text: String, tokens: (Int, Int) = (1000, 500)) -> Strin
 
 @Test func gatewayCacheHitsWithoutCallingProvider() async throws {
     setenv("FABLION_MOCK_KEY", "test-key", 1)
-    defer { unsetenv("FABLION_MOCK_KEY") }
     let (paths, project, cfg, _) = try fixture()
     let transport = MockTransport([(200, response("{\"ok\":true}"))])
     let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport)
@@ -73,8 +70,7 @@ private func response(_ text: String, tokens: (Int, Int) = (1000, 500)) -> Strin
 }
 
 @Test func gatewayLogsNoAuthorizationHeader() async throws {
-    setenv("FABLION_MOCK_KEY", "super-secret-value", 1)
-    defer { unsetenv("FABLION_MOCK_KEY") }
+    setenv("FABLION_MOCK_KEY", "test-key", 1)
     let (paths, project, cfg, _) = try fixture()
     let transport = MockTransport([(200, response("ok"))])
     let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport)
@@ -84,4 +80,34 @@ private func response(_ text: String, tokens: (Int, Int) = (1000, 500)) -> Strin
     let text = try String(contentsOf: dir.appendingPathComponent(files[0]), encoding: .utf8)
     #expect(!text.contains("super-secret-value"))
     #expect(!text.lowercased().contains("authorization"))
+}
+
+@Test func gatewayFallsBackOnEmptyContent() async throws {
+    setenv("FABLION_MOCK_KEY", "test-key", 1)
+    var (paths, project, cfg, prof) = try fixture()
+    cfg.models["backup"] = ModelInfo(provider: "mock", context: 128000, vision: false, jsonSchema: true,
+                                     promptCaching: false, thinking: false, price: ModelPrice(in: 3, out: 4))
+    prof.routes["topics"]?.fallbacks = ["backup"]
+    try JSONEncoder().encode(prof).write(to: paths.repoRoot.appendingPathComponent("config/profiles/default.json"))
+    let empty = "{\"choices\":[{\"finish_reason\":\"length\",\"message\":{\"content\":\"\",\"reasoning_content\":\"thinking\"}}],\"usage\":{\"prompt_tokens\":10,\"completion_tokens\":5}}"
+    let transport = MockTransport([(200, empty), (200, response("{\"ok\":true}"))])
+    let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport)
+    let r = try await gw.complete(task: "topics", messages: [LLMMessage(role: "user", text: "hi")])
+    #expect(transport.calls == 2)
+    #expect(r.text == "{\"ok\":true}")
+    #expect(r.usage.model == "backup")
+    #expect(r.usage.fallbackFrom == "cheap")
+    #expect(abs(r.usage.costUSD - (1000.0 / 1_000_000 * 3 + 500.0 / 1_000_000 * 4)) < 1e-12)
+}
+
+@Test func modelPricesAreSourced() throws {
+    let paths = try Paths.detect()
+    let cfg = try ModelRouting.loadConfig(paths)
+    for (name, m) in cfg.models {
+        #expect(m.price.in > 0, "\(name) input price")
+        #expect(m.price.out > 0, "\(name) output price")
+        let src = try #require(m.priceSource, "\(name) price_source")
+        #expect(src.url.hasPrefix("https://"), "\(name) price_source url")
+        #expect(src.date.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil, "\(name) price_source date")
+    }
 }

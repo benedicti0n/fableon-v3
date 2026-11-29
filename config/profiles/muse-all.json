@@ -6,79 +6,118 @@
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-flash"
+      ]
     },
     "facts_extract": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-flash"
+      ]
     },
     "facts_check": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-flash"
+      ]
     },
     "script": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "script_review": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "director_shots": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "director_scene": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "director_cast": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "new_piece_code": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "look_review": {
-      "model": "muse-spark-1.3",
+      "model": "gemini-3.1-pro-preview",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "gemini-3.6-flash"
+      ]
     },
     "look_fix": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "score": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-v4-pro"
+      ]
     },
     "cues": {
       "model": "muse-spark-1.3",
       "temperature": 0.6,
       "max_tokens": 6000,
-      "json_mode": true
+      "json_mode": true,
+      "fallbacks": [
+        "deepseek-flash"
+      ]
     }
   }
 }
