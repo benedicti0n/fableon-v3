@@ -74,6 +74,15 @@ The eyes and the camera edit are now separate:
   camera fix is applied from the fake scores. A missing/invalid score cannot be a gate pass.
 - Prompt 13 saved at `reports/phase6c-trial/prompt-13.md`.
 
+## G1/G5 re-run
+
+- With feet-anchored flat actor boxes and the current-shot actor position, head-cut failures drop to shot 1;
+  shot 9 still fails (cat out of frame, 286-frame shot).
+- Eyes failures are no longer defaults: shot 4 records **eyes-error** and fails the round.
+- Still **0/9**. Image checks dominate shots 5, 6, 7, 9 (largest colour/lawn/flat luma); eyes scores are low
+  on 2, 3, 5. No trial final.mp4.
+- Evidence: `shot_loop_g15.json`, `shot_loop_g15_shots.json`.
+
 ## Reading
 The cache fix proves the critic was measuring one cached image; after it, the eyes genuinely discriminate
 bad (6/6 ≤2) from Pisa (mostly 3). The ≥4/Pisa gate is miscalibrated against the models, and the templates
