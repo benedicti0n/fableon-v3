@@ -1,9 +1,9 @@
 SPECS 1080x1920 30/1 fps, 1022 frames, 34.067 s; audio: aac 48000 Hz 2ch
 LOUDNESS I:         -15.0 LUFS | LRA:         2.0 LU | Peak:       -1.2 dBFS
 SILENCES none
-FRAMES 1022; black []; unplanned white []; frozen spans >=12f [(2, 19)]
+FRAMES 1022; black []; unplanned white []; frozen spans >=12f []
 POPS (unplanned frame-diff spikes > 3x local median): []
-MOTION mean diff 3.34; frames with diff<0.3 (held): 123 (12%)
+MOTION mean diff 4.01; frames with diff<0.3 (held): 108 (11%)
 
 PER SHOT  (luma mean / std / p2 / p98 / saturation mean, medians over the shot)
   shot  1 f0-68: 0.534 / 0.027 / 0.475 / 0.551 / 0.064

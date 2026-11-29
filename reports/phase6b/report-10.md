@@ -13,9 +13,8 @@ Done:
 - F6b.6 main film remake: `final.mp4`, QA clean.
 
 Not done:
-- Variant `final.mp4` (QA froze at the first shot; artifacts kept).
-- User rating (main film).
-- `phase6-done` tag.
+- User rating of the new main/variant films (the old Phase 5 preference is still in the compare file).
+- `phase6-done` tag until the rating/check are settled.
 
 ## 2. Commits
 
@@ -90,9 +89,10 @@ time-scaled Pisa arrangement. Cues derive from the event timeline; mix targets -
 
 ## 8. Variant
 
-`projects/engineering-failure@gemini-all` authored cards/shots/scene/cast and rendered through S8/S9, but
-S13 QA failed with frozen frames 2–19 (low-contrast first wall; 0.5 shake below threshold). Artifacts are
-kept under that project; `reports/phase6b/variant-failure.md`. No variant final.mp4.
+`projects/engineering-failure@gemini-all` authored cards/shots/scene/cast, passed consistency, and rendered
+`final.mp4` (34.067 s, QA clean, -15.0 LUFS). S13 initially froze frames 2–19; three opening flashes
+(2/8/14) broke the span. Cost **$1.2722** vs **$5.0318** for the main film. Notes:
+`reports/phase6b/variant.md`; compare: `reports/compare/engineering-failure.{md,json}`.
 
 ## 9. Checks
 
