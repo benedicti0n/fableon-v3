@@ -55,3 +55,50 @@ Pisa at median ≤ 50 ms and p95 ≤ 120 ms (currently median 0 ms, p95 20 ms).
 The `fablion run` S1–S4 stages still validate imported documents; the live research/script/voice/timing
 steps are driven by `fablion ai …` (and the script approval gate is `fablion approve`). Phase 6 will move
 the director stages onto the same gateway and can fold these commands into the stage graph.
+
+## Stage graph (Phase 5b)
+
+`project.json` may set `"source": "generated"`. Then `fablion run <id> --to S4` executes:
+
+1. **S1**: generates `01_research/topics.json`, stops with exit 3 asking for
+   `fablion pick <id> topic <n>`, then runs search/extract/check into `facts.json`.
+2. **S2**: generates `script.json` (auto-tighten ≤ 2 rounds), then stops with exit 3 until
+   `fablion approve <id> script`.
+3. **S3**: Sarvam voice, then per-line ASR (`03_voice/asr_check.json`), re-synthesizing once if a line is
+   below 0.80; hard-fails below 0.70.
+4. **S4**: faster-whisper timings.
+
+Pisa and plaza-demo remain `"source": "imported"` and keep the validator stages. Re-running a generated
+project is fully cached (0.0 s, $0 LLM).
+
+## Voice budget
+
+`config/voice.json` holds the Pisa calibration: **13.686 Hindi chars per speech second** at pace 1.12,
+the pause table `[0.45,0.30,0.35,0.35,0.30,0.40]`, lead 0.25 s, tail 1.304 s, and the 8% length budget.
+S3 only accepts pace in `[1.0, 1.25]`; a longer script is sent back to S2, never sped up past the ceiling.
+
+## Rubric
+
+`fablion ai rubric <project>` runs `script_review` on the approved script and stores
+`02_script/rubric.json` with hook, clarity, humour, showability, fact traceability and Hindi naturalness
+(1–5). A score below 3 on hook or showability triggers one revision before approval.
+
+## Variants and comparison
+
+```bash
+fablion variant engineering-failure --profile gemini-all --from S2
+fablion run projects/engineering-failure@gemini-all --to S4
+fablion compare engineering-failure
+```
+
+`variant` copies only the approved inputs before the start stage and sets `ai_profile`; every model keeps
+its own cache. `compare` writes `reports/compare/<id>.{md,json}` with models, tokens, cost, repairs, retries,
+final-video presence and the human rating table. User preference for the Phase 5 run: **gemini-all** over
+the balanced profile, with cost per overall point recorded in the report.
+
+## Vision smoke test
+
+`fablion ai vision <project> <contact-sheet.png>` runs one live `look_review` call through the vision
+profile, validates the JSON (`schemas/vision.schema.json`) and stores cost/latency in
+`reports/phase5/vision-smoke.json`. Gemini 3.1 Pro returned 21 frame labels in 8.7 s; its price is marked
+`price_unknown`.
