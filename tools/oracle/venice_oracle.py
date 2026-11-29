@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Venice ORACLE film, authored by Claude and verified with stills on the repo engine (HEAD c6be064).
+"""Venice ORACLE film, authored by Claude and verified with stills on the repo engine (HEAD bfd8c71).
 Writes 05_shots/shots.json, 06_scene/{scene,tracks}.json, 07_cast/{cast,fx}.json into a project dir.
-usage: [HOP_UNTIL=1] [NEW_FX=1] python3 tools/oracle/venice_oracle.py projects/engineering-failure@oracle
+usage: python3 tools/oracle/venice_oracle.py projects/engineering-failure@oracle-b
 World: x = east, z = south, y = up, metres. Campanile at the origin: plinth +-7 (top y 1.2), shaft +-6,
 north wall (crack) at z = -6, cornice top / belfry floor y = 64.2. Shots cut on the voice (30 fps).
 NEVER give this file or its output to a director under test.
@@ -36,8 +36,8 @@ def cam(f, pos, look, fov=40, dur=None, push=0.0, **kw):
     c.update(kw)
     return c
 
-HOP_UNTIL = os.environ.get("HOP_UNTIL") == "1"  # 1 once the engine supports pose.hop.until (Prompt 15, O3)
-NEW_FX = os.environ.get("NEW_FX") == "1"        # 1 once the halo + fallingBrick fx exist (Prompt 15, O4)
+HOP_UNTIL = os.environ.get("HOP_UNTIL", "1") == "1"  # bounded hops (pose.hop.until, since a3b22b1)
+NEW_FX = os.environ.get("NEW_FX", "1") == "1"   # halo + fallingBrick fx (present since 6205f9b)
 
 def hop(at, amp=0.35, n=1, hz=2.4):
     """n quick hops starting at frame `at` (bounded by `until`). Omitted until the engine supports `until`."""
@@ -57,18 +57,18 @@ BELFRY = 64.2
 # ------------------------------------------------------------------------------------------- shots
 SHOTS = [
     # 1 hook: busy piazza, tower towering; low wide from the west end, slow push
-    (1, 0, 54, "day", [cam(0, [-148, 1.5, -30], [0, 40, -2], 60, push=0.0012)]),
+    (1, 0, 54, "day", [cam(0, [-148, 1.5, -30], [0, 16, -2], 60, push=0.0012)]),
     # 2 the collapse seen over the crowd (folds down from ढहा@57)
-    (2, 55, 95, "day", [cam(55, [-100, 1.8, -62], [0, 32, 0], 60, push=0.001)]),
+    (2, 55, 95, "day", [cam(55, [-78, 1.6, -52], [0, 30, 0], 60, push=0.001)]),
     # 3 the dusty cat in front of the rubble (dazed, stars); halo pops on गई@129
-    (3, 96, 144, "day", [cam(96, [6.6, 0.7, -26.5], [6.2, 0.6, -23.2], 40, push=0.0025)]),
+    (3, 96, 144, "day", [cam(96, [6.75, 0.32, -26.0], [6.1, 0.24, -23.4], 30, push=0.0025)]),
     # 4 WHITE FLASH back: aerial of Venice, glide
     (4, 145, 214, "day", [cam(145, [-210, 150, 265], [-20, 10, -10], 40),
                           cam(160, [-170, 128, 238], [-16, 12, -8], 40, dur=54)]),
     # 5 couple + kid point up proudly on पहचान@263, tower behind them
-    (5, 215, 285, "day", [cam(215, [-75, 1.2, -57], [0, 45.0, 0], 70, push=0.0003)]),
+    (5, 215, 285, "day", [cam(215, [-64, 0.8, -64], [-30, 13.0, -30], 60, push=0.0008)]),
     # 6 the crack zips down the north wall (low, looking up the wall)
-    (6, 286, 352, "day", [cam(286, [-12, 1.2, -24], [0, 20, -6.2], 55, push=0.0015)]),
+    (6, 286, 352, "day", [cam(286, [-9, 1.4, -20], [0, 26, -6.2], 50, push=0.0015)]),
     # 7 official says "no danger", nervous caretaker; brick falls behind on नहीं@395
     (7, 353, 412, "day", [cam(353, [-18.4, 1.3, -21.4], [-14.5, 1.3, -17.5], 42, push=0.001)]),
     # 8 close: grin -> shock on ख़तरा@444
@@ -77,19 +77,19 @@ SHOTS = [
     (9, 471, 540, "day", [cam(471, [-30, 1.5, -15], [-8, 3.5, -3.5], 50),
                           cam(506, [-5.9, 1.6, -10.0], [-3.3, 1.45, -6.75], 36, dur=30)]),
     # 10 the empty square, the lone tower; cracks spread on the north wall
-    (10, 541, 613, "day", [cam(541, [-90, 1.4, -30], [0, 45, 0], 70),
-                           cam(541, [-80, 1.6, -28], [0, 45, 0], 70, dur=72)]),
+    (10, 541, 613, "day", [cam(541, [-34, 1.4, -68], [0, 40, -2], 60),
+                           cam(541, [-26, 1.4, -68], [0, 40, -2], 60, dur=72)]),
     # 11 forced perspective: cat near the lens, the north wall soaring; wall detaches on अलग@667
-    (11, 614, 693, "day", [cam(614, [-3.2, 0.45, -19.3], [-1.2, 2.3, -6.2], 70, push=0.0006)]),
+    (11, 614, 693, "day", [cam(614, [-3.4, 0.12, -18.8], [-1.2, 6.6, -6.2], 66, push=0.0006)]),
     # 12 the crowd at the north arcades, nervous; clock bell on तिरपन@727 -> gulp
     (12, 694, 759, "day", [cam(694, [-26.6, 1.25, -57.0], [-31.2, 1.45, -62.8], 45, push=0.0015)]),
     # 13 the stepped house-of-cards collapse
-    (13, 760, 827, "day", [cam(760, [-90, 1.2, -35], [0, 40, 0], 70)]),
+    (13, 760, 827, "day", [cam(760, [-70, 1.2, -36], [0, 27, 0], 60)]),
     # 14 WHITE FLASH, golden: the rebuilt tower; crane up from the cheering crowd
     (14, 828, 882, "golden", [cam(828, [-30.6, 0.9, -31.8], [-19, 9, -20], 60),
                               cam(850, [-70, 42, -76], [0, 52, 0], 55, dur=32)]),
     # 15 the cat with its halo in the belfry; crane out over golden Venice on अमर@943
-    (15, 883, 996, "golden", [cam(883, [-4.2, BELFRY + 0.75, -8.8], [-6.5, BELFRY + 0.5, -6.5], 38, push=0.001),
+    (15, 883, 996, "golden", [cam(883, [-4.6, BELFRY + 0.55, -8.4], [-6.5, BELFRY + 0.3, -6.5], 36, push=0.001),
                               cam(941, [-150, 110, -210], [0, 40, 0], 45, dur=55)]),
 ]
 
@@ -104,35 +104,32 @@ EXTRA = {
 
 # ------------------------------------------------------------------------------------------- tracks
 C0 = {"from": 0, "kind": "const", "a": 0}
+C1 = {"from": 0, "kind": "const", "a": 1}
 TRACKS = {
-    "default": {"built": [{"from": 0, "kind": "const", "a": 1}], "crack": [C0], "collapse": [C0]},
-    "2": {"collapse": [{"from": 0, "kind": "const", "a": 0},
-                       {"from": 57, "to": 90, "kind": "accelerate", "a": 0, "b": 1, "params": {"g": 1.0, "jerk": 0.6, "cap": 1}}],
-          "crack": [{"from": 0, "kind": "const", "a": 1}]},
-    "3": {"collapse": [{"from": 0, "kind": "const", "a": 1}]},
-    "6": {"crack": [{"from": 286, "kind": "const", "a": 0}, {"from": 312, "to": 330, "kind": "easeOut4", "a": 0, "b": 1}]},
-    "7": {"crack": [{"from": 0, "kind": "const", "a": 1}]},
-    "8": {"crack": [{"from": 0, "kind": "const", "a": 1}]},
-    "9": {"crack": [{"from": 0, "kind": "const", "a": 1}]},
-    "10": {"crack": [{"from": 0, "kind": "const", "a": 1}]},
-    "11": {"crack": [{"from": 0, "kind": "const", "a": 1}]},
-    "12": {"crack": [{"from": 0, "kind": "const", "a": 1}]},
-    "13": {"crack": [{"from": 0, "kind": "const", "a": 1}],
-           "collapse": [{"from": 0, "kind": "const", "a": 0},
-                        {"from": 762, "to": 772, "kind": "easeOut4", "a": 0, "b": 0.16},
-                        {"from": 772, "kind": "const", "a": 0.16},
-                        {"from": 778, "to": 788, "kind": "easeOut4", "a": 0.16, "b": 0.38},
-                        {"from": 788, "kind": "const", "a": 0.38},
-                        {"from": 794, "to": 804, "kind": "easeOut4", "a": 0.38, "b": 0.66},
-                        {"from": 804, "kind": "const", "a": 0.66},
-                        {"from": 806, "to": 818, "kind": "easeOut4", "a": 0.66, "b": 1.0},
-                        {"from": 818, "kind": "const", "a": 1.0}]},
+    "default": {"built": [C1], "crack": [C0], "collapse": [C0], "collapseTop": [C0], "detach": [C0], "rebuilt": [C0]},
+    # 2: the top folds down, then the shaft drops
+    "2": {"crack": [C1],
+          "collapseTop": [C0, {"from": 57, "to": 68, "kind": "smooth", "a": 0, "b": 1}],
+          "collapse": [C0, {"from": 66, "to": 90, "kind": "smooth", "a": 0, "b": 1}]},
+    "3": {"collapseTop": [C1], "collapse": [C1]},
+    "6": {"crack": [C0, {"from": 312, "to": 330, "kind": "easeOut4", "a": 0, "b": 1}]},
+    "7": {"crack": [C1]},
+    "8": {"crack": [C1]},
+    "9": {"crack": [C1]},
+    "10": {"crack": [C1]},
+    # 11: the north wall tilts out on अलग@667
+    "11": {"crack": [C1], "detach": [C0, {"from": 664, "to": 678, "kind": "easeOutOvershoot", "a": 0, "b": 1, "params": {"k": 0.08}}]},
+    "12": {"crack": [C1], "detach": [C1]},
+    # 13: house of cards: the tower drops in four jolts, dust per jolt, the last on ढह@808
+    "13": {"crack": [C1], "detach": [C1],
+           "collapse": [C0,
+                        {"from": 762, "to": 772, "kind": "easeOut4", "a": 0, "b": 0.16}, {"from": 772, "kind": "const", "a": 0.16},
+                        {"from": 778, "to": 788, "kind": "easeOut4", "a": 0.16, "b": 0.38}, {"from": 788, "kind": "const", "a": 0.38},
+                        {"from": 794, "to": 804, "kind": "easeOut4", "a": 0.38, "b": 0.66}, {"from": 804, "kind": "const", "a": 0.66},
+                        {"from": 806, "to": 818, "kind": "easeOut4", "a": 0.66, "b": 1.0}, {"from": 818, "kind": "const", "a": 1.0}]},
+    "14": {"rebuilt": [C1]},
+    "15": {"rebuilt": [C1]},
 }
-
-TRACKS["11"]["detach"] = [{"from": 0, "kind": "const", "a": 0},
-                          {"from": 664, "to": 678, "kind": "easeOutOvershoot", "a": 0, "b": 1, "params": {"k": 0.08}}]
-TRACKS["12"]["detach"] = [{"from": 0, "kind": "const", "a": 1}]
-TRACKS["13"]["detach"] = [{"from": 0, "kind": "const", "a": 1}]
 
 # ------------------------------------------------------------------------------------------- cast
 CAST = {
@@ -162,13 +159,13 @@ CAST = {
         actor(301, "cat", [6.2, 0, -23.2], "dazed", mode="sit", view="side", scale=0.55),
     ]},
     "5": {"actors": [
-        actor(501, "venetianMan", [-68.0, 0, -51.0], [{"at": 0, "value": "smile"}, {"at": 263, "value": "grin"}], variant=1,
-              gesture="point_up", gestureFrom=263, hold=[{"at": 0, "value": 0}, {"at": 262, "value": 1}]),
-        actor(502, "venetianWoman", [-69.4, 0, -50.6], [{"at": 0, "value": "smile"}, {"at": 264, "value": "laugh"}], variant=0,
-              gesture="point_up", gestureFrom=264, hold=[{"at": 0, "value": 0}, {"at": 264, "value": -1}]),
-        actor(503, "kid", [-67.0, 0, -52.2], [{"at": 0, "value": "grin"}, {"at": 266, "value": "laugh"}], scale=0.8,
-              gesture="point_up", gestureFrom=266, hold=[{"at": 0, "value": 0}, {"at": 263, "value": -1}, {"at": 272, "value": 1}], hop=hop(272, 0.25)),
-        actor(504, "pigeon", [-70.6, 0, -53.4], view="side", scale=0.3),
+        actor(501, "venetianMan", [-58.0, 0, -59.2], [{"at": 0, "value": "smile"}, {"at": 263, "value": "grin"}], variant=1,
+              hold=[{"at": 0, "value": 0}, {"at": 262, "value": 1}]),
+        actor(502, "venetianWoman", [-59.4, 0, -57.6], [{"at": 0, "value": "smile"}, {"at": 264, "value": "laugh"}], variant=0,
+              hold=[{"at": 0, "value": 0}, {"at": 264, "value": -1}]),
+        actor(503, "kid", [-58.0, 0, -57.2], [{"at": 0, "value": "grin"}, {"at": 266, "value": "laugh"}], scale=0.8,
+              hold=[{"at": 0, "value": 0}, {"at": 263, "value": -1}, {"at": 272, "value": 1}], hop=hop(272, 0.25)),
+        actor(504, "pigeon", [-60.6, 0, -60.4], view="side", scale=0.3),
     ]},
     "6": {"actors": [
         actor(601, "caretaker", [-6.0, 0, -14.6], [{"at": 0, "value": "neutral"}, {"at": 318, "value": "nervous"}], mode="look_up"),
@@ -224,7 +221,7 @@ FX = [
      "at": [5.6, 1.2, -20.6], "size": [6, 4], "soft": True},
     {"type": "stars", "shot": 3, "from": 116, "to": 144, "key": "s3{p}",
      "progress": {"kind": "loop", "period": 24, "quantize": 8},
-     "at": [6.2, 0.5, -23.2], "size": [0.38, 0.19]},
+     "at": [6.2, 0.24, -23.2], "size": [0.32, 0.16]},
     {"type": "drops", "shot": 6, "from": 318, "to": 352, "key": "dr6{p}",
      "progress": {"kind": "linear", "from": 318, "to": 352, "a": 0, "b": 1, "quantize": 10},
      "at": [0, 12, -6.6], "size": [3, 6]},
@@ -251,10 +248,10 @@ if NEW_FX:
         # S3: halo pops over the dazed cat on गई@129 (the cat that died)
         {"type": "halo", "shot": 3, "from": 129, "to": 145, "key": "halo3",
          "progress": {"kind": "pop", "from": 129, "to": 136, "quantize": 30},
-         "at": [6.2, 0.66, -23.2], "size": [0.34, 0.12], "pop": True},
+         "at": [6.2, 0.31, -23.2], "size": [0.26, 0.09], "pop": True},
         # S15: the callback, halo on the cat in the belfry
         {"type": "halo", "shot": 15, "key": "halo15", "progress": 1,
-         "at": [-6.5, 64.86, -6.5], "size": [0.34, 0.12]},
+         "at": [-6.5, 64.48, -6.5], "size": [0.26, 0.09]},
     ]
 
 # ------------------------------------------------------------------------------------------- write
@@ -268,13 +265,8 @@ def dump(rel, doc):
 STAGES = ["hook", "collapse", "deadcat", "aerial", "pride", "crack", "nodanger", "shock", "evacuate",
           "lonetower", "detach", "waiting", "cards", "rebuilt", "legend"]
 shots_doc = {"version": 1, "shots": []}
-SUBJECTS = {1: ["campanile"], 2: ["campanile"], 3: ["cat"], 4: ["campanile"], 5: ["campanile"],
-            6: ["campanile.northCrack"], 7: ["official", "caretaker"], 10: ["campanile"],
-            11: ["cat"], 13: ["campanile"]}
-FOREGROUND = {11: ["campanile"]}
 for (i, a, b, light, cams) in SHOTS:
-    s = {"id": i, "a": a, "b": b, "light": light, "stage": STAGES[i - 1],
-         "subjects": SUBJECTS.get(i, []), **({"foreground": FOREGROUND[i]} if i in FOREGROUND else {}), "cams": cams}
+    s = {"id": i, "a": a, "b": b, "light": light, "stage": STAGES[i - 1], "subjects": [], "cams": cams}
     s.update(EXTRA["shot_extra"].get(i, {}))
     shots_doc["shots"].append(s)
 for k in ("flashes", "kicks", "shakes"):

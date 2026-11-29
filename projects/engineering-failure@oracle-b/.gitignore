@@ -1,0 +1,13 @@
+logs/
+manifest.json
+llm/
+03_voice/lines/
+08_look/
+09_render/
+10_score/
+11_sfx/
+12_mix/
+13_qa/*
+!13_qa/*.md
+!13_qa/*.json
+final.mp4
