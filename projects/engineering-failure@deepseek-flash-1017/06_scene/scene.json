@@ -1,0 +1,115 @@
+{
+ "version": 1,
+ "pieces": [
+  {
+   "id": "piazza",
+   "type": "pavedSquare",
+   "params": {
+    "size": [
+     400,
+     400
+    ],
+    "tile": 12
+   }
+  },
+  {
+   "id": "campanile",
+   "type": "campanile",
+   "params": {
+    "width": 12,
+    "height": 62,
+    "belfry": 11,
+    "attic": 10,
+    "spire": 13,
+    "plinth": 14
+   }
+  },
+  {
+   "id": "basilica",
+   "type": "basilica",
+   "params": {
+    "at": [
+     25,
+     0
+    ],
+    "rotate": -90,
+    "scale": 1.15
+   }
+  },
+  {
+   "id": "procuratieNuove",
+   "type": "arcadeRow",
+   "params": {
+    "at": [
+     -75,
+     12
+    ],
+    "length": 150,
+    "depth": 8,
+    "storeys": 3,
+    "arches": 18,
+    "rotate": 0
+   }
+  },
+  {
+   "id": "procuratieVecchie",
+   "type": "arcadeRow",
+   "params": {
+    "at": [
+     -75,
+     -70
+    ],
+    "length": 150,
+    "depth": 8,
+    "storeys": 3,
+    "arches": 18,
+    "rotate": 0
+   }
+  },
+  {
+   "id": "dogesPalace",
+   "type": "arcadeRow",
+   "params": {
+    "at": [
+     35,
+     60
+    ],
+    "length": 80,
+    "depth": 8,
+    "storeys": 2,
+    "arches": 10,
+    "rotate": 90
+   }
+  },
+  {
+   "id": "loggetta",
+   "type": "arcadeRow",
+   "params": {
+    "at": [
+     10,
+     4
+    ],
+    "length": 10,
+    "depth": 4,
+    "storeys": 1,
+    "arches": 3,
+    "rotate": 0
+   }
+  },
+  {
+   "id": "lagoon",
+   "type": "waterPlane",
+   "params": {
+    "size": [
+     240,
+     80
+    ],
+    "at": [
+     0,
+     130
+    ],
+    "y": 0.05
+   }
+  }
+ ]
+}

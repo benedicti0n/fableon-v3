@@ -1,0 +1,46 @@
+{
+  "frames": {
+    "30": {
+      "luma_min": 0,
+      "luma_max": 240,
+      "blank": false
+    },
+    "120": {
+      "luma_min": 5,
+      "luma_max": 240,
+      "blank": false
+    },
+    "240": {
+      "luma_min": 7,
+      "luma_max": 149,
+      "blank": false
+    },
+    "360": {
+      "luma_min": 1,
+      "luma_max": 247,
+      "blank": false
+    },
+    "480": {
+      "luma_min": 1,
+      "luma_max": 166,
+      "blank": false
+    },
+    "600": {
+      "luma_min": 0,
+      "luma_max": 169,
+      "blank": false
+    },
+    "720": {
+      "luma_min": 0,
+      "luma_max": 223,
+      "blank": false
+    },
+    "840": {
+      "luma_min": 1,
+      "luma_max": 151,
+      "blank": false
+    }
+  },
+  "blank": [],
+  "ok": true
+}

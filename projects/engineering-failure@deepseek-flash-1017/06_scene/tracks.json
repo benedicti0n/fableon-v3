@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "fps": 30,
+ "tracks": {
+  "default": {
+   "built": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 1
+    }
+   ],
+   "crack": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 0
+    }
+   ],
+   "collapse": [
+    {
+     "from": 0,
+     "kind": "const",
+     "a": 0
+    }
+   ]
+  },
+  "6": {
+   "crack": [
+    {
+     "from": 286,
+     "kind": "smooth",
+     "to": 352,
+     "a": 0,
+     "b": 1
+    }
+   ]
+  },
+  "8": {
+   "crack": [
+    {
+     "from": 413,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  },
+  "10": {
+   "crack": [
+    {
+     "from": 541,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  },
+  "11": {
+   "crack": [
+    {
+     "from": 614,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  },
+  "13": {
+   "collapse": [
+    {
+     "from": 760,
+     "kind": "smooth",
+     "to": 827,
+     "a": 0,
+     "b": 1
+    }
+   ],
+   "crack": [
+    {
+     "from": 760,
+     "kind": "const",
+     "a": 1
+    }
+   ]
+  },
+  "15": {
+   "crack": [
+    {
+     "from": 883,
+     "kind": "const",
+     "a": 0
+    }
+   ]
+  }
+ }
+}
