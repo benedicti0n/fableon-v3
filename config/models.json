@@ -163,6 +163,23 @@
         "date": "2026-11-29",
         "note": "Authenticated Muse API console, contributor tier."
       }
+    },
+    "deepseek-v4-flash-vision-exp": {
+      "provider": "deepseek",
+      "context": 1000000,
+      "vision": true,
+      "json_schema": true,
+      "prompt_caching": true,
+      "thinking": false,
+      "price": {
+        "in": 0.3,
+        "out": 1.2
+      },
+      "price_source": {
+        "url": "https://api-docs.deepseek.com/quick_start/pricing",
+        "date": "2026-11-29",
+        "note": "Retired legacy name; served by DeepSeek-V4.1-Flash-1017 at the Flash price."
+      }
     }
   },
   "routes": {

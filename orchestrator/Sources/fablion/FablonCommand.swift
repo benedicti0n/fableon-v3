@@ -372,6 +372,7 @@ struct AIVision: AsyncParsableCommand {
     @Flag(help: "Bypass the LLM cache for this call.") var fresh = false
     @Option(help: "What the set piece should look like.") var expect: String?
     @Option(help: "Output report path.") var out: String = "reports/phase5/vision-smoke.json"
+    @Option(help: "Model profile override.") var profile: String?
     func run() async throws {
         let root = projectURL(project)
         let paths = try Paths.detect()
@@ -379,7 +380,7 @@ struct AIVision: AsyncParsableCommand {
         let data = try Data(contentsOf: img)
         var prompt = "You are reviewing a contact sheet of animated frames. Return ONLY JSON: {\"items\":[{\"frame_label\":\"f30\",\"subject\":\"tower and tourists\",\"issues\":[\"short issue\"]}]}. List each visible frame once; issues may be empty. Be concrete and brief."
         if let expect { prompt += " The set piece should read as: \(expect). Report a concrete issue when a frame does not match." }
-        let gw = try LLMGateway(paths: paths, projectRoot: root)
+        let gw = try LLMGateway(paths: paths, projectRoot: root, profile: profile)
         let r = try await gw.completeJSON(task: "look_review", messages: [LLMMessage(role: "user", text: prompt, imagePNG: data)],
                                           schema: "schemas/vision.schema.json", templateHash: LLMGateway.hash(prompt), maxRepairs: 2,
                                           useCache: !fresh)

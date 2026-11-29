@@ -1,0 +1,11 @@
+{
+  "image" : "sheet.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"sit calm\",\"subject\":\"small orange cartoon cat\",\"issues\":[\"labeled sit but pose reads as upright\/standing\"]},{\"frame_label\":\"walk nervous\",\"subject\":\"small orange cartoon cat\",\"issues\":[]},{\"frame_label\":\"look up calm\",\"subject\":\"small orange cartoon cat\",\"issues\":[]},{\"frame_label\":\"flee alarmed\",\"subject\":\"small orange cartoon cat\",\"issues\":[]}]}",
+  "usage" : {
+    "cost_usd" : 0.0010164,
+    "latency_s" : 5.3019399642944336,
+    "model" : "deepseek-flash",
+    "tokens_in" : 460,
+    "tokens_out" : 732
+  }
+}
