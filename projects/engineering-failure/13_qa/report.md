@@ -1,5 +1,5 @@
 SPECS 1080x1920 30/1 fps, 996 frames, 33.200 s; audio: aac 48000 Hz 2ch
-LOUDNESS I:         -15.0 LUFS | LRA:         2.8 LU | Peak:       -1.2 dBFS
+LOUDNESS I:         -15.0 LUFS | LRA:         2.9 LU | Peak:       -1.2 dBFS
 SILENCES none
 FRAMES 996; black []; unplanned white []; frozen spans >=12f []
 POPS (unplanned frame-diff spikes > 3x local median): []
