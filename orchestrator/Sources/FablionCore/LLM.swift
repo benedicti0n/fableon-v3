@@ -331,13 +331,15 @@ public final class LLMGateway {
         let usageURL = root.appendingPathComponent("usage.json")
         var list: [JSONValue] = []
         if let data = try? Data(contentsOf: usageURL), let arr = try? JSONDecoder().decode([JSONValue].self, from: data) { list = arr }
-        list.append(.object([
+        var entry: [String: JSONValue] = [
             "task": .string(task), "provider": .string(provider.keyID), "model": .string(route.model), "profile": .string(profile),
             "prompt_template_hash": .string(usage.promptTemplateHash), "tokens_in": .int(usage.tokensIn), "tokens_out": .int(usage.tokensOut),
             "cached_tokens": .int(usage.cachedTokens), "cost_usd": .double(usage.costUSD), "repairs": .int(usage.repairs),
             "retries": .int(usage.retries), "latency_s": .double(usage.latencyS), "cached": .bool(usage.cached),
-            "stage": .string(usage.stage ?? ""), "fallback_from": .string(usage.fallbackFrom ?? ""),
-        ]))
+            "stage": .string(usage.stage ?? ""),
+        ]
+        if let from = usage.fallbackFrom, !from.isEmpty { entry["fallback_from"] = .string(from) }
+        list.append(.object(entry))
         try JSONEncoder().encode(list).write(to: usageURL, options: .atomic)
     }
 

@@ -111,3 +111,14 @@ private func response(_ text: String, tokens: (Int, Int) = (1000, 500)) -> Strin
         #expect(src.date.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil, "\(name) price_source date")
     }
 }
+@Test func usageDecodesSnakeCaseKeys() throws {
+    let json = """
+    [{"task":"script","provider":"google","model":"gemini-3.6-flash","profile":"balanced",
+      "prompt_template_hash":"abc","tokens_in":10,"tokens_out":20,"cached_tokens":0,
+      "cost_usd":0.001,"repairs":0,"retries":0,"latency_s":1.5,"cached":false}]
+    """
+    let list = try JSONDecoder().decode([LLMUsage].self, from: Data(json.utf8))
+    #expect(list.count == 1)
+    #expect(list[0].latencyS == 1.5)
+    #expect(list[0].tokensIn == 10)
+}

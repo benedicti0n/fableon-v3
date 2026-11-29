@@ -499,7 +499,7 @@ struct Status: AsyncParsableCommand {
                         let latency = String(format: "%.1fs", u.latencyS)
                         var line = "\(stageID)\t\(u.task)\t\(u.provider)/\(u.model)\t\(u.profile)"
                         line += "\t\(u.tokensIn)/\(u.tokensOut)\t\(cost)\t\(latency)\t\(u.promptTemplateHash.prefix(8))"
-                        if let from = u.fallbackFrom { line += "\tfallback from \(from)" }
+                        if let from = u.fallbackFrom, !from.isEmpty { line += "\tfallback from \(from)" }
                         print(line)
                     }
                 }
