@@ -37,6 +37,7 @@ public enum JSONValue: Codable, Equatable, Sendable {
 
     public var stringValueForStatus: String? { if case .string(let s) = self { return s }; return nil }
     public var intValueForStatus: Int? { if case .int(let i) = self { return i }; return nil }
+    public var boolValueForStatus: Bool? { if case .bool(let b) = self { return b }; return nil }
     public var doubleValueForStatus: Double? { if case .double(let d) = self { return d }; if case .int(let i) = self { return Double(i) }; return nil }
 
     public var objectValue: [String: JSONValue]? {

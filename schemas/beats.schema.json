@@ -4,20 +4,55 @@
   "title": "Beats",
   "type": "object",
   "properties": {
-    "$schema": { "type": "string" },
-    "version": { "const": 1 }
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    }
   },
   "patternProperties": {
     "^(?!\\$schema$|version$)[A-Za-z_][A-Za-z0-9_]*$": {
       "type": "object",
-      "required": ["frame"],
+      "required": [],
       "properties": {
-        "frame": { "type": "integer", "minimum": 0 },
-        "anchor_word": { "type": "string" },
-        "anchor_frame": { "type": "integer", "minimum": 0 },
-        "lead": { "type": "integer" }
+        "frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "anchor": {
+          "type": "string",
+          "pattern": "^L[0-9]+W[0-9]+$"
+        },
+        "lead": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "ramp": {
+          "type": "boolean"
+        },
+        "anchor_word": {
+          "type": "string"
+        },
+        "anchor_frame": {
+          "type": "integer",
+          "minimum": 0
+        }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "frame"
+          ]
+        },
+        {
+          "required": [
+            "anchor"
+          ]
+        }
+      ]
     }
   },
   "additionalProperties": false

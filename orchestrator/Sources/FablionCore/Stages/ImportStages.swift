@@ -50,6 +50,14 @@ struct WordTiming: Codable, Sendable {
     var w: String
     var s: Double
     var e: Double
+    var id: String?
+    var sFrame: Int?
+    var eFrame: Int?
+    enum CodingKeys: String, CodingKey {
+        case line, w, s, e, id
+        case sFrame = "s_frame"
+        case eFrame = "e_frame"
+    }
 }
 
 struct Clock: Codable, Sendable {

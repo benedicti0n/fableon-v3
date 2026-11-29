@@ -48,6 +48,15 @@ def align_project(project):
     words = []
     for line in lines:
         words += _line_words(line, y, sr)
+    clock = json.load(open(os.path.join(project, "04_timing", "clock.json"), encoding="utf-8"))
+    fps = int(clock["fps"])
+    counts = {}
+    for w in words:
+        n = counts.get(w["line"], 0)
+        counts[w["line"]] = n + 1
+        w["id"] = f"L{w['line']}W{n}"
+        w["s_frame"] = int(round(w["s"] * fps))
+        w["e_frame"] = int(round(w["e"] * fps))
     out = os.path.join(project, "04_timing", "words.json")
     json.dump(words, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     return {"stage": "timing", "words": len(words), "output": out}

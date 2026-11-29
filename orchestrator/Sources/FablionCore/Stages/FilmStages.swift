@@ -11,6 +11,27 @@ private func validateProject(_ ctx: StageContext) async throws {
     try await ctx.sh("node engine/scripts/validate.mjs \"\(ctx.projectRoot.path)\"", timeout: 120)
 }
 
+/// Resolve beats that use word anchors ("L3W5") into frames. The LLM never
+/// computes frames: frame = word start frame - lead. `ramp` allows lead up to 10.
+private func resolveBeats(_ ctx: StageContext) throws {
+    guard ctx.exists("05_shots/beats.json"), ctx.exists("04_timing/words.json"), ctx.exists("04_timing/clock.json") else { return }
+    let clock = try ctx.readJSON("04_timing/clock.json")
+    guard let co = clock.objectValue, let fps = co["fps"]?.intValueForStatus, fps > 0 else {
+        throw StageError.validation("clock.json has no fps")
+    }
+    let words: [WordTiming] = try decodeFile([WordTiming].self, "04_timing/words.json", ctx)
+    let starts = BeatResolver.starts(words: words, fps: fps)
+    let beatsDoc = try ctx.readJSON("05_shots/beats.json")
+    guard case .object(let beats) = beatsDoc else { throw StageError.validation("beats.json must be an object") }
+    let result = try BeatResolver.resolve(beats, starts: starts)
+    if result.changed {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try encoder.encode(JSONValue.object(result.beats)).write(to: ctx.url("05_shots/beats.json"), options: .atomic)
+        ctx.log("resolved anchored beats")
+    }
+}
+
 public struct ShotsStage: Stage {
     public let id = "S5"
     public let title = "Shots + camera"
@@ -24,7 +45,10 @@ public struct ShotsStage: Stage {
     public func outputs(_ project: Project, _ paths: Paths) -> [URL] {
         ["05_shots/beats.json", "05_shots/shots.json"].map { projectURL(project, $0) }
     }
-    public func run(_ ctx: StageContext) async throws { try await validateProject(ctx) }
+    public func run(_ ctx: StageContext) async throws {
+        try resolveBeats(ctx)
+        try await validateProject(ctx)
+    }
 }
 
 public struct SceneStage: Stage {

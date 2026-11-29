@@ -5,12 +5,41 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["line", "w", "s", "e"],
+    "required": [
+      "line",
+      "w",
+      "s",
+      "e"
+    ],
     "properties": {
-      "line": { "type": "integer", "minimum": 0 },
-      "w": { "type": "string", "minLength": 1 },
-      "s": { "type": "number", "minimum": 0 },
-      "e": { "type": "number", "minimum": 0 }
+      "line": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "w": {
+        "type": "string",
+        "minLength": 1
+      },
+      "s": {
+        "type": "number",
+        "minimum": 0
+      },
+      "e": {
+        "type": "number",
+        "minimum": 0
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^L[0-9]+W[0-9]+$"
+      },
+      "s_frame": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "e_frame": {
+        "type": "integer",
+        "minimum": 0
+      }
     },
     "additionalProperties": false
   }
