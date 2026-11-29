@@ -13,6 +13,9 @@ def main():
     elif cmd == "voice":
         from .voice import synthesize
         print(json.dumps(synthesize(project)))
+    elif cmd == "asr":
+        from .asr_check import check
+        print(json.dumps(check(project)))
     elif cmd == "timing":
         from .timing import align_project
         print(json.dumps(align_project(project)))
