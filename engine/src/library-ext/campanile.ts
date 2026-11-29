@@ -9,18 +9,21 @@ import type { AnchorFrame, BuiltPiece, PieceDef } from "../core/library/pieces/t
 const DEFAULTS = { width: 12, height: 50, belfry: 9, attic: 3, spire: 13, plinth: 14, steps: 3 };
 
 const brickTex = () => ctex("campanileBrick", 512, 512, (g) => {
-  g.fillStyle = "#b96a44"; g.fillRect(0, 0, 512, 512);
+  // warm Venetian brick with per-brick value variation and pale mortar
+  g.fillStyle = "#e0cfb4"; g.fillRect(0, 0, 512, 512);
   for (let row = 0; row < 8; row++) {
-    const y = row * 64;
-    g.fillStyle = row % 2 ? "#a9603f" : "#bd744e"; g.fillRect(0, y, 512, 60);
-    g.fillStyle = "#d9c3a2";
-    for (let x = row % 2 ? 32 : -32; x < 512; x += 128) g.fillRect(x, y, 6, 60);
+    const y = row * 64, off = row % 2 ? -64 : 0;
+    for (let x = off; x < 512; x += 128) {
+      const v = 0.86 + ((Math.sin((row * 13 + x) * 12.9898) * 43758.5453) % 1 + 1) % 1 * 0.22;
+      g.fillStyle = `rgb(${Math.round(181 * v)},${Math.round(82 * v)},${Math.round(59 * v)})`;
+      g.fillRect(x + 3, y + 4, 122, 56);
+      g.fillStyle = "rgba(255,235,210,.13)"; g.fillRect(x + 3, y + 4, 122, 7);
+      g.fillStyle = "rgba(60,20,15,.08)"; g.fillRect(x + 3, y + 52, 122, 8);
+    }
   }
   g.fillStyle = "rgba(255,235,200,0.18)";
-  for (let i = 0; i < 900; i++) g.fillRect((i * 73) % 512, (i * 197) % 512, 2, 2);
-});
-
-const frame = (o: THREE.Object3D): AnchorFrame => {
+  for (let i = 0; i < 700; i++) g.fillRect((i * 73) % 512, (i * 197) % 512, 2, 2);
+});const frame = (o: THREE.Object3D): AnchorFrame => {
   o.updateWorldMatrix(true, false);
   const p = new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);
   const x = new THREE.Vector3().setFromMatrixColumn(o.matrixWorld, 0).normalize();
@@ -60,9 +63,9 @@ export const campanile: PieceDef = {
     const ST = Math.max(1, Math.round(n(P.steps, 3)));
     const root = new THREE.Group();
     const brick = lam("campBrickMat", () => ({ map: rep(brickTex(), 6, 18) }));
-    const stone = lam("campStoneMat", () => ({ color: "#d8c8a8" }));
+    const stone = lam("campStoneMat", () => ({ color: "#efe9dc" }));
     const dark = lam("campDarkMat", () => ({ color: "#2a1a12" }));
-    const copper = lam("campCopperMat", () => ({ color: "#6a8b76" }));
+    const copper = lam("campCopperMat", () => ({ color: "#5f9078" }));
 
     const mesh = (parent: THREE.Object3D, w: number, h: number, d: number, x: number, y: number, z: number, mat: THREE.Material) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -129,20 +132,15 @@ export const campanile: PieceDef = {
     mesh(angel, 1.8, 0.16, 0.16, 0, 0.2, 0, stone);
 
     const frags = new THREE.Group(); root.add(frags);
-    const green = lam("campSpireFrag", () => ({ color: "#6a8b76" }));
+    const green = lam("campSpireFrag", () => ({ color: "#5f9078" }));
     const gold = lam("campGoldFrag", () => ({ color: "#c8a24a" }));
     const wood = lam("campBeamFrag", () => ({ color: "#6b4a2e" }));
-    const fragCone = new THREE.Mesh(new THREE.ConeGeometry(W * 0.5, 7, 4), green);
-    fragCone.position.set(4.0, 9.5, 3.0); fragCone.rotation.set(0.5, 0.7, -0.9); fragCone.castShadow = true; frags.add(fragCone);
-    const finial = new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 6), gold);
-    finial.position.set(5.8, 11.0, 2.2); frags.add(finial);
-    const cross = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.18, 0.18), gold);
-    cross.position.set(5.8, 11.5, 2.2); cross.rotation.z = 0.4; frags.add(cross);
-    for (let i = 0; i < 3; i++) {
-      const a = -0.6 + i * 1.9, r = 7 + i * 2.2;
-      const archFrag = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.38, 8, 14, Math.PI), stone);
-      archFrag.position.set(Math.cos(a) * r, 7.6 + i * 0.7, Math.sin(a) * r);
-      archFrag.rotation.set(1.3 + i * 0.2, a, 0.4); archFrag.castShadow = true; frags.add(archFrag);
+    // a few large readable brick chunks instead of a cone of rubble
+    for (let i = 0; i < 5; i++) {
+      const a = -0.8 + i * 1.4, r = 2.5 + (i % 3) * 2.4;
+      const chunk = new THREE.Mesh(new THREE.BoxGeometry(2.4 + (i % 2) * 1.6, 1.2 + (i % 3) * 0.7, 1.8 + (i % 2) * 0.9), brick);
+      chunk.position.set(Math.cos(a) * r, 1.2 + (i % 3) * 0.8, Math.sin(a) * r);
+      chunk.rotation.set(0.15 * i, a, 0.22 * i); chunk.castShadow = true; frags.add(chunk);
     }
     for (let i = 0; i < 5; i++) {
       const a = i * 1.25, r = 5 + (i % 3) * 3;
@@ -178,12 +176,13 @@ export const campanile: PieceDef = {
     const rubble = new THREE.Mesh(rgeo, rubbleMat);
     rubble.position.y = 6; rubble.visible = false; rubble.castShadow = true; rubble.receiveShadow = true; root.add(rubble);
     const rocks = new THREE.Group(); root.add(rocks);
-    for (let i = 0; i < 40; i++) {
-      const a = (i / 26) * Math.PI * 2 + 0.2, r = W * (0.5 + ((i * 37) % 100) / 100 * 1.4);
+    for (let i = 0; i < 22; i++) {
+      const a = (i / 22) * Math.PI * 2 + 0.2, r = W * (0.35 + ((i * 37) % 100) / 100 * 1.1);
       const mat = i % 3 === 0 ? stone : (i % 3 === 1 ? brick : rubbleMat);
-      const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.5 + ((i * 17) % 100) / 100 * 2.2, 0), mat);
-      rock.position.set(Math.cos(a) * r, 1.0 + ((i * 29) % 100) / 100 * 6.5, Math.sin(a) * r);
-      rock.rotation.set(i, i * 1.7, i * 0.4); rock.castShadow = true; rocks.add(rock);
+      const w = 1.0 + ((i * 17) % 100) / 100 * 2.2, h = 0.6 + ((i * 29) % 100) / 100 * 1.4;
+      const rock = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.8), mat);
+      rock.position.set(Math.cos(a) * r, 0.4 + ((i * 31) % 100) / 100 * 2.4, Math.sin(a) * r);
+      rock.rotation.set(0.2 * i, a, 0.15 * i); rock.castShadow = true; rock.receiveShadow = true; rocks.add(rock);
     }
 
     const anchors: BuiltPiece["anchors"] = {

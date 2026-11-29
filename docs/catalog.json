@@ -684,6 +684,11 @@
           "type": "number",
           "default": 12,
           "description": "texture tile in metres"
+        },
+        "style": {
+          "type": "string",
+          "default": "slabs",
+          "description": "slabs | sanmarco (dark trachyte + white Istrian bands)"
         }
       },
       "anchors": [
@@ -816,6 +821,38 @@
           "description": "middle of the water"
         }
       ]
+    },
+    {
+      "type": "piazzaProps",
+      "category": "library",
+      "description": "Piazza dressing: flagpoles, café tables/umbrellas, gondolas and the Piazzetta columns",
+      "params": {
+        "flags": {
+          "type": "array",
+          "items": "object",
+          "default": [],
+          "description": "flagpole spots [[x,z], ...]"
+        },
+        "cafes": {
+          "type": "array",
+          "items": "object",
+          "default": [],
+          "description": "café spots [[x,z], ...]"
+        },
+        "gondolas": {
+          "type": "array",
+          "items": "object",
+          "default": [],
+          "description": "gondola spots [[x,z,rotDeg], ...]"
+        },
+        "columns": {
+          "type": "array",
+          "items": "object",
+          "default": [],
+          "description": "column spots [[x,z], ...]"
+        }
+      },
+      "anchors": []
     }
   ],
   "crowds": [

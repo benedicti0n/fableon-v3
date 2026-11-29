@@ -485,62 +485,113 @@ export const pigeonSide = (p: Pen, o: Outfit, opts: SideOpts) => {
 /** The campanile cat: a small side-on card in the same ink style. Poses sit/walk/look_up/flee. */
 export const catSide = (p: Pen, o: Outfit, opts: SideOpts) => {
   const pose = (opts.mode as string) || "sit", alarmed = opts.expr === "shock" || opts.expr === "nervous";
-  const light = opts.light ?? DEF_LIGHT, fur = o.jacket, dark = mul(fur, [0.7, 0.7, 0.75]);
+  const light = opts.light ?? DEF_LIGHT, fur = o.jacket, dark = mul(fur, [0.68, 0.6, 0.55]);
+  const cream = "#f4d7b0", pink = "#e8a7a0", stripe = mul(fur, [0.58, 0.5, 0.46]), green = "#7fae5a";
   const bob = pose === "walk" ? Math.sin((opts.phase ?? 0) * Math.PI * 2) * 8 : 0;
-  const sit = pose === "sit";
-  const low = pose === "flee" ? 40 : 0;
-  const bodyY = sit ? 710 : 760 + low - bob, headX = sit ? 340 : pose === "flee" ? 470 : 430, headY = sit ? 570 : (pose === "look_up" ? 640 : 690) + low - bob;
-  // tail
-  const tail: P2[] = sit ? [[230, 780], [160, 850], [180, 925], [270, 940]] : pose === "flee" ? [[170, 740], [90, 720], [40, 700]] : [[180, 760], [100, 730], [70, 650]];
-  p.stroke(tail, 18, dark); p.stroke(tail, 12, fur);
-  // body
-  const rx = sit ? 98 : pose === "flee" ? 150 : 125, ry = sit ? 135 : 75;
+  const sit = pose === "sit", flee = pose === "flee";
+  const low = flee ? 55 : 0;
+  const bodyY = sit ? 735 : 770 + low - bob;
+  const headX = sit ? 352 : flee ? 476 : 436;
+  const headY = sit ? 548 : (pose === "look_up" ? 646 : 700) + low - bob;
+  // tail: a thick curve with a dark tip
+  const tail: P2[] = sit ? [[235, 800], [150, 838], [122, 918], [188, 968], [238, 940]]
+    : flee ? [[175, 750], [92, 730], [42, 700]] : [[185, 780], [108, 750], [72, 672], [92, 630]];
+  p.stroke(tail, 22, dark); p.stroke(tail, 15, fur);
+  p.stroke(tail.slice(-2), 15, stripe);
+  // body + haunch
+  const rx = sit ? 104 : flee ? 148 : 128, ry = sit ? 148 : 82;
   p.ell(300, bodyY, rx, ry, fur, 10);
   p.shadedFill(ellPts(300, bodyY, rx, ry), fur, dark, light, 120);
-  // legs
-  const legY = 930, stride = pose === "walk" || pose === "flee" ? 36 : 10;
   if (sit) {
-    for (const x of [355, 395]) { p.stroke([[x, bodyY + 90], [x, legY]], 13, dark); p.stroke([[x - 10, legY], [x + 12, legY]], 9, dark); }
-    p.ell(255, 920, 26, 13, dark, 4); p.ell(285, 922, 26, 13, dark, 4);
+    p.ell(350, bodyY + 42, 74, 88, fur, 9);
+    p.shadedFill(ellPts(350, bodyY + 42, 74, 88), fur, dark, light, 90);
+  }
+  // cream chest / belly
+  p.ell(262, bodyY + 18, 48, sit ? 84 : 46, cream, 0);
+  // tabby back stripes
+  for (let i = 0; i < 3; i++) p.stroke([[300 + i * 22, bodyY - 66], [312 + i * 22, bodyY - 34]], 8, stripe);
+  // legs + paws
+  const legY = 936, stride = pose === "walk" || flee ? 38 : 12;
+  if (sit) {
+    for (const [x, px] of [[300, 292], [342, 350]] as const) {
+      p.stroke([[x, bodyY + 90], [px, legY]], 16, dark); p.stroke([[px - 14, legY], [px + 14, legY]], 11, dark);
+      p.ell(px, legY + 2, 18, 8, cream, 0);
+    }
   } else {
-    for (const [x, dx] of [[250, -stride], [280, stride], [350, -stride], [380, stride]] as const) {
-      p.stroke([[x, bodyY + 55], [x + dx, legY]], 13, dark);
-      p.stroke([[x + dx - 10, legY], [x + dx + 12, legY]], 9, dark);
+    for (const [x, dx] of [[248, -stride], [282, stride], [352, -stride], [386, stride]] as const) {
+      p.stroke([[x, bodyY + 50], [x + dx, legY]], 15, dark);
+      p.stroke([[x + dx - 12, legY], [x + dx + 14, legY]], 10, dark);
     }
   }
-  // head + ears
-  p.ell(headX, headY, 74, 66, fur, 10);
-  p.poly([[headX - 62, headY - 36], [headX - 48, headY - 100], [headX - 12, headY - 52]], fur, 9);
-  p.poly([[headX + 18, headY - 52], [headX + 52, headY - 100], [headX + 64, headY - 34]], fur, 9);
-  p.poly([[headX - 48, headY - 52], [headX - 43, headY - 82], [headX - 26, headY - 56]], "#e8a7a0", 0);
-  p.poly([[headX + 30, headY - 56], [headX + 47, headY - 82], [headX + 52, headY - 50]], "#e8a7a0", 0);
-  // eyes + nose + whiskers
-  const lookUp = pose === "look_up", ey = headY - (lookUp ? 20 : 8), ex = headX + 10;
-  if (lookUp) p.stroke([[ex - 34, ey - 14], [ex - 18, ey - 18], [ex - 4, ey - 14]], 3);
-  if (lookUp) p.stroke([[ex + 10, ey - 14], [ex + 24, ey - 18], [ex + 38, ey - 14]], 3);
-  if (alarmed) { p.ell(ex - 26, ey, 10, 12, WHITE, 2); p.ell(ex + 20, ey, 10, 12, WHITE, 2); p.dot(ex - 26, ey, 5); p.dot(ex + 20, ey, 5); }
-  else { p.ell(ex - 26, ey, 8, 4, INK, 0); p.ell(ex + 20, ey, 8, 4, INK, 0); }
-  p.poly([[headX + 40, headY + 10], [headX + 52, headY + 10], [headX + 46, headY + 18]], "#7a3b45", 2);
-  p.stroke([[headX + 46, headY + 20], [headX + 46, headY + 30]], 2.5);
-  for (const dy of [16, 26, 36]) p.stroke([[headX + 44, headY + dy], [headX + 100, headY + dy - 6]], 2);
+  // head, ears, cheek fluff
+  p.ell(headX, headY, 82, 74, fur, 10);
+  p.shadedFill(ellPts(headX, headY, 82, 74), fur, dark, light, 100);
+  p.poly([[headX - 68, headY - 30], [headX - 55, headY - 116], [headX - 12, headY - 58]], fur, 9);
+  p.poly([[headX + 16, headY - 58], [headX + 52, headY - 116], [headX + 68, headY - 28]], fur, 9);
+  p.poly([[headX - 55, headY - 48], [headX - 48, headY - 92], [headX - 25, headY - 60]], pink, 0);
+  p.poly([[headX + 30, headY - 60], [headX + 47, headY - 92], [headX + 55, headY - 46]], pink, 0);
+  p.poly([[headX - 76, headY + 22], [headX - 56, headY + 30], [headX - 68, headY + 44]], cream, 0);
+  p.poly([[headX + 72, headY + 22], [headX + 54, headY + 32], [headX + 66, headY + 44]], cream, 0);
+  // eyes: green almonds with a slit pupil
+  const lookUp = pose === "look_up", ey = headY - (lookUp ? 18 : 4), ex = headX + 6;
+  for (const [x, side] of [[ex - 30, -1], [ex + 30, 1]] as const) {
+    p.ell(x, ey, 15, 10, green, 3);
+    p.ell(x + side * 2, ey, 4, 9, INK, 0);
+    p.dot(x - 4, ey - 4, 2.2, WHITE);
+  }
+  if (lookUp) { p.stroke([[ex - 44, ey - 18], [ex - 16, ey - 22]], 3); p.stroke([[ex + 16, ey - 22], [ex + 44, ey - 18]], 3); }
+  // muzzle, nose, mouth, whiskers
+  p.ell(headX + 34, headY + 24, 30, 22, cream, 0);
+  p.poly([[headX + 40, headY + 12], [headX + 54, headY + 12], [headX + 47, headY + 21]], "#9d4a52", 2);
+  p.stroke([[headX + 47, headY + 22], [headX + 47, headY + 33]], 2.5);
+  p.stroke([[headX + 47, headY + 33], [headX + 39, headY + 38]], 2);
+  p.stroke([[headX + 47, headY + 33], [headX + 55, headY + 38]], 2);
+  for (const dy of [16, 26, 36]) {
+    p.stroke([[headX + 58, headY + dy], [headX + 116, headY + dy - 7]], 2);
+    p.stroke([[headX + 58, headY + dy], [headX + 112, headY + dy + 8]], 2);
+  }
+  // forehead tabby M
+  for (const dx of [-18, 0, 18]) p.stroke([[headX + dx, headY - 52], [headX + dx - 6, headY - 26]], 6, stripe);
 };
 export const catFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
-  const fur = o.jacket, dark = mul(fur, [0.7, 0.7, 0.75]), alarmed = opts.expr === "shock" || opts.expr === "nervous";
+  const fur = o.jacket, dark = mul(fur, [0.68, 0.6, 0.55]), alarmed = opts.expr === "shock" || opts.expr === "nervous";
+  const cream = "#f4d7b0", pink = "#e8a7a0", stripe = mul(fur, [0.58, 0.5, 0.46]), green = "#7fae5a";
   const y = 830;
-  p.ell(300, y + 80, 120, 150, fur, 10);
-  p.shadedFill(ellPts(300, y + 80, 120, 150), fur, dark, opts.light ?? DEF_LIGHT, 130);
-  p.ell(300, y - 40, 92, 82, fur, 10);
-  p.poly([[222, y - 80], [238, y - 160], [282, y - 100]], fur, 9);
-  p.poly([[318, y - 100], [362, y - 160], [378, y - 78]], fur, 9);
-  p.poly([[240, y - 92], [248, y - 136], [268, y - 102]], "#e8a7a0", 0);
-  p.poly([[332, y - 102], [352, y - 136], [360, y - 90]], "#e8a7a0", 0);
-  if (alarmed) { p.ell(270, y - 48, 12, 15, WHITE, 2); p.ell(330, y - 48, 12, 15, WHITE, 2); p.dot(270, y - 48, 6); p.dot(330, y - 48, 6); }
-  else { p.ell(270, y - 48, 9, 5, INK, 0); p.ell(330, y - 48, 9, 5, INK, 0); }
-  p.poly([[294, y - 28], [306, y - 28], [300, y - 18]], "#7a3b45", 2);
-  p.stroke([[300, y - 18], [300, y - 8]], 2.5);
-  for (const dy of [-24, -14, -4]) { p.stroke([[302, y + dy], [360, y + dy - 4]], 2); p.stroke([[298, y + dy], [240, y + dy - 4]], 2); }
+  // tail + body + chest
+  p.stroke([[380, y + 120], [470, y + 100], [500, y + 20]], 18, dark); p.stroke([[380, y + 120], [470, y + 100], [500, y + 20]], 12, fur);
+  p.ell(300, y + 70, 122, 152, fur, 10);
+  p.shadedFill(ellPts(300, y + 70, 122, 152), fur, dark, opts.light ?? DEF_LIGHT, 130);
+  p.ell(300, y + 100, 72, 118, cream, 0);
+  // legs
+  for (const x of [250, 350]) {
+    p.stroke([[x, y + 150], [x, 952]], 16, dark); p.ell(x, 958, 22, 9, cream, 0);
+  }
+  // head, ears, cheek fluff
+  p.ell(300, y - 52, 96, 86, fur, 10);
+  p.shadedFill(ellPts(300, y - 52, 96, 86), fur, dark, opts.light ?? DEF_LIGHT, 110);
+  p.poly([[214, y - 92], [230, y - 184], [286, y - 116]], fur, 9);
+  p.poly([[314, y - 116], [370, y - 184], [386, y - 90]], fur, 9);
+  p.poly([[232, y - 106], [240, y - 154], [268, y - 118]], pink, 0);
+  p.poly([[332, y - 118], [360, y - 154], [368, y - 104]], pink, 0);
+  p.poly([[204, y - 20], [226, y - 4], [210, y + 14]], cream, 0);
+  p.poly([[396, y - 20], [374, y - 4], [390, y + 14]], cream, 0);
+  // eyes: big green almonds, slit pupils
+  for (const [x, side] of [[262, -1], [338, 1]] as const) {
+    p.ell(x, y - 62, 17, 12, green, 3);
+    p.ell(x + side * 2, y - 62, 4, 10, INK, 0);
+    p.dot(x - 5, y - 68, 2.4, WHITE);
+  }
+  if (alarmed) { p.stroke([[248, y - 88], [278, y - 84]], 3); p.stroke([[322, y - 84], [352, y - 88]], 3); }
+  // muzzle, nose, mouth, whiskers
+  p.ell(300, y - 8, 48, 32, cream, 0);
+  p.poly([[294, y - 22], [306, y - 22], [300, y - 12]], "#9d4a52", 2);
+  p.stroke([[300, y - 11], [300, y - 1]], 2.5);
+  p.stroke([[300, y - 1], [288, y + 6]], 2); p.stroke([[300, y - 1], [312, y + 6]], 2);
+  for (const dy of [-18, -6, 6]) {
+    p.stroke([[304, y + dy], [368, y + dy - 5]], 2); p.stroke([[296, y + dy], [232, y + dy - 5]], 2);
+  }
+  for (const dx of [-20, 0, 20]) p.stroke([[300 + dx, y - 112], [300 + dx - 7, y - 84]], 6, stripe);
 };
-
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave, hold, gesture,
     light = DEF_LIGHT, facing = 0, seed = 1 } = opts;

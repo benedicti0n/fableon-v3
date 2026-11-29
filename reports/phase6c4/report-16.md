@@ -2,8 +2,8 @@
 
 ## 1. Ratings
 
-- H (`projects/engineering-failure@oracle/final.mp4`): **pending**
-- B (`projects/engineering-failure@oracle-b/final.mp4`): **pending**
+- H (`projects/engineering-failure@oracle/final.mp4`): not rated; B preferred.
+- B (`projects/engineering-failure@oracle-b/final.mp4`): **7/10** — “B is better. The cat looks bad but the direction is good; the art could have been better.”
 - Art-passed oracle: not started; needs the higher-rated oracle.
 
 ## 2. Commits
@@ -43,7 +43,28 @@
 - Render: 94.4 s at 1080p, 1 worker.
 - `check.sh full`: run after the art pass; engine tests pass at the B commit.
 
-## 6. Next
+## 6. Art pass on B (Q4)
+
+Target: B (7/10).
+
+| item | before | after |
+|---|---|---|
+| cat redesign | `reports/phase6c4/before-after-cat.jpg` (left) | same file (right) |
+| San Marco paving | `reports/phase6c4/before-after-paving.jpg` | same file |
+| brick / Istrian stone / gold | `reports/phase6c4/before-after-colour.jpg` | same file |
+| rubble chunks | `reports/phase6c4/before-after-rubble.jpg` | same file |
+| golden ending | `reports/phase6c4/before-after-golden.jpg` | same file |
+| piazza props / gondolas | `reports/phase6c4/props-after-sheet.jpg` | — |
+
+Changes:
+- `pavedSquare` `style: "sanmarco"`: dark trachyte slabs + 0.6 m white Istrian bands, 12 × 24 m rectangles.
+- Warmer per-brick variation (#b5523b range) and white Istrian stone; gold basilica mosaics; lead-grey domes; copper spire.
+- `piazzaProps`: 3 red flagpoles, 4 café tables/umbrellas, 3 gondolas + mooring poles, 2 Piazzetta columns.
+- Rubble: 22 large ink-outlined brick/stone chunks instead of dodecahedra + roof slabs.
+- Cat: redrawn in `toon.ts` with green almond eyes, cream muzzle/chest, tabby stripes, paws and tail.
+- Arcade plaster texture so the long walls are not one flat colour.
+
+## 7. Next
 
 Show H and B, get a 1–5 + notes for each. Then Q4 art-pass the higher-rated oracle (B if tied), with
 before/after still pairs, and re-rate.

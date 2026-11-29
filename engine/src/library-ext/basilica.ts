@@ -5,9 +5,9 @@ import { duomoTex } from "../core/library/textures";
 import { num, PieceDef } from "../core/library/pieces/types";
 
 const marble = () => lam("basilicaMarble", () => ({ map: duomoTex() }));
-const gold = () => lam("basilicaGold", () => ({ color: "#c8a24a" }));
+const gold = () => lam("basilicaGold", () => ({ color: "#f2c94c" }));
 const dark = () => lam("basilicaDark", () => ({ color: "#3a2a22" }));
-const lead = () => lam("basilicaLead", () => ({ color: "#8b98a0" }));
+const lead = () => lam("basilicaLead", () => ({ color: "#a3b0b7" }));
 
 export const basilica: PieceDef = {
   type: "basilica",

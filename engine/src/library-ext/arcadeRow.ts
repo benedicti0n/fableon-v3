@@ -1,10 +1,16 @@
 // New set piece (F6b.2): a long Venetian arcade block (Procuratie): ground-floor arches, two storeys, cornice.
 import * as THREE from "three";
 import { lam } from "../core/build";
+import { ctex, rep } from "../core/paint";
 import { num, PieceDef } from "../core/library/pieces/types";
 
-const stone = () => lam("arcadeStone", () => ({ color: "#d8cbb2" }));
-const wall = () => lam("arcadeWall", () => ({ color: "#c9b79a" }));
+const plaster = () => ctex("arcadePlaster", 256, 256, (g, r) => {
+  g.fillStyle = "#d8c4a6"; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 180; i++) { g.fillStyle = `rgba(255,250,235,${0.03 + r() * 0.06})`; g.fillRect(r() * 256, r() * 256, 2 + r() * 18, 1 + r() * 6); }
+  for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(90,70,50,${0.03 + r() * 0.05})`; g.fillRect(r() * 256, r() * 256, 2 + r() * 14, 1 + r() * 4); }
+});
+const stone = () => lam("arcadeStone", () => ({ color: "#efe9dc" }));
+const wall = () => lam("arcadeWall", () => ({ map: rep(plaster(), 2, 2) }));
 const dark = () => lam("arcadeDark", () => ({ color: "#3a2a22" }));
 const roof = () => lam("arcadeRoof", () => ({ color: "#8a5a44" }));
 

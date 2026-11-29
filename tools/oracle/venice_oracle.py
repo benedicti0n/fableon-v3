@@ -13,7 +13,7 @@ P = sys.argv[1]
 # ---------------------------------------------------------------- scene (set v2)
 SCENE = {"version": 1, "pieces": [
     {"id": "sea", "type": "waterPlane", "params": {"size": [1400, 1400], "at": [0, 0], "y": -0.4, "tile": 14}},
-    {"id": "piazza", "type": "pavedSquare", "params": {"size": [350, 190], "tile": 12}},
+    {"id": "piazza", "type": "pavedSquare", "params": {"size": [350, 190], "tile": 24, "style": "sanmarco"}},
     {"id": "cityLand", "type": "pathStrip", "params": {"texture": "cobble", "strips": [
         {"x0": -460, "x1": 460, "z0": -420, "z1": -94, "y": 0.0, "u": 60, "v": 22},
         {"x0": -460, "x1": 460, "z0": 262, "z1": 440, "y": 0.0, "u": 60, "v": 12}]}},
@@ -25,6 +25,11 @@ SCENE = {"version": 1, "pieces": [
     {"id": "libreria", "type": "arcadeRow", "params": {"at": [-13, 58], "length": 62, "depth": 12, "storeys": 2, "arches": 12, "rotate": 90}},
     {"id": "dogesPalace", "type": "arcadeRow", "params": {"at": [42, 48], "length": 78, "depth": 22, "storeys": 3, "arches": 14, "rotate": 90}},
     {"id": "loggetta", "type": "arcadeRow", "params": {"at": [10, 0], "length": 12, "depth": 4, "storeys": 1, "arches": 3, "rotate": 90}},
+    {"id": "props", "type": "piazzaProps", "params": {
+        "flags": [[12, -42], [12, -30], [12, -18]],
+        "cafes": [[-96, 34], [-106, 34], [-116, 34], [-126, 34]],
+        "gondolas": [[-40, 104, 10], [0, 106, -5], [40, 104, 15]],
+        "columns": [[-46, 84], [-34, 84]]}},
     {"id": "town", "type": "scatterHouses", "params": {"count": 460, "xSpread": 820,
         "bands": [{"p": 0.7, "base": 105, "span": 280, "negate": True}, {"p": 1, "base": 270, "span": 160}],
         "heights": [11, 12.6, 14, 16]}},
