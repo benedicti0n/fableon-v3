@@ -5,10 +5,11 @@ import { crenellatedWall, hills, houseRows, longBuilding, scatterHouses, scatter
 import { baptistery, cathedral } from "./landmarks";
 import { leaningTower } from "./tower";
 import { campanile } from "../../../library-ext/campanile";
+import { pavedSquare } from "../../../library-ext/pavedSquare";
 
 export const PIECES: PieceDef[] = [
   groundPlane, pathStrip, ringDecal, siteBlocks, houseRows, scatterHouses, treeRows, scatterTrees, hills,
-  crenellatedWall, longBuilding, weeds, cathedral, baptistery, leaningTower, campanile,
+  crenellatedWall, longBuilding, weeds, cathedral, baptistery, leaningTower, campanile, pavedSquare,
 ];
 
 export const pieceRegistry: Record<string, PieceDef> = Object.fromEntries(PIECES.map((p) => [p.type, p]));

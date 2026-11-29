@@ -1,0 +1,11 @@
+{
+  "image" : "sheet.jpg",
+  "result" : "{\n  \"items\": [\n    {\n      \"frame_label\": \"wide - piazza + campanile\",\n      \"subject\": \"campanile and ground\",\n      \"issues\": [\n        \"campanile is grey instead of brick\",\n        \"foreground contains a lawn\"\n      ]\n    },\n    {\n      \"frame_label\": \"close - banded slabs\",\n      \"subject\": \"brick wall and paving\",\n      \"issues\": []\n    }\n  ]\n}",
+  "usage" : {
+    "cost_usd" : 0.0036819999999999999,
+    "latency_s" : 14.582306027412415,
+    "model" : "gemini-3.1-pro-preview",
+    "tokens_in" : 1181,
+    "tokens_out" : 110
+  }
+}

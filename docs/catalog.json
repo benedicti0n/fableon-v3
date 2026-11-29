@@ -651,6 +651,38 @@
           "description": "middle of the north-wall crack"
         }
       ]
+    },
+    {
+      "type": "pavedSquare",
+      "category": "library",
+      "description": "Pale stone paved piazza: banded slabs with staggered joints",
+      "params": {
+        "size": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            90,
+            90
+          ],
+          "description": "full width and depth (m)"
+        },
+        "y": {
+          "type": "number",
+          "default": 0.02,
+          "description": "slab surface height"
+        },
+        "tile": {
+          "type": "number",
+          "default": 12,
+          "description": "texture tile in metres"
+        }
+      },
+      "anchors": [
+        {
+          "name": "centre",
+          "description": "middle of the paving"
+        }
+      ]
     }
   ],
   "crowds": [

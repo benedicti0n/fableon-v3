@@ -1,0 +1,132 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "clock": {
+  "fps": 30,
+  "total": 120,
+  "voice_seconds": 2
+ },
+ "beats": {
+  "A": {
+   "frame": 0
+  }
+ },
+ "shots": {
+  "version": 1,
+  "shots": [
+   {
+    "id": 1,
+    "a": 0,
+    "b": 60,
+    "light": "day",
+    "stage": "empty",
+    "subjects": [
+     "campanile"
+    ],
+    "cams": [
+     {
+      "f": 0,
+      "kind": "zoom",
+      "pos": [
+       0,
+       45,
+       260
+      ],
+      "look": [
+       0,
+       45,
+       0
+      ],
+      "fov": 45,
+      "push": {
+       "from": 0,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "a": 60,
+    "b": 120,
+    "light": "day",
+    "stage": "empty",
+    "subjects": [
+     "piazza"
+    ],
+    "cams": [
+     {
+      "f": 60,
+      "kind": "zoom",
+      "pos": [
+       0,
+       2.2,
+       14
+      ],
+      "look": [
+       0,
+       0,
+       4
+      ],
+      "fov": 45,
+      "push": {
+       "from": 60,
+       "rate": 0
+      }
+     }
+    ]
+   }
+  ],
+  "dof": [
+   {
+    "f": 0,
+    "cInf": 0.1
+   }
+  ]
+ },
+ "tracks": {
+  "version": 1,
+  "fps": 30,
+  "tracks": {
+   "default": {}
+  }
+ },
+ "scene": {
+  "version": 1,
+  "pieces": [
+   {
+    "id": "ground",
+    "type": "groundPlane",
+    "params": {
+     "size": [
+      180,
+      180
+     ]
+    }
+   },
+   {
+    "id": "piazza",
+    "type": "pavedSquare",
+    "params": {
+     "size": [
+      200,
+      200
+     ],
+     "tile": 20
+    }
+   },
+   {
+    "id": "campanile",
+    "type": "campanile"
+   }
+  ]
+ },
+ "cast": {
+  "version": 1,
+  "shots": {}
+ },
+ "fx": {
+  "version": 1,
+  "events": []
+ }
+}
