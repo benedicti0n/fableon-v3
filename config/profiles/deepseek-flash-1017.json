@@ -84,12 +84,12 @@
       ]
     },
     "look_review": {
-      "model": "deepseek-flash",
+      "model": "gemini-3.1-pro-preview",
       "temperature": 0.2,
       "max_tokens": 4000,
       "json_mode": true,
       "fallbacks": [
-        "gemini-3.1-pro-preview"
+        "deepseek-flash"
       ]
     },
     "look_fix": {

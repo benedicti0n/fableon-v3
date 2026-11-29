@@ -19,6 +19,9 @@
   reached the strict pass.
 - Artifacts kept: `08_look/shot_<n>/round_<k>/{f*.jpg,strip.jpg,checks.json,picture.json,critique.raw.txt}`;
   `shot_loop.json`; looped shots saved as `shot_loop_shots.json`.
+- Second run with **Gemini 3.1 Pro eyes** (1017 still director) also returned **0/9**: the eyes model again
+  emitted a raw camera array instead of scores, so the strict gate defaults to 3/false. The prompt/contract,
+  not just the model, is the problem.
 - Trial spend: ~$0.03 of the $5 cap.
 
 ## Reading
