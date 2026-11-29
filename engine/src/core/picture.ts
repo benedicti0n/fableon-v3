@@ -21,7 +21,7 @@ export function checkPicture(doc: StoryDoc, frames: FrameProbe[], shots: ShotLik
       const s = f.subjects[0];
       if (s) {
         if (s.height < threshold) out.push({ shot: shot.id, frame: f.frame, check: "subject-scale", value: s.height, threshold, hint: `frame the ${card.subject} larger` });
-        if (s.inside < 0.8) out.push({ shot: shot.id, frame: f.frame, check: "head-cut", value: s.inside, threshold: 0.8, hint: "keep the subject fully in frame" });
+        if (s.headInside < 0.95) out.push({ shot: shot.id, frame: f.frame, check: "head-cut", value: s.headInside, threshold: 0.95, hint: "keep the head inside the frame" });
       }
       if (card.size !== "insert" && f.clearance < 1.5) {
         out.push({ shot: shot.id, frame: f.frame, check: "clearance", value: f.clearance, threshold: 1.5, hint: "pull the camera off the wall" });

@@ -45,7 +45,18 @@ The eyes and the camera edit are now separate:
   cards; the template distances are close but not enough.
 - Evidence: `shot_loop_template.json`, `shot_loop_template_shots.json`, per-round folders.
 
+## C1/C2: cache bug + head box + template distances
+
+- **Root cause of the constant 3/3/3/3/3 found:** the LLM cache key ignored image bytes, so every image
+  reused the first cached response. Fixed: image count + SHA-256 now part of the key.
+- Calibration after the fix: bad frames **6/6** at ≤2, good Pisa frames **0/6** at ≥4 (mostly 3);
+  Pisa yes/no 7–8/12. The eyes discriminate good vs bad but the ≥4 gate is above the models' Pisa band.
+- Probe now measures a **head box** (top 25 %) separately from the body; picture checks use it instead of the
+  whole card box. Templates use height-based distances (cat 0.6 m, human 1.75 m, frac by shot size).
+- Result still **0/9**: failures are now mostly eyes scores (1–4, Pisa=false) and a few head cuts. Evidence:
+  `shot_loop_headbox.json`, `shot_loop_headbox_shots.json`.
+
 ## Reading
-1017 can see and describe an image; the split eyes contract works, but the eyes are lenient and the hard
-checks are still failed by the templates. The next real step is Phase 6c shot templates with exact Pisa
-framing, not more per-shot search. T4 is not reached.
+The cache fix proves the critic was measuring one cached image; after it, the eyes genuinely discriminate
+bad (6/6 ≤2) from Pisa (mostly 3). The ≥4/Pisa gate is miscalibrated against the models, and the templates
+still leave head-cut/scores below the bar. T4 is not reached; C3 roles and C4 solver are the next core.

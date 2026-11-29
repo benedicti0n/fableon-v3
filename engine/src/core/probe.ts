@@ -7,7 +7,7 @@ import type { FilmDoc } from "./data/film.ts";
 
 export type Box = { min: V3; max: V3 };
 export type ProbeIssue = { frame: number; kind: string; message: string };
-export type SubjectProbe = { subject: string; inside: number; height: number; distance: number; visible: boolean };
+export type SubjectProbe = { subject: string; inside: number; headInside: number; height: number; distance: number; visible: boolean };
 export type FrameProbe = {
   frame: number;
   shot: number;
@@ -164,12 +164,15 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
         const hb = piece ? pieceBoxes(piece)[0] : b;
         const ps = (b ? corners(b) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
         const hps = (hb ? corners(hb) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
+        const headBox = b ? { min: [b.min[0], b.max[1] - (b.max[1] - b.min[1]) * 0.25, b.min[2]] as V3, max: b.max } : null;
+        const headPs = (headBox ? corners(headBox) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
+        const headIn = headPs.filter((q) => q.z > 0 && Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1).length / headPs.length;
         const visible = ps.some((q) => q.z > 0);
         const inCount = ps.filter((q) => q.z > 0 && Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1).length;
         const ys = hps.filter((q) => q.z > 0).map((q) => q.y);
         const hFrac = ys.length ? Math.max(...ys) - Math.min(...ys) : 0;
         const sp = projectPoint(pt, c, width, height);
-        subjects.push({ subject, inside: visible ? inCount / ps.length : 0, height: hFrac / 2,
+        subjects.push({ subject, inside: visible ? inCount / ps.length : 0, headInside: headIn, height: hFrac / 2,
                         distance: Math.hypot(pt[0] - c.pos[0], pt[1] - c.pos[1], pt[2] - c.pos[2]), visible });
         const main = subject === shotDoc?.subjects?.[0];
         if (main && visible && (inCount / ps.length < 0.8 || hFrac / 2 < 0.06)) {

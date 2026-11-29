@@ -1,0 +1,96 @@
+[
+  {
+    "failures" : [
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "critic 3\/2\/2\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 1
+  },
+  {
+    "failures" : [
+      "critic 4\/1\/3\/3\/4 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 2
+  },
+  {
+    "failures" : [
+      "critic 1\/1\/1\/1\/1 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 3
+  },
+  {
+    "failures" : [
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "critic 3\/5\/2\/4\/5 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 4
+  },
+  {
+    "failures" : [
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "critic 1\/1\/3\/1\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 5
+  },
+  {
+    "failures" : [
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "camera-inside camera is inside campanile",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 6
+  },
+  {
+    "failures" : [
+      "lawn+sky 0.62 > 0.60",
+      "lawn+sky 0.62 > 0.60",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 7
+  },
+  {
+    "failures" : [
+      "clearance pull the camera off the wall",
+      "camera-inside camera is inside campanile",
+      "critic 3\/5\/3\/3\/5 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 8
+  },
+  {
+    "failures" : [
+      "shot-length shorten the shot or add a real action beat",
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "clearance pull the camera off the wall",
+      "camera-inside camera is inside campanile",
+      "critic 3\/3\/4\/5\/4 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 9
+  }
+]
