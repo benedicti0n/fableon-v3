@@ -41,7 +41,9 @@
 - SPECS 1080×1920 30/1, 996 frames, 33.200 s; black []; unplanned white []; frozen []; pops [];
   motion mean diff 5.81, held 9 %; loudness −15.0 LUFS, peak −1.2 dBFS.
 - Render: 94.4 s at 1080p, 1 worker.
-- `check.sh full`: run after the art pass; engine tests pass at the B commit.
+- Art-pass QA: black []; white []; frozen []; pops []; motion mean diff 6.42, held 9 %;
+  −15.0 LUFS / −1.2 dBFS. Render 94.9 s.
+- `check.sh full`: all 20 steps pass after the art pass; Swift 26; TS 39.
 
 ## 6. Art pass on B (Q4)
 
@@ -64,7 +66,17 @@ Changes:
 - Cat: redrawn in `toon.ts` with green almond eyes, cream muzzle/chest, tabby stripes, paws and tail.
 - Arcade plaster texture so the long walls are not one flat colour.
 
-## 7. Next
+## 7. Cost and authorship
+
+- Tracked LLM API spend for the whole film project: **$7.50** across 520 calls
+  (`projects/engineering-failure` $6.12, `@gemini-all` $1.27, `@oracle` $0.029, report vision $0.079).
+- Oracle-specific incremental LLM: **~$0.05** (H/B eyes, calibration). Art pass used no LLM.
+- Voice: Sarvam `bulbul:v3`, not itemized in the repo. Render/audio: local M1, no cloud GPU bill.
+- Claude Code (two Opus 5.5 sessions) authored the oracle script/set/cameras and reviewed sheets.
+  OpenCode (DeepSeek V4.1 Flash 1017) wrote the engine fixes, applied the script, ran QA/renders and the
+  art pass. The user set the brief and ratings.
+
+## 8. Next
 
 Show H and B, get a 1–5 + notes for each. Then Q4 art-pass the higher-rated oracle (B if tied), with
 before/after still pairs, and re-rate.
