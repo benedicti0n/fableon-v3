@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/shot_eyes_scores.schema.json",
+  "title": "Shot eyes scores",
+  "type": "object",
+  "required": ["shot", "story", "characters", "setting", "framing", "light", "pisa_quality", "reasons"],
+  "properties": {
+    "shot": { "type": "integer", "minimum": 1 },
+    "story": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "characters": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "setting": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "framing": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "light": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "pisa_quality": { "type": "boolean" },
+    "reasons": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

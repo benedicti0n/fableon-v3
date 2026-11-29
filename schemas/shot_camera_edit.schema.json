@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/shot_camera_edit.schema.json",
+  "title": "Shot camera edit",
+  "type": "object",
+  "required": ["shot", "dist_mult", "az_delta", "el_delta", "reason"],
+  "properties": {
+    "shot": { "type": "integer", "minimum": 1 },
+    "dist_mult": { "type": "number", "minimum": 0.5, "maximum": 2.5 },
+    "az_delta": { "type": "number", "minimum": -60, "maximum": 60 },
+    "el_delta": { "type": "number", "minimum": -15, "maximum": 15 },
+    "reason": { "type": "string" }
+  },
+  "additionalProperties": false
+}

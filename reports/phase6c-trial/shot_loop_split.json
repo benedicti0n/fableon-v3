@@ -1,0 +1,117 @@
+[
+  {
+    "failures" : [
+      "largest colour region 0.48 > 0.35",
+      "largest colour region 0.37 > 0.35",
+      "subject-scale frame the cat larger",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "critic 3\/3\/3\/3\/3 pisa=true"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 1
+  },
+  {
+    "failures" : [
+      "largest colour region 0.37 > 0.35",
+      "lawn+sky 0.90 > 0.60",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 2
+  },
+  {
+    "failures" : [
+      "subject-scale frame the venetianMan larger",
+      "subject-scale frame the venetianMan larger",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 3
+  },
+  {
+    "failures" : [
+      "largest colour region 0.40 > 0.35",
+      "subject-scale frame the official larger",
+      "subject-scale frame the official larger",
+      "head-cut keep the subject fully in frame",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 4
+  },
+  {
+    "failures" : [
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "subject-scale frame the townsfolk larger",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 5
+  },
+  {
+    "failures" : [
+      "largest colour region 0.36 > 0.35",
+      "head-cut keep the subject fully in frame",
+      "camera-inside camera is inside campanile",
+      "head-cut keep the subject fully in frame",
+      "camera-inside camera is inside campanile",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 6
+  },
+  {
+    "failures" : [
+      "largest colour region 0.37 > 0.35",
+      "lawn+sky 0.86 > 0.60",
+      "lawn+sky 0.84 > 0.60",
+      "largest colour region 0.36 > 0.35",
+      "lawn+sky 0.90 > 0.60",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 7
+  },
+  {
+    "failures" : [
+      "largest colour region 0.39 > 0.35",
+      "largest colour region 0.36 > 0.35",
+      "clearance pull the camera off the wall",
+      "camera-inside camera is inside campanile",
+      "critic 2\/3\/2\/2\/4 pisa=true"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 8
+  },
+  {
+    "failures" : [
+      "largest colour region 0.40 > 0.35",
+      "lawn+sky 0.62 > 0.60",
+      "lawn+sky 0.76 > 0.60",
+      "shot-length shorten the shot or add a real action beat",
+      "head-cut keep the subject fully in frame",
+      "head-cut keep the subject fully in frame",
+      "clearance pull the camera off the wall",
+      "camera-inside camera is inside campanile",
+      "critic 3\/3\/3\/3\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 9
+  }
+]

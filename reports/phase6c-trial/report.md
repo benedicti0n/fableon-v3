@@ -24,7 +24,18 @@
   not just the model, is the problem.
 - Trial spend: ~$0.03 of the $5 cap.
 
+## T3 contract split (second iteration)
+
+The eyes and the camera edit are now separate:
+- eyes return only scores/Pisa/reasons (`schemas/shot_eyes_scores.schema.json`);
+- a separate 1017 director call returns a constrained camera edit (`schemas/shot_camera_edit.schema.json`),
+  clamped to dist 2–260 m, az ±60, el ±15.
+- The eyes contract now works: it returns the score object (observed scores 3/3/3/3/3, Pisa true), but the
+  machine checks (largest colour region 0.40 > 0.35, head-cut) still fail, so **0/9 pass after 2 rounds**.
+- Evidence: `08_look/shot_<n>/round_<k>/{critique.json,fix.json,checks.json,picture.json}`;
+  `shot_loop_split.json`; looped shots `shot_loop_split_shots.json`.
+
 ## Reading
-1017 can see and describe an image, but it does not follow the critic schema and its camera edits are not
-usable without constraints. The next step is to constrain the eyes contract (scores first, camera edits
-clamped) or use Gemini eyes while 1017 directs, then rerun T4.
+1017 can see and describe an image. The split contract fixes the output shape, but the eyes are lenient
+(3s, Pisa true) while the hard checks still fail. The shot cameras need a larger change than ±60°/2.5x, or
+shot templates. T4 is not reached.

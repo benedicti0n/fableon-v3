@@ -52,30 +52,39 @@ struct AIShotLoop: AsyncParsableCommand {
                 let picText = picIssues.map { "\($0["check"] ?? "?"): \($0["hint"] ?? "")" }.joined(separator: "\n")
 
                 let prompt = "Shot \(shotID). Story card:\n\(jsonText(card))\n\nCamera:\n\(jsonText(shot["cams"] ?? []))\n\nMachine checks:\n\(imageIssues.joined(separator: "\n"))\n\(picText)\n\nReturn ONLY the JSON."
-                let eyes: ShotEyes
-                var rawCamera: [[String: Any]]? = nil
+                let eyesPrompt = "Shot \(shotID). Story card:\n\(jsonText(card))\n\nJudge the strip against this card and the Pisa reference. Return ONLY the score JSON."
+                let eyes: ShotEyesScore
                 do {
-                    let result = try await gw.complete(task: "look_review", messages: [
-                        LLMMessage(role: "user", text: prompt, imagePNG: try Data(contentsOf: URL(fileURLWithPath: strip))),
+                    let result = try await gw.completeJSON(task: "look_review", messages: [
+                        LLMMessage(role: "user", text: eyesPrompt, imagePNG: try Data(contentsOf: URL(fileURLWithPath: strip))),
                         LLMMessage(role: "user", text: "Pisa golden reference.", imagePNG: pisa),
-                    ], templateHash: LLMGateway.hash(prompt))
-                    try Data(result.text.utf8).write(to: rd.appendingPathComponent("critique.raw.txt"))
-                    if let obj = try? JSONSerialization.jsonObject(with: Data(result.text.utf8)) as? [String: Any] {
-                        rawCamera = obj["camera"] as? [[String: Any]]
-                    }
-                    eyes = parseEyes(result.text, shotID)
+                    ], schema: "schemas/shot_eyes_scores.schema.json", templateHash: LLMGateway.hash(eyesPrompt), maxRepairs: 2)
+                    try Data(result.text.utf8).write(to: rd.appendingPathComponent("critique.json"))
+                    eyes = try JSONDecoder().decode(ShotEyesScore.self, from: Data(result.text.utf8))
                 } catch {
                     try Data("\(error)".utf8).write(to: rd.appendingPathComponent("critique.error.txt"))
-                    eyes = ShotEyes(shot: shotID, story: 3, characters: 3, setting: 3, framing: 3, light: 3,
-                                    pisaQuality: false, reasons: ["eyes failed: \(error)"],
-                                    fix: ShotEyesFix(distMult: 1.2, azDelta: 0, elDelta: 0))
+                    eyes = ShotEyesScore(shot: shotID, story: 3, characters: 3, setting: 3, framing: 3, light: 3,
+                                         pisaQuality: false, reasons: ["eyes failed: \(error)"])
                 }
                 let scoresOK = min(eyes.story, eyes.characters, eyes.setting, eyes.framing, eyes.light) >= 4
                 passed = imageIssues.isEmpty && picIssues.isEmpty && scoresOK && eyes.pisaQuality
                 lastFailures = imageIssues + picIssues.map { "\($0["check"] ?? "?") \($0["hint"] ?? "")" } + (passed ? [] : ["critic \(eyes.story)/\(eyes.characters)/\(eyes.setting)/\(eyes.framing)/\(eyes.light) pisa=\(eyes.pisaQuality)"])
                 print("shot \(shotID) round \(round): \(passed ? "PASS" : "fail")")
                 if passed { break }
-                shotList[shotID - 1] = apply(eyes, to: shot, camera: rawCamera)
+                var edit: CameraEdit? = nil
+                if let fixTemplate = try? String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/shot_fix.md"), encoding: .utf8) {
+                    let fixPrompt = fixTemplate
+                        .replacingOccurrences(of: "{{shot}}", with: jsonText(shot))
+                        .replacingOccurrences(of: "{{card}}", with: jsonText(card))
+                        .replacingOccurrences(of: "{{failures}}", with: (imageIssues + picIssues.map { "\($0["check"] ?? "?"): \($0["hint"] ?? "")" }).joined(separator: "\n"))
+                        .replacingOccurrences(of: "{{scores}}", with: jsonText(["story": eyes.story, "characters": eyes.characters, "setting": eyes.setting, "framing": eyes.framing, "light": eyes.light, "pisa": eyes.pisaQuality]))
+                    if let r = try? await gw.completeJSON(task: "director_shots", messages: [LLMMessage(role: "user", text: fixPrompt)],
+                                                          schema: "schemas/shot_camera_edit.schema.json", templateHash: LLMGateway.hash(fixPrompt), maxRepairs: 2) {
+                        try? Data(r.text.utf8).write(to: rd.appendingPathComponent("fix.json"))
+                        edit = try? JSONDecoder().decode(CameraEdit.self, from: Data(r.text.utf8))
+                    }
+                }
+                shotList[shotID - 1] = apply(edit, to: shot)
                 shotsDoc["shots"] = shotList
                 try writeJSON(shotsDoc, root.appendingPathComponent("05_shots/shots.json"))
                 _ = try? await sidecar.run("node engine/scripts/assemble_film.mjs \"\(root.path)\"", timeout: 120) { _ in }
@@ -87,28 +96,6 @@ struct AIShotLoop: AsyncParsableCommand {
         print("shot loop: \(passed)/\(summary.count) passed")
     }
 
-    private func parseEyes(_ text: String, _ shot: Int) -> ShotEyes {
-        let obj = (try? JSONSerialization.jsonObject(with: Data(text.utf8))) as? [String: Any] ?? [:]
-        let scores = obj["scores"] as? [String: Any] ?? obj
-        func num(_ k: String, _ d: Int) -> Int {
-            if let v = scores[k] as? Int { return v }
-            if let v = scores[k] as? Double { return Int(v) }
-            if let v = scores[k] as? String, let i = Int(v) { return i }
-            return d
-        }
-        let fix = obj["fix"] as? [String: Any] ?? [:]
-        func fd(_ k: String, _ d: Double) -> Double {
-            if let v = fix[k] as? Double { return v }
-            if let v = fix[k] as? Int { return Double(v) }
-            return d
-        }
-        let pisa = (obj["pisa_quality"] as? Bool) ?? (obj["pisaQuality"] as? Bool) ?? false
-        let reasons = (obj["reasons"] as? [String]) ?? []
-        return ShotEyes(shot: shot, story: num("story", 3), characters: num("characters", 3), setting: num("setting", 3),
-                        framing: num("framing", 3), light: num("light", 3), pisaQuality: pisa, reasons: reasons,
-                        fix: ShotEyesFix(distMult: fd("dist_mult", 1.0), azDelta: fd("az_delta", 0), elDelta: fd("el_delta", 0)))
-    }
-
     private func readJSON(_ url: URL) throws -> [String: Any] {
         (try JSONSerialization.jsonObject(with: Data(contentsOf: url))) as? [String: Any] ?? [:]
     }
@@ -118,29 +105,29 @@ struct AIShotLoop: AsyncParsableCommand {
     private func writeJSON(_ v: [String: Any], _ url: URL) throws {
         try JSONSerialization.data(withJSONObject: v, options: [.prettyPrinted, .sortedKeys]).write(to: url)
     }
-    private func apply(_ e: ShotEyes, to shot: [String: Any], camera: [[String: Any]]? = nil) -> [String: Any] {
+    private func apply(_ e: CameraEdit?, to shot: [String: Any]) -> [String: Any] {
         var s = shot
-        if let camera, !camera.isEmpty { s["cams"] = camera; return s }
         var cams = (s["cams"] as? [[String: Any]]) ?? []
         if !cams.isEmpty {
             var c = cams[0]
             let d = (c["dist"] as? Double) ?? Double(c["dist"] as? Int ?? 40)
-            c["dist"] = max(1.5, min(260, d * e.fix.distMult))
+            c["dist"] = max(2, min(260, d * (e?.distMult ?? 1.1)))
             let az = (c["az_deg"] as? Double) ?? Double(c["az_deg"] as? Int ?? 0)
-            c["az_deg"] = max(-180, min(180, az + e.fix.azDelta))
+            c["az_deg"] = max(-180, min(180, az + (e?.azDelta ?? 0)))
             let el = (c["el_deg"] as? Double) ?? Double(c["el_deg"] as? Int ?? 0)
-            c["el_deg"] = max(-10, min(60, el + e.fix.elDelta))
+            c["el_deg"] = max(-10, min(60, el + (e?.elDelta ?? 0)))
             cams[0] = c; s["cams"] = cams
         }
         return s
     }
 }
 
-struct ShotEyes: Codable {
+struct ShotEyesScore: Codable {
     var shot: Int; var story: Int; var characters: Int; var setting: Int; var framing: Int; var light: Int
-    var pisaQuality: Bool; var reasons: [String]; var fix: ShotEyesFix
-    enum CodingKeys: String, CodingKey { case shot, story, characters, setting, framing, light, reasons, fix; case pisaQuality = "pisa_quality" }
+    var pisaQuality: Bool; var reasons: [String]
+    enum CodingKeys: String, CodingKey { case shot, story, characters, setting, framing, light, reasons; case pisaQuality = "pisa_quality" }
 }
-struct ShotEyesFix: Codable { var distMult: Double; var azDelta: Double; var elDelta: Double
-    enum CodingKeys: String, CodingKey { case distMult = "dist_mult"; case azDelta = "az_delta"; case elDelta = "el_delta" }
+struct CameraEdit: Codable {
+    var shot: Int; var distMult: Double; var azDelta: Double; var elDelta: Double; var reason: String
+    enum CodingKeys: String, CodingKey { case shot, reason; case distMult = "dist_mult"; case azDelta = "az_delta"; case elDelta = "el_delta" }
 }
