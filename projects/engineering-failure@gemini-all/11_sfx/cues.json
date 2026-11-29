@@ -1,0 +1,1528 @@
+{
+ "version": 1,
+ "beds": [
+  {
+   "at": 0.0,
+   "name": "amb_modern",
+   "desc": "piazza today: breeze, sparrows, tourists chatting (shots 1-2)",
+   "kind": "bed",
+   "level": -26,
+   "pan": 0.0,
+   "send": 0.0,
+   "gen": "amb",
+   "params": {
+    "dur": 4.053628,
+    "birds": 0.45,
+    "chatter": 0.8,
+    "site": 0.0,
+    "seed": 11
+   }
+  },
+  {
+   "at": 3.859054,
+   "name": "amb_site",
+   "desc": "1173 building site: breeze, sparrows, distant chisels and mallets (shots 3-6)",
+   "kind": "bed",
+   "level": -27,
+   "pan": 0.0,
+   "send": 0.0,
+   "gen": "amb",
+   "params": {
+    "dur": 9.177414,
+    "birds": 0.4,
+    "chatter": 0.0,
+    "site": 1.0,
+    "seed": 12
+   }
+  },
+  {
+   "at": 13.036468,
+   "name": "amb_war",
+   "desc": "breeze (war shot)",
+   "kind": "bed",
+   "level": -30,
+   "pan": 0.0,
+   "send": 0.0,
+   "gen": "amb",
+   "params": {
+    "dur": 1.783596,
+    "birds": 0.2,
+    "chatter": 0.0,
+    "site": 0.0,
+    "seed": 13
+   }
+  },
+  {
+   "at": 14.820064,
+   "name": "amb_pause",
+   "desc": "a hundred quiet years: wind, a few birds (shots 8-11)",
+   "kind": "bed",
+   "level": -30,
+   "pan": 0.0,
+   "send": 0.0,
+   "gen": "amb",
+   "params": {
+    "dur": 7.97754,
+    "birds": 0.25,
+    "chatter": 0.0,
+    "site": 0.0,
+    "seed": 14
+   }
+  },
+  {
+   "at": 22.797604,
+   "name": "amb_rebuild",
+   "desc": "building again: breeze, distant mallets (shots 12-13)",
+   "kind": "bed",
+   "level": -28,
+   "pan": 0.0,
+   "send": 0.0,
+   "gen": "amb",
+   "params": {
+    "dur": 5.934511,
+    "birds": 0.4,
+    "chatter": 0.0,
+    "site": 0.8,
+    "seed": 15
+   }
+  },
+  {
+   "at": 28.732115,
+   "name": "amb_today",
+   "desc": "piazza today: tourists chatting, birds (shots 14-15)",
+   "kind": "bed",
+   "level": -26,
+   "pan": 0.0,
+   "send": 0.0,
+   "gen": "amb",
+   "params": {
+    "dur": 4.442776,
+    "birds": 0.4,
+    "chatter": 0.8,
+    "site": 0.0,
+    "seed": 16
+   }
+  }
+ ],
+ "events": [
+  {
+   "at": 2.250574,
+   "name": "shutter",
+   "desc": "a tourist's camera click on the cut to the close-up",
+   "kind": "event",
+   "level": -16,
+   "pan": 0.3,
+   "send": 0.12,
+   "gen": "shutter",
+   "params": {},
+   "seeds": [
+    348221360,
+    474410334
+   ]
+  },
+  {
+   "at": 3.859054,
+   "name": "flash",
+   "desc": "swell into the white flash (119)",
+   "kind": "event",
+   "level": -10,
+   "pan": 0.0,
+   "send": 0.1,
+   "gen": "flash",
+   "params": {
+    "dur": 0.729653
+   },
+   "seeds": [
+    226410115
+   ]
+  },
+  {
+   "at": 20.300569,
+   "name": "flash",
+   "desc": "swell into the white flash (626)",
+   "kind": "event",
+   "level": -10,
+   "pan": 0.0,
+   "send": 0.1,
+   "gen": "flash",
+   "params": {
+    "dur": 0.729653
+   },
+   "seeds": [
+    667667990
+   ]
+  },
+  {
+   "at": 6.275016,
+   "name": "whoosh_cam",
+   "desc": "camera glide (180)",
+   "kind": "event",
+   "level": -16,
+   "pan": 0.0,
+   "send": 0.1,
+   "gen": "whoosh_cam",
+   "params": {
+    "dur": 0.875584
+   },
+   "seeds": [
+    343167790
+   ]
+  },
+  {
+   "at": 24.25691,
+   "name": "whoosh_cam",
+   "desc": "camera glide (724)",
+   "kind": "event",
+   "level": -16,
+   "pan": 0.0,
+   "send": 0.1,
+   "gen": "whoosh_cam",
+   "params": {
+    "dur": 1.556593
+   },
+   "seeds": [
+    532865929
+   ]
+  },
+  {
+   "at": 32.445238,
+   "name": "whoosh_cam",
+   "desc": "camera glide (978)",
+   "kind": "event",
+   "level": -16,
+   "pan": 0.0,
+   "send": 0.1,
+   "gen": "whoosh_cam",
+   "params": {
+    "dur": 1.459306
+   },
+   "seeds": [
+    3109597
+   ]
+  },
+  {
+   "at": 6.780972,
+   "name": "chisel",
+   "desc": "builder 0 hammer on stone",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.25,
+   "send": 0.12,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    478729483
+   ]
+  },
+  {
+   "at": 7.529334,
+   "name": "chisel",
+   "desc": "builder 0 hammer on stone",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.25,
+   "send": 0.12,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    562354839
+   ]
+  },
+  {
+   "at": 8.277696,
+   "name": "chisel",
+   "desc": "builder 0 hammer on stone",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.25,
+   "send": 0.12,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    50763958
+   ]
+  },
+  {
+   "at": 6.81317,
+   "name": "chisel",
+   "desc": "builder 2 hammer on stone",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.25,
+   "send": 0.12,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    355268589
+   ]
+  },
+  {
+   "at": 7.561532,
+   "name": "chisel",
+   "desc": "builder 2 hammer on stone",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.25,
+   "send": 0.12,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    248526690
+   ]
+  },
+  {
+   "at": 8.309894,
+   "name": "chisel",
+   "desc": "builder 2 hammer on stone",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.25,
+   "send": 0.12,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    594946613
+   ]
+  },
+  {
+   "at": 7.342459,
+   "name": "chisel",
+   "desc": "builder 3 hammer on stone",
+   "kind": "event",
+   "level": -14,
+   "pan": 0.25,
+   "send": 0.12,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    991826901
+   ]
+  },
+  {
+   "at": 8.090821,
+   "name": "chisel",
+   "desc": "builder 3 hammer on stone",
+   "kind": "event",
+   "level": -14,
+   "pan": 0.25,
+   "send": 0.12,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    429703366
+   ]
+  },
+  {
+   "at": 4.535885,
+   "name": "chisel",
+   "desc": "builder 0 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    506576926
+   ]
+  },
+  {
+   "at": 5.284248,
+   "name": "chisel",
+   "desc": "builder 0 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    754162092
+   ]
+  },
+  {
+   "at": 6.03261,
+   "name": "chisel",
+   "desc": "builder 0 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    1047399342
+   ]
+  },
+  {
+   "at": 4.568083,
+   "name": "chisel",
+   "desc": "builder 2 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    329103870
+   ]
+  },
+  {
+   "at": 5.316446,
+   "name": "chisel",
+   "desc": "builder 2 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    60892735
+   ]
+  },
+  {
+   "at": 6.064808,
+   "name": "chisel",
+   "desc": "builder 2 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    269788534
+   ]
+  },
+  {
+   "at": 4.34901,
+   "name": "chisel",
+   "desc": "builder 3 hammer on stone",
+   "kind": "event",
+   "level": -24,
+   "pan": 0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    683116431
+   ]
+  },
+  {
+   "at": 5.097372,
+   "name": "chisel",
+   "desc": "builder 3 hammer on stone",
+   "kind": "event",
+   "level": -24,
+   "pan": 0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    72097968
+   ]
+  },
+  {
+   "at": 5.845734,
+   "name": "chisel",
+   "desc": "builder 3 hammer on stone",
+   "kind": "event",
+   "level": -24,
+   "pan": 0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    1039447310
+   ]
+  },
+  {
+   "at": 6.594096,
+   "name": "chisel",
+   "desc": "builder 3 hammer on stone",
+   "kind": "event",
+   "level": -24,
+   "pan": 0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    954444627
+   ]
+  },
+  {
+   "at": 4.146549,
+   "name": "chisel",
+   "desc": "builder 5 hammer on stone",
+   "kind": "event",
+   "level": -24,
+   "pan": 0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    354460750
+   ]
+  },
+  {
+   "at": 4.894911,
+   "name": "chisel",
+   "desc": "builder 5 hammer on stone",
+   "kind": "event",
+   "level": -24,
+   "pan": 0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    186308435
+   ]
+  },
+  {
+   "at": 5.643274,
+   "name": "chisel",
+   "desc": "builder 5 hammer on stone",
+   "kind": "event",
+   "level": -24,
+   "pan": 0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    405576999
+   ]
+  },
+  {
+   "at": 6.391636,
+   "name": "chisel",
+   "desc": "builder 5 hammer on stone",
+   "kind": "event",
+   "level": -24,
+   "pan": 0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    784812492
+   ]
+  },
+  {
+   "at": 3.951203,
+   "name": "chisel",
+   "desc": "builder 6 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    921757778
+   ]
+  },
+  {
+   "at": 4.699565,
+   "name": "chisel",
+   "desc": "builder 6 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    63262924
+   ]
+  },
+  {
+   "at": 5.447926,
+   "name": "chisel",
+   "desc": "builder 6 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    722069537
+   ]
+  },
+  {
+   "at": 6.196289,
+   "name": "chisel",
+   "desc": "builder 6 hammer on stone",
+   "kind": "event",
+   "level": -22,
+   "pan": -0.25,
+   "send": 0.12,
+   "lpf": 6000,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    498669045
+   ]
+  },
+  {
+   "at": 8.920476,
+   "name": "chisel",
+   "desc": "builder 0 hammer on stone",
+   "kind": "event",
+   "level": -14,
+   "pan": -0.25,
+   "send": 0.12,
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "seeds": [
+    286971147
+   ]
+  },
+  {
+   "at": 6.94059,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": -0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    1046667677
+   ]
+  },
+  {
+   "at": 7.635498,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": -0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    288894258
+   ]
+  },
+  {
+   "at": 8.330406,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": -0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    556743184
+   ]
+  },
+  {
+   "at": 7.357661,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": 0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    335315850
+   ]
+  },
+  {
+   "at": 8.052569,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": 0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    818402496
+   ]
+  },
+  {
+   "at": 8.747477,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": 0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    339228795
+   ]
+  },
+  {
+   "at": 22.923467,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": -0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    358540406
+   ]
+  },
+  {
+   "at": 23.618374,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": -0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    967328871
+   ]
+  },
+  {
+   "at": 24.313282,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": -0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    760670870
+   ]
+  },
+  {
+   "at": 25.00819,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": -0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    375980437
+   ]
+  },
+  {
+   "at": 23.340537,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": 0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    741590338
+   ]
+  },
+  {
+   "at": 24.035444,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": 0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    759027025
+   ]
+  },
+  {
+   "at": 24.730352,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": 0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    159795515
+   ]
+  },
+  {
+   "at": 25.42526,
+   "name": "scaffold_hammer",
+   "desc": "hammer up on the scaffold",
+   "kind": "event",
+   "level": -18,
+   "pan": 0.2,
+   "send": 0.3,
+   "lpf": 5000,
+   "gen": "scaffold_hammer",
+   "params": {
+    "amount": 0.5
+   },
+   "seeds": [
+    911703998
+   ]
+  },
+  {
+   "at": 9.30713,
+   "name": "squelch",
+   "desc": "feet sink into the soft ground: squelch + bubbles",
+   "kind": "event",
+   "level": -6,
+   "pan": 0.1,
+   "send": 0.12,
+   "gen": "squelch",
+   "params": {},
+   "seeds": [
+    361830325
+   ]
+  },
+  {
+   "at": 9.436846,
+   "name": "whoa",
+   "desc": "builder: 'whoa!'",
+   "kind": "event",
+   "level": -10,
+   "pan": 0.1,
+   "send": 0.12,
+   "gen": "whoa",
+   "params": {
+    "pitch": 150,
+    "mix": 0.45
+   },
+   "seeds": [
+    576431789
+   ]
+  },
+  {
+   "at": 11.998739,
+   "name": "stone_creak",
+   "desc": "the tower grinds over on its soft base (370-396)",
+   "kind": "event",
+   "level": -6,
+   "pan": 0.0,
+   "send": 0.25,
+   "gen": "stone_creak",
+   "params": {
+    "dur": 0.924227,
+    "f0": 40,
+    "f1": 70,
+    "rough": 0.3,
+    "noise": 0.12,
+    "scale": 1.2,
+    "kind": "timber"
+   },
+   "seeds": [
+    776152513
+   ]
+  },
+  {
+   "at": 12.841893,
+   "name": "settle",
+   "desc": "the lean settles: low stone thud",
+   "kind": "event",
+   "level": -10,
+   "pan": 0.0,
+   "send": 0.2,
+   "gen": "settle",
+   "params": {},
+   "seeds": [
+    659535760
+   ]
+  },
+  {
+   "at": 12.128455,
+   "name": "gasp",
+   "desc": "builder on the scaffold gasps",
+   "kind": "event",
+   "level": -20,
+   "pan": -0.3,
+   "send": 0.3,
+   "gen": "gasp",
+   "params": {},
+   "seeds": [
+    337602249
+   ]
+  },
+  {
+   "at": 12.258171,
+   "name": "gasp",
+   "desc": "builder on the scaffold gasps",
+   "kind": "event",
+   "level": -20,
+   "pan": 0.0,
+   "send": 0.3,
+   "gen": "gasp",
+   "params": {},
+   "seeds": [
+    632370210
+   ]
+  },
+  {
+   "at": 12.420316,
+   "name": "gasp",
+   "desc": "builder on the scaffold gasps",
+   "kind": "event",
+   "level": -20,
+   "pan": 0.3,
+   "send": 0.3,
+   "gen": "gasp",
+   "params": {},
+   "seeds": [
+    774539671
+   ]
+  },
+  {
+   "at": 13.133755,
+   "name": "boots",
+   "desc": "16 soldiers marching in step",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.1,
+   "send": 0.15,
+   "gen": "boots",
+   "params": {
+    "vel": 0.8,
+    "count": 16,
+    "spread": 0.008,
+    "a": 0.5,
+    "b": 0.6
+   },
+   "seeds": [
+    801370087
+   ]
+  },
+  {
+   "at": 13.62019,
+   "name": "boots",
+   "desc": "16 soldiers marching in step",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.1,
+   "send": 0.15,
+   "gen": "boots",
+   "params": {
+    "vel": 0.8,
+    "count": 16,
+    "spread": 0.008,
+    "a": 0.5,
+    "b": 0.6
+   },
+   "seeds": [
+    460029380
+   ]
+  },
+  {
+   "at": 14.106625,
+   "name": "boots",
+   "desc": "16 soldiers marching in step",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.1,
+   "send": 0.15,
+   "gen": "boots",
+   "params": {
+    "vel": 0.8,
+    "count": 16,
+    "spread": 0.008,
+    "a": 0.5,
+    "b": 0.6
+   },
+   "seeds": [
+    991565621
+   ]
+  },
+  {
+   "at": 14.593061,
+   "name": "boots",
+   "desc": "16 soldiers marching in step",
+   "kind": "event",
+   "level": -12,
+   "pan": -0.1,
+   "send": 0.15,
+   "gen": "boots",
+   "params": {
+    "vel": 0.8,
+    "count": 16,
+    "spread": 0.008,
+    "a": 0.5,
+    "b": 0.6
+   },
+   "seeds": [
+    545944859
+   ]
+  },
+  {
+   "at": 13.814764,
+   "name": "tool_drop",
+   "desc": "builders drop their hammers",
+   "kind": "event",
+   "level": -14,
+   "pan": -0.2,
+   "send": 0.12,
+   "gen": "tool_drop",
+   "params": {},
+   "seeds": [
+    651899838
+   ]
+  },
+  {
+   "at": 13.882865,
+   "name": "tool_drop",
+   "desc": "builders drop their hammers",
+   "kind": "event",
+   "level": -14,
+   "pan": 0.0,
+   "send": 0.12,
+   "gen": "tool_drop",
+   "params": {},
+   "seeds": [
+    583394608
+   ]
+  },
+  {
+   "at": 13.970424,
+   "name": "tool_drop",
+   "desc": "builders drop their hammers",
+   "kind": "event",
+   "level": -14,
+   "pan": 0.2,
+   "send": 0.12,
+   "gen": "tool_drop",
+   "params": {},
+   "seeds": [
+    212978900
+   ]
+  },
+  {
+   "at": 17.93325,
+   "name": "drip",
+   "desc": "water squeezed out of the soil",
+   "kind": "event",
+   "level": -16,
+   "pan": 0.2,
+   "send": 0.12,
+   "gen": "drip",
+   "params": {},
+   "seeds": [
+    855699732
+   ]
+  },
+  {
+   "at": 18.387257,
+   "name": "drip",
+   "desc": "water squeezed out of the soil",
+   "kind": "event",
+   "level": -16,
+   "pan": 0.2,
+   "send": 0.12,
+   "gen": "drip",
+   "params": {},
+   "seeds": [
+    161002144
+   ]
+  },
+  {
+   "at": 18.776405,
+   "name": "drip",
+   "desc": "water squeezed out of the soil",
+   "kind": "event",
+   "level": -16,
+   "pan": 0.2,
+   "send": 0.12,
+   "gen": "drip",
+   "params": {},
+   "seeds": [
+    554669546
+   ]
+  },
+  {
+   "at": 18.160254,
+   "name": "dry_crack",
+   "desc": "the soil dries and cracks",
+   "kind": "event",
+   "level": -18,
+   "pan": 0.0,
+   "send": 0.12,
+   "gen": "dry_crack",
+   "params": {
+    "dur": 1.167445,
+    "f0": 160,
+    "f1": 260,
+    "rough": 0.4,
+    "noise": 0.2,
+    "scale": 0.6,
+    "kind": "wood"
+   },
+   "seeds": [
+    188463173
+   ]
+  },
+  {
+   "at": 19.554701,
+   "name": "tok",
+   "desc": "hammer hits rock-hard ground: 'tok'",
+   "kind": "event",
+   "level": -4,
+   "pan": 0.05,
+   "send": 0.12,
+   "gen": "tok",
+   "params": {},
+   "seeds": [
+    936810009
+   ]
+  },
+  {
+   "at": 19.58713,
+   "name": "boing",
+   "desc": "cartoon boing as the hammer bounces",
+   "kind": "event",
+   "level": -10,
+   "pan": 0.05,
+   "send": 0.12,
+   "gen": "boing",
+   "params": {
+    "f0": 230.0
+   },
+   "seeds": [
+    1022060246
+   ]
+  },
+  {
+   "at": 20.495143,
+   "name": "stack",
+   "desc": "time-lapse floors stacking",
+   "kind": "event",
+   "level": -22,
+   "pan": 0.1,
+   "send": 0.2,
+   "gen": "stack",
+   "params": {},
+   "seeds": [
+    890970876
+   ]
+  },
+  {
+   "at": 20.616752,
+   "name": "stack",
+   "desc": "time-lapse floors stacking",
+   "kind": "event",
+   "level": -22,
+   "pan": 0.1,
+   "send": 0.2,
+   "gen": "stack",
+   "params": {},
+   "seeds": [
+    441182921
+   ]
+  },
+  {
+   "at": 20.738361,
+   "name": "stack",
+   "desc": "time-lapse floors stacking",
+   "kind": "event",
+   "level": -22,
+   "pan": 0.1,
+   "send": 0.2,
+   "gen": "stack",
+   "params": {},
+   "seeds": [
+    686243111
+   ]
+  },
+  {
+   "at": 20.85997,
+   "name": "stack",
+   "desc": "time-lapse floors stacking",
+   "kind": "event",
+   "level": -22,
+   "pan": 0.1,
+   "send": 0.2,
+   "gen": "stack",
+   "params": {},
+   "seeds": [
+    439721664
+   ]
+  },
+  {
+   "at": 20.981579,
+   "name": "stack",
+   "desc": "time-lapse floors stacking",
+   "kind": "event",
+   "level": -22,
+   "pan": 0.1,
+   "send": 0.2,
+   "gen": "stack",
+   "params": {},
+   "seeds": [
+    911082861
+   ]
+  },
+  {
+   "at": 21.103188,
+   "name": "stack",
+   "desc": "time-lapse floors stacking",
+   "kind": "event",
+   "level": -22,
+   "pan": 0.1,
+   "send": 0.2,
+   "gen": "stack",
+   "params": {},
+   "seeds": [
+    830871556
+   ]
+  },
+  {
+   "at": 21.224796,
+   "name": "stack",
+   "desc": "time-lapse floors stacking",
+   "kind": "event",
+   "level": -22,
+   "pan": 0.1,
+   "send": 0.2,
+   "gen": "stack",
+   "params": {},
+   "seeds": [
+    1046623974
+   ]
+  },
+  {
+   "at": 21.346405,
+   "name": "stack",
+   "desc": "time-lapse floors stacking",
+   "kind": "event",
+   "level": -22,
+   "pan": 0.1,
+   "send": 0.2,
+   "gen": "stack",
+   "params": {},
+   "seeds": [
+    781102678
+   ]
+  },
+  {
+   "at": 21.078866,
+   "name": "topple_creak",
+   "desc": "overloaded tower creaks",
+   "kind": "event",
+   "level": -10,
+   "pan": 0.0,
+   "send": 0.25,
+   "gen": "topple_creak",
+   "params": {
+    "dur": 0.583722,
+    "f0": 50,
+    "f1": 30,
+    "rough": 0.35,
+    "scale": 1.3,
+    "kind": "timber"
+   },
+   "seeds": [
+    970323659
+   ]
+  },
+  {
+   "at": 22.051737,
+   "name": "topple_air",
+   "desc": "air rush as it topples (664 -> 680)",
+   "kind": "event",
+   "level": -9,
+   "pan": 0.0,
+   "send": 0.15,
+   "gen": "topple_air",
+   "params": {
+    "dur": 0.535079,
+    "amount": 0.53,
+    "f0": 200,
+    "f1": 1400,
+    "rate": 0.9,
+    "attack": 0.05,
+    "release": 0.2
+   },
+   "seeds": [
+    1001624850
+   ]
+  },
+  {
+   "at": 22.051737,
+   "name": "crash",
+   "desc": "the tower hits the ground: crack, boom, debris",
+   "kind": "event",
+   "level": -2,
+   "pan": 0.0,
+   "send": 0.2,
+   "gen": "crash",
+   "params": {},
+   "seeds": [
+    468747139
+   ]
+  },
+  {
+   "at": 26.818803,
+   "name": "pop",
+   "desc": "banana pops in",
+   "kind": "event",
+   "level": -14,
+   "pan": 0.4,
+   "send": 0.12,
+   "gen": "pop",
+   "params": {},
+   "seeds": [
+    242899578
+   ]
+  },
+  {
+   "at": 30.126564,
+   "name": "quake",
+   "desc": "earthquake rumble: deep roar, rattling windows and tiles (929-990)",
+   "kind": "event",
+   "level": -5,
+   "pan": 0.0,
+   "send": 0.1,
+   "gen": "quake",
+   "params": {
+    "dur": 2.464606
+   },
+   "seeds": [
+    105424421
+   ]
+  },
+  {
+   "at": 30.256279,
+   "name": "tourist_gasp",
+   "desc": "tourists: 'whoa!'",
+   "kind": "event",
+   "level": -14,
+   "pan": -0.4,
+   "send": 0.12,
+   "gen": "tourist_gasp",
+   "params": {
+    "pitch": 190,
+    "mix": 0.5
+   },
+   "seeds": [
+    171612894
+   ]
+  },
+  {
+   "at": 30.483282,
+   "name": "tourist_gasp",
+   "desc": "tourists: 'whoa!'",
+   "kind": "event",
+   "level": -14,
+   "pan": 0.0,
+   "send": 0.12,
+   "gen": "tourist_gasp",
+   "params": {
+    "pitch": 240,
+    "mix": 0.5
+   },
+   "seeds": [
+    919339117
+   ]
+  },
+  {
+   "at": 30.677856,
+   "name": "tourist_gasp",
+   "desc": "tourists: 'whoa!'",
+   "kind": "event",
+   "level": -14,
+   "pan": 0.4,
+   "send": 0.12,
+   "gen": "tourist_gasp",
+   "params": {
+    "pitch": 130,
+    "mix": 0.5
+   },
+   "seeds": [
+    408884247
+   ]
+  }
+ ],
+ "derive": [
+  {
+   "from": "hammer",
+   "select": {
+    "onScreen": true
+   },
+   "gen": "chisel",
+   "params": {
+    "amount": 0.7
+   },
+   "level_rel_voice": -16,
+   "distance_fx": true
+  },
+  {
+   "from": "footfall",
+   "select": {
+    "countMin": 8
+   },
+   "gen": "boots",
+   "params": {
+    "vel": 0.8
+   },
+   "level_rel_voice": -18
+  },
+  {
+   "from": "fx:burst",
+   "gen": "tok",
+   "params": {},
+   "level_rel_voice": -8
+  },
+  {
+   "from": "fx:banana",
+   "gen": "pop",
+   "params": {},
+   "level_rel_voice": -14
+  },
+  {
+   "from": "kick",
+   "gen": "whoosh_cam",
+   "params": {
+    "dur": 0.875584
+   },
+   "level_rel_voice": -16
+  },
+  {
+   "from": "flash",
+   "gen": "flash",
+   "params": {
+    "dur": 0.729653
+   },
+   "level_rel_voice": -10
+  },
+  {
+   "from": "shake:quake",
+   "gen": "quake",
+   "params": {},
+   "level_rel_voice": -5
+  }
+ ],
+ "expand_derive": false,
+ "derive_seed": 2026
+}

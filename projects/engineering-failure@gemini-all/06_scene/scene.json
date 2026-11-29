@@ -1,0 +1,69 @@
+{
+  "pieces" : [
+    {
+      "id" : "ground",
+      "params" : {
+        "size" : [
+          400,
+          400
+        ]
+      },
+      "type" : "groundPlane"
+    },
+    {
+      "id" : "piazza",
+      "params" : {
+        "size" : [
+          120,
+          120
+        ],
+        "y" : 0.02
+      },
+      "type" : "pavedSquare"
+    },
+    {
+      "id" : "campanile",
+      "params" : {
+
+      },
+      "type" : "campanile"
+    },
+    {
+      "id" : "basilica",
+      "params" : {
+        "at" : [
+          40,
+          0
+        ],
+        "rotate" : -90
+      },
+      "type" : "basilica"
+    },
+    {
+      "id" : "arcades",
+      "params" : {
+        "at" : [
+          -40,
+          0
+        ],
+        "rotate" : 90
+      },
+      "type" : "arcadeRow"
+    },
+    {
+      "id" : "blocks",
+      "params" : {
+        "blocks" : [
+          {
+            "n" : 5,
+            "x" : 8,
+            "z" : 8
+          }
+        ],
+        "y" : 0.02
+      },
+      "type" : "siteBlocks"
+    }
+  ],
+  "version" : 1
+}

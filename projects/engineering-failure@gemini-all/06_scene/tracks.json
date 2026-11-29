@@ -1,0 +1,312 @@
+{
+  "fps" : 30,
+  "tracks" : {
+    "1" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    },
+    "2" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 0,
+          "b" : 1,
+          "from" : 69,
+          "kind" : "smooth",
+          "to" : 139
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "from" : 69,
+          "kind" : "const"
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    },
+    "3" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 0,
+          "from" : 139,
+          "kind" : "const"
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "from" : 139,
+          "kind" : "const"
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    },
+    "4" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 0,
+          "from" : 220,
+          "kind" : "const"
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "b" : 1,
+          "from" : 220,
+          "kind" : "smooth",
+          "to" : 290
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    },
+    "5" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 1,
+          "from" : 290,
+          "kind" : "const"
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "from" : 290,
+          "kind" : "const"
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    },
+    "6" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 0,
+          "from" : 380,
+          "kind" : "const"
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "b" : 1,
+          "from" : 380,
+          "kind" : "smooth",
+          "to" : 470
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    },
+    "7" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 0,
+          "from" : 470,
+          "kind" : "const"
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "from" : 470,
+          "kind" : "const"
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    },
+    "8" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 0,
+          "from" : 550,
+          "kind" : "const"
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "from" : 550,
+          "kind" : "const"
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    },
+    "9" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 0,
+          "from" : 640,
+          "kind" : "const"
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "from" : 640,
+          "kind" : "const"
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    },
+    "default" : {
+      "built" : [
+        {
+          "a" : 1,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "collapse" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "crack" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ],
+      "lean" : [
+        {
+          "a" : 0,
+          "from" : 0,
+          "kind" : "const"
+        }
+      ]
+    }
+  },
+  "version" : 1
+}

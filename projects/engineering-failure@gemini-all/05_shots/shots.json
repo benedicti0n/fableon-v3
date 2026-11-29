@@ -1,0 +1,415 @@
+{
+ "shakes": [
+  {
+   "from": 0,
+   "to": 30,
+   "gain": 0.5,
+   "rampIn": 2,
+   "rampOut": 2
+  }
+ ],
+ "shots": [
+  {
+   "a": 0,
+   "b": 69,
+   "cams": [
+    {
+     "az_deg": 48,
+     "dist": 2.131287297527707,
+     "el_deg": 5,
+     "f": 0,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 0,
+      "rate": 0.004
+     },
+     "target": [
+      0,
+      0.33,
+      6
+     ]
+    },
+    {
+     "az_deg": 58,
+     "dist": 2.387041773231032,
+     "dur": 35,
+     "el_deg": 7,
+     "f": 34,
+     "fov": 45,
+     "kind": "frame",
+     "target": [
+      0,
+      0.33,
+      6
+     ]
+    }
+   ],
+   "foreground": [],
+   "id": 1,
+   "light": "day",
+   "stage": "hook_pre",
+   "subjects": [
+    "cat",
+    "cat",
+    "caretaker"
+   ]
+  },
+  {
+   "a": 69,
+   "b": 139,
+   "cams": [
+    {
+     "az_deg": 76,
+     "dist": 33,
+     "el_deg": 5,
+     "f": 69,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 69,
+      "rate": 0.004
+     },
+     "target": [
+      0,
+      2,
+      8
+     ]
+    },
+    {
+     "az_deg": 86,
+     "dist": 36.96,
+     "dur": 35,
+     "el_deg": 7,
+     "f": 104,
+     "fov": 45,
+     "kind": "frame",
+     "target": [
+      0,
+      2,
+      8
+     ]
+    }
+   ],
+   "foreground": [],
+   "id": 2,
+   "light": "day",
+   "stage": "hook_post",
+   "subjects": [
+    "dust cloud",
+    "caretaker"
+   ]
+  },
+  {
+   "a": 139,
+   "b": 220,
+   "cams": [
+    {
+     "az_deg": 104,
+     "dist": 297.00000000000006,
+     "el_deg": 5,
+     "f": 139,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 139,
+      "rate": 0.004
+     },
+     "target": [
+      0,
+      25,
+      0
+     ]
+    },
+    {
+     "az_deg": 114,
+     "dist": 332.6400000000001,
+     "dur": 41,
+     "el_deg": 7,
+     "f": 179,
+     "fov": 45,
+     "kind": "frame",
+     "target": [
+      0,
+      25,
+      0
+     ]
+    }
+   ],
+   "foreground": [],
+   "id": 3,
+   "light": "day",
+   "stage": "setting",
+   "subjects": [
+    "campanile",
+    "venetianMan",
+    "venetianWoman"
+   ]
+  },
+  {
+   "a": 220,
+   "b": 290,
+   "cams": [
+    {
+     "az_deg": 132,
+     "dist": 8,
+     "el_deg": 5,
+     "f": 220,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 220,
+      "rate": 0.004
+     },
+     "target": [
+      0,
+      2,
+      8
+     ]
+    },
+    {
+     "az_deg": 142,
+     "dist": 8.96,
+     "dur": 35,
+     "el_deg": 7,
+     "f": 255,
+     "fov": 45,
+     "kind": "frame",
+     "target": [
+      0,
+      2,
+      8
+     ]
+    }
+   ],
+   "foreground": [],
+   "id": 4,
+   "light": "day",
+   "stage": "problem",
+   "subjects": [
+    "crack",
+    "pigeon"
+   ]
+  },
+  {
+   "a": 290,
+   "b": 380,
+   "cams": [
+    {
+     "az_deg": 160,
+     "dist": 176,
+     "el_deg": 5,
+     "f": 290,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 290,
+      "rate": 0.004
+     },
+     "target": "campanile.top"
+    },
+    {
+     "az_deg": 170,
+     "dist": 197.12,
+     "dur": 45,
+     "el_deg": 7,
+     "f": 335,
+     "fov": 45,
+     "kind": "frame",
+     "target": "campanile.top"
+    }
+   ],
+   "foreground": [],
+   "id": 5,
+   "light": "day",
+   "stage": "twist",
+   "subjects": [
+    "campanile",
+    "venetianMan"
+   ]
+  },
+  {
+   "a": 380,
+   "b": 470,
+   "cams": [
+    {
+     "az_deg": 188,
+     "dist": 14,
+     "el_deg": 5,
+     "f": 380,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 380,
+      "rate": 0.004
+     },
+     "target": [
+      0,
+      2,
+      8
+     ]
+    },
+    {
+     "az_deg": 198,
+     "dist": 15.680000000000001,
+     "dur": 45,
+     "el_deg": 7,
+     "f": 425,
+     "fov": 45,
+     "kind": "frame",
+     "target": [
+      0,
+      2,
+      8
+     ]
+    }
+   ],
+   "foreground": [],
+   "id": 6,
+   "light": "day",
+   "stage": "explanation",
+   "subjects": [
+    "townsfolk",
+    "townsfolk"
+   ]
+  },
+  {
+   "a": 470,
+   "b": 550,
+   "cams": [
+    {
+     "az_deg": 216,
+     "dist": 6.2162546177891445,
+     "el_deg": 5,
+     "f": 470,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 470,
+      "rate": 0.004
+     },
+     "target": [
+      3,
+      0.9625000000000001,
+      6
+     ]
+    },
+    {
+     "az_deg": 226,
+     "dist": 6.962205171923842,
+     "dur": 40,
+     "el_deg": 7,
+     "f": 510,
+     "fov": 45,
+     "kind": "frame",
+     "target": [
+      3,
+      0.9625000000000001,
+      6
+     ]
+    }
+   ],
+   "foreground": [],
+   "id": 7,
+   "light": "golden",
+   "stage": "consequence",
+   "subjects": [
+    "official",
+    "official",
+    "builder"
+   ]
+  },
+  {
+   "a": 550,
+   "b": 640,
+   "cams": [
+    {
+     "az_deg": 244,
+     "dist": 118.80000000000001,
+     "el_deg": 5,
+     "f": 550,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 550,
+      "rate": 0.004
+     },
+     "target": [
+      0,
+      25,
+      0
+     ]
+    },
+    {
+     "az_deg": 254,
+     "dist": 133.056,
+     "dur": 45,
+     "el_deg": 7,
+     "f": 595,
+     "fov": 45,
+     "kind": "frame",
+     "target": [
+      0,
+      25,
+      0
+     ]
+    }
+   ],
+   "foreground": [],
+   "id": 8,
+   "light": "day",
+   "stage": "callback_wide",
+   "subjects": [
+    "campanile",
+    "kid"
+   ]
+  },
+  {
+   "a": 640,
+   "b": 1022,
+   "cams": [
+    {
+     "az_deg": 272,
+     "dist": 4.391743522178304,
+     "el_deg": 5,
+     "f": 640,
+     "fov": 45,
+     "kind": "frame",
+     "push": {
+      "from": 640,
+      "rate": 0.004
+     },
+     "target": [
+      1,
+      1.1,
+      6
+     ]
+    },
+    {
+     "az_deg": 282,
+     "dist": 4.9187527448397015,
+     "dur": 191,
+     "el_deg": 7,
+     "f": 831,
+     "fov": 45,
+     "kind": "frame",
+     "target": [
+      1,
+      1.1,
+      6
+     ]
+    }
+   ],
+   "foreground": [],
+   "id": 9,
+   "light": "day",
+   "stage": "callback_close",
+   "subjects": [
+    "kid",
+    "kid",
+    "pigeon"
+   ]
+  }
+ ],
+ "version": 1
+}

@@ -1,0 +1,361 @@
+{
+ "version": 1,
+ "key": "Bb",
+ "tempo_bpm": 72,
+ "meter": "4/4",
+ "grid_offset_s": 0,
+ "rng_seed": 1902,
+ "duration_s": 34.1,
+ "tracks": {
+  "pad": 0.12,
+  "glock": 0.1,
+  "timp": 0.15,
+  "brass": 0.12
+ },
+ "events": [
+  {
+   "op": "note",
+   "track": "pad",
+   "at": 0,
+   "fn": "pad",
+   "args": [
+    [
+     233.08,
+     293.66,
+     349.23
+    ],
+    7.5,
+    0.38
+   ],
+   "kwargs": {
+    "att": 0.7,
+    "rel": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "pad",
+   "at": 8,
+   "fn": "pad",
+   "args": [
+    [
+     311.13,
+     392.0,
+     233.08
+    ],
+    7.5,
+    0.38
+   ],
+   "kwargs": {
+    "att": 0.7,
+    "rel": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "pad",
+   "at": 16,
+   "fn": "pad",
+   "args": [
+    [
+     349.23,
+     233.08,
+     293.66
+    ],
+    7.5,
+    0.38
+   ],
+   "kwargs": {
+    "att": 0.7,
+    "rel": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "pad",
+   "at": 24,
+   "fn": "pad",
+   "args": [
+    [
+     233.08,
+     293.66,
+     349.23
+    ],
+    7.5,
+    0.38
+   ],
+   "kwargs": {
+    "att": 0.7,
+    "rel": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "pad",
+   "at": 30,
+   "fn": "pad",
+   "args": [
+    [
+     233.08,
+     293.66,
+     349.23
+    ],
+    7.5,
+    0.38
+   ],
+   "kwargs": {
+    "att": 0.7,
+    "rel": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 1,
+   "fn": "glock",
+   "args": [
+    466.16,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 1.5,
+   "fn": "glock",
+   "args": [
+    523.25,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 2,
+   "fn": "glock",
+   "args": [
+    587.33,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 2.5,
+   "fn": "glock",
+   "args": [
+    523.25,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 3,
+   "fn": "glock",
+   "args": [
+    466.16,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 8,
+   "fn": "glock",
+   "args": [
+    523.25,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 8.5,
+   "fn": "glock",
+   "args": [
+    587.33,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 9,
+   "fn": "glock",
+   "args": [
+    698.46,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 16,
+   "fn": "glock",
+   "args": [
+    466.16,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 16.5,
+   "fn": "glock",
+   "args": [
+    523.25,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 17,
+   "fn": "glock",
+   "args": [
+    466.16,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 24,
+   "fn": "glock",
+   "args": [
+    466.16,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 24.5,
+   "fn": "glock",
+   "args": [
+    523.25,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "glock",
+   "at": 25,
+   "fn": "glock",
+   "args": [
+    587.33,
+    0.55
+   ],
+   "kwargs": {
+    "dur": 1.2
+   }
+  },
+  {
+   "op": "note",
+   "track": "timp",
+   "at": 10.2,
+   "fn": "timpani",
+   "args": [
+    116.54,
+    0.7
+   ],
+   "kwargs": {
+    "dur": 2.4
+   }
+  },
+  {
+   "op": "note",
+   "track": "timp",
+   "at": 26.0,
+   "fn": "timpani",
+   "args": [
+    87.31,
+    1.0
+   ],
+   "kwargs": {
+    "dur": 2.4
+   }
+  },
+  {
+   "op": "note",
+   "track": "timp",
+   "at": 30.0,
+   "fn": "timpani",
+   "args": [
+    116.54,
+    0.8
+   ],
+   "kwargs": {
+    "dur": 2.4
+   }
+  },
+  {
+   "op": "note",
+   "track": "brass",
+   "at": 26.0,
+   "fn": "brass",
+   "args": [
+    233.08,
+    1.2,
+    0.55
+   ],
+   "kwargs": {
+    "kind": "stab"
+   }
+  },
+  {
+   "op": "note",
+   "track": "brass",
+   "at": 30.0,
+   "fn": "brass",
+   "args": [
+    349.23,
+    1.2,
+    0.55
+   ],
+   "kwargs": {
+    "kind": "stab"
+   }
+  }
+ ]
+}

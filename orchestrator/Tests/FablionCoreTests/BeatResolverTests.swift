@@ -30,9 +30,8 @@ private func beat(_ anchor: String, lead: Int, ramp: Bool = false, frame: Int? =
 
 @Test func beatLeadRangesAndRamp() throws {
     let starts = BeatResolver.starts(words: words, fps: 30)
-    #expect(throws: StageError.self) {
-        try BeatResolver.resolve(["X": beat("L6W1", lead: 5)], starts: starts)
-    }
+    let auto = try BeatResolver.resolve(["X": beat("L6W1", lead: 5)], starts: starts)
+    #expect(auto.beats["X"]?.objectValue?["frame"]?.intValueForStatus == 927)
     let ramped = try BeatResolver.resolve(["X": beat("L6W1", lead: 5, ramp: true)], starts: starts)
     #expect(ramped.beats["X"]?.objectValue?["frame"]?.intValueForStatus == 927)
 }

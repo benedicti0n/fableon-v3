@@ -1,0 +1,104 @@
+{
+  "mean": 4.11,
+  "scores": [
+    {
+      "id": 1,
+      "story": 4,
+      "joke": 4,
+      "characters": 5,
+      "variety": 4,
+      "fixes": [
+        "Change setting exactly to 'St Mark's Square in 1902'.",
+        "Add a text sign prop reading '0 Human Casualties, 1 Cat' to explicitly establish the hook fact."
+      ]
+    },
+    {
+      "id": 2,
+      "story": 3,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting exactly to 'St Mark's Square in 1902'.",
+        "Add a ghost cat character floating out of the dust cloud to clarify the hook fact."
+      ]
+    },
+    {
+      "id": 3,
+      "story": 4,
+      "joke": 3,
+      "characters": 5,
+      "variety": 5,
+      "fixes": [
+        "Change setting exactly to 'St Mark's Square in 1902'.",
+        "Add an action of a Venetian man sipping espresso while a brick falls in the background to strengthen the visual joke."
+      ]
+    },
+    {
+      "id": 4,
+      "story": 4,
+      "joke": 5,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting exactly to 'St Mark's Square in 1902'.",
+        "Add a falling brick piece to emphasize the immediate danger to the pigeon."
+      ]
+    },
+    {
+      "id": 5,
+      "story": 4,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting exactly to 'St Mark's Square in 1902'.",
+        "Add an action of the Venetian man casually brushing dust off his shoulder."
+      ]
+    },
+    {
+      "id": 6,
+      "story": 4,
+      "joke": 4,
+      "characters": 5,
+      "variety": 4,
+      "fixes": [
+        "Change setting exactly to 'St Mark's Square in 1902'.",
+        "Add a teacup prop to one of the townsfolk's hands to emphasize the casual evacuation."
+      ]
+    },
+    {
+      "id": 7,
+      "story": 4,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting exactly to 'St Mark's Square in 1902'.",
+        "Add a rolled-up blueprint prop to the official's hand for better visual authority."
+      ]
+    },
+    {
+      "id": 8,
+      "story": 4,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting exactly to 'St Mark's Square in 1902'.",
+        "Add a 'Missing Cat' poster prop in the kid's hand to visually sell the callback."
+      ]
+    },
+    {
+      "id": 9,
+      "story": 4,
+      "joke": 5,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change setting exactly to 'St Mark's Square in 1902'.",
+        "Add a tiny halo prop or a cat collar to the pigeon to heighten the visual punchline."
+      ]
+    }
+  ]
+}

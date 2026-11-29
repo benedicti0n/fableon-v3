@@ -1,0 +1,244 @@
+{
+  "cards" : [
+    {
+      "a" : 0,
+      "action" : "the caretaker sweeps the steps; the cat sits stubbornly on the plinth",
+      "b" : 69,
+      "beat" : "Hook",
+      "camera" : "low medium, slow push",
+      "characters" : [
+        "cat",
+        "caretaker"
+      ],
+      "distance_m" : 5,
+      "id" : 1,
+      "joke" : "the cat refuses to move despite the sweeping",
+      "light" : "day",
+      "line" : "L0",
+      "pieces" : [
+        "pavedSquare",
+        "campanile"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square, 1902, paved",
+      "size" : "medium",
+      "sound_hit" : "ambience, broom swish",
+      "subject" : "cat"
+    },
+    {
+      "a" : 69,
+      "action" : "a massive dust cloud erupts as the tower collapses; the caretaker looks shocked",
+      "b" : 139,
+      "beat" : "Hook",
+      "camera" : "wide, static",
+      "characters" : [
+        "caretaker"
+      ],
+      "distance_m" : 15,
+      "id" : 2,
+      "joke" : "massive destruction, but the human is completely unharmed",
+      "light" : "day",
+      "line" : "L0",
+      "pieces" : [
+        "pavedSquare",
+        "campanile"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square, 1902, paved",
+      "size" : "wide",
+      "sound_hit" : "rumble, crash",
+      "subject" : "dust cloud"
+    },
+    {
+      "a" : 139,
+      "action" : "the Campanile stands tall next to the basilica; Venetian men and women stroll peacefully",
+      "b" : 220,
+      "beat" : "Setting",
+      "camera" : "high aerial, slow pan",
+      "characters" : [
+        "venetianMan",
+        "venetianWoman"
+      ],
+      "distance_m" : 45,
+      "id" : 3,
+      "joke" : "everyone is completely oblivious to the impending doom",
+      "light" : "day",
+      "line" : "L1",
+      "pieces" : [
+        "pavedSquare",
+        "campanile",
+        "basilica",
+        "arcadeRow"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square, July 1902",
+      "size" : "establishing",
+      "sound_hit" : "theme tutti, footsteps",
+      "subject" : "campanile"
+    },
+    {
+      "a" : 220,
+      "action" : "a large crack spreads rapidly up the brickwork; a pigeon looks nervous",
+      "b" : 290,
+      "beat" : "Problem",
+      "camera" : "close up, slight tilt up",
+      "characters" : [
+        "pigeon"
+      ],
+      "distance_m" : 2,
+      "id" : 4,
+      "joke" : "the pigeon sweating\/panicking at the crack",
+      "light" : "day",
+      "line" : "L2",
+      "pieces" : [
+        "campanile"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "Campanile brick wall",
+      "size" : "insert",
+      "sound_hit" : "stone creak, dry crack",
+      "subject" : "crack"
+    },
+    {
+      "a" : 290,
+      "action" : "the entire tower drops straight down into rubble with a burst; a Venetian man stands right next to it, untouched",
+      "b" : 380,
+      "beat" : "Twist",
+      "camera" : "low wide, push",
+      "characters" : [
+        "venetianMan"
+      ],
+      "distance_m" : 20,
+      "id" : 5,
+      "joke" : "perfectly safe standing inches from a collapsing skyscraper",
+      "light" : "day",
+      "line" : "L3",
+      "pieces" : [
+        "pavedSquare",
+        "campanile"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square",
+      "size" : "wide",
+      "sound_hit" : "topple creak, pop",
+      "subject" : "campanile"
+    },
+    {
+      "a" : 380,
+      "action" : "a column of townsfolk calmly march away from the cracking tower, looking back with relief",
+      "b" : 470,
+      "beat" : "Explanation",
+      "camera" : "medium, tracking",
+      "characters" : [
+        "townsfolk"
+      ],
+      "distance_m" : 10,
+      "id" : 6,
+      "joke" : "the most orderly and casual evacuation ever",
+      "light" : "day",
+      "line" : "L4",
+      "pieces" : [
+        "pavedSquare",
+        "campanile"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square",
+      "size" : "medium",
+      "sound_hit" : "boots, collective gasp",
+      "subject" : "townsfolk"
+    },
+    {
+      "a" : 470,
+      "action" : "an official points decisively at the stump while builders stand ready with hammers",
+      "b" : 550,
+      "beat" : "Consequence",
+      "camera" : "medium, static",
+      "characters" : [
+        "official",
+        "builder"
+      ],
+      "distance_m" : 6,
+      "id" : 7,
+      "joke" : "pointing at a pile of rocks with extreme bureaucratic authority",
+      "light" : "golden",
+      "line" : "L5",
+      "pieces" : [
+        "pavedSquare",
+        "siteBlocks"
+      ],
+      "props" : [
+        "hammer"
+      ],
+      "setting" : "St Mark's Square rubble",
+      "size" : "medium",
+      "sound_hit" : "chisel, tok",
+      "subject" : "official"
+    },
+    {
+      "a" : 550,
+      "action" : "the new campanile stands perfectly restored; a kid wanders around looking for the cat",
+      "b" : 640,
+      "beat" : "Callback",
+      "camera" : "low wide, tilt up",
+      "characters" : [
+        "kid"
+      ],
+      "distance_m" : 18,
+      "id" : 8,
+      "joke" : "the majestic tower is back, but the kid only cares about the cat",
+      "light" : "day",
+      "line" : "L6",
+      "pieces" : [
+        "pavedSquare",
+        "campanile",
+        "basilica"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "St Mark's Square, 1912",
+      "size" : "wide",
+      "sound_hit" : "glockenspiel, wind",
+      "subject" : "campanile"
+    },
+    {
+      "a" : 640,
+      "action" : "the kid looks dazed with stars overhead, seeing only a pigeon sitting where the cat used to be",
+      "b" : 1022,
+      "beat" : "Callback",
+      "camera" : "close, push",
+      "characters" : [
+        "kid",
+        "pigeon"
+      ],
+      "distance_m" : 3,
+      "id" : 9,
+      "joke" : "a pigeon has smugly replaced the cat",
+      "light" : "day",
+      "line" : "L6",
+      "pieces" : [
+        "campanile"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "Campanile steps",
+      "size" : "close",
+      "sound_hit" : "whistle, ting",
+      "subject" : "kid"
+    }
+  ],
+  "version" : true
+}

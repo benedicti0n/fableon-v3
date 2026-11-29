@@ -1,0 +1,124 @@
+{
+  "events" : [
+    {
+      "at" : [
+        0,
+        2,
+        0
+      ],
+      "from" : "@COLLAPSE_HOOK",
+      "key" : "dust_hook{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : "@COLLAPSE_HOOK",
+        "kind" : "linear",
+        "quantize" : 15,
+        "to" : "@COLLAPSE_HOOK+40"
+      },
+      "shot" : 2,
+      "size" : [
+        20,
+        15
+      ],
+      "soft" : true,
+      "to" : 139,
+      "type" : "dust"
+    },
+    {
+      "anchor" : {
+        "name" : "northCrack",
+        "piece" : "campanile"
+      },
+      "from" : "@CRACK",
+      "key" : "creak{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : "@CRACK",
+        "kind" : "linear",
+        "quantize" : 10,
+        "to" : 290
+      },
+      "shot" : 4,
+      "size" : [
+        2.5,
+        2.5
+      ],
+      "to" : 290,
+      "type" : "creak"
+    },
+    {
+      "at" : [
+        0,
+        2,
+        0
+      ],
+      "from" : "@COLLAPSE_MAIN",
+      "key" : "burst{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : "@COLLAPSE_MAIN",
+        "kind" : "linear",
+        "quantize" : 6,
+        "to" : "@COLLAPSE_MAIN+6"
+      },
+      "shot" : 5,
+      "size" : [
+        10,
+        10
+      ],
+      "to" : "@COLLAPSE_MAIN+6",
+      "type" : "burst"
+    },
+    {
+      "at" : [
+        0,
+        4,
+        0
+      ],
+      "from" : "@COLLAPSE_MAIN",
+      "key" : "dust_main{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : "@COLLAPSE_MAIN",
+        "kind" : "linear",
+        "quantize" : 15,
+        "to" : "@COLLAPSE_MAIN+40"
+      },
+      "shot" : 5,
+      "size" : [
+        30,
+        20
+      ],
+      "soft" : true,
+      "to" : 380,
+      "type" : "dust"
+    },
+    {
+      "at" : [
+        1,
+        1.3,
+        1
+      ],
+      "from" : 640,
+      "key" : "stars{p}",
+      "progress" : {
+        "from" : 640,
+        "kind" : "loop",
+        "period" : 20,
+        "quantize" : 20
+      },
+      "shot" : 9,
+      "size" : [
+        0.8,
+        0.4
+      ],
+      "to" : 1022,
+      "type" : "stars"
+    }
+  ],
+  "version" : 1
+}

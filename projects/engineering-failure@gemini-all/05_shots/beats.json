@@ -1,0 +1,20 @@
+{
+  "COLLAPSE_HOOK" : {
+    "anchor" : "L0W5",
+    "frame" : 51,
+    "lead" : 2,
+    "ramp" : true
+  },
+  "COLLAPSE_MAIN" : {
+    "anchor" : "L3W8",
+    "frame" : 547,
+    "lead" : 1,
+    "ramp" : true
+  },
+  "CRACK" : {
+    "anchor" : "L2W9",
+    "frame" : 417,
+    "lead" : 1
+  },
+  "version" : 1
+}
