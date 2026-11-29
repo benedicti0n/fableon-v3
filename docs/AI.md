@@ -144,3 +144,16 @@ The fresh Phase 5 call returned **21 frame labels in 7.84 s for $0.011748** with
 Phase 6 still owns the director/generation stages (`S5`–`S13`); the live AI work in this phase is S1–S4,
 the rubric, variants and the vision probe. `muse-all` keeps Gemini for `look_review` because Muse has no
 vision capability.
+
+## Director (Phase 6)
+
+`fablion ai director <project> [--profile <name>]` runs one persisted conversation
+(`projects/<id>/llm/director.jsonl`): `director_shots` (beats + shots + frame cameras), `director_scene`
+(scene + tracks), `director_cast` (cast + fx). The system prompt carries `docs/AUTHORING.md` and
+`docs/catalog.json`; the user prompts carry the approved script, word ids/frames, Pisa excerpts and the exact
+JSON shape. Output is schema-checked by `schemas/director_*.schema.json`, written to `05_shots`, `06_scene`
+and `07_cast`, and summarized in `05_shots/plan.md`. The S5 beat resolver turns word anchors into frames;
+`engine/scripts/probe.mts` then checks subject framing, near-lens objects and camera collisions before render.
+
+The current model sometimes emits booleans in numeric fields; the command normalizes versions and track
+booleans, but a repair loop fed by the validator/probe errors is the next hardening step.
