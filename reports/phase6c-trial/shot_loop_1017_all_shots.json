@@ -1,0 +1,494 @@
+{
+  "shakes" : [
+    {
+      "from" : 0,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 90
+    },
+    {
+      "from" : 90,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 180
+    },
+    {
+      "from" : 180,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 270
+    },
+    {
+      "from" : 270,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 350
+    },
+    {
+      "from" : 350,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 440
+    },
+    {
+      "from" : 440,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 530
+    },
+    {
+      "from" : 530,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 620
+    },
+    {
+      "from" : 620,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 710
+    },
+    {
+      "from" : 710,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 996
+    }
+  ],
+  "shots" : [
+    {
+      "a" : 0,
+      "b" : 90,
+      "cams" : [
+        {
+          "az_deg" : 50,
+          "dist" : 2.2000000000000002,
+          "el_deg" : 8,
+          "f" : 0,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 0,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            0.33000000000000002,
+            13
+          ]
+        },
+        {
+          "az_deg" : 58,
+          "dist" : 2.1600000000000001,
+          "dur" : 45,
+          "el_deg" : 9,
+          "f" : 45,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            0.33000000000000002,
+            13
+          ]
+        }
+      ],
+      "foreground" : [
+
+      ],
+      "id" : 1,
+      "light" : "day",
+      "stage" : "hook",
+      "subjects" : [
+        "cat",
+        "cat"
+      ]
+    },
+    {
+      "a" : 90,
+      "b" : 180,
+      "cams" : [
+        {
+          "az_deg" : 75,
+          "dist" : 132,
+          "el_deg" : 8,
+          "f" : 90,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 90,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            38,
+            0
+          ]
+        },
+        {
+          "az_deg" : 83,
+          "dist" : 129.60000000000002,
+          "dur" : 45,
+          "el_deg" : 9,
+          "f" : 135,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            38,
+            0
+          ]
+        }
+      ],
+      "foreground" : [
+
+      ],
+      "id" : 2,
+      "light" : "day",
+      "stage" : "setting",
+      "subjects" : [
+        "campanile",
+        "caretaker"
+      ]
+    },
+    {
+      "a" : 180,
+      "b" : 270,
+      "cams" : [
+        {
+          "az_deg" : 100,
+          "dist" : 7.265247584541064,
+          "el_deg" : 8,
+          "f" : 180,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 180,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            5,
+            0.96250000000000013,
+            10
+          ]
+        },
+        {
+          "az_deg" : 108,
+          "dist" : 7.1331521739130448,
+          "dur" : 45,
+          "el_deg" : 9,
+          "f" : 225,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            5,
+            0.96250000000000013,
+            10
+          ]
+        }
+      ],
+      "foreground" : [
+
+      ],
+      "id" : 3,
+      "light" : "day",
+      "stage" : "problem",
+      "subjects" : [
+        "venetianMan",
+        "venetianMan"
+      ]
+    },
+    {
+      "a" : 270,
+      "b" : 350,
+      "cams" : [
+        {
+          "az_deg" : 125,
+          "dist" : 3.874798711755234,
+          "el_deg" : 8,
+          "f" : 270,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 270,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            2,
+            0.96250000000000013,
+            6
+          ]
+        },
+        {
+          "az_deg" : 133,
+          "dist" : 3.804347826086957,
+          "dur" : 40,
+          "el_deg" : 9,
+          "f" : 310,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            2,
+            0.96250000000000013,
+            6
+          ]
+        }
+      ],
+      "foreground" : [
+
+      ],
+      "id" : 4,
+      "light" : "day",
+      "stage" : "problem_official",
+      "subjects" : [
+        "official",
+        "official"
+      ]
+    },
+    {
+      "a" : 350,
+      "b" : 440,
+      "cams" : [
+        {
+          "az_deg" : 150,
+          "dist" : 15.499194847020936,
+          "el_deg" : 8,
+          "f" : 350,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 350,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 158,
+          "dist" : 15.217391304347828,
+          "dur" : 45,
+          "el_deg" : 9,
+          "f" : 395,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+
+      ],
+      "id" : 5,
+      "light" : "day",
+      "stage" : "evacuation",
+      "subjects" : [
+        "townsfolk",
+        "officer",
+        "townsfolk"
+      ]
+    },
+    {
+      "a" : 440,
+      "b" : 530,
+      "cams" : [
+        {
+          "az_deg" : 175,
+          "dist" : 2.2000000000000002,
+          "el_deg" : 8,
+          "f" : 440,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 440,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            0.16500000000000001,
+            6
+          ]
+        },
+        {
+          "az_deg" : 183,
+          "dist" : 2.1600000000000001,
+          "dur" : 45,
+          "el_deg" : 9,
+          "f" : 485,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            0.16500000000000001,
+            6
+          ]
+        }
+      ],
+      "foreground" : [
+
+      ],
+      "id" : 6,
+      "light" : "day",
+      "stage" : "explanation",
+      "subjects" : [
+        "pigeon",
+        "pigeon"
+      ]
+    },
+    {
+      "a" : 530,
+      "b" : 620,
+      "cams" : [
+        {
+          "az_deg" : 180,
+          "dist" : 132,
+          "el_deg" : 8,
+          "f" : 530,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 530,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            38,
+            0
+          ]
+        },
+        {
+          "az_deg" : 208,
+          "dist" : 129.60000000000002,
+          "dur" : 45,
+          "el_deg" : 9,
+          "f" : 575,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            38,
+            0
+          ]
+        }
+      ],
+      "foreground" : [
+
+      ],
+      "id" : 7,
+      "light" : "day",
+      "stage" : "collapse",
+      "subjects" : [
+        "campanile"
+      ]
+    },
+    {
+      "a" : 620,
+      "b" : 710,
+      "cams" : [
+        {
+          "az_deg" : 180,
+          "dist" : 7.265247584541064,
+          "el_deg" : 8,
+          "f" : 620,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 620,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            6,
+            0.96250000000000013,
+            8
+          ]
+        },
+        {
+          "az_deg" : 233,
+          "dist" : 7.1331521739130448,
+          "dur" : 45,
+          "el_deg" : 9,
+          "f" : 665,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            6,
+            0.96250000000000013,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+
+      ],
+      "id" : 8,
+      "light" : "day",
+      "stage" : "rebuild",
+      "subjects" : [
+        "builder",
+        "builder"
+      ]
+    },
+    {
+      "a" : 710,
+      "b" : 996,
+      "cams" : [
+        {
+          "az_deg" : 180,
+          "dist" : 5.3140096618357493,
+          "el_deg" : 8,
+          "f" : 710,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 710,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            0.33000000000000002,
+            8
+          ]
+        },
+        {
+          "az_deg" : 258,
+          "dist" : 5.2173913043478262,
+          "dur" : 143,
+          "el_deg" : 9,
+          "f" : 853,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            0.33000000000000002,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+
+      ],
+      "id" : 9,
+      "light" : "golden",
+      "stage" : "callback",
+      "subjects" : [
+        "cat",
+        "cat",
+        "tourist"
+      ]
+    }
+  ],
+  "version" : 1
+}
