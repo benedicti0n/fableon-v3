@@ -151,7 +151,10 @@ public final class LLMGateway {
         routed.model = modelName
         routed.provider = provider.kind
         let cacheKey = Self.hash(([provider.keyID, modelName, String(route.temperature), String(route.maxTokens)]
-                                  + messages.map { "\($0.role):\($0.text)" }).joined(separator: "\n"))
+                                  + messages.map { m in
+                                      let img = m.imagePNG.map { Self.hash($0.base64EncodedString()) } ?? ""
+                                      return "\(m.role):\(m.text):\(m.imagePNG?.count ?? 0):\(img)"
+                                  }).joined(separator: "\n"))
         let cacheURL = root.appendingPathComponent("cache/\(cacheKey).json")
         let t0 = Date()
         var retries = 0

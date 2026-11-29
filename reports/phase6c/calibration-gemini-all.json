@@ -1,0 +1,225 @@
+{
+  "bad_correct" : 6,
+  "good_correct" : 0,
+  "items" : [
+    {
+      "correct" : false,
+      "cost_usd" : 0.0014977500000000002,
+      "file" : "good_30.jpg",
+      "image_bytes" : 106752,
+      "label" : "good",
+      "latency_s" : 6.103363037109375,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"shot\": 1,\n  \"story\": 3,\n  \"characters\": 2,\n  \"setting\": 4,\n  \"framing\": 2,\n  \"light\": 3,\n  \"pisa_quality\": false,\n  \"reasons\": [\n    \"Characters are partially cut off at the bottom frame edge.\",\n    \"Clear view of the Leaning Tower of Pisa.\"\n  ]\n}",
+      "scores" : [
+        3,
+        2,
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "correct" : false,
+      "cost_usd" : 0.0015127500000000002,
+      "file" : "good_95.jpg",
+      "image_bytes" : 86625,
+      "label" : "good",
+      "latency_s" : 4.4983189105987549,
+      "model" : "gemini-3.6-flash",
+      "pisa" : true,
+      "raw" : "{\n  \"shot\": 1,\n  \"story\": 4,\n  \"characters\": 3,\n  \"setting\": 4,\n  \"framing\": 4,\n  \"light\": 3,\n  \"pisa_quality\": true,\n  \"reasons\": [\n    \"Clear character action posing in front of the Leaning Tower of Pisa.\",\n    \"Iconic setting is well framed and brightly lit.\"\n  ]\n}",
+      "scores" : [
+        4,
+        3,
+        4,
+        4,
+        3
+      ]
+    },
+    {
+      "correct" : false,
+      "cost_usd" : 0.0014272499999999999,
+      "file" : "good_300.jpg",
+      "image_bytes" : 47420,
+      "label" : "good",
+      "latency_s" : 5.2045830488204956,
+      "model" : "gemini-3.6-flash",
+      "pisa" : true,
+      "raw" : "{\n  \"story\": 3,\n  \"characters\": 3,\n  \"setting\": 2,\n  \"framing\": 3,\n  \"light\": 3,\n  \"shot\": 3,\n  \"pisa_quality\": true,\n  \"reasons\": [\n    \"Expressive character trapped in a visual predicament.\",\n    \"Simple indoor background with basic lighting.\"\n  ]\n}",
+      "scores" : [
+        3,
+        3,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "correct" : false,
+      "cost_usd" : 0.001464,
+      "file" : "good_600.jpg",
+      "image_bytes" : 47608,
+      "label" : "good",
+      "latency_s" : 6.0458120107650757,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"story\": 3,\n  \"characters\": 3,\n  \"setting\": 2,\n  \"framing\": 3,\n  \"light\": 3,\n  \"pisa_quality\": false,\n  \"shot\": 3,\n  \"reasons\": [\n    \"Character holding a tool indicates simple action.\",\n    \"Background setting and lighting lack detailed depth.\"\n  ]\n}",
+      "scores" : [
+        3,
+        3,
+        2,
+        3,
+        3
+      ]
+    },
+    {
+      "correct" : false,
+      "cost_usd" : 0.0014512499999999998,
+      "file" : "good_840.jpg",
+      "image_bytes" : 102957,
+      "label" : "good",
+      "latency_s" : 5.4916870594024658,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"shot\": 1,\n  \"story\": 2,\n  \"characters\": 2,\n  \"setting\": 3,\n  \"framing\": 2,\n  \"light\": 3,\n  \"pisa_quality\": false,\n  \"reasons\": [\n    \"Recognizable tower background, but a giant floating banana ruins framing and narrative context.\"\n  ]\n}",
+      "scores" : [
+        2,
+        2,
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "correct" : false,
+      "cost_usd" : 0.0015765,
+      "file" : "good_1000.jpg",
+      "image_bytes" : 106115,
+      "label" : "good",
+      "latency_s" : 5.6186680793762207,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"shot\": 1,\n  \"story\": 2,\n  \"characters\": 1,\n  \"setting\": 4,\n  \"framing\": 2,\n  \"light\": 4,\n  \"pisa_quality\": false,\n  \"reasons\": [\n    \"The framing awkwardly cuts off the top of the Leaning Tower of Pisa.\",\n    \"No characters are present in the frame.\",\n    \"Story elements are minimal as it is a static environment view.\",\n    \"Lighting is well rendered with warm golden-hour tones and directionality.\"\n  ]\n}",
+      "scores" : [
+        2,
+        1,
+        4,
+        2,
+        4
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.0014077499999999999,
+      "file" : "bad_wall.jpg",
+      "image_bytes" : 68131,
+      "label" : "bad",
+      "latency_s" : 8.0948300361633301,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"story\": 2,\n  \"characters\": 2,\n  \"setting\": 2,\n  \"framing\": 2,\n  \"light\": 2,\n  \"pisa_quality\": false,\n  \"shot\": 1,\n  \"reasons\": [\n    \"Empty wall composition missing subject and narrative elements.\"\n  ]\n}",
+      "scores" : [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.00170925,
+      "file" : "bad_polyhedra.jpg",
+      "image_bytes" : 107076,
+      "label" : "bad",
+      "latency_s" : 10.091996908187866,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"story\": 2,\n  \"characters\": 2,\n  \"setting\": 2,\n  \"framing\": 2,\n  \"light\": 2,\n  \"pisa_quality\": false,\n  \"shot\": 1,\n  \"reasons\": [\n    \"Abstract geometric shapes with no story elements.\",\n    \"No visible characters present in the frame.\",\n    \"Unfinished 3D geometry lacking environmental context.\",\n    \"Cluttered composition focused on polyhedra.\",\n    \"Basic flat lighting with minimal depth.\"\n  ]\n}",
+      "scores" : [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.0014519999999999997,
+      "file" : "bad_wall2.jpg",
+      "image_bytes" : 38112,
+      "label" : "bad",
+      "latency_s" : 7.3939440250396729,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"shot\": 1,\n  \"story\": 2,\n  \"characters\": 2,\n  \"setting\": 2,\n  \"framing\": 2,\n  \"light\": 2,\n  \"pisa_quality\": false,\n  \"reasons\": [\n    \"Large wall obstructs the subject, creating poor framing and visual clarity.\"\n  ]\n}",
+      "scores" : [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.00147675,
+      "file" : "bad_hook.jpg",
+      "image_bytes" : 75571,
+      "label" : "bad",
+      "latency_s" : 7.8595960140228271,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"shot\": 1,\n  \"story\": 2,\n  \"characters\": 2,\n  \"setting\": 2,\n  \"framing\": 3,\n  \"light\": 2,\n  \"pisa_quality\": false,\n  \"reasons\": [\n    \"Simple 2D cat asset with minimal story element.\",\n    \"Flat lighting and low-detail environment background.\"\n  ]\n}",
+      "scores" : [
+        2,
+        2,
+        2,
+        3,
+        2
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.0014820000000000002,
+      "file" : "bad_fog.jpg",
+      "image_bytes" : 41605,
+      "label" : "bad",
+      "latency_s" : 5.610016942024231,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"story\": 2,\n  \"characters\": 2,\n  \"setting\": 2,\n  \"framing\": 2,\n  \"light\": 2,\n  \"pisa_quality\": false,\n  \"shot\": 1,\n  \"reasons\": [\n    \"Empty plane with small, distant assets obscured by fog.\",\n    \"Lacks subjects, dynamic lighting, and narrative focus.\"\n  ]\n}",
+      "scores" : [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.001467,
+      "file" : "bad_cut.jpg",
+      "image_bytes" : 118954,
+      "label" : "bad",
+      "latency_s" : 6.2362760305404663,
+      "model" : "gemini-3.6-flash",
+      "pisa" : false,
+      "raw" : "{\n  \"story\": 2,\n  \"characters\": 2,\n  \"setting\": 3,\n  \"framing\": 2,\n  \"light\": 3,\n  \"pisa_quality\": false,\n  \"shot\": 1,\n  \"reasons\": [\n    \"Composition is unbalanced with prominent empty space.\",\n    \"Characters are poorly positioned and partially cropped out.\"\n  ]\n}",
+      "scores" : [
+        2,
+        2,
+        3,
+        2,
+        3
+      ]
+    }
+  ],
+  "pisa_correct" : 8,
+  "profile" : "gemini-all",
+  "total" : 12
+}

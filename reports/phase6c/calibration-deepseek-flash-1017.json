@@ -1,0 +1,225 @@
+{
+  "bad_correct" : 6,
+  "good_correct" : 1,
+  "items" : [
+    {
+      "correct" : false,
+      "cost_usd" : 0.0038120000000000003,
+      "file" : "good_30.jpg",
+      "image_bytes" : 106752,
+      "label" : "good",
+      "latency_s" : 13.63046395778656,
+      "model" : "gemini-3.1-pro-preview",
+      "pisa" : false,
+      "raw" : "{\n  \"shot\": 3,\n  \"story\": 2,\n  \"characters\": 2,\n  \"setting\": 3,\n  \"framing\": 2,\n  \"light\": 3,\n  \"pisa_quality\": false,\n  \"reasons\": [\n    \"Basic scene.\",\n    \"Poor framing.\",\n    \"Flat lighting.\"\n  ]\n}",
+      "scores" : [
+        2,
+        2,
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.00034590000000000001,
+      "file" : "good_95.jpg",
+      "image_bytes" : 86625,
+      "label" : "good",
+      "latency_s" : 1.7999809980392456,
+      "model" : "deepseek-flash",
+      "pisa" : true,
+      "raw" : "{\"story\":4,\"characters\":4,\"setting\":5,\"framing\":4,\"light\":4,\"pisa_quality\":true,\"shot\":2,\"reasons\":[\"Character centered in foreground with the Leaning Tower of Pisa clearly visible behind\",\"Recognizable, well-composed setting with clean framing and no cut head\",\"Lighting and color are bright and consistent with Pisa reference frames\"]}",
+      "scores" : [
+        4,
+        4,
+        5,
+        4,
+        4
+      ]
+    },
+    {
+      "correct" : false,
+      "cost_usd" : 0.00030659999999999997,
+      "file" : "good_300.jpg",
+      "image_bytes" : 47420,
+      "label" : "good",
+      "latency_s" : 1.8093980550765991,
+      "model" : "deepseek-flash",
+      "pisa" : false,
+      "raw" : "{\"shot\":3,\"reasons\":[\"Character sunk in mud reads as a clear comedic beat\",\"Simple room background with flat floor texture\",\"Flat even lighting with little depth\",\"Centered framing but weak composition\"],\"story\":3,\"characters\":3,\"setting\":2,\"framing\":2,\"light\":2,\"pisa_quality\":false}",
+      "scores" : [
+        3,
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "correct" : false,
+      "cost_usd" : 0.0004617,
+      "file" : "good_600.jpg",
+      "image_bytes" : 47608,
+      "label" : "good",
+      "latency_s" : 1.9759129285812378,
+      "model" : "deepseek-flash",
+      "pisa" : false,
+      "raw" : "{\"shot\":4,\"story\":3,\"characters\":3,\"setting\":2,\"framing\":2,\"light\":3,\"pisa_quality\":false,\"reasons\":[\"Story reads as a simple gag beat; the mallet and cracked tiles hint at action but no clear narrative tension or consequence.\",\"Character is expressive enough with a furrowed brow and simple uniform, but stylistically flat and generic with stiff tube limbs.\",\"Setting is a bland two-tone wall and floor with faint crack lines, closer to a placeholder than a Pisa environment.\",\"Framing is symmetric and centered with excessive dead foreground floor and no depth staging or off-center energy.\",\"Light is a soft gradient with a modest contact shadow, but flat with no directional modeling on the character.\",\"Style, rendering and staging are too flat and generic to sit alongside the Pisa golden frames.\"]}",
+      "scores" : [
+        3,
+        3,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "correct" : false,
+      "cost_usd" : 0.00049949999999999994,
+      "file" : "good_840.jpg",
+      "image_bytes" : 102957,
+      "label" : "good",
+      "latency_s" : 1.9154409170150757,
+      "model" : "deepseek-flash",
+      "pisa" : false,
+      "raw" : "{\"shot\":1,\"reasons\":[\"Clean stylized render of the tower reads as Pisa with decent daylight and sky\",\"No narrative or characters: empty scene, nothing happens\",\"Giant duotone banana slice intrudes at frame right, cut off and unmotivated, breaking the plate\",\"Framing is an awkward near-full-height crop with a sliver of an object rather than a composed subject\",\"Setting is recognizable only via the tower and a thin brick wall; environment is flat and empty\",\"Lighting is flat but acceptable\",\"Not Pisa-film quality\"],\"story\":1,\"characters\":1,\"setting\":3,\"framing\":2,\"light\":3,\"pisa_quality\":false}",
+      "scores" : [
+        1,
+        1,
+        3,
+        2,
+        3
+      ]
+    },
+    {
+      "correct" : false,
+      "cost_usd" : 0.0043439999999999998,
+      "file" : "good_1000.jpg",
+      "image_bytes" : 106115,
+      "label" : "good",
+      "latency_s" : 14.68775200843811,
+      "model" : "gemini-3.1-pro-preview",
+      "pisa" : false,
+      "raw" : "{\n  \"shot\": 1,\n  \"story\": 2,\n  \"characters\": 2,\n  \"setting\": 3,\n  \"framing\": 2,\n  \"light\": 2,\n  \"pisa_quality\": false,\n  \"reasons\": [\n    \"No narrative or action.\",\n    \"No characters present.\",\n    \"Landmarks are flat and generic.\",\n    \"Awkward framing with cropped tower.\",\n    \"Flat lighting lacks cinematic warmth.\"\n  ]\n}",
+      "scores" : [
+        2,
+        2,
+        3,
+        2,
+        2
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.00052019999999999996,
+      "file" : "bad_wall.jpg",
+      "image_bytes" : 68131,
+      "label" : "bad",
+      "latency_s" : 2.4815889596939087,
+      "model" : "deepseek-flash",
+      "pisa" : false,
+      "raw" : "{\"shot\":1,\"reasons\":[\"No characters or narrative present.\",\"Blank wall dominates and framing points at empty architecture.\",\"Lighting is flat and uninteresting.\",\"Does not match the Pisa golden-frame reference.\"],\"story\":1,\"characters\":1,\"setting\":2,\"framing\":1,\"light\":2,\"pisa_quality\":false}",
+      "scores" : [
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.00036329999999999999,
+      "file" : "bad_polyhedra.jpg",
+      "image_bytes" : 107076,
+      "label" : "bad",
+      "latency_s" : 1.5534780025482178,
+      "model" : "deepseek-flash",
+      "pisa" : false,
+      "raw" : "{\"story\":1,\"characters\":1,\"setting\":2,\"framing\":1,\"light\":2,\"pisa_quality\":false,\"shot\":1,\"reasons\":[\"No characters or narrative present; only floating dodecahedra and blocky primitives over a tilted purple\/orange surface.\",\"Composition is cluttered and off-balance with no clear focal subject and awkward cropping of the geometry.\",\"Flat cel-shaded lighting gives little depth or mood; wall and pavement dominate the lower third.\",\"Matches the 'polyhedra' failure case, so it cannot sit in the Pisa film.\"]}",
+      "scores" : [
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.00035849999999999999,
+      "file" : "bad_wall2.jpg",
+      "image_bytes" : 38112,
+      "label" : "bad",
+      "latency_s" : 1.5538209676742554,
+      "model" : "deepseek-flash",
+      "pisa" : false,
+      "raw" : "{\"shot\":1,\"story\":1,\"characters\":1,\"setting\":1,\"framing\":1,\"light\":1,\"pisa_quality\":false,\"reasons\":[\"Character is almost entirely occluded by the wall, leaving only the top of the head and two feet visible\",\"No readable story or action; the frame is blocked and empty\",\"Setting is generic flat sky, grass strip, and wall with no depth or interest\",\"Framing is a failed composition: subject cut off by an obstacle in the foreground\",\"Lighting is flat and shadowless aside from a faint shadow under the feet\"]}",
+      "scores" : [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.0047320000000000001,
+      "file" : "bad_hook.jpg",
+      "image_bytes" : 75571,
+      "label" : "bad",
+      "latency_s" : 19.613855004310608,
+      "model" : "gemini-3.1-pro-preview",
+      "pisa" : false,
+      "raw" : "{\n  \"shot\": 1,\n  \"reasons\": [\n    \"No narrative beat present; cat sits idly.\",\n    \"Simple graphic character lacks dynamic presence.\",\n    \"Environment feels like an empty test level.\",\n    \"Weak composition with awkward dead space.\",\n    \"Flat ambient lighting lacks contrast.\"\n  ],\n  \"story\": 2,\n  \"characters\": 3,\n  \"setting\": 2,\n  \"framing\": 2,\n  \"light\": 2,\n  \"pisa_quality\": false\n}",
+      "scores" : [
+        2,
+        3,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.00032820000000000001,
+      "file" : "bad_fog.jpg",
+      "image_bytes" : 41605,
+      "label" : "bad",
+      "latency_s" : 1.6726100444793701,
+      "model" : "deepseek-flash",
+      "pisa" : false,
+      "raw" : "{\"shot\":1,\"story\":1,\"characters\":1,\"setting\":2,\"framing\":1,\"light\":1,\"pisa_quality\":false,\"reasons\":[\"Empty, fog-washed frame with no clear subject or narrative\",\"No characters present\",\"Setting is an indistinct distant structure on a flat plane, barely visible\",\"Framing lacks a focal point; vast empty green field dominates\",\"Flat hazy light with no golden contrast or depth\"]}",
+      "scores" : [
+        1,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "correct" : true,
+      "cost_usd" : 0.00034620000000000001,
+      "file" : "bad_cut.jpg",
+      "image_bytes" : 118954,
+      "label" : "bad",
+      "latency_s" : 1.4937199354171753,
+      "model" : "deepseek-flash",
+      "pisa" : false,
+      "raw" : "{\"shot\":1,\"story\":1,\"characters\":1,\"setting\":2,\"framing\":1,\"light\":2,\"reasons\":[\"Vast empty tiled foreground dominates the frame, leaving the subject area blank\",\"Architecture is flat geometric blocks with washed-out flat lighting and no depth\",\"Characters are tiny and clipped at the right edge, so faces and poses are unreadable\",\"No narrative focus or layered framing; reads as an unused background plate rather than a Pisa golden frame\"],\"pisa_quality\":false}",
+      "scores" : [
+        1,
+        1,
+        2,
+        1,
+        2
+      ]
+    }
+  ],
+  "pisa_correct" : 7,
+  "profile" : "deepseek-flash-1017",
+  "total" : 12
+}

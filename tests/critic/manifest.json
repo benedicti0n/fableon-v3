@@ -1,0 +1,64 @@
+{
+ "items": [
+  {
+   "file": "good_30.jpg",
+   "label": "good",
+   "pisa": true
+  },
+  {
+   "file": "good_95.jpg",
+   "label": "good",
+   "pisa": true
+  },
+  {
+   "file": "good_300.jpg",
+   "label": "good",
+   "pisa": true
+  },
+  {
+   "file": "good_600.jpg",
+   "label": "good",
+   "pisa": true
+  },
+  {
+   "file": "good_840.jpg",
+   "label": "good",
+   "pisa": true
+  },
+  {
+   "file": "good_1000.jpg",
+   "label": "good",
+   "pisa": true
+  },
+  {
+   "file": "bad_wall.jpg",
+   "label": "bad",
+   "pisa": false
+  },
+  {
+   "file": "bad_polyhedra.jpg",
+   "label": "bad",
+   "pisa": false
+  },
+  {
+   "file": "bad_wall2.jpg",
+   "label": "bad",
+   "pisa": false
+  },
+  {
+   "file": "bad_hook.jpg",
+   "label": "bad",
+   "pisa": false
+  },
+  {
+   "file": "bad_fog.jpg",
+   "label": "bad",
+   "pisa": false
+  },
+  {
+   "file": "bad_cut.jpg",
+   "label": "bad",
+   "pisa": false
+  }
+ ]
+}
