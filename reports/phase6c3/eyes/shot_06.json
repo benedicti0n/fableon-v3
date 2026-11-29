@@ -1,11 +1,11 @@
 {
   "image" : "shot_06.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"abstract brick wall with blue bars and beige blob\",\"issues\":[\"not Venice campanile or piazza; reads as flat brick texture\",\"no 98 m brick tower, arcades, basilica domes, or 2D tourists\",\"no hand-painted Pisa-quality look; plain vector shapes\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"campanile close-up\",\"issues\":[\"Flat repeating brick texture, not Pisa-quality hand-painted\",\"No piazza, arcades, basilica domes, lagoon, or small 2D characters visible\",\"Extreme low-angle crop hides Venice set context\",\"Hard black outlines and saturated orange side read as stylized 3D, not hand-painted 1902 Venice\"]}]}",
   "usage" : {
-    "cost_usd" : 0.00043859999999999998,
-    "latency_s" : 1.5105229616165161,
+    "cost_usd" : 0.00076320000000000001,
+    "latency_s" : 3.4456180334091187,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 78
+    "tokens_in" : 1152,
+    "tokens_out" : 348
   }
 }

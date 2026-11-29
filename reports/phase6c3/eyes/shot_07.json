@@ -1,11 +1,11 @@
 {
   "image" : "shot_07.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"brick campanile face, arcaded building, two 2D figures on paved piazza\",\"issues\":[\"campanile reduced to flat brick plane; no 98 m height, belfry, or corner detail\",\"basilica domes absent from view\",\"flat vector shading, not Pisa-quality hand-painted\",\"cloud is hard-edged white blob; paving tiles repeat uniformly with no wear\",\"arcade row is generic, thin and undetailed for Venice 1902\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"two 2D characters in front of a brick wall\",\"issues\":[\"No 98 m campanile, piazza, arcades, basilica domes, or lagoon visible\",\"Flat vector style, not hand-painted Pisa-quality look\",\"Background reads as generic brick wall, not Venice 1902 exterior\",\"Characters are generic stick figures with limited period detail\"]}]}",
   "usage" : {
-    "cost_usd" : 0.0007049999999999999,
-    "latency_s" : 3.3803349733352661,
+    "cost_usd" : 0.00099480000000000011,
+    "latency_s" : 5.0810030698776245,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 300
+    "tokens_in" : 1152,
+    "tokens_out" : 541
   }
 }

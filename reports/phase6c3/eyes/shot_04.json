@@ -1,11 +1,11 @@
 {
   "image" : "shot_04.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"campanile, basilica domes, arcaded buildings\",\"issues\":[\"No tourists or small 2D characters visible\",\"Piazza is blank, no paved surface detail\",\"Flat low-poly look, not hand-painted Pisa-quality\",\"Campanile reads short\/boxy, not 98 m brick tower\",\"Background buildings are faint blocky placeholders\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f30\",\"subject\":\"Venice campanile and empty piazza\",\"issues\":[\"low-poly 3D render, not Pisa-quality hand-painted\",\"piazza is sand, not paved\",\"no small 2D characters visible\",\"generic block city replaces Venice context\",\"basilica reduced to domes; campanile has clock and lacks white belfry\/angel\"]}]}",
   "usage" : {
-    "cost_usd" : 0.00090419999999999997,
-    "latency_s" : 4.2074130773544312,
+    "cost_usd" : 0.0013212,
+    "latency_s" : 6.7697370052337646,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 466
+    "tokens_in" : 1152,
+    "tokens_out" : 813
   }
 }

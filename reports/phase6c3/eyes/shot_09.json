@@ -1,11 +1,11 @@
 {
   "image" : "shot_09.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f30\",\"subject\":\"campanile, basilica domes, tourist\",\"issues\":[\"piazza is blank beige, not paved\",\"flat vector shading\/outlines, not hand-painted Pisa-quality\",\"domes and arcades lack detail\",\"campanile brick reads pink\/purple and too generic\",\"only one small 2D character visible\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f30\",\"subject\":\"brick tower and small characters in paved piazza\",\"issues\":[\"No basilica domes, arcades, or lagoon visible\",\"Tower lacks campanile belfry\/spire details\",\"Brickwork reads as flat procedural texture, not hand-painted Pisa-quality\",\"Characters are crude stick figures with no 1902 Venice costume grounding\"]}]}",
   "usage" : {
-    "cost_usd" : 0.0013133999999999999,
-    "latency_s" : 7.2174249887466431,
+    "cost_usd" : 0.00086399999999999997,
+    "latency_s" : 3.8686070442199707,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 807
+    "tokens_in" : 1152,
+    "tokens_out" : 432
   }
 }

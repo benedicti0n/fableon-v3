@@ -1,11 +1,11 @@
 {
   "image" : "shot_13.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"Venice campanile, basilica domes, piazza\",\"issues\":[\"no small 2D characters visible\",\"piazza is blank flat ground, not paved\",\"campanile is a plain brick shaft with no belfry or spire\",\"flat digital look does not match Pisa-quality hand-painted set piece\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"campanile and piazza\",\"issues\":[\"tower is short\/stubby with flat top, not a 98 m campanile with belfry\",\"style reads as flat vector\/3D, not Pisa-quality hand-painted\",\"no lagoon visible\",\"small 2D characters are absent or illegible at base\"]}]}",
   "usage" : {
-    "cost_usd" : 0.00085739999999999992,
-    "latency_s" : 3.9641050100326538,
+    "cost_usd" : 0.00084239999999999988,
+    "latency_s" : 4.1365170478820801,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 427
+    "tokens_in" : 1152,
+    "tokens_out" : 414
   }
 }

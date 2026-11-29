@@ -1,11 +1,11 @@
 {
   "image" : "shot_12.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"campanile, basilica domes, arcades, small 2D characters\",\"issues\":[\"flat digital look, not Pisa-quality hand-painted\",\"piazza ground lacks paved detail\",\"basilica domes are plain grey and underspecified\",\"brick texture repeats mechanically\",\"arcade openings read as dark slots rather than arcades\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"three tourists under arcades\",\"issues\":[\"No campanile, basilica domes, or lagoon visible\",\"Background is flat gray arcade, not Venice set piece\",\"Style is simple digital, not Pisa-quality hand-painted\"]}]}",
   "usage" : {
-    "cost_usd" : 0.0012389999999999999,
-    "latency_s" : 5.8145140409469604,
+    "cost_usd" : 0.0016692,
+    "latency_s" : 7.2365720272064209,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 745
+    "tokens_in" : 1152,
+    "tokens_out" : 1103
   }
 }

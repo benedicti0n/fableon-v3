@@ -1,11 +1,11 @@
 {
   "image" : "shot_10.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"brick campanile with basilica domes and arcades\",\"issues\":[\"No small 2D characters\/tourists visible\",\"Piazza is blank tan ground, not paved\",\"Flat vector shading, not Pisa-quality hand-painted look\",\"Basilica\/arcade details are overly simplified\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"Venice campanile and piazza\",\"issues\":[\"no small 2D characters\",\"no lagoon visible\",\"flat 3D\/vector look, not hand-painted\",\"floating dark artifact by tower\",\"piazza empty\"]}]}",
   "usage" : {
-    "cost_usd" : 0.0009725999999999999,
-    "latency_s" : 5.4741770029067993,
+    "cost_usd" : 0.0010499999999999999,
+    "latency_s" : 4.7604519128799438,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 523
+    "tokens_in" : 1152,
+    "tokens_out" : 587
   }
 }

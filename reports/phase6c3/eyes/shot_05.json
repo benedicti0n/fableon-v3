@@ -1,11 +1,11 @@
 {
   "image" : "shot_05.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f30\",\"subject\":\"campanile, basilica domes, tourist\",\"issues\":[\"tower looks too flat\/short for 98 m and lacks brick detail\",\"basilica\/arcades are overly simplified and not hand-painted\",\"only one tiny character visible; piazza feels empty\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f30\",\"subject\":\"campanile and tourists\",\"issues\":[\"flat vector style, lacks hand-painted texture\",\"missing lagoon\",\"belfry arches are boxy and undetailed\",\"background buildings overly simple with flat yellow circles\"]}]}",
   "usage" : {
-    "cost_usd" : 0.00075179999999999995,
-    "latency_s" : 3.9432200193405151,
+    "cost_usd" : 0.0014423999999999999,
+    "latency_s" : 6.2533950805664062,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 339
+    "tokens_in" : 1152,
+    "tokens_out" : 914
   }
 }

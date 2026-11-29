@@ -6,7 +6,7 @@
    "a": 0,
    "b": 54,
    "light": "day",
-   "stage": "oracle1",
+   "stage": "hook",
    "subjects": [
     "campanile"
    ],
@@ -15,148 +15,84 @@
      "f": 0,
      "kind": "zoom",
      "pos": [
-      -140,
-      1.2,
-      -25
+      -148,
+      1.5,
+      -30
      ],
      "look": [
       0,
       40,
-      0
+      -2
      ],
-     "fov": 50,
+     "fov": 60,
      "push": {
       "from": 0,
       "rate": 0.0012
      }
-    },
-    {
-     "f": 0,
-     "kind": "zoom",
-     "pos": [
-      -120,
-      2.2,
-      -20
-     ],
-     "look": [
-      0,
-      44,
-      0
-     ],
-     "fov": 50,
-     "push": {
-      "from": 0,
-      "rate": 0
-     },
-     "dur": 54
     }
-   ]
+   ],
+   "fog": 2.5
   },
   {
    "id": 2,
    "a": 55,
    "b": 95,
    "light": "day",
-   "stage": "oracle2",
+   "stage": "collapse",
    "subjects": [
     "campanile"
-   ],
-   "foreground": [
-    "procuratieNuove"
    ],
    "cams": [
     {
      "f": 55,
      "kind": "zoom",
      "pos": [
-      -125,
-      2.2,
-      -22
+      -100,
+      1.8,
+      -62
      ],
      "look": [
       0,
-      35,
+      32,
       0
      ],
-     "fov": 56,
+     "fov": 60,
      "push": {
       "from": 55,
-      "rate": 0.0
+      "rate": 0.001
      }
-    },
-    {
-     "f": 55,
-     "kind": "zoom",
-     "pos": [
-      -110,
-      3.0,
-      -16
-     ],
-     "look": [
-      0,
-      42,
-      0
-     ],
-     "fov": 56,
-     "push": {
-      "from": 55,
-      "rate": 0
-     },
-     "dur": 40
     }
-   ]
+   ],
+   "fog": 2
   },
   {
    "id": 3,
    "a": 96,
    "b": 144,
    "light": "day",
-   "stage": "oracle3",
+   "stage": "deadcat",
    "subjects": [
     "cat"
-   ],
-   "foreground": [
-    "campanile"
    ],
    "cams": [
     {
      "f": 96,
      "kind": "zoom",
      "pos": [
-      -23,
+      6.6,
       0.7,
-      -14
+      -26.5
      ],
      "look": [
-      -20,
+      6.2,
       0.6,
-      -12
+      -23.2
      ],
      "fov": 40,
      "push": {
       "from": 96,
-      "rate": 0.0018
+      "rate": 0.0025
      }
-    },
-    {
-     "f": 96,
-     "kind": "zoom",
-     "pos": [
-      -24,
-      1.0,
-      -15
-     ],
-     "look": [
-      -20,
-      0.7,
-      -12
-     ],
-     "fov": 40,
-     "push": {
-      "from": 96,
-      "rate": 0
-     },
-     "dur": 48
     }
    ]
   },
@@ -165,56 +101,59 @@
    "a": 145,
    "b": 214,
    "light": "day",
-   "stage": "oracle4",
-   "subjects": [],
+   "stage": "aerial",
+   "subjects": [
+    "campanile"
+   ],
    "cams": [
     {
      "f": 145,
      "kind": "zoom",
      "pos": [
-      -60,
-      110,
-      170
+      -210,
+      150,
+      265
      ],
      "look": [
-      0,
-      30,
-      0
+      -20,
+      10,
+      -10
      ],
-     "fov": 45,
+     "fov": 40,
      "push": {
       "from": 145,
       "rate": 0.0
      }
     },
     {
-     "f": 145,
+     "f": 160,
      "kind": "zoom",
      "pos": [
-      -30,
-      100,
-      130
+      -170,
+      128,
+      238
      ],
      "look": [
-      0,
-      28,
-      0
+      -16,
+      12,
+      -8
      ],
-     "fov": 45,
+     "fov": 40,
      "push": {
-      "from": 145,
-      "rate": 0
+      "from": 160,
+      "rate": 0.0
      },
-     "dur": 69
+     "dur": 54
     }
-   ]
+   ],
+   "fog": 4
   },
   {
    "id": 5,
    "a": 215,
    "b": 285,
    "light": "day",
-   "stage": "oracle5",
+   "stage": "pride",
    "subjects": [
     "campanile"
    ],
@@ -223,40 +162,20 @@
      "f": 215,
      "kind": "zoom",
      "pos": [
-      -125,
-      2.2,
-      -22
+      -75,
+      1.2,
+      -57
      ],
      "look": [
       0,
-      35,
+      45.0,
       0
      ],
-     "fov": 56,
+     "fov": 70,
      "push": {
       "from": 215,
-      "rate": 0.0
+      "rate": 0.0003
      }
-    },
-    {
-     "f": 215,
-     "kind": "zoom",
-     "pos": [
-      -112,
-      3.0,
-      -15
-     ],
-     "look": [
-      0,
-      42,
-      0
-     ],
-     "fov": 56,
-     "push": {
-      "from": 215,
-      "rate": 0
-     },
-     "dur": 70
     }
    ]
   },
@@ -265,7 +184,7 @@
    "a": 286,
    "b": 352,
    "light": "day",
-   "stage": "oracle6",
+   "stage": "crack",
    "subjects": [
     "campanile.northCrack"
    ],
@@ -274,40 +193,20 @@
      "f": 286,
      "kind": "zoom",
      "pos": [
-      0,
-      30,
-      -22
+      -12,
+      1.2,
+      -24
      ],
      "look": [
       0,
-      32,
-      -6
+      20,
+      -6.2
      ],
-     "fov": 35,
+     "fov": 55,
      "push": {
       "from": 286,
-      "rate": 0.0012
+      "rate": 0.0015
      }
-    },
-    {
-     "f": 286,
-     "kind": "zoom",
-     "pos": [
-      0,
-      31,
-      -20
-     ],
-     "look": [
-      0,
-      32,
-      -6
-     ],
-     "fov": 35,
-     "push": {
-      "from": 286,
-      "rate": 0
-     },
-     "dur": 66
     }
    ]
   },
@@ -316,7 +215,7 @@
    "a": 353,
    "b": 412,
    "light": "day",
-   "stage": "oracle7",
+   "stage": "nodanger",
    "subjects": [
     "official",
     "caretaker"
@@ -326,40 +225,20 @@
      "f": 353,
      "kind": "zoom",
      "pos": [
-      -31,
-      1.5,
-      -21
+      -18.4,
+      1.3,
+      -21.4
      ],
      "look": [
-      -23,
+      -14.5,
       1.3,
-      -12
+      -17.5
      ],
-     "fov": 45,
+     "fov": 42,
      "push": {
       "from": 353,
       "rate": 0.001
      }
-    },
-    {
-     "f": 353,
-     "kind": "zoom",
-     "pos": [
-      -28,
-      1.8,
-      -18
-     ],
-     "look": [
-      -23,
-      1.5,
-      -12
-     ],
-     "fov": 45,
-     "push": {
-      "from": 353,
-      "rate": 0
-     },
-     "dur": 59
     }
    ]
   },
@@ -368,52 +247,27 @@
    "a": 413,
    "b": 470,
    "light": "day",
-   "stage": "oracle8",
-   "subjects": [
-    "official"
-   ],
-   "foreground": [
-    "campanile"
-   ],
+   "stage": "shock",
+   "subjects": [],
    "cams": [
     {
      "f": 413,
      "kind": "zoom",
      "pos": [
-      -27,
+      -17.6,
       1.5,
-      -18
+      -21.4
      ],
      "look": [
-      -22,
-      1.5,
-      -12
+      -14.08,
+      1.78,
+      -17.92
      ],
      "fov": 40,
      "push": {
       "from": 413,
-      "rate": 0.0015
+      "rate": 0.0035
      }
-    },
-    {
-     "f": 413,
-     "kind": "zoom",
-     "pos": [
-      -28,
-      1.7,
-      -18
-     ],
-     "look": [
-      -22,
-      1.5,
-      -12
-     ],
-     "fov": 40,
-     "push": {
-      "from": 413,
-      "rate": 0
-     },
-     "dur": 57
     }
    ]
   },
@@ -422,49 +276,47 @@
    "a": 471,
    "b": 540,
    "light": "day",
-   "stage": "oracle9",
-   "subjects": [
-    "campanile"
-   ],
+   "stage": "evacuate",
+   "subjects": [],
    "cams": [
     {
      "f": 471,
      "kind": "zoom",
      "pos": [
-      -125,
-      2.6,
-      -16
+      -30,
+      1.5,
+      -15
      ],
      "look": [
-      0,
-      35,
-      0
+      -8,
+      3.5,
+      -3.5
      ],
-     "fov": 56,
+     "fov": 50,
      "push": {
       "from": 471,
       "rate": 0.0
      }
     },
     {
-     "f": 471,
+     "f": 506,
      "kind": "zoom",
      "pos": [
-      -112,
-      3.2,
-      -12
+      -5.9,
+      1.6,
+      -10.0
      ],
      "look": [
-      0,
-      42,
-      0
+      -3.3,
+      1.45,
+      -6.75
      ],
-     "fov": 56,
+     "fov": 36,
      "push": {
-      "from": 471,
-      "rate": 0
+      "from": 506,
+      "rate": 0.0
      },
-     "dur": 69
+     "dur": 30
     }
    ]
   },
@@ -473,7 +325,7 @@
    "a": 541,
    "b": 613,
    "light": "day",
-   "stage": "oracle10",
+   "stage": "lonetower",
    "subjects": [
     "campanile"
    ],
@@ -482,16 +334,16 @@
      "f": 541,
      "kind": "zoom",
      "pos": [
-      -128,
-      1.6,
-      -25
+      -90,
+      1.4,
+      -30
      ],
      "look": [
       0,
-      50,
+      45,
       0
      ],
-     "fov": 50,
+     "fov": 70,
      "push": {
       "from": 541,
       "rate": 0.0
@@ -501,30 +353,31 @@
      "f": 541,
      "kind": "zoom",
      "pos": [
-      -110,
-      2.2,
-      -20
+      -80,
+      1.6,
+      -28
      ],
      "look": [
       0,
-      48,
+      45,
       0
      ],
-     "fov": 50,
+     "fov": 70,
      "push": {
       "from": 541,
-      "rate": 0
+      "rate": 0.0
      },
      "dur": 72
     }
-   ]
+   ],
+   "fog": 2
   },
   {
    "id": 11,
    "a": 614,
    "b": 693,
    "light": "day",
-   "stage": "oracle11",
+   "stage": "detach",
    "subjects": [
     "cat"
    ],
@@ -536,40 +389,20 @@
      "f": 614,
      "kind": "zoom",
      "pos": [
-      -16,
-      0.8,
-      -10
+      -3.2,
+      0.45,
+      -19.3
      ],
      "look": [
-      -12,
-      0.7,
-      -7
+      -1.2,
+      2.3,
+      -6.2
      ],
-     "fov": 50,
+     "fov": 70,
      "push": {
       "from": 614,
-      "rate": 0.0012
+      "rate": 0.0006
      }
-    },
-    {
-     "f": 614,
-     "kind": "zoom",
-     "pos": [
-      -16,
-      0.9,
-      -10
-     ],
-     "look": [
-      -12,
-      0.8,
-      -7
-     ],
-     "fov": 50,
-     "push": {
-      "from": 614,
-      "rate": 0
-     },
-     "dur": 79
     }
    ]
   },
@@ -578,49 +411,27 @@
    "a": 694,
    "b": 759,
    "light": "day",
-   "stage": "oracle12",
-   "subjects": [
-    "campanile"
-   ],
+   "stage": "waiting",
+   "subjects": [],
    "cams": [
     {
      "f": 694,
      "kind": "zoom",
      "pos": [
-      -115,
-      1.7,
-      14
+      -26.6,
+      1.25,
+      -57.0
      ],
      "look": [
-      -50,
-      30,
-      6
+      -31.2,
+      1.45,
+      -62.8
      ],
-     "fov": 56,
+     "fov": 45,
      "push": {
       "from": 694,
-      "rate": 0.0
+      "rate": 0.0015
      }
-    },
-    {
-     "f": 694,
-     "kind": "zoom",
-     "pos": [
-      -112,
-      2.6,
-      12
-     ],
-     "look": [
-      -50,
-      33,
-      6
-     ],
-     "fov": 56,
-     "push": {
-      "from": 694,
-      "rate": 0
-     },
-     "dur": 65
     }
    ]
   },
@@ -629,7 +440,7 @@
    "a": 760,
    "b": 827,
    "light": "day",
-   "stage": "oracle13",
+   "stage": "cards",
    "subjects": [
     "campanile"
    ],
@@ -638,140 +449,153 @@
      "f": 760,
      "kind": "zoom",
      "pos": [
-      -128,
-      1.6,
-      -25
+      -90,
+      1.2,
+      -35
      ],
      "look": [
       0,
-      50,
+      40,
       0
      ],
-     "fov": 50,
+     "fov": 70,
      "push": {
       "from": 760,
-      "rate": 0.001
+      "rate": 0.0
      }
-    },
-    {
-     "f": 760,
-     "kind": "zoom",
-     "pos": [
-      -110,
-      2.5,
-      -18
-     ],
-     "look": [
-      0,
-      48,
-      0
-     ],
-     "fov": 50,
-     "push": {
-      "from": 760,
-      "rate": 0
-     },
-     "dur": 67
     }
-   ]
+   ],
+   "fog": 2.5
   },
   {
    "id": 14,
    "a": 828,
    "b": 882,
    "light": "golden",
-   "stage": "oracle14",
+   "stage": "rebuilt",
    "subjects": [],
    "cams": [
     {
      "f": 828,
      "kind": "zoom",
      "pos": [
-      -85,
-      3.5,
-      -30
+      -30.6,
+      0.9,
+      -31.8
      ],
      "look": [
-      -50,
-      6.0,
-      -12
+      -19,
+      9,
+      -20
      ],
-     "fov": 50,
+     "fov": 60,
      "push": {
       "from": 828,
       "rate": 0.0
      }
     },
     {
-     "f": 828,
+     "f": 850,
      "kind": "zoom",
      "pos": [
-      -142,
-      30,
-      -38
+      -70,
+      42,
+      -76
      ],
      "look": [
       0,
-      46,
+      52,
       0
      ],
-     "fov": 50,
+     "fov": 55,
      "push": {
-      "from": 828,
-      "rate": 0.0015
+      "from": 850,
+      "rate": 0.0
      },
-     "dur": 54
+     "dur": 32
     }
-   ]
+   ],
+   "fog": 2
   },
   {
    "id": 15,
    "a": 883,
    "b": 996,
    "light": "golden",
-   "stage": "oracle15",
+   "stage": "legend",
    "subjects": [],
    "cams": [
     {
      "f": 883,
      "kind": "zoom",
      "pos": [
-      0,
-      77.2,
-      11.5
+      -4.2,
+      64.95,
+      -8.8
      ],
      "look": [
-      0,
-      76.0,
-      7.5
+      -6.5,
+      64.7,
+      -6.5
      ],
-     "fov": 40,
+     "fov": 38,
      "push": {
       "from": 883,
-      "rate": 0.0
+      "rate": 0.001
      }
     },
     {
-     "f": 883,
+     "f": 941,
      "kind": "zoom",
      "pos": [
-      35,
+      -150,
       110,
-      210
+      -210
      ],
      "look": [
       0,
-      60,
+      40,
       0
      ],
      "fov": 45,
      "push": {
-      "from": 883,
-      "rate": 0.001
+      "from": 941,
+      "rate": 0.0
      },
-     "dur": 113
+     "dur": 55
     }
-   ]
+   ],
+   "fog": 4
+  }
+ ],
+ "flashes": [
+  145,
+  828
+ ],
+ "kicks": [
+  [
+   444,
+   0.6
+  ],
+  [
+   57,
+   0.8
+  ]
+ ],
+ "shakes": [
+  {
+   "from": 57,
+   "to": 95,
+   "gain": 1.0,
+   "rampIn": 3,
+   "rampOut": 20
+  },
+  {
+   "from": 806,
+   "to": 827,
+   "gain": 1.1,
+   "rampIn": 2,
+   "rampOut": 14
   }
  ]
 }

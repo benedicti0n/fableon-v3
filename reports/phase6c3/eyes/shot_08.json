@@ -1,11 +1,11 @@
 {
   "image" : "shot_08.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"brick campanile wall, arcaded building, top-hat character\",\"issues\":[\"flat vector look, not Pisa-quality hand-painted\",\"no basilica domes visible\",\"campanile reads as close-up wall, not 98 m tower\",\"arcades are simplistic and lack depth\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"person in top hat before brick wall\",\"issues\":[\"No campanile, piazza arcades, basilica domes, or lagoon visible\",\"Flat vector wall, not Pisa-quality hand-painted texture\",\"Close-up framing, no Venice 1902 set piece\"]}]}",
   "usage" : {
-    "cost_usd" : 0.00077939999999999997,
-    "latency_s" : 3.0936909914016724,
+    "cost_usd" : 0.00042959999999999998,
+    "latency_s" : 2.1107469797134399,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 362
+    "tokens_in" : 1152,
+    "tokens_out" : 70
   }
 }

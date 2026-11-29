@@ -1,11 +1,11 @@
 {
   "image" : "shot_14.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"tower and tourists\",\"issues\":[\"Campanile reads flat gray, not red brick\",\"Piazza is plain blue ground, not paved\",\"Background arcades and domes are overly simplified\/flat\",\"Style looks vector\/flat, not Pisa-quality hand-painted\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"tower and tourists\",\"issues\":[\"tower is purple, not brick red\",\"top is flat\/truncated with no belfry or roof\",\"no paved piazza, arcades, basilica domes, or lagoon visible\",\"flat gradient sky and simple shapes lack Pisa-quality hand-painted detail\"]}]}",
   "usage" : {
-    "cost_usd" : 0.00082379999999999997,
-    "latency_s" : 4.1504379510879517,
+    "cost_usd" : 0.00068159999999999998,
+    "latency_s" : 2.8256529569625854,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 399
+    "tokens_in" : 1152,
+    "tokens_out" : 280
   }
 }

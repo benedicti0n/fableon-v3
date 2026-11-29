@@ -1,11 +1,11 @@
 {
   "image" : "shot_03.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"cartoon cat on paved ground below fractured geometry\",\"issues\":[\"no Venice 1902 campanile, piazza arcades or basilica domes\",\"no small 2D tourists\",\"flat vector low-poly art, not Pisa-quality hand-painted\",\"shard\/star FX and cat unrelated to set description\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"orange cat on paved piazza with floating block buildings and stars\",\"issues\":[\"No 98 m brick campanile visible\",\"No arcades, basilica domes, or lagoon\",\"Buildings float\/clip with broken perspective\",\"Cat is central character; no small 2D tourists\",\"Flat vector style, not Pisa-quality hand-painted\",\"Floating HUD stars break Venice 1902 setting\"]}]}",
   "usage" : {
-    "cost_usd" : 0.00060779999999999992,
-    "latency_s" : 2.7604269981384277,
+    "cost_usd" : 0.00084599999999999996,
+    "latency_s" : 4.2773020267486572,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 219
+    "tokens_in" : 1152,
+    "tokens_out" : 417
   }
 }

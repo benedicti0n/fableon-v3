@@ -1,11 +1,11 @@
 {
   "image" : "shot_02.jpg",
-  "result" : "{\"items\":[{\"frame_label\":\"scene\",\"subject\":\"tower and tourists\",\"issues\":[\"Tower lacks belfry\/spire, flat-topped\",\"Ground is featureless sand, not paved\",\"Style is flat digital, not hand-painted\",\"Arcades are flat drawings, no depth\"]}]}",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"campanile, piazza, tourists\",\"issues\":[\"tower is squat\/blocky, not a slender 98 m campanile\",\"no belfry\/loggia or tall brick shaft detail\",\"lagoon absent\",\"flat vector shading, not Pisa-quality hand-painted look\"]}]}",
   "usage" : {
-    "cost_usd" : 0.00095579999999999992,
-    "latency_s" : 4.3101300001144409,
+    "cost_usd" : 0.0011292000000000001,
+    "latency_s" : 5.0962110757827759,
     "model" : "deepseek-flash",
-    "tokens_in" : 1150,
-    "tokens_out" : 509
+    "tokens_in" : 1152,
+    "tokens_out" : 653
   }
 }
