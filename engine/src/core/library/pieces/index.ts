@@ -8,10 +8,11 @@ import { campanile } from "../../../library-ext/campanile";
 import { pavedSquare } from "../../../library-ext/pavedSquare";
 import { arcadeRow } from "../../../library-ext/arcadeRow";
 import { basilica } from "../../../library-ext/basilica";
+import { waterPlane } from "../../../library-ext/waterPlane";
 
 export const PIECES: PieceDef[] = [
   groundPlane, pathStrip, ringDecal, siteBlocks, houseRows, scatterHouses, treeRows, scatterTrees, hills,
-  crenellatedWall, longBuilding, weeds, cathedral, baptistery, leaningTower, campanile, pavedSquare, arcadeRow, basilica,
+  crenellatedWall, longBuilding, weeds, cathedral, baptistery, leaningTower, campanile, pavedSquare, arcadeRow, basilica, waterPlane,
 ];
 
 export const pieceRegistry: Record<string, PieceDef> = Object.fromEntries(PIECES.map((p) => [p.type, p]));

@@ -29,13 +29,13 @@
       "kind": "zoom",
       "pos": [
        0,
-       28,
-       130
+       40,
+       180
       ],
       "look": [
        0,
-       14,
-       0
+       10,
+       -10
       ],
       "fov": 58,
       "push": {
@@ -110,6 +110,20 @@
    {
     "id": "campanile",
     "type": "campanile"
+   },
+   {
+    "id": "lagoon",
+    "type": "waterPlane",
+    "params": {
+     "size": [
+      240,
+      60
+     ],
+     "at": [
+      0,
+      -90
+     ]
+    }
    }
   ]
  },

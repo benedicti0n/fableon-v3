@@ -1,0 +1,101 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "clock": {
+  "fps": 30,
+  "total": 60,
+  "voice_seconds": 2
+ },
+ "beats": {
+  "A": {
+   "frame": 0
+  }
+ },
+ "shots": {
+  "version": 1,
+  "shots": [
+   {
+    "id": 1,
+    "a": 0,
+    "b": 60,
+    "light": "day",
+    "stage": "empty",
+    "subjects": [
+     "water"
+    ],
+    "cams": [
+     {
+      "f": 0,
+      "kind": "zoom",
+      "pos": [
+       0,
+       2.5,
+       34
+      ],
+      "look": [
+       0,
+       0,
+       -8
+      ],
+      "fov": 50,
+      "push": {
+       "from": 0,
+       "rate": 0
+      }
+     }
+    ]
+   }
+  ],
+  "dof": [
+   {
+    "f": 0,
+    "cInf": 0.1
+   }
+  ]
+ },
+ "tracks": {
+  "version": 1,
+  "fps": 30,
+  "tracks": {
+   "default": {}
+  }
+ },
+ "scene": {
+  "version": 1,
+  "pieces": [
+   {
+    "id": "ground",
+    "type": "groundPlane",
+    "params": {
+     "size": [
+      300,
+      300
+     ]
+    }
+   },
+   {
+    "id": "water",
+    "type": "waterPlane",
+    "params": {
+     "size": [
+      240,
+      90
+     ],
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.05
+    }
+   }
+  ]
+ },
+ "cast": {
+  "version": 1,
+  "shots": {}
+ },
+ "fx": {
+  "version": 1,
+  "events": []
+ }
+}

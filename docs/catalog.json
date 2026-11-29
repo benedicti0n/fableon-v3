@@ -766,6 +766,47 @@
           "description": "top of the central dome"
         }
       ]
+    },
+    {
+      "type": "waterPlane",
+      "category": "library",
+      "description": "Generic canal/lagoon water plane with painted ripples and crests",
+      "params": {
+        "size": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            160,
+            40
+          ],
+          "description": "full width and depth (m)"
+        },
+        "at": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            0,
+            -70
+          ],
+          "description": "origin [x,z]"
+        },
+        "y": {
+          "type": "number",
+          "default": -0.15,
+          "description": "water surface height"
+        },
+        "tile": {
+          "type": "number",
+          "default": 10,
+          "description": "texture tile in metres"
+        }
+      },
+      "anchors": [
+        {
+          "name": "centre",
+          "description": "middle of the water"
+        }
+      ]
     }
   ],
   "crowds": [
