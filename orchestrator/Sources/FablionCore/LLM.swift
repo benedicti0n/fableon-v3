@@ -192,10 +192,10 @@ public final class LLMGateway {
     }
 
     private func callOpenAI(provider: ProviderInfo, route: Route, key: String, messages: [LLMMessage]) async throws -> (Int, Int, Int, String) {
+        let newer = route.model.hasPrefix("gpt-5") || route.model.hasPrefix("o1") || route.model.hasPrefix("o3")
         var body: [String: Any] = [
             "model": route.model,
-            "temperature": route.temperature,
-            "max_tokens": route.maxTokens,
+            newer ? "max_completion_tokens" : "max_tokens": route.maxTokens,
             "messages": messages.map { m -> [String: Any] in
                 if let img = m.imagePNG, m.role == "user" {
                     return ["role": m.role, "content": [["type": "text", "text": m.text],
@@ -204,6 +204,7 @@ public final class LLMGateway {
                 return ["role": m.role, "content": m.text]
             },
         ]
+        if !newer { body["temperature"] = route.temperature }
         if route.jsonMode { body["response_format"] = ["type": "json_object"] }
         var req = URLRequest(url: URL(string: provider.baseURL.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/chat/completions")!)
         req.httpMethod = "POST"; req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")

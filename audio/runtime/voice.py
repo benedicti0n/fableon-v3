@@ -80,7 +80,10 @@ def synthesize(project):
             total = b + PAUSES.get(line.get("beat", ""), 0.35)
         total = placed[-1][2] + TAIL
         if attempt == 0 and abs(total - target) / target > 0.08:
-            params["pace"] = round(min(2.0, max(0.5, float(params["pace"]) * total / target)), 3)
+            new_pace = float(params["pace"]) * total / target
+            if new_pace > 1.25:
+                raise SystemExit(f"script too long: {total:.2f}s at pace {params['pace']}; would need pace {new_pace:.2f} (max 1.25). Tighten the script.")
+            params["pace"] = round(max(0.5, new_pace), 3)
             print(f"pace adjusted to {params['pace']} (total {total:.2f}s vs target {target:.2f}s)")
             continue
         break

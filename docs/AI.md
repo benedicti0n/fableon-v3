@@ -48,7 +48,7 @@ Pisa at median ≤ 50 ms and p95 ≤ 120 ms (currently median 0 ms, p95 20 ms).
 ## Live project
 
 `projects/engineering-failure` is the Phase 5 live run: Venice campanile (1902), 12 facts / 15 sources,
-7-line Hindi script, Sarvam voice 34.5 s at pace 1.913, 146 word timings.
+7-line Hindi script, Sarvam voice 34.1 s at pace 1.248, 97 word timings.
 
 ## Limitations
 

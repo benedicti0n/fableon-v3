@@ -266,23 +266,33 @@ struct AIScript: AsyncParsableCommand {
         let topic = (topicObj?["topic"] as? [String: Any])?["title"] as? String ?? "engineering failure"
         let catalog = (try? String(contentsOf: paths.repoRoot.appendingPathComponent("docs/catalog.json"), encoding: .utf8)) ?? "{}"
         let gw = try LLMGateway(paths: paths, projectRoot: root)
-        let scriptT = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script.md"), encoding: .utf8)
+        let base = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script.md"), encoding: .utf8)
             .replacingOccurrences(of: "{{topic}}", with: topic)
             .replacingOccurrences(of: "{{facts}}", with: facts)
             .replacingOccurrences(of: "{{catalog}}", with: catalog)
-        let first = try await gw.completeJSON(task: "script", messages: [LLMMessage(role: "user", text: scriptT)],
-                                              schema: "schemas/script.schema.json", templateHash: LLMGateway.hash(scriptT))
-        let reviewT = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script_review.md"), encoding: .utf8)
-            .replacingOccurrences(of: "{{script}}", with: first.text)
-            .replacingOccurrences(of: "{{facts}}", with: facts)
-        let reviewed = try await gw.completeJSON(task: "script_review", messages: [LLMMessage(role: "user", text: reviewT)],
-                                                 schema: "schemas/script_review.schema.json", templateHash: LLMGateway.hash(reviewT))
-        guard let obj = try JSONSerialization.jsonObject(with: Data(reviewed.text.utf8)) as? [String: Any],
-              let lines = obj["lines"] as? [[String: Any]] else { throw ValidationError("script_review lines missing") }
+        var lines: [[String: Any]] = []
+        var chars = 0
+        for attempt in 0..<3 {
+            let prompt = attempt == 0 ? base : base + "\n\nThe previous attempt was \(chars) Devanagari characters. Rewrite it to 420-470 characters total; keep 7 lines and add concrete detail, do not pad."
+            let first = try await gw.completeJSON(task: "script", messages: [LLMMessage(role: "user", text: prompt)],
+                                                  schema: "schemas/script.schema.json", templateHash: LLMGateway.hash(prompt))
+            let reviewT = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script_review.md"), encoding: .utf8)
+                .replacingOccurrences(of: "{{script}}", with: first.text)
+                .replacingOccurrences(of: "{{facts}}", with: facts)
+            let reviewed = try await gw.completeJSON(task: "script_review", messages: [LLMMessage(role: "user", text: reviewT)],
+                                                     schema: "schemas/script_review.schema.json", templateHash: LLMGateway.hash(reviewT))
+            guard let obj = try JSONSerialization.jsonObject(with: Data(reviewed.text.utf8)) as? [String: Any],
+                  let ls = obj["lines"] as? [[String: Any]] else { throw ValidationError("script_review lines missing") }
+            lines = ls
+            chars = ls.reduce(0) { $0 + (($1["text"] as? String)?.unicodeScalars.count ?? 0) }
+            print("script attempt \(attempt + 1): \(ls.count) lines, \(chars) chars")
+            if chars >= 400 && chars <= 460 { break }
+        }
+        guard chars >= 400 && chars <= 460 else { throw ValidationError("script is \(chars) Hindi code points; target 400-460") }
         let out = try JSONSerialization.data(withJSONObject: lines, options: [.prettyPrinted, .sortedKeys])
         try FileManager.default.createDirectory(at: root.appendingPathComponent("02_script"), withIntermediateDirectories: true)
         try out.write(to: root.appendingPathComponent("02_script/script.json"))
-        print("wrote 02_script/script.json (\(lines.count) lines)")
+        print("wrote 02_script/script.json (\(lines.count) lines, \(chars) chars)")
     }
 }
 
