@@ -69,6 +69,7 @@ if [ "$MODE" = "full" ]; then
   step timing bash -c 'PYTHONPATH=. "$PY" tools/timing_calibration.py'
   step plaza_audio bash tools/plaza_e2e.sh
 fi
+step probe npx tsx engine/scripts/probe.mts projects/pisa/07_cast/film.json
 step boundaries node tools/check_boundaries.mjs
 
 TOTAL1=$(now)

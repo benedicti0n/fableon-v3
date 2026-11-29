@@ -1,7 +1,8 @@
 // Data-driven state tracks: per shot (or default), per field, segments of easing or safe expressions.
-import { clamp01, easeOut, smooth } from "../math";
-import { glide } from "../camera";
-import { Beats, resolveRef } from "./refs";
+import { clamp01, easeOut, smooth } from "../math.ts";
+import { glide } from "../camera.ts";
+import { resolveRef } from "./refs.ts";
+import type { Beats } from "./refs.ts";
 import { compileExpr } from "./expr.ts";
 import type { EvalContext } from "./expr.ts";
 

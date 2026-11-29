@@ -1,12 +1,12 @@
 // Data-driven shots + camera + lens + crossfades. Loads beats/shots JSON and builds the generic camera tables.
 import {
-  Cam, Cams, Dof, Key, Kick,
   camAt as camCore, keyEnd as keyEndCore, kickAt as kickCore, dofAt as dofCore, layersAt as layersCore,
   pushK, dolly, zoom, frameShot,
-} from "../camera";
-import type { FrameCamDoc, Shot as CamShot } from "../camera";
-import { smooth } from "../math";
-import { Beats, resolveRef } from "./refs";
+} from "../camera.ts";
+import type { Cam, Cams, Dof, Key, Kick, FrameCamDoc, Shot as CamShot } from "../camera.ts";
+import { smooth } from "../math.ts";
+import { resolveRef } from "./refs.ts";
+import type { Beats } from "./refs.ts";
 
 export type V3 = [number, number, number];
 export type ClassicCamDoc = {
@@ -35,6 +35,8 @@ export type ShotDoc = {
   fog?: number;
   stage: string;
   camsFrom?: number;
+  subjects?: string[];
+  foreground?: string[];
   cams: CamDoc[];
 };
 export type DofDoc = { f: number | string; dur?: number; cInf: number; focus?: V3 };
