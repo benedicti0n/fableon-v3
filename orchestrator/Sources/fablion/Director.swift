@@ -129,7 +129,14 @@ struct AIDirector: AsyncParsableCommand {
             let size = card["size"]?.stringValueForStatus ?? "wide"
             let dist0 = card["distance_m"]?.intValueForStatus ?? 40
             let factor: Double = ["close", "insert"].contains(size) ? 1.0 : size == "medium" ? 1.4 : size == "aerial" ? 3.0 : 2.2
-            let dist = max(8, min(240, Double(dist0) * factor))
+            var dist = max(8, min(240, Double(dist0) * factor))
+            let heightOf: (String) -> Double = { sub in
+                if sub == "cat" { return 0.6 }
+                if sub == "pigeon" { return 0.3 }
+                if ["official","caretaker","venetianMan","venetianWoman","townsfolk","builder","officer","crowd"].contains(sub) { return 1.75 }
+                return 2.0
+            }
+            let fill: Double = ["close","insert"].contains(size) ? 0.55 : size == "medium" ? 0.34 : size == "aerial" ? 0.08 : 0.2
             var target: JSONValue = .array([.int(0), .int(2), .int(8)])
             if subject == "campanile" { target = .array([.int(0), .int(40), .int(0)]) }
             else if subject.hasPrefix("campanile.") { target = .string(subject) }
@@ -137,10 +144,14 @@ struct AIDirector: AsyncParsableCommand {
             else if subject == "pavedSquare" || subject == "piazza" { target = .array([.int(0), .int(0), .int(12)]) }
             else {
                 let castShots = (castDoc["shots"] as? [String: Any]) ?? [:]
-                for (_, value) in castShots {
-                    guard let cs = value as? [String: Any], let actors = cs["actors"] as? [[String: Any]] else { continue }
+                let shotKey = String(sh["id"]?.intValueForStatus ?? i + 1)
+                let ordered = ([castShots[shotKey]] + castShots.values.filter { ($0 as? [String: Any])?["actors"] != nil }).compactMap { $0 as? [String: Any] }
+                for cs in ordered {
+                    guard let actors = cs["actors"] as? [[String: Any]] else { continue }
                     if let actor = actors.first(where: { ($0["outfit"] as? String) == subject }), let at = actor["at"] as? [Double], at.count == 3 {
-                        target = .array([.double(at[0]), .double(at[1] + 1.0), .double(at[2])])
+                        let h = heightOf(subject)
+                        target = .array([.double(at[0]), .double(at[1] + h * 0.55), .double(at[2])])
+                        dist = max(1.2, min(60, h / (0.828 * fill)))
                         break
                     }
                 }
