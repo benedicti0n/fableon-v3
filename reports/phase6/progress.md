@@ -46,10 +46,18 @@ HEAD `cfe7337`, pushed. Phase 5 tag remains `phase5-done`.
 **Audio** (temporary until F6.6): Pisa's score/cues/mix copied and time-scaled to 33.2 s; S10–S12 pass at
 -15.01 LUFS / -1.2 dBTP.
 
-## Open
+**F6.7 Main film**
+- `projects/engineering-failure/final.mp4`: 1080x1920, 33.2 s, AAC 48 kHz, 16.9 MB (not in git).
+- QA clean: 996 frames, no black/frozen/pops, **-15.0 LUFS / -1.2 dBFS**, 7 shots.
+- Evidence: `reports/phase6/engineering-failure-look.jpg`, `reports/phase6/engineering-failure-qa.jpg`,
+  `reports/phase6/qa-report.md`.
 
-1. F6.6 high-level score events (the current score is a time-scaled Pisa arrangement, not authored for Venice).
-2. S9 render / S13 mux, F6.8 variant, F6.9 docs, `phase6-done`.
+## Blocked / not done
+
+1. **Variant**: a gemini-all director run authored 05–07, but S7 `events.mts` failed and probe found 12 issues;
+   the variant folders were removed. The main film is unaffected.
+2. **F6.6 score**: the current score/cues are Pisa's arrangement time-scaled to 33.2 s, not authored for Venice.
+3. **Full check** after the final code changes; no `phase6-done` tag yet.
 
 ## Checks
 

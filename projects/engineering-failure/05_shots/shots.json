@@ -121,17 +121,21 @@
    "b": 720,
    "cams": [
     {
-     "az_deg": 190,
-     "dist": 120,
-     "el_deg": 0,
      "f": 570,
-     "fov": 45,
      "kind": "frame",
+     "target": [
+      0,
+      40,
+      0
+     ],
+     "dist": 180,
+     "az_deg": 0,
+     "el_deg": 0,
+     "fov": 45,
      "push": {
       "from": 570,
-      "rate": 0.0025
-     },
-     "target": "campanile.top"
+      "rate": 0.001
+     }
     }
    ],
    "id": 5,
