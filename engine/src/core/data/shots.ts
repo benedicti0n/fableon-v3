@@ -2,13 +2,14 @@
 import {
   Cam, Cams, Dof, Key, Kick,
   camAt as camCore, keyEnd as keyEndCore, kickAt as kickCore, dofAt as dofCore, layersAt as layersCore,
-  pushK, dolly, zoom,
+  pushK, dolly, zoom, frameShot,
 } from "../camera";
+import type { FrameCamDoc, Shot as CamShot } from "../camera";
 import { smooth } from "../math";
 import { Beats, resolveRef } from "./refs";
 
 export type V3 = [number, number, number];
-export type CamDoc = {
+export type ClassicCamDoc = {
   f: number | string;
   kind: "zoom" | "dolly";
   pos: V3;
@@ -19,6 +20,12 @@ export type CamDoc = {
   dur?: number;
   cut?: boolean;
 };
+export type FrameCam = FrameCamDoc & {
+  f: number | string;
+  dur?: number;
+  cut?: boolean;
+};
+export type CamDoc = ClassicCamDoc | FrameCam;
 export type ShotDoc = {
   id: number;
   a: number | string;
@@ -54,6 +61,7 @@ export type LoadedShots = {
   shakeNamedAt: (name: string | undefined, f: number) => number;
   kickAt: (f: number) => number;
   camAt: (id: number, f: number) => Cam;
+  camAtWith: (resolve: (doc: FrameCamDoc, f: number) => CamShot) => (id: number, f: number) => Cam;
   keyEnd: (id: number, f: number) => number;
   dofAt: (f: number) => { cInf: number; focus?: (f: number) => V3 };
   focusAt: (id: number, f: number) => V3;
@@ -70,17 +78,34 @@ export function loadShots(doc: ShotsDoc, beats: Beats): LoadedShots {
       cams[shot.id] = cams[shot.doc.camsFrom] ?? [];
       continue;
     }
-    cams[shot.id] = (shot.doc.cams ?? []).map((c) => ({
-      f: resolveRef(c.f, beats),
-      dur: c.dur,
-      cut: c.cut,
-      s: (f: number) => {
-        const k = pushK(f, resolveRef(c.push.from, beats), c.push.rate, c.push.punch ?? 0, c.push.n ?? 35);
-        const rest: Partial<Cam> = {};
-        if (c.roll !== undefined) rest.roll = c.roll;
-        return c.kind === "zoom" ? zoom(c.pos, c.look, c.fov, k, rest) : dolly(c.pos, c.look, k, { fov: c.fov, ...rest });
-      },
-    }));
+    cams[shot.id] = (shot.doc.cams ?? []).map((c) => {
+      const f = resolveRef(c.f, beats);
+      if (c.kind === "frame") {
+        const push = c.push ? { from: resolveRef(c.push.from, beats), rate: c.push.rate, punch: c.push.punch, n: c.push.n } : undefined;
+        const doc: FrameCamDoc = {
+          kind: "frame", target: c.target, dist: c.dist, az_deg: c.az_deg, el_deg: c.el_deg,
+          height: c.height, fov: c.fov, lookOffset: c.lookOffset, roll: c.roll, follow: c.follow, at: f,
+          push,
+        };
+        return {
+          f, dur: c.dur, cut: c.cut, frame: doc,
+          s: (ff: number) => {
+            const k = push ? pushK(ff, push.from, push.rate, push.punch ?? 0, push.n ?? 35) : 1;
+            const target = Array.isArray(c.target) ? c.target : ([0, 0, 0] as V3);
+            return frameShot(target, c.dist * k, c.az_deg, c.el_deg, c.height, c.fov, c.lookOffset, c.roll ?? 0);
+          },
+        };
+      }
+      return {
+        f, dur: c.dur, cut: c.cut,
+        s: (ff: number) => {
+          const k = pushK(ff, resolveRef(c.push.from, beats), c.push.rate, c.push.punch ?? 0, c.push.n ?? 35);
+          const rest: Partial<Cam> = {};
+          if (c.roll !== undefined) rest.roll = c.roll;
+          return c.kind === "zoom" ? zoom(c.pos, c.look, c.fov, k, rest) : dolly(c.pos, c.look, k, { fov: c.fov, ...rest });
+        },
+      };
+    });
   }
 
   const kicks: Kick[] = (doc.kicks ?? []).map(([f, gain]) => [resolveRef(f, beats), gain]);
@@ -105,6 +130,8 @@ export function loadShots(doc: ShotsDoc, beats: Beats): LoadedShots {
   const shakeAt = (f: number) => shakeNamedAt(undefined, f);
 
   const camAt = (id: number, f: number) => camCore(id, f, cams, kicks, shakeAt);
+  const camAtWith = (resolve: (doc: FrameCamDoc, f: number) => CamShot) => (id: number, f: number) =>
+    camCore(id, f, cams, kicks, shakeAt, resolve);
   const dofAt = (f: number) => dofCore(f, dof);
   const focusAt = (id: number, f: number): V3 => {
     const d = dofAt(f);
@@ -118,6 +145,7 @@ export function loadShots(doc: ShotsDoc, beats: Beats): LoadedShots {
     shakeNamedAt,
     kickAt: (f) => kickCore(f, kicks, shakeAt),
     camAt,
+    camAtWith,
     keyEnd: (id, f) => keyEndCore(id, f, cams),
     dofAt,
     focusAt,

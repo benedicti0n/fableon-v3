@@ -5,7 +5,8 @@ import { Batch, Kit, Ray, V, setSight } from "../build";
 import { rng } from "../paint";
 import { LIGHTS } from "../lights";
 import { FilmWorld, ShotLike } from "../FilmWorld";
-import { Cam } from "../camera";
+import { Cam, frameShot, parseFrameTarget, pushK } from "../camera";
+import type { FrameCamDoc, Shot as CamShot, V3 } from "../camera";
 import { compileExpr } from "./expr";
 import type { BuiltPiece, PieceDef } from "../library/pieces";
 import { getPiece } from "../library/pieces";
@@ -70,11 +71,14 @@ export class DataWorld extends FilmWorld {
   private shotLikes: ShotLike[];
   private camAt: (id: number, f: number) => Cam;
   private pt: (lvl: number, x: number, y: number, z: number) => [number, number, number];
+  private frameState: Record<string, number> = {};
+  private frameAnchors?: AnchorResolver;
+  private staticFrames = new Map<string, V3>();
 
   constructor(kit: Kit, opts: DataWorldOptions) {
     super();
     this.opts = opts;
-    this.camAt = opts.shots.camAt;
+    this.camAt = opts.shots.camAtWith((doc, f) => this.frameShot(doc, f));
     this.shotLikes = opts.shots.shots.map((s) => ({
       id: s.id, a: s.a, b: s.b, light: s.light,
       sunAz: s.doc.sun?.az, sunEl: s.doc.sun?.el, fog: s.doc.fog,
@@ -108,11 +112,25 @@ export class DataWorld extends FilmWorld {
   /** world point on a tower level, as the tower stands at this frame */
   towerPoint = (lvl: number, x: number, y: number, z: number): [number, number, number] => this.pt(lvl, x, y, z);
 
+  /** Resolve a target-relative camera key against the current piece anchors. */
+  private frameShot(doc: FrameCamDoc, f: number): CamShot {
+    const key = `${doc.at ?? 0}|${String(doc.target)}`;
+    const cached = doc.follow === true ? undefined : this.staticFrames.get(key);
+    let target: V3 = cached ?? [0, 0, 0];
+    if (!cached) {
+      if (Array.isArray(doc.target)) target = doc.target;
+      else if (this.frameAnchors) {
+        const p = parseFrameTarget(doc.target);
+        if (p) target = this.frameAnchors(p.piece, p.anchor, p.args).pos;
+      }
+      if (doc.follow !== true) this.staticFrames.set(key, target);
+    }
+    const k = doc.push ? pushK(f, doc.push.from, doc.push.rate, doc.push.punch ?? 0, doc.push.n ?? 35) : 1;
+    return frameShot(target, doc.dist * k, doc.az_deg, doc.el_deg, doc.height, doc.fov, doc.lookOffset, doc.roll ?? 0);
+  }
+
   update(id: number, f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
     const s = this.shotLikes[id - 1], L = LIGHTS[s.light];
-    const c = this.camAt(id, f);
-    const focus = this.setupCamera(cam, c);
-    this.applyLook(id, s, L, cam, scene, this.camAt, c);
     const state = this.opts.tracks.stateAt(id, f);
     for (const b of this.pieces) {
       b.def.pose?.(b.piece, state, f);
@@ -120,7 +138,6 @@ export class DataWorld extends FilmWorld {
       b.piece.root.visible = on;
     }
     this.root.updateMatrixWorld(true);
-    const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const anchors: AnchorResolver = (pieceId, name, args) => {
       const b = this.pieces.find((p) => p.doc.id === pieceId);
       if (!b) throw new Error(`anchor: unknown piece "${pieceId}"`);
@@ -135,6 +152,12 @@ export class DataWorld extends FilmWorld {
       const out: AnchorFrame = { pos: [p.x, p.y, p.z], x: axis(f.x), y: axis(f.y), z: axis(f.z) };
       return out;
     };
+    this.frameState = state;
+    this.frameAnchors = anchors;
+    const c = this.camAt(id, f);
+    const focus = this.setupCamera(cam, c);
+    this.applyLook(id, s, L, cam, scene, this.camAt, c);
+    const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const st = this.opts.stage ? this.opts.stage(id, f, state, { pos: cam.position, right, look: new THREE.Vector3(...c.look) } as CamInfo, this.pt, this.fps, s.light, anchors) : EMPTY;
     this.poseCards(st, cam, s.light, L.actorShadow);
     return focus;

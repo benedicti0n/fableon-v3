@@ -1,10 +1,24 @@
 // Generic camera grammar: keyframed glides, push-ins, dolly/zoom helpers, impact kicks, DOF and layers.
 // A film passes its own tables; nothing here knows about Pisa.
-import { clamp01 } from "./math";
+import { clamp01 } from "./math.ts";
 export type V3 = [number, number, number];
 export type Cam = { pos: V3; look: V3; fov: number; roll: number };
 export type Shot = Partial<Cam> & { pos: V3; look: V3 };
-export type Key = { f: number; dur?: number; cut?: boolean; s: (f: number) => Shot };
+export type FrameCamDoc = {
+  kind: "frame";
+  target: V3 | string;
+  dist: number;
+  az_deg: number;
+  el_deg?: number;
+  height?: number;
+  fov: number;
+  lookOffset?: V3;
+  roll?: number;
+  follow?: boolean;
+  at?: number;
+  push?: { from: number; rate: number; punch?: number; n?: number };
+};
+export type Key = { f: number; dur?: number; cut?: boolean; s: (f: number) => Shot; frame?: FrameCamDoc };
 export type Cams = Record<number, Key[]>;
 export type Kick = [number, number];
 export type Dof = { f: number; dur?: number; cInf: number; focus?: (f: number) => V3 };
@@ -19,12 +33,13 @@ const mix = (a: Cam, b: Cam, k: number): Cam => ({
   roll: a.roll + (b.roll - a.roll) * k,
 });
 const full = (c: Shot): Cam => ({ fov: 40, roll: 0, ...c });
-export const run = (keys: Key[], f: number) => {
-  let cur = full(keys[0].s(f));
+export const run = (keys: Key[], f: number, frameAt?: (doc: FrameCamDoc, f: number) => Shot) => {
+  const shotAt = (k: Key) => k.frame && frameAt ? frameAt(k.frame, f) : k.s(f);
+  let cur = full(shotAt(keys[0]));
   for (let i = 1; i < keys.length; i++) {
     const k = keys[i];
     if (f < k.f) break;
-    cur = k.cut ? full(k.s(f)) : mix(cur, full(k.s(f)), glide((f - k.f) / (k.dur ?? 24)));
+    cur = k.cut ? full(shotAt(k)) : mix(cur, full(shotAt(k)), glide((f - k.f) / (k.dur ?? 24)));
   }
   return cur;
 };
@@ -42,6 +57,29 @@ export const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<Ca
   ({ pos, look, fov: (360 / Math.PI) * Math.atan(Math.tan((fov * Math.PI) / 360) * k), ...rest });
 export const rolled = (s: (f: number) => Shot, roll: number) => (f: number): Shot => ({ ...s(f), roll });
 
+export const parseFrameTarget = (target: string): { piece: string; anchor: string; args: number[] } | null => {
+  const m = /^([A-Za-z0-9_]+)\.([A-Za-z0-9_]+)(?:\(([-0-9., ]*)\))?$/.exec(target.trim());
+  if (!m) return null;
+  const args = m[3] ? m[3].split(",").map((x) => Number(x.trim())).filter((x) => Number.isFinite(x)) : [];
+  return { piece: m[1], anchor: m[2], args };
+};
+
+/** Target-relative framing: aim at a point from `dist` metres at an azimuth and elevation
+ *  (or an absolute camera height), then apply lookOffset/roll. Pure and testable. */
+export const frameShot = (target: V3, dist: number, azDeg: number, elDeg: number | undefined,
+                           height: number | undefined, fov: number, lookOffset: V3 = [0, 0, 0], roll = 0): Shot => {
+  const az = (azDeg * Math.PI) / 180;
+  let pos: V3;
+  if (height !== undefined) {
+    pos = [target[0] + Math.cos(az) * dist, height, target[2] + Math.sin(az) * dist];
+  } else {
+    const el = ((elDeg ?? 0) * Math.PI) / 180;
+    const r = Math.cos(el) * dist;
+    pos = [target[0] + Math.cos(az) * r, target[1] + Math.sin(el) * dist, target[2] + Math.sin(az) * r];
+  }
+  return { pos, look: [target[0] + lookOffset[0], target[1] + lookOffset[1], target[2] + lookOffset[2]], fov, roll };
+};
+
 /** impact kicks: the image offset flips sign every frame, decays to 0 in 7 f; plus a continuous shake (quake) */
 export const kickAt = (f: number, kicks: Kick[], shake: (f: number) => number) => {
   let a = 0;
@@ -53,8 +91,9 @@ export const kickAt = (f: number, kicks: Kick[], shake: (f: number) => number) =
   if (e > 0) a += e * 1.1 * (Math.floor(f) % 2 ? -1 : 1) * (0.6 + 0.4 * Math.abs(Math.sin(f * 0.37) + Math.sin(f * 0.91)));
   return a;
 };
-export const camAt = (id: number, f: number, cams: Cams, kicks: Kick[], shake: (f: number) => number): Cam => {
-  const c = run(cams[id], f), a = kickAt(f, kicks, shake);
+export const camAt = (id: number, f: number, cams: Cams, kicks: Kick[], shake: (f: number) => number,
+  frameAt?: (doc: FrameCamDoc, f: number) => Shot): Cam => {
+  const c = run(cams[id], f, frameAt), a = kickAt(f, kicks, shake);
   if (!a) return c;
   const d: V3 = [c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]];
   const L = Math.hypot(...d), h = Math.hypot(d[0], d[2]) || 1;

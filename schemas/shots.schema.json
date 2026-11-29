@@ -3,70 +3,305 @@
   "$id": "https://fablion.dev/schemas/shots.schema.json",
   "title": "Shots and camera",
   "type": "object",
-  "required": ["version", "shots"],
+  "required": [
+    "version",
+    "shots"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "version": { "const": 1 },
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
     "shots": {
       "type": "array",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["id", "a", "b", "light", "stage", "cams"],
+        "required": [
+          "id",
+          "a",
+          "b",
+          "light",
+          "stage",
+          "cams"
+        ],
         "properties": {
-          "id": { "type": "integer", "minimum": 1 },
-          "a": { "type": ["integer", "string"] },
-          "b": { "type": ["integer", "string"] },
-          "light": { "enum": ["day", "golden"] },
+          "id": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "a": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "b": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "light": {
+            "enum": [
+              "day",
+              "golden"
+            ]
+          },
           "sun": {
             "type": "object",
-            "properties": { "az": { "type": "number" }, "el": { "type": "number" } },
+            "properties": {
+              "az": {
+                "type": "number"
+              },
+              "el": {
+                "type": "number"
+              }
+            },
             "additionalProperties": false
           },
-          "fog": { "type": "number", "exclusiveMinimum": 0 },
-          "stage": { "type": "string" },
-          "camsFrom": { "type": "integer" },
+          "fog": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "stage": {
+            "type": "string"
+          },
+          "camsFrom": {
+            "type": "integer"
+          },
           "cams": {
             "type": "array",
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["f", "kind", "pos", "look", "fov", "push"],
+              "required": [
+                "f",
+                "kind",
+                "fov"
+              ],
               "properties": {
-                "f": { "type": ["integer", "string"] },
-                "kind": { "enum": ["zoom", "dolly"] },
-                "pos": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }], "items": false },
-                "look": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }], "items": false },
-                "fov": { "type": "number", "exclusiveMinimum": 0 },
+                "f": {
+                  "type": [
+                    "integer",
+                    "string"
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "zoom",
+                    "dolly",
+                    "frame"
+                  ]
+                },
+                "pos": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false
+                },
+                "look": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false
+                },
+                "fov": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
                 "push": {
                   "type": "object",
-                  "required": ["from", "rate"],
+                  "required": [
+                    "from",
+                    "rate"
+                  ],
                   "properties": {
-                    "from": { "type": ["integer", "string"] },
-                    "rate": { "type": "number" },
-                    "punch": { "type": "number" },
-                    "n": { "type": "integer", "minimum": 1 }
+                    "from": {
+                      "type": [
+                        "integer",
+                        "string"
+                      ]
+                    },
+                    "rate": {
+                      "type": "number"
+                    },
+                    "punch": {
+                      "type": "number"
+                    },
+                    "n": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
                   },
                   "additionalProperties": false
                 },
-                "roll": { "type": "number" },
-                "dur": { "type": "integer", "minimum": 0 },
-                "cut": { "type": "boolean" }
+                "roll": {
+                  "type": "number"
+                },
+                "dur": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "cut": {
+                  "type": "boolean"
+                },
+                "target": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9_]+\\.[A-Za-z0-9_]+(\\([-0-9., ]*\\))?$"
+                    },
+                    {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ],
+                      "items": false
+                    }
+                  ]
+                },
+                "dist": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "az_deg": {
+                  "type": "number"
+                },
+                "el_deg": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "lookOffset": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "items": false
+                },
+                "follow": {
+                  "type": "boolean"
+                }
               },
-              "additionalProperties": false
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "kind"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "const": "frame"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "target",
+                      "dist",
+                      "az_deg"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "kind"
+                    ],
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "zoom",
+                          "dolly"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "pos",
+                      "look",
+                      "push"
+                    ]
+                  }
+                }
+              ]
             }
           }
         },
         "additionalProperties": false
       }
     },
-    "xfade": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1 } },
-    "flashes": { "type": "array", "items": { "type": ["integer", "string"] } },
+    "xfade": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "flashes": {
+      "type": "array",
+      "items": {
+        "type": [
+          "integer",
+          "string"
+        ]
+      }
+    },
     "kicks": {
       "type": "array",
       "items": {
         "type": "array",
-        "prefixItems": [{ "type": ["integer", "string"] }, { "type": "number" }],
+        "prefixItems": [
+          {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          {
+            "type": "number"
+          }
+        ],
         "items": false
       }
     },
@@ -74,14 +309,41 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["from", "to", "gain", "rampIn", "rampOut"],
+        "required": [
+          "from",
+          "to",
+          "gain",
+          "rampIn",
+          "rampOut"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
-          "from": { "type": ["integer", "string"] },
-          "to": { "type": ["integer", "string"] },
-          "gain": { "type": "number" },
-          "rampIn": { "type": "number", "exclusiveMinimum": 0 },
-          "rampOut": { "type": "number", "exclusiveMinimum": 0 }
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "from": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "to": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "gain": {
+            "type": "number"
+          },
+          "rampIn": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "rampOut": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
         },
         "additionalProperties": false
       }
@@ -90,12 +352,39 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["f", "cInf"],
+        "required": [
+          "f",
+          "cInf"
+        ],
         "properties": {
-          "f": { "type": ["integer", "string"] },
-          "dur": { "type": "integer", "minimum": 0 },
-          "cInf": { "type": "number" },
-          "focus": { "type": "array", "prefixItems": [{ "type": "number" }, { "type": "number" }, { "type": "number" }], "items": false }
+          "f": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "dur": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cInf": {
+            "type": "number"
+          },
+          "focus": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false
+          }
         },
         "additionalProperties": false
       }
