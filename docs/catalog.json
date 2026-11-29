@@ -758,6 +758,12 @@
       "description": "townsperson in a coat",
       "prefix": "c",
       "variants": 8
+    },
+    {
+      "id": "cat",
+      "description": "small campanile cat: sit / walk / look up / flee",
+      "prefix": "cat",
+      "variants": 1
     }
   ],
   "poses": [

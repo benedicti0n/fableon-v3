@@ -1,0 +1,264 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "clock": {
+  "fps": 30,
+  "total": 120,
+  "voice_seconds": 4.0
+ },
+ "beats": {
+  "A": {
+   "frame": 0
+  }
+ },
+ "shots": {
+  "version": 1,
+  "shots": [
+   {
+    "id": 1,
+    "a": 0,
+    "b": 30,
+    "light": "day",
+    "stage": "cat1",
+    "subjects": [
+     "cat1"
+    ],
+    "cams": [
+     {
+      "f": 0,
+      "kind": "zoom",
+      "pos": [
+       0,
+       0.8,
+       7
+      ],
+      "look": [
+       0,
+       0.5,
+       4
+      ],
+      "fov": 30,
+      "push": {
+       "from": 0,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "a": 30,
+    "b": 60,
+    "light": "day",
+    "stage": "cat2",
+    "subjects": [
+     "cat2"
+    ],
+    "cams": [
+     {
+      "f": 30,
+      "kind": "zoom",
+      "pos": [
+       0,
+       0.8,
+       7
+      ],
+      "look": [
+       0,
+       0.5,
+       4
+      ],
+      "fov": 30,
+      "push": {
+       "from": 30,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "a": 60,
+    "b": 90,
+    "light": "day",
+    "stage": "cat3",
+    "subjects": [
+     "cat3"
+    ],
+    "cams": [
+     {
+      "f": 60,
+      "kind": "zoom",
+      "pos": [
+       0,
+       0.8,
+       7
+      ],
+      "look": [
+       0,
+       0.5,
+       4
+      ],
+      "fov": 30,
+      "push": {
+       "from": 60,
+       "rate": 0
+      }
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "a": 90,
+    "b": 120,
+    "light": "day",
+    "stage": "cat4",
+    "subjects": [
+     "cat4"
+    ],
+    "cams": [
+     {
+      "f": 90,
+      "kind": "zoom",
+      "pos": [
+       0,
+       0.8,
+       7
+      ],
+      "look": [
+       0,
+       0.5,
+       4
+      ],
+      "fov": 30,
+      "push": {
+       "from": 90,
+       "rate": 0
+      }
+     }
+    ]
+   }
+  ],
+  "dof": [
+   {
+    "f": 0,
+    "cInf": 0.1
+   }
+  ]
+ },
+ "tracks": {
+  "version": 1,
+  "fps": 30,
+  "tracks": {
+   "default": {}
+  }
+ },
+ "scene": {
+  "version": 1,
+  "pieces": [
+   {
+    "id": "ground",
+    "type": "groundPlane",
+    "params": {
+     "size": [
+      120,
+      120
+     ]
+    }
+   }
+  ]
+ },
+ "cast": {
+  "version": 1,
+  "shots": {
+   "1": {
+    "actors": [
+     {
+      "id": 1,
+      "outfit": "cat",
+      "variant": 0,
+      "okey": "cat1",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "view": "side",
+      "pose": {
+       "mode": "sit"
+      },
+      "expr": "neutral",
+      "blink": 0
+     }
+    ]
+   },
+   "2": {
+    "actors": [
+     {
+      "id": 2,
+      "outfit": "cat",
+      "variant": 0,
+      "okey": "cat2",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "view": "side",
+      "pose": {
+       "mode": "march"
+      },
+      "expr": "nervous",
+      "blink": 100
+     }
+    ]
+   },
+   "3": {
+    "actors": [
+     {
+      "id": 3,
+      "outfit": "cat",
+      "variant": 0,
+      "okey": "cat3",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "view": "side",
+      "pose": {
+       "mode": "look_up"
+      },
+      "expr": "neutral",
+      "blink": 200
+     }
+    ]
+   },
+   "4": {
+    "actors": [
+     {
+      "id": 4,
+      "outfit": "cat",
+      "variant": 0,
+      "okey": "cat4",
+      "at": [
+       0,
+       0,
+       4
+      ],
+      "view": "side",
+      "pose": {
+       "mode": "flee"
+      },
+      "expr": "shock",
+      "blink": 300
+     }
+    ]
+   }
+  }
+ },
+ "fx": {
+  "version": 1,
+  "events": []
+ }
+}

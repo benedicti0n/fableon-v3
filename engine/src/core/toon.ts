@@ -19,6 +19,8 @@ export type Outfit = {
   sash?: string; sword?: boolean; moustache?: string; skin?: string; head?: number; cap?: string; hair?: string; dress?: string;
   /** Pisa: medieval spear instead of the rifle, white beard (the old builder) */
   spear?: boolean; beard?: string;
+  /** non-human card: the small campanile cat */
+  cat?: boolean;
   build?: Build;
 };
 type P2 = [number, number];
@@ -444,7 +446,7 @@ const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number 
 };
 
 export type FrontOpts = {
-  phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall"; look?: number; blink?: boolean | number; lift?: number;
+  phase?: number; expr?: Expr; mode?: "march" | "stroll" | "stand" | "sit" | "fall" | "look_up" | "flee"; look?: number; blink?: boolean | number; lift?: number;
   prop?: Prop; tilt?: number; headTilt?: number; wave?: number;
   /** Pisa: one arm raised up and out with a flat palm, "holding up the tower" (-1 = canvas-left arm, 1 = right) */
   hold?: number;
@@ -455,6 +457,65 @@ export type FrontOpts = {
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
   if (col !== INK) p.stroke([a, b], w + 3, INK);
   p.stroke([a, b], w, col);
+};
+
+/** The campanile cat: a small side-on card in the same ink style. Poses sit/walk/look_up/flee. */
+export const catSide = (p: Pen, o: Outfit, opts: SideOpts) => {
+  const pose = (opts.mode as string) || "sit", alarmed = opts.expr === "shock" || opts.expr === "nervous";
+  const light = opts.light ?? DEF_LIGHT, fur = o.jacket, dark = mul(fur, [0.7, 0.7, 0.75]);
+  const bob = pose === "walk" ? Math.sin((opts.phase ?? 0) * Math.PI * 2) * 8 : 0;
+  const sit = pose === "sit";
+  const low = pose === "flee" ? 40 : 0;
+  const bodyY = sit ? 710 : 760 + low - bob, headX = sit ? 340 : pose === "flee" ? 470 : 430, headY = sit ? 570 : (pose === "look_up" ? 640 : 690) + low - bob;
+  // tail
+  const tail: P2[] = sit ? [[230, 780], [160, 850], [180, 925], [270, 940]] : pose === "flee" ? [[170, 740], [90, 720], [40, 700]] : [[180, 760], [100, 730], [70, 650]];
+  p.stroke(tail, 18, dark); p.stroke(tail, 12, fur);
+  // body
+  const rx = sit ? 98 : pose === "flee" ? 150 : 125, ry = sit ? 135 : 75;
+  p.ell(300, bodyY, rx, ry, fur, 10);
+  p.shadedFill(ellPts(300, bodyY, rx, ry), fur, dark, light, 120);
+  // legs
+  const legY = 930, stride = pose === "walk" || pose === "flee" ? 36 : 10;
+  if (sit) {
+    for (const x of [355, 395]) { p.stroke([[x, bodyY + 90], [x, legY]], 13, dark); p.stroke([[x - 10, legY], [x + 12, legY]], 9, dark); }
+    p.ell(255, 920, 26, 13, dark, 4); p.ell(285, 922, 26, 13, dark, 4);
+  } else {
+    for (const [x, dx] of [[250, -stride], [280, stride], [350, -stride], [380, stride]] as const) {
+      p.stroke([[x, bodyY + 55], [x + dx, legY]], 13, dark);
+      p.stroke([[x + dx - 10, legY], [x + dx + 12, legY]], 9, dark);
+    }
+  }
+  // head + ears
+  p.ell(headX, headY, 74, 66, fur, 10);
+  p.poly([[headX - 62, headY - 36], [headX - 48, headY - 100], [headX - 12, headY - 52]], fur, 9);
+  p.poly([[headX + 18, headY - 52], [headX + 52, headY - 100], [headX + 64, headY - 34]], fur, 9);
+  p.poly([[headX - 48, headY - 52], [headX - 43, headY - 82], [headX - 26, headY - 56]], "#e8a7a0", 0);
+  p.poly([[headX + 30, headY - 56], [headX + 47, headY - 82], [headX + 52, headY - 50]], "#e8a7a0", 0);
+  // eyes + nose + whiskers
+  const lookUp = pose === "look_up", ey = headY - (lookUp ? 20 : 8), ex = headX + 10;
+  if (lookUp) p.stroke([[ex - 34, ey - 14], [ex - 18, ey - 18], [ex - 4, ey - 14]], 3);
+  if (lookUp) p.stroke([[ex + 10, ey - 14], [ex + 24, ey - 18], [ex + 38, ey - 14]], 3);
+  if (alarmed) { p.ell(ex - 26, ey, 10, 12, WHITE, 2); p.ell(ex + 20, ey, 10, 12, WHITE, 2); p.dot(ex - 26, ey, 5); p.dot(ex + 20, ey, 5); }
+  else { p.ell(ex - 26, ey, 8, 4, INK, 0); p.ell(ex + 20, ey, 8, 4, INK, 0); }
+  p.poly([[headX + 40, headY + 10], [headX + 52, headY + 10], [headX + 46, headY + 18]], "#7a3b45", 2);
+  p.stroke([[headX + 46, headY + 20], [headX + 46, headY + 30]], 2.5);
+  for (const dy of [16, 26, 36]) p.stroke([[headX + 44, headY + dy], [headX + 100, headY + dy - 6]], 2);
+};
+export const catFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
+  const fur = o.jacket, dark = mul(fur, [0.7, 0.7, 0.75]), alarmed = opts.expr === "shock" || opts.expr === "nervous";
+  const y = 830;
+  p.ell(300, y + 80, 120, 150, fur, 10);
+  p.shadedFill(ellPts(300, y + 80, 120, 150), fur, dark, opts.light ?? DEF_LIGHT, 130);
+  p.ell(300, y - 40, 92, 82, fur, 10);
+  p.poly([[222, y - 80], [238, y - 160], [282, y - 100]], fur, 9);
+  p.poly([[318, y - 100], [362, y - 160], [378, y - 78]], fur, 9);
+  p.poly([[240, y - 92], [248, y - 136], [268, y - 102]], "#e8a7a0", 0);
+  p.poly([[332, y - 102], [352, y - 136], [360, y - 90]], "#e8a7a0", 0);
+  if (alarmed) { p.ell(270, y - 48, 12, 15, WHITE, 2); p.ell(330, y - 48, 12, 15, WHITE, 2); p.dot(270, y - 48, 6); p.dot(330, y - 48, 6); }
+  else { p.ell(270, y - 48, 9, 5, INK, 0); p.ell(330, y - 48, 9, 5, INK, 0); }
+  p.poly([[294, y - 28], [306, y - 28], [300, y - 18]], "#7a3b45", 2);
+  p.stroke([[300, y - 18], [300, y - 8]], 2.5);
+  for (const dy of [-24, -14, -4]) { p.stroke([[302, y + dy], [360, y + dy - 4]], 2); p.stroke([[298, y + dy], [240, y + dy - 4]], 2); }
 };
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
@@ -947,6 +1008,8 @@ export const BUILDER = (v = 0): Outfit => {
 };
 export const OLDMAN: Outfit = { jacket: "#8a6a4a", pants: "#5a4632", boots: "#4a3426", hat: "cap", cap: "#6b4a2a", skin: SKIN, beard: "#f2f0ea", moustache: "#f2f0ea", build: "stout" };
 export const MEDSOLDIER = (v = 0): Outfit => ({ jacket: ["#b8342f", "#c9a23a"][v % 2], pants: "#3b3f52", boots: "#3a2a22", hat: "helmet", belt: "#4a3426", skin: SKINS[v % 4], spear: true, moustache: v % 4 === 1 ? "#3a2a22" : undefined });
+export const CAT: Outfit = { jacket: "#c9874f", pants: "#c9874f", boots: INK, cat: true, skin: "#f4d7b0" };
+
 export const TOURIST = (v = 0): Outfit => {
   const top = ["#e2453c", "#3f8fd9", "#f3c33a", "#36a07a", "#ef7fae", "#7b5ac9", "#f08a2c", "#2f5f6a"][v % 8];
   const o: Outfit = { jacket: top, pants: ["#3b5b9a", "#e9dcc0", "#3b3f52", "#6b8a4a"][v % 4], boots: ["#f4f1ea", "#4a3426", "#e2453c"][v % 3], skin: SKINS[(v + 1) % 4] };

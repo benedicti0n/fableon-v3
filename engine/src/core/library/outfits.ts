@@ -1,7 +1,7 @@
 // Outfit catalog: named code outfits with variants. The cast document selects `outfit` + `variant`; the
 // catalog owns the drawing and the canvas-pool key prefix so two films can share an outfit.
 import {
-  BUILDER, KID, MEDSOLDIER, OFFICER, OLDMAN, PARENT, RIFLEMAN, TOURIST, townsfolk, soldier, Outfit,
+  BUILDER, CAT, KID, MEDSOLDIER, OFFICER, OLDMAN, PARENT, RIFLEMAN, TOURIST, townsfolk, soldier, Outfit,
 } from "../toon";
 
 export type OutfitDef = {
@@ -22,6 +22,7 @@ export const OUTFITS: OutfitDef[] = [
   { id: "kid", description: "child in a cap", prefix: "k", variants: 1, make: () => KID },
   { id: "parent", description: "parent with long hair", prefix: "p", variants: 1, make: () => PARENT },
   { id: "townsfolk", description: "townsperson in a coat", prefix: "c", variants: 8, make: (v) => townsfolk(v) },
+  { id: "cat", description: "small campanile cat: sit / walk / look up / flee", prefix: "cat", variants: 1, make: () => CAT },
 ];
 
 export const outfitRegistry: Record<string, OutfitDef> = Object.fromEntries(OUTFITS.map((o) => [o.id, o]));

@@ -4,7 +4,7 @@
 // the sun, painted crescent in the drawing); standing ones get a soft multiply contact blob. Effects are unlit cards.
 // Cards, effects and blobs live on the NOINK layer so the world ink pass never outlines their quads.
 import * as THREE from "three";
-import { Pen, bodyFront, bodySide, fxShadow, fxContact, Outfit, FrontOpts, SideOpts } from "./toon";
+import { Pen, bodyFront, bodySide, catFront, catSide, fxShadow, fxContact, Outfit, FrontOpts, SideOpts } from "./toon";
 import { NOINK } from "./ink";
 import { clamp01 } from "./math";
 import { cardShade, blobMaterial, CARD_K } from "./cardshade";
@@ -185,11 +185,12 @@ export const person = (cam: CamInfo, who: Who, x: number, y: number, z: number, 
   const [w, h, k] = tier(d);
   const mirror = view.side && view.mirror, light = light2D(cam, mirror), seed = seedOf(who.i);
   const f2: FrontOpts = { ...fo, light, seed }, s2: SideOpts = { ...so, light, seed };
+  const cat = !!who.o.cat, cs = cat ? 0.42 : 1;
   const key = view.side ? `S|${who.okey}|${fkey(s2)}` : `F|${who.okey}|${fkey(f2)}`;
   return {
-    key, x, y, z, scale, mirror, tierKey: `${w}`,
-    draw: (p) => (view.side ? bodySide(p, who.o, s2) : bodyFront(p, who.o, f2)),
-    size: [w, h, k],
+    key, x, y, z, scale: scale * cs, mirror, tierKey: `${w}`,
+    draw: (p) => cat ? (view.side ? catSide(p, who.o, s2) : catFront(p, who.o, f2)) : (view.side ? bodySide(p, who.o, s2) : bodyFront(p, who.o, f2)),
+    size: [w * cs, h * cs, k * cs],
   };
 };
 

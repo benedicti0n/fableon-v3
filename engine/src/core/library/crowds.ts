@@ -11,7 +11,7 @@ export type KeyNum = { at: FrameRef; value: number };
 export type KeyStr = { at: FrameRef; value: string };
 
 export type PoseDoc = {
-  mode?: "stand" | "march";
+  mode?: "stand" | "march" | "sit" | "look_up" | "flee";
   sideMode?: "stand" | "march";
   sideExpr?: string | KeyStr[];
   phase?: number | { rate: number; offset?: number; from?: FrameRef };
