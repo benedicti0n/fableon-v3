@@ -1,0 +1,22 @@
+---
+description: Phase handoff protocol — always send the report to Claude and set a 10-minute check timer.
+alwaysApply: true
+---
+
+# Phase handoff protocol
+
+When a task/phase is finished and a report is written:
+
+1. Push everything first.
+2. Send the report to the live Claude Code session in Chrome (the lent/`claude-handoff` tab) via `tools.browse.*`.
+3. End the report with an explicit question: **"What should I do next?"**
+4. Immediately create a one-shot automation for **10 minutes from now** that resumes this session with:
+   "HANDOFF CHECK: read the Claude Code tab, run the next PROMPT block if complete, stop on
+   '=== STOP: USER ACTION NEEDED ===', otherwise check again in 5 minutes (up to 3 times)."
+5. Never stop after delivering the report. The timer is what resumes the loop.
+6. On each check: run the next `=== FABLION V3 · PROMPT N ===` block if Claude posted it;
+   if it posted `=== STOP: USER ACTION NEEDED ===`, stop and show the user; if nothing is there,
+   re-check every 5 minutes up to 3 times, then tell the user.
+
+Do not ask the user to relay messages when the Claude tab is reachable. Only fall back to the user
+when no browser tab/session is available.
