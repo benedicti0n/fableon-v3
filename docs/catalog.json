@@ -596,6 +596,61 @@
           "description": "tower base centre"
         }
       ]
+    },
+    {
+      "type": "campanile",
+      "category": "library",
+      "description": "Square Venetian campanile: brick shaft, belfry loggia, attic, pyramid spire; crack and collapse states",
+      "params": {
+        "width": {
+          "type": "number",
+          "default": 10,
+          "description": "shaft width (m)"
+        },
+        "height": {
+          "type": "number",
+          "default": 50,
+          "description": "shaft height (m)"
+        },
+        "belfry": {
+          "type": "number",
+          "default": 9,
+          "description": "belfry loggia height (m)"
+        },
+        "attic": {
+          "type": "number",
+          "default": 3,
+          "description": "attic height (m)"
+        },
+        "spire": {
+          "type": "number",
+          "default": 11,
+          "description": "pyramid spire height (m)"
+        },
+        "plinth": {
+          "type": "number",
+          "default": 12,
+          "description": "base plinth width (m)"
+        }
+      },
+      "anchors": [
+        {
+          "name": "top",
+          "description": "spire tip"
+        },
+        {
+          "name": "belfry",
+          "description": "belfry floor"
+        },
+        {
+          "name": "base",
+          "description": "plinth centre"
+        },
+        {
+          "name": "northCrack",
+          "description": "middle of the north-wall crack"
+        }
+      ]
     }
   ],
   "crowds": [

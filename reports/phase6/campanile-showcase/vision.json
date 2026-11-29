@@ -1,0 +1,11 @@
+{
+  "image" : "sheet.jpg",
+  "result" : "{\n  \"items\": [\n    {\n      \"frame_label\": \"front intact\",\n      \"subject\": \"Venetian campanile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"3\/4 intact\",\n      \"subject\": \"Venetian campanile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"low intact\",\n      \"subject\": \"Venetian campanile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"front rubble\",\n      \"subject\": \"brick rubble pile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"3\/4 rubble\",\n      \"subject\": \"rubble pile\",\n      \"issues\": [\n        \"lacks brick texture\"\n      ]\n    },\n    {\n      \"frame_label\": \"low rubble\",\n      \"subject\": \"rubble pile\",\n      \"issues\": [\n        \"lacks brick texture\"\n      ]\n    }\n  ]\n}",
+  "usage" : {
+    "cost_usd" : 0.0052580000000000005,
+    "latency_s" : 14.833907008171082,
+    "model" : "gemini-3.1-pro-preview",
+    "tokens_in" : 1195,
+    "tokens_out" : 239
+  }
+}

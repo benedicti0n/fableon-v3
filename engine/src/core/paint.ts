@@ -6,9 +6,15 @@ export const rng = (seed: number) => {
   let s = (seed * 9301 + 49297) % 233280 || 1;
   return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
 };
-const cache = new Map<string, THREE.CanvasTexture>();
-export const ctex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D, r: () => number) => void) => {
+const cache = new Map<string, THREE.Texture>();
+export const ctex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D, r: () => number) => void): THREE.Texture => {
   let t = cache.get(key);
+  if (!t && typeof document === "undefined") {
+    // Node probes/tests build geometry without a DOM; textures are irrelevant to bounds.
+    t = new THREE.Texture();
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    cache.set(key, t);
+  }
   if (!t) {
     const cv = document.createElement("canvas");
     cv.width = w; cv.height = h;

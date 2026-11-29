@@ -64,6 +64,12 @@
         },
         "era": {
           "$ref": "#/$defs/field"
+        },
+        "crack": {
+          "$ref": "#/$defs/field"
+        },
+        "collapse": {
+          "$ref": "#/$defs/field"
         }
       },
       "additionalProperties": false

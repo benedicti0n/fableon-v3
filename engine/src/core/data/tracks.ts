@@ -27,7 +27,7 @@ export type TracksDoc = {
 };
 export type State = Record<string, number>;
 
-const FIELDS = ["built", "lean", "curve", "fall", "sway", "scaffold", "decay", "weeds", "era"] as const;
+const FIELDS = ["built", "lean", "curve", "fall", "sway", "scaffold", "decay", "weeds", "era", "crack", "collapse"] as const;
 export type Field = typeof FIELDS[number];
 
 function normalize(doc: FieldDoc): { segments: SegmentDoc[]; osc?: OscDoc } {
