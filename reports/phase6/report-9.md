@@ -100,8 +100,8 @@ ratings. The main film is unaffected.
 
 ## 9. Checks
 
-`bash tools/check.sh full`: **pending final run** (this report is updated after it). `npx tsc --noEmit` clean;
-unit tests (tsx) pass including frame/probe/campanile.
+`bash tools/check.sh full`: **18/18 steps passed in 222 s**, including `probe`, Pisa golden 1.00000 and
+plaza. `swift test`: **26 tests**; `npx tsx --test engine/tests/unit/*.test.ts`: **22 tests**; `tsc` clean.
 
 ## 10. Deviations / risks
 
