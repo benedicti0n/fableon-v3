@@ -13,6 +13,12 @@ def main():
     elif cmd == "voice":
         from .voice import synthesize
         print(json.dumps(synthesize(project)))
+    elif cmd == "timing":
+        from .timing import align_project
+        print(json.dumps(align_project(project)))
+    elif cmd == "calibrate":
+        from .timing import calibrate
+        print(json.dumps(calibrate(project)))
     elif cmd == "mix":
         from .mix import main as mix
         rep = mix(project)
