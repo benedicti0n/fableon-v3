@@ -1,0 +1,124 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "clock": {
+  "fps": 30,
+  "total": 60,
+  "voice_seconds": 2
+ },
+ "beats": {
+  "A": {
+   "frame": 0
+  }
+ },
+ "shots": {
+  "version": 1,
+  "shots": [
+   {
+    "id": 1,
+    "a": 0,
+    "b": 60,
+    "light": "day",
+    "stage": "empty",
+    "subjects": [
+     "campanile"
+    ],
+    "cams": [
+     {
+      "f": 0,
+      "kind": "zoom",
+      "pos": [
+       0,
+       28,
+       130
+      ],
+      "look": [
+       0,
+       14,
+       0
+      ],
+      "fov": 58,
+      "push": {
+       "from": 0,
+       "rate": 0
+      }
+     }
+    ]
+   }
+  ],
+  "dof": [
+   {
+    "f": 0,
+    "cInf": 0.1
+   }
+  ]
+ },
+ "tracks": {
+  "version": 1,
+  "fps": 30,
+  "tracks": {
+   "default": {}
+  }
+ },
+ "scene": {
+  "version": 1,
+  "pieces": [
+   {
+    "id": "ground",
+    "type": "groundPlane",
+    "params": {
+     "size": [
+      300,
+      300
+     ]
+    }
+   },
+   {
+    "id": "piazza",
+    "type": "pavedSquare",
+    "params": {
+     "size": [
+      200,
+      200
+     ]
+    }
+   },
+   {
+    "id": "basilica",
+    "type": "basilica",
+    "params": {
+     "at": [
+      -48,
+      -32
+     ],
+     "scale": 1.5
+    }
+   },
+   {
+    "id": "arcade",
+    "type": "arcadeRow",
+    "params": {
+     "at": [
+      38,
+      30
+     ],
+     "rotate": 200,
+     "length": 40,
+     "depth": 8
+    }
+   },
+   {
+    "id": "campanile",
+    "type": "campanile"
+   }
+  ]
+ },
+ "cast": {
+  "version": 1,
+  "shots": {}
+ },
+ "fx": {
+  "version": 1,
+  "events": []
+ }
+}

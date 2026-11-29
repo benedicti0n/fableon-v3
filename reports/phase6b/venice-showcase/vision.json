@@ -1,0 +1,11 @@
+{
+  "image" : "f1.jpg",
+  "result" : "{\n  \"items\": [\n    {\n      \"frame_label\": \"f1\",\n      \"subject\": \"St Mark's Square in Venice\",\n      \"issues\": [\n        \"domes floating above basilica\"\n      ]\n    }\n  ]\n}",
+  "usage" : {
+    "cost_usd" : 0.0031440000000000001,
+    "latency_s" : 13.306738972663879,
+    "model" : "gemini-3.1-pro-preview",
+    "tokens_in" : 1206,
+    "tokens_out" : 61
+  }
+}

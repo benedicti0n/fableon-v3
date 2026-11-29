@@ -683,6 +683,89 @@
           "description": "middle of the paving"
         }
       ]
+    },
+    {
+      "type": "arcadeRow",
+      "category": "library",
+      "description": "Long Venetian arcade block: ground-floor arches, two storeys, stone cornice",
+      "params": {
+        "length": {
+          "type": "number",
+          "default": 36,
+          "description": "length along X (m)"
+        },
+        "depth": {
+          "type": "number",
+          "default": 8,
+          "description": "depth along Z (m)"
+        },
+        "storeys": {
+          "type": "int",
+          "default": 2,
+          "description": "upper storeys above the arcade"
+        },
+        "arches": {
+          "type": "int",
+          "default": 7,
+          "description": "ground-floor arches"
+        },
+        "at": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            0,
+            0
+          ],
+          "description": "origin [x,z]"
+        },
+        "rotate": {
+          "type": "number",
+          "default": 0,
+          "description": "yaw degrees"
+        }
+      },
+      "anchors": [
+        {
+          "name": "centre",
+          "description": "middle of the block at ground level"
+        }
+      ]
+    },
+    {
+      "type": "basilica",
+      "category": "library",
+      "description": "St Mark's-like basilica: five domes on drums, arched façade with gold mosaic panels",
+      "params": {
+        "at": {
+          "type": "array",
+          "items": "number",
+          "default": [
+            0,
+            0
+          ],
+          "description": "origin [x,z]"
+        },
+        "rotate": {
+          "type": "number",
+          "default": 0,
+          "description": "yaw degrees"
+        },
+        "scale": {
+          "type": "number",
+          "default": 1,
+          "description": "overall scale"
+        }
+      },
+      "anchors": [
+        {
+          "name": "centre",
+          "description": "middle of the façade at ground level"
+        },
+        {
+          "name": "domeTop",
+          "description": "top of the central dome"
+        }
+      ]
     }
   ],
   "crowds": [
