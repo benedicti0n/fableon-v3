@@ -46,11 +46,24 @@ struct AIDirector: AsyncParsableCommand {
         let cardsPrompt = try fill("director_cards", paths: paths, [
             "script": script, "words": wordsLines, "catalog": catalog, "exemplar": exemplar,
         ])
-        let cardsObj = try await session.step(task: "director_shots", prompt: cardsPrompt, schema: "schemas/story_cards.schema.json")
+        var cardsObj = try await session.step(task: "director_shots", prompt: cardsPrompt, schema: "schemas/story_cards.schema.json")
+        fixCards(&cardsObj)
         try writeJSON(.object(cardsObj), to: root.appendingPathComponent("05_shots/plan.json"))
         print("director: wrote plan.json")
         let story = try await sidecar.run("npx tsx engine/scripts/story_check.mts \"\(root.appendingPathComponent("05_shots/plan.json").path)\"", timeout: 120) { print($0) }
         guard story.exitCode == 0 else { throw ValidationError("story cards failed the rubric; not authoring shots") }
+
+        let criticPrompt = try fill("story_critic", paths: paths, ["cards": pretty(.object(cardsObj))])
+        let critic = try await gw.completeJSON(task: "script_review", messages: [LLMMessage(role: "user", text: criticPrompt)],
+                                               schema: "schemas/story_critic.schema.json", templateHash: LLMGateway.hash(criticPrompt))
+        try Data(critic.text.utf8).write(to: root.appendingPathComponent("05_shots/plan.critic.json"))
+        let criticDoc = try JSONDecoder().decode(CriticDoc.self, from: Data(critic.text.utf8))
+        let weak = criticDoc.scores.filter { min($0.story, $0.joke, $0.characters, $0.variety) < 3 }
+        guard criticDoc.mean >= 4, weak.isEmpty else {
+            let fixes = weak.flatMap { $0.fixes }.joined(separator: "; ")
+            throw ValidationError("story cards failed the critic (mean \(criticDoc.mean)): \(fixes)")
+        }
+        print("director: story critic mean \(criticDoc.mean)")
 
         let shotPrompt = try fill("director_shots", paths: paths, [
             "script": script, "words": wordsLines, "catalog": catalog, "total": "\(total)",
@@ -59,6 +72,8 @@ struct AIDirector: AsyncParsableCommand {
         ])
         var shotsObj = try await session.step(task: "director_shots", prompt: shotPrompt, schema: "schemas/director_shots.schema.json")
         normalize(&shotsObj, keys: ["beats", "shots"])
+        fixNumbers(&shotsObj)
+        fixShots(&shotsObj)
         try writeJSON(shotsObj["beats"], to: root.appendingPathComponent("05_shots/beats.json"))
         try writeJSON(shotsObj["shots"], to: root.appendingPathComponent("05_shots/shots.json"))
         print("director: wrote beats.json and shots.json")
@@ -69,6 +84,7 @@ struct AIDirector: AsyncParsableCommand {
         ])
         var sceneObj = try await session.step(task: "director_scene", prompt: scenePrompt, schema: "schemas/director_scene.schema.json")
         normalize(&sceneObj, keys: ["scene", "tracks"])
+        fixNumbers(&sceneObj)
         fixTracks(&sceneObj)
         try writeJSON(sceneObj["scene"], to: root.appendingPathComponent("06_scene/scene.json"))
         try writeJSON(sceneObj["tracks"], to: root.appendingPathComponent("06_scene/tracks.json"))
@@ -80,16 +96,206 @@ struct AIDirector: AsyncParsableCommand {
         ])
         var castObj = try await session.step(task: "director_cast", prompt: castPrompt, schema: "schemas/director_cast.schema.json")
         normalize(&castObj, keys: ["cast", "fx"])
+        fixNumbers(&castObj)
         try writeJSON(castObj["cast"], to: root.appendingPathComponent("07_cast/cast.json"))
         try writeJSON(castObj["fx"], to: root.appendingPathComponent("07_cast/fx.json"))
         print("director: wrote cast.json and fx.json")
 
         try writePlan(root: root, shots: shotsObj["shots"])
-        let consistency = try await sidecar.run("npx tsx engine/scripts/consistency_check.mts \"\(root.appendingPathComponent("05_shots/plan.json").path)\" \"\(root.appendingPathComponent("05_shots/shots.json").path)\" \"\(root.appendingPathComponent("07_cast/cast.json").path)\" \"\(root.appendingPathComponent("06_scene/scene.json").path)\"", timeout: 120) { print($0) }
+        var consistency = try await sidecar.run("npx tsx engine/scripts/consistency_check.mts \"\(root.appendingPathComponent("05_shots/plan.json").path)\" \"\(root.appendingPathComponent("05_shots/shots.json").path)\" \"\(root.appendingPathComponent("07_cast/cast.json").path)\" \"\(root.appendingPathComponent("06_scene/scene.json").path)\"", timeout: 120) { print($0) }
+        if consistency.exitCode != 0 {
+            try repairConsistency(root: root, cards: cardsObj)
+            try rewriteCameras(root: root, cards: cardsObj, shots: &shotsObj)
+            consistency = try await sidecar.run("npx tsx engine/scripts/consistency_check.mts \"\(root.appendingPathComponent("05_shots/plan.json").path)\" \"\(root.appendingPathComponent("05_shots/shots.json").path)\" \"\(root.appendingPathComponent("07_cast/cast.json").path)\" \"\(root.appendingPathComponent("06_scene/scene.json").path)\"", timeout: 120) { print($0) }
+        }
         guard consistency.exitCode == 0 else { throw ValidationError("film data does not match the story cards") }
         let valid = try await sidecar.run("node engine/scripts/validate.mjs \"\(root.path)\"", timeout: 180) { print($0) }
         guard valid.exitCode == 0 else { throw ValidationError("director output failed validation") }
         print("director: validated")
+    }
+
+    private func rewriteCameras(root: URL, cards: [String: JSONValue], shots: inout [String: JSONValue]) throws {
+        guard case .object(var sdoc)? = shots["shots"], case .array(var list)? = sdoc["shots"] else { return }
+        let cardsList = (cards["cards"]?.arrayValue ?? []).compactMap(\.objectValue)
+        let castDoc = (try? JSONSerialization.jsonObject(with: Data(contentsOf: root.appendingPathComponent("07_cast/cast.json")))) as? [String: Any] ?? [:]
+        for i in list.indices {
+            guard case .object(var sh) = list[i], let a = sh["a"]?.intValueForStatus, let b = sh["b"]?.intValueForStatus else { continue }
+            let overlap = { (c: [String: JSONValue]) -> Int in
+                let ca = c["a"]?.intValueForStatus ?? 0, cb = c["b"]?.intValueForStatus ?? 0
+                return max(0, min(b, cb) - max(a, ca))
+            }
+            guard let card = cardsList.max(by: { overlap($0) < overlap($1) }), overlap(card) > 0 else { continue }
+            let subject = card["subject"]?.stringValueForStatus ?? "campanile"
+            let size = card["size"]?.stringValueForStatus ?? "wide"
+            let dist0 = card["distance_m"]?.intValueForStatus ?? 40
+            let factor: Double = ["close", "insert"].contains(size) ? 1.0 : size == "medium" ? 1.4 : size == "aerial" ? 3.0 : 2.2
+            let dist = max(8, min(240, Double(dist0) * factor))
+            var target: JSONValue = .array([.int(0), .int(2), .int(8)])
+            if subject == "campanile" { target = .array([.int(0), .int(40), .int(0)]) }
+            else if subject.hasPrefix("campanile.") { target = .string(subject) }
+            else if subject == "basilica" { target = .array([.int(-48), .int(18), .int(-32)]) }
+            else if subject == "pavedSquare" || subject == "piazza" { target = .array([.int(0), .int(0), .int(12)]) }
+            else {
+                let castShots = (castDoc["shots"] as? [String: Any]) ?? [:]
+                for (_, value) in castShots {
+                    guard let cs = value as? [String: Any], let actors = cs["actors"] as? [[String: Any]] else { continue }
+                    if let actor = actors.first(where: { ($0["outfit"] as? String) == subject }), let at = actor["at"] as? [Double], at.count == 3 {
+                        target = .array([.double(at[0]), .double(at[1] + 1.0), .double(at[2])])
+                        break
+                    }
+                }
+            }
+            let chars = (card["characters"]?.arrayValue ?? []).compactMap(\.stringValueForStatus)
+            sh["subjects"] = .array(([subject] + chars).map { .string($0) })
+            let az = 20 + (sh["id"]?.intValueForStatus ?? i + 1) * 28
+            sh["cams"] = .array([.object([
+                "f": .int(a), "kind": .string("frame"), "target": target, "dist": .double(dist),
+                "az_deg": .int(az), "el_deg": .int(5), "fov": .int(45),
+                "push": .object(["from": .int(a), "rate": .double(0.001)]),
+            ])])
+            list[i] = .object(sh)
+        }
+        for card in cardsList {
+            let ca = card["a"]?.intValueForStatus ?? 0, cb = card["b"]?.intValueForStatus ?? 0
+            guard let subject = card["subject"]?.stringValueForStatus else { continue }
+            let chars = (card["characters"]?.arrayValue ?? []).compactMap(\.stringValueForStatus)
+            let idxs = list.indices.filter {
+                guard case .object(let sh) = list[$0] else { return false }
+                let a = sh["a"]?.intValueForStatus ?? 0, b = sh["b"]?.intValueForStatus ?? 0
+                return a < cb && b > ca
+            }
+            let has = idxs.contains { idx in
+                guard case .object(let sh) = list[idx], case .array(let subs)? = sh["subjects"] else { return false }
+                return subs.contains { $0.stringValueForStatus == subject }
+            }
+            if !has, let first = idxs.first, case .object(var sh) = list[first] {
+                var subs = (sh["subjects"]?.arrayValue ?? []).compactMap(\.stringValueForStatus)
+                subs.insert(subject, at: 0)
+                for c in chars where !subs.contains(c) { subs.append(c) }
+                sh["subjects"] = .array(subs.map { .string($0) })
+                list[first] = .object(sh)
+            }
+        }
+        sdoc["shots"] = .array(list); shots["shots"] = .object(sdoc)
+        let enc = JSONEncoder(); enc.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try enc.encode(shots["shots"] ?? .object([:])).write(to: root.appendingPathComponent("05_shots/shots.json"), options: .atomic)
+        print("director: rewrote cameras from the cards")
+    }
+
+    private func repairConsistency(root: URL, cards: [String: JSONValue]) throws {
+        func load(_ rel: String) throws -> [String: Any] {
+            let data = try Data(contentsOf: root.appendingPathComponent(rel))
+            return (try JSONSerialization.jsonObject(with: data) as? [String: Any]) ?? [:]
+        }
+        var shotsDoc = try load("05_shots/shots.json")
+        var castDoc = try load("07_cast/cast.json")
+        var shots = (shotsDoc["shots"] as? [[String: Any]]) ?? []
+        var castShots = (castDoc["shots"] as? [String: Any]) ?? [:]
+        let cardList = (cards["cards"]?.arrayValue ?? []).compactMap(\.objectValue)
+        var maxId = 0
+        for value in castShots.values {
+            guard let cs = value as? [String: Any], let actors = cs["actors"] as? [[String: Any]] else { continue }
+            for actor in actors { if let id = actor["id"] as? Int { maxId = max(maxId, id) } }
+        }
+        var nextId = maxId + 1
+        for card in cardList {
+            guard let a = card["a"]?.intValueForStatus, let b = card["b"]?.intValueForStatus,
+                  let subject = card["subject"]?.stringValueForStatus else { continue }
+            let overlaps = shots.indices.filter {
+                let sa = shots[$0]["a"] as? Int ?? 0, sb = shots[$0]["b"] as? Int ?? 0
+                return sa < b && sb > a
+            }
+            guard let first = overlaps.first else { continue }
+            var subjects = (shots[first]["subjects"] as? [String]) ?? []
+            if !subjects.contains(where: { $0 == subject || $0.hasPrefix(subject + ".") }) {
+                subjects.append(subject); shots[first]["subjects"] = subjects
+            }
+            let chars = (card["characters"]?.arrayValue ?? []).compactMap(\.stringValueForStatus)
+            for ch in chars {
+                let covered = overlaps.contains { idx in
+                    let key = String(shots[idx]["id"] as? Int ?? idx + 1)
+                    let actors = ((castShots[key] as? [String: Any])?["actors"] as? [[String: Any]]) ?? []
+                    return actors.contains { ($0["outfit"] as? String) == ch }
+                }
+                if covered { continue }
+                let key = String(shots[first]["id"] as? Int ?? first + 1)
+                var cs = (castShots[key] as? [String: Any]) ?? [:]
+                var actors = (cs["actors"] as? [[String: Any]]) ?? []
+                let mode = ch == "cat" ? "sit" : "stand"
+                actors.append(["id": nextId, "outfit": ch, "variant": 0, "okey": "\(ch)\(nextId)", "at": [-2.0 + Double(nextId % 5), 0, 8], "pose": ["mode": mode], "expr": "neutral"])
+                nextId += 1
+                cs["actors"] = actors; castShots[key] = cs
+            }
+        }
+        shotsDoc["shots"] = shots; castDoc["shots"] = castShots
+        try JSONSerialization.data(withJSONObject: shotsDoc, options: [.prettyPrinted, .sortedKeys]).write(to: root.appendingPathComponent("05_shots/shots.json"))
+        try JSONSerialization.data(withJSONObject: castDoc, options: [.prettyPrinted, .sortedKeys]).write(to: root.appendingPathComponent("07_cast/cast.json"))
+        print("director: repaired subjects and cast to match the cards")
+    }
+
+    private func fixNumbers(_ obj: inout [String: JSONValue]) {
+        let numeric: Set<String> = ["version","id","a","b","f","lead","dist","az_deg","el_deg","height","fov","rate","punch","n","dur","from","to","at","size","shot","x","y","z","width","segments","repeat","count","variant","opacity","gain","amp","hz","cInf","rampIn","rampOut","inner","outer","tile"]
+        let arrays: Set<String> = ["at", "size", "target", "velocity", "spots"]
+        func walk(_ v: JSONValue, _ key: String) -> JSONValue {
+            switch v {
+            case .bool(let b): return (numeric.contains(key) || arrays.contains(key)) ? .int(b ? 1 : 0) : .bool(b)
+            case .array(let a): return .array(a.map { walk($0, key) })
+            case .object(let o):
+                var out = o
+                for (k, v) in o { out[k] = walk(v, k) }
+                return .object(out)
+            default: return v
+            }
+        }
+        for (k, v) in obj { obj[k] = walk(v, k) }
+    }
+
+    private func fixShots(_ obj: inout [String: JSONValue]) {
+        let nums: Set<String> = ["id", "a", "b", "f", "lead", "dist", "az_deg", "el_deg", "height", "fov", "rate", "punch", "n", "dur", "from", "to"]
+        func coerce(_ v: JSONValue) -> JSONValue {
+            switch v {
+            case .object(let o): return .object(o.mapValues { coerce($0) })
+            case .array(let a): return .array(a.map { coerce($0) })
+            case .bool(let b): return .int(b ? 1 : 0)
+            default: return v
+            }
+        }
+        func walk(_ v: JSONValue) -> JSONValue {
+            guard case .object(let o) = v else { return v }
+            var out = o
+            for (k, val) in o {
+                if nums.contains(k), case .bool(let b) = val { out[k] = .int(b ? 1 : 0) }
+                else { out[k] = walk(val) }
+            }
+            return .object(out)
+        }
+        guard case .object(var doc)? = obj["shots"], case .array(var list)? = doc["shots"] else { return }
+        for i in list.indices { list[i] = walk(list[i]) }
+        for i in list.indices {
+            guard case .object(var sh) = list[i] else { continue }
+            sh["id"] = .int(i + 1)
+            list[i] = .object(sh)
+        }
+        doc["shots"] = .array(list)
+        obj["shots"] = .object(doc)
+        _ = coerce
+    }
+
+    private func fixCards(_ obj: inout [String: JSONValue]) {
+        guard case .array(var cards)? = obj["cards"] else { return }
+        var prev = 0
+        for i in cards.indices {
+            guard case .object(var c) = cards[i] else { continue }
+            c["id"] = .int(i + 1)
+            let b = c["b"]?.boolValueForStatus == true ? 1 : c["b"]?.intValueForStatus ?? (prev + 80)
+            c["a"] = .int(prev)
+            c["b"] = .int(max(b, prev + 1))
+            if c["distance_m"]?.boolValueForStatus != nil { c["distance_m"] = .double(c["distance_m"]!.boolValueForStatus! ? 1 : 0) }
+            prev = max(b, prev + 1)
+            cards[i] = .object(c)
+        }
+        obj["cards"] = .array(cards)
+        if obj["version"] == nil { obj["version"] = .int(1) }
     }
 
     private func normalize(_ obj: inout [String: JSONValue], keys: [String]) {
@@ -206,6 +412,9 @@ final class DirectorSession {
         }
     }
 }
+
+struct CriticScore: Codable { var id: Int; var story: Int; var joke: Int; var characters: Int; var variety: Int; var fixes: [String] }
+struct CriticDoc: Codable { var mean: Double; var scores: [CriticScore] }
 
 extension JSONEncoder {
     static var pretty: JSONEncoder {

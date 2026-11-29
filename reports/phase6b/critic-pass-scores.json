@@ -1,0 +1,95 @@
+{
+  "mean": 4.19,
+  "scores": [
+    {
+      "id": 1,
+      "story": 5,
+      "joke": 4,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change the camera to a low medium shot to better frame the cat's nonchalant reaction."
+      ]
+    },
+    {
+      "id": 2,
+      "story": 5,
+      "joke": 5,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Add the caretaker character in the background reacting in shock to the ghost."
+      ]
+    },
+    {
+      "id": 3,
+      "story": 4,
+      "joke": 4,
+      "characters": 4,
+      "variety": 5,
+      "fixes": [
+        "Add a pigeon character landing on the basilica to transition smoothly into the next beat."
+      ]
+    },
+    {
+      "id": 4,
+      "story": 4,
+      "joke": 5,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Change the camera to a close up to emphasize the crack chasing the pigeon."
+      ]
+    },
+    {
+      "id": 5,
+      "story": 4,
+      "joke": 5,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Add a townsfolk character pointing in horror at the falling brick behind the official."
+      ]
+    },
+    {
+      "id": 6,
+      "story": 4,
+      "joke": 5,
+      "characters": 5,
+      "variety": 4,
+      "fixes": [
+        "Add a dropped top hat prop on the pavedSquare to emphasize the official's hasty retreat."
+      ]
+    },
+    {
+      "id": 7,
+      "story": 4,
+      "joke": 4,
+      "characters": 3,
+      "variety": 4,
+      "fixes": [
+        "Add a pigeon character watching the wall peel to fix the missing character issue."
+      ]
+    },
+    {
+      "id": 8,
+      "story": 4,
+      "joke": 4,
+      "characters": 3,
+      "variety": 4,
+      "fixes": [
+        "Add the official character in the foreground watching the collapse to fix the missing character issue."
+      ]
+    },
+    {
+      "id": 9,
+      "story": 4,
+      "joke": 5,
+      "characters": 4,
+      "variety": 4,
+      "fixes": [
+        "Add a ribbon prop being cut by the builder to emphasize the completion of the new tower."
+      ]
+    }
+  ]
+}

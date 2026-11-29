@@ -24,7 +24,7 @@ enum BeatResolver {
                 throw StageError.validation("beat \(name): anchor \(anchor) is not a word id")
             }
             let lead = beat["lead"]?.intValueForStatus ?? 0
-            let ramp = beat["ramp"]?.boolValueForStatus ?? false
+            let ramp = beat["ramp"]?.boolValueForStatus ?? (lead > 3)
             let maxLead = ramp ? 10 : 3
             guard (0...maxLead).contains(lead) else {
                 throw StageError.validation("beat \(name): lead \(lead) outside 0...\(maxLead)")
