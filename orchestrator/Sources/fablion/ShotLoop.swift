@@ -134,7 +134,7 @@ struct AIShotLoop: AsyncParsableCommand {
         let frac: Double = ["close", "insert"].contains(size) ? 0.60 : size == "medium" ? 0.32 : size == "wide" ? 0.15 : size == "aerial" ? 0.06 : 0.10
         let actorDist = max(2, h / (0.828 * frac))
         let d = subject == "campanile" || subject.hasPrefix("campanile.") ? (action.contains("crack") ? 30 : size == "aerial" ? 180 : size == "close" ? 60 : 120) : actorDist
-        let az = 25 + Double((shot["id"] as? Int ?? 1) * 25)
+        let az = subject == "campanile" || subject.hasPrefix("campanile.") ? 25 + Double((shot["id"] as? Int ?? 1) * 25) : atan2(target[2], target[0]) * 180 / Double.pi
         let f = shot["a"] as? Int ?? 0, mid = f + ((shot["b"] as? Int ?? f + 60) - f) / 2
         s["cams"] = [
             ["f": f, "kind": "frame", "target": target, "dist": d, "az_deg": az, "el_deg": 8, "fov": 45, "push": ["from": f, "rate": 0.003]],

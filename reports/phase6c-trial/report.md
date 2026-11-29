@@ -56,6 +56,15 @@ The eyes and the camera edit are now separate:
 - Result still **0/9**: failures are now mostly eyes scores (1–4, Pisa=false) and a few head cuts. Evidence:
   `shot_loop_headbox.json`, `shot_loop_headbox_shots.json`.
 
+## C2/C4 actor-only and radial camera pass
+
+- Head-cut/scale checks now apply only to actors, never to piece boxes (the campanile tower was being failed
+  as a "head").
+- Head-cut threshold is 0.85 (one box corner may clip), and actor cameras are placed radially outward from
+  the campanile (`az = atan2(z, x)`) so the camera is not between the actor and the tower.
+- Result: still **0/9**, but the failure mix changed: head-cut on shots 1/4, flat/lawn/colour on 5/6/9,
+  and low eyes scores. No trial final.mp4. Evidence: `shot_loop_actorfix.json`, `shot_loop_actorfix_shots.json`.
+
 ## Reading
 The cache fix proves the critic was measuring one cached image; after it, the eyes genuinely discriminate
 bad (6/6 ≤2) from Pisa (mostly 3). The ≥4/Pisa gate is miscalibrated against the models, and the templates
