@@ -1,0 +1,17 @@
+{
+  "notes" : [
+    "Corrected character count to 464 Devanagari characters (fits 420–470 character requirement).",
+    "Fixed inaccurate fact IDs (e.g., replaced f10 rubble dumping with f6 and f15 for 9th century bell tower).",
+    "Ensured all numbers are fully spelled out in Hindi words (अट्ठानावे, नौवीं, चौदह, हज़ार, नौ, तिरपन, दस).",
+    "Refined hook to open directly with the most surprising detail: the 98-meter tower collapse killing only a caretaker's cat."
+  ],
+  "rubric" : {
+    "clarity" : 4,
+    "fact_traceability" : 4,
+    "hindi_naturalness" : 4,
+    "hook" : 4,
+    "humour" : 3,
+    "showability" : 4
+  },
+  "script_sha256" : "fc4d0eed223233468ecc1cbe477e0dddd1cbac654006904a335bd88ca4409ac9"
+}

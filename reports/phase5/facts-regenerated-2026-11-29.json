@@ -1,0 +1,143 @@
+{
+  "facts" : [
+    {
+      "claim" : "St Mark's Campanile in Venice collapsed on 14 July 1902.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f1",
+      "sources" : [
+        "https:\/\/campanilevenice.com\/history",
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html",
+        "https:\/\/www.italyonthisday.com\/2016\/07\/collapse-of-st-marks-campanile.html",
+        "https:\/\/buildingfailures.wordpress.com\/1902\/07\/14\/st-marks-campanile"
+      ]
+    },
+    {
+      "claim" : "The tower folded in on itself shortly before 10 a.m.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f2",
+      "sources" : [
+        "https:\/\/campanilevenice.com\/history",
+        "https:\/\/www.facebook.com\/timedustfb\/posts\/one-summer-morning-in-1902-the-most-famous-bell-tower-in-venice-simply-folded-in\/1094733556869819"
+      ]
+    },
+    {
+      "claim" : "One detailed account says the piazza was cleared at 9:30 a.m., stone pieces began falling at 9:47, and the whole tower went down at 9:53.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f3",
+      "sources" : [
+        "https:\/\/iamnotmakingthisup.net\/13889\/the-campanile-of-san-marco-100-years-young"
+      ]
+    },
+    {
+      "claim" : "A growing crack in the north wall was observed before the collapse; one account says it was noticed in June 1902.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f4",
+      "sources" : [
+        "https:\/\/www.thevintagenews.com\/2017\/03\/17\/st-marks-campanile-collapsed-in-1902-killing-no-one-except-the-caretakers-cat",
+        "https:\/\/campanilevenice.com\/history"
+      ]
+    },
+    {
+      "claim" : "No people were killed in the collapse.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f5",
+      "sources" : [
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html",
+        "https:\/\/www.italyonthisday.com\/2016\/07\/collapse-of-st-marks-campanile.html",
+        "https:\/\/www.thevintagenews.com\/2017\/03\/17\/st-marks-campanile-collapsed-in-1902-killing-no-one-except-the-caretakers-cat",
+        "https:\/\/www.facebook.com\/timedustfb\/posts\/one-summer-morning-in-1902-the-most-famous-bell-tower-in-venice-simply-folded-in\/1094733556869819"
+      ]
+    },
+    {
+      "claim" : "The only casualty reported was the custodian's or caretaker's cat.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f6",
+      "sources" : [
+        "https:\/\/stmarkscampanile.venezia.it\/en\/history.html",
+        "https:\/\/www.thevintagenews.com\/2017\/03\/17\/st-marks-campanile-collapsed-in-1902-killing-no-one-except-the-caretakers-cat",
+        "https:\/\/www.facebook.com\/timedustfb\/posts\/one-summer-morning-in-1902-the-most-famous-bell-tower-in-venice-simply-folded-in\/1094733556869819"
+      ]
+    },
+    {
+      "claim" : "The fall damaged the nearby Biblioteca Marciana; one account says the Loggetta was crushed and a corner of the library next door was destroyed.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f7",
+      "sources" : [
+        "https:\/\/www.italyonthisday.com\/2016\/07\/collapse-of-st-marks-campanile.html",
+        "https:\/\/www.facebook.com\/timedustfb\/posts\/one-summer-morning-in-1902-the-most-famous-bell-tower-in-venice-simply-folded-in\/1094733556869819"
+      ]
+    }
+  ],
+  "sources" : [
+    {
+      "title" : "History of the Campanile di San Marco | Venice Bell Tower",
+      "url" : "https:\/\/campanilevenice.com\/history"
+    },
+    {
+      "title" : "St Mark's Campanile History: The 1902 Collapse & Reconstruction",
+      "url" : "https:\/\/stmarkscampanile.venezia.it\/en\/history.html"
+    },
+    {
+      "title" : "Collapse of St Mark’s Campanile | Italy On This Day",
+      "url" : "https:\/\/www.italyonthisday.com\/2016\/07\/collapse-of-st-marks-campanile.html"
+    },
+    {
+      "title" : "The campanile of San Marco: 100 years young | Venice: I am not making this up",
+      "url" : "https:\/\/iamnotmakingthisup.net\/13889\/the-campanile-of-san-marco-100-years-young"
+    },
+    {
+      "title" : "Campanile 1902 Collapse – What Happened and What Changed",
+      "url" : "https:\/\/sanmarco-venezia.it\/en\/venice-stmark\/travel\/campanile-history-1902-collapse"
+    },
+    {
+      "title" : "Timedust on Facebook: \"One summer morning in 1902, the most famous bell tower in Venice simply folded into a heap of bricks…\"",
+      "url" : "https:\/\/www.facebook.com\/timedustfb\/posts\/one-summer-morning-in-1902-the-most-famous-bell-tower-in-venice-simply-folded-in\/1094733556869819"
+    },
+    {
+      "title" : "This Is Why Saint Mark's Campanile COLLAPSED",
+      "url" : "https:\/\/www.youtube.com\/watch?v=tUzNRj-1pkY"
+    },
+    {
+      "title" : "St. Mark’s Campanile collapsed in 1902, killing no one except the caretaker’s cat | The Vintage News",
+      "url" : "https:\/\/www.thevintagenews.com\/2017\/03\/17\/st-marks-campanile-collapsed-in-1902-killing-no-one-except-the-caretakers-cat"
+    },
+    {
+      "title" : "The Campanile at 100: The woman of the tower",
+      "url" : "https:\/\/www.berkeleyside.org\/2015\/03\/25\/the-campanile-at-100-the-woman-of-the-tower"
+    },
+    {
+      "title" : "7 Deadly Engineering Disasters of the Industrial Age | Urbanist",
+      "url" : "https:\/\/weburbanist.com?p=66647"
+    },
+    {
+      "title" : "1902 – St. Mark’s Campanile | Learning from Building Failures",
+      "url" : "https:\/\/buildingfailures.wordpress.com\/1902\/07\/14\/st-marks-campanile"
+    },
+    {
+      "title" : "1902 – St. Mark’s Campanile | Learning from Building Failures",
+      "url" : "http:\/\/buildingfailures.wordpress.com\/1902\/07\/14\/st-marks-campanile"
+    }
+  ],
+  "topic" : "The Day the Campanile Folded"
+}
