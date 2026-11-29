@@ -29,8 +29,10 @@ HEAD `cfe7337`, pushed. Phase 5 tag remains `phase5-done`.
   surrounds, attic, green pyramid spire, crack and collapse states, rubble mound + rocks, anchors
   `top/belfry/base/northCrack`. Registered in the catalog; 40k-triangle budget test passes.
 - Showcase: `reports/phase6/campanile-showcase/sheet.jpg` (3 angles × intact/rubble), six stills, film JSON.
-- `look_review` on the sheet: intact frames clean; rubble frames flagged as a smooth mound with generic
-  polyhedron debris. This is the only open acceptance item on the piece.
+- `look_review` on the first sheet: intact clean; rubble flagged as a smooth mound. After the rubble pass
+  (low lumpy brick heap, muted colour, green spire fragment, finial, stone arch/block fragments, beams, rocks),
+  the intact frames are still clean; the rubble frames now flag "floating polyhedrons" and missing blocks/beams
+  at the 130 m showcase distance. The fragments are visible at full resolution but small in the sheet.
 
 ## Open
 

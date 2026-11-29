@@ -10,11 +10,11 @@ const DEFAULTS = { width: 12, height: 50, belfry: 9, attic: 3, spire: 13, plinth
 
 const brickTex = () => ctex("campanileBrick", 512, 512, (g) => {
   g.fillStyle = "#b96a44"; g.fillRect(0, 0, 512, 512);
-  for (let row = 0; row < 16; row++) {
-    const y = row * 32;
-    g.fillStyle = row % 2 ? "#ad603c" : "#c57950"; g.fillRect(0, y, 512, 30);
-    g.fillStyle = "#ead6b2";
-    for (let x = row % 2 ? 16 : -16; x < 512; x += 64) g.fillRect(x, y, 4, 30);
+  for (let row = 0; row < 8; row++) {
+    const y = row * 64;
+    g.fillStyle = row % 2 ? "#a9603f" : "#bd744e"; g.fillRect(0, y, 512, 60);
+    g.fillStyle = "#d9c3a2";
+    for (let x = row % 2 ? 32 : -32; x < 512; x += 128) g.fillRect(x, y, 6, 60);
   }
   g.fillStyle = "rgba(255,235,200,0.18)";
   for (let i = 0; i < 900; i++) g.fillRect((i * 73) % 512, (i * 197) % 512, 2, 2);
@@ -56,7 +56,7 @@ export const campanile: PieceDef = {
     const P = { ...DEFAULTS, ...Object.fromEntries(Object.entries(params).filter(([, v]) => v !== undefined)) };
     const W = n(P.width, 10), H = n(P.height, 50), B = n(P.belfry, 9), A = n(P.attic, 3), S = n(P.spire, 11), PL = n(P.plinth, 12);
     const root = new THREE.Group();
-    const brick = lam("campBrickMat", () => ({ map: rep(brickTex(), 3, 10) }));
+    const brick = lam("campBrickMat", () => ({ map: rep(brickTex(), 2, 6) }));
     const stone = lam("campStoneMat", () => ({ color: "#d8c8a8" }));
     const dark = lam("campDarkMat", () => ({ color: "#2a1a12" }));
     const copper = lam("campCopperMat", () => ({ color: "#6a8b76" }));
@@ -116,29 +116,58 @@ export const campanile: PieceDef = {
     const sp = new THREE.Mesh(new THREE.ConeGeometry(W * 0.72, S, 4), copper);
     sp.rotation.y = Math.PI / 4; sp.position.y = by + B + A + 1.2 + S / 2; sp.castShadow = true; spire.add(sp);
     const angel = new THREE.Group(); angel.position.y = by + B + A + 1.2 + S + 0.6; spire.add(angel);
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 6), lam("campGold", () => ({ color: "#c8a24a" }))); angel.add(ball);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 6), lam("campGold", () => ({ color: "#c8a24a" }))); angel.add(ball);
     mesh(angel, 1.8, 0.16, 0.16, 0, 0.2, 0, stone);
+
+    const frags = new THREE.Group(); root.add(frags);
+    const green = lam("campSpireFrag", () => ({ color: "#6a8b76" }));
+    const gold = lam("campGoldFrag", () => ({ color: "#c8a24a" }));
+    const wood = lam("campBeamFrag", () => ({ color: "#6b4a2e" }));
+    const fragCone = new THREE.Mesh(new THREE.ConeGeometry(W * 0.5, 7, 4), green);
+    fragCone.position.set(4.0, 9.5, 3.0); fragCone.rotation.set(0.5, 0.7, -0.9); fragCone.castShadow = true; frags.add(fragCone);
+    const finial = new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 6), gold);
+    finial.position.set(5.8, 11.0, 2.2); frags.add(finial);
+    const cross = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.18, 0.18), gold);
+    cross.position.set(5.8, 11.5, 2.2); cross.rotation.z = 0.4; frags.add(cross);
+    for (let i = 0; i < 3; i++) {
+      const a = -0.6 + i * 1.9, r = 7 + i * 2.2;
+      const archFrag = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.38, 8, 14, Math.PI), stone);
+      archFrag.position.set(Math.cos(a) * r, 4.2 + i * 1.1, Math.sin(a) * r);
+      archFrag.rotation.set(1.3 + i * 0.2, a, 0.4); archFrag.castShadow = true; frags.add(archFrag);
+    }
+    for (let i = 0; i < 5; i++) {
+      const a = i * 1.25, r = 5 + (i % 3) * 3;
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 8 + (i % 2) * 2), wood);
+      beam.position.set(Math.cos(a) * r, 3.5 + (i % 3) * 1.2, Math.sin(a) * r);
+      beam.rotation.set(0.2 * i, a, 0.5 + i * 0.2); beam.castShadow = true; frags.add(beam);
+    }
+    for (let i = 0; i < 6; i++) {
+      const a = i * 1.7, r = 4 + (i % 4) * 3.2;
+      const block = new THREE.Mesh(new THREE.BoxGeometry(2.2 + (i % 2), 1.0, 1.6), stone);
+      block.position.set(Math.cos(a) * r, 3.2 + (i % 3) * 1.0, Math.sin(a) * r);
+      block.rotation.set(i * 0.3, a, i * 0.2); block.castShadow = true; frags.add(block);
+    }
 
     const clock = new THREE.Mesh(new THREE.CircleGeometry(1.7, 32), lam("campClock", () => ({ color: "#f1e7c8" })));
     clock.position.set(0, H * 0.72 + 1.2, W / 2 + 0.03); shaft.add(clock);
     const hand = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.15, 0.06), dark);
     hand.position.set(0, H * 0.72 + 1.7, W / 2 + 0.06); shaft.add(hand);
 
-    const rubbleMat = lam("campRubble", () => ({ map: rep(brickTex(), 6, 3), color: "#d08a5e" }));
-    const rgeo = new THREE.ConeGeometry(W * 1.8, 16, 10).toNonIndexed();
+    const rubbleMat = lam("campRubble", () => ({ map: rep(brickTex(), 3, 2), color: "#9c7058" }));
+    const rgeo = new THREE.ConeGeometry(W * 1.85, 12, 14).toNonIndexed();
     const rp = rgeo.attributes.position;
     for (let i = 0; i < rp.count; i++) {
       const y = rp.getY(i);
-      if (y < 7.9) {
+      if (y < 5.9) {
         const h = Math.sin(i * 12.9898) * 43758.5453;
         rp.setX(i, rp.getX(i) + (h - Math.floor(h) - 0.5) * 2.2);
         rp.setZ(i, rp.getZ(i) + (Math.sin(i * 7.31) * 43758.5453 % 1 - 0.5) * 2.2);
-        rp.setY(i, y + (Math.sin(i * 3.77) * 43758.5453 % 1 - 0.5) * 1.2);
+        rp.setY(i, y + (Math.sin(i * 3.77) * 43758.5453 % 1 - 0.5) * 2.4);
       }
     }
     rgeo.computeVertexNormals();
     const rubble = new THREE.Mesh(rgeo, rubbleMat);
-    rubble.position.y = 8; rubble.visible = false; rubble.castShadow = true; rubble.receiveShadow = true; root.add(rubble);
+    rubble.position.y = 6; rubble.visible = false; rubble.castShadow = true; rubble.receiveShadow = true; root.add(rubble);
     const rocks = new THREE.Group(); root.add(rocks);
     for (let i = 0; i < 40; i++) {
       const a = (i / 26) * Math.PI * 2 + 0.2, r = W * (0.5 + ((i * 37) % 100) / 100 * 1.4);
@@ -155,12 +184,12 @@ export const campanile: PieceDef = {
       northCrack: () => ({ ...frame(shaft), pos: [0, H * 0.5, -W / 2 - 0.2] }),
     };
 
-    return { root, anchors, params, userData: { shaft, belfry, spire, crack, rubble, rocks, by, B, A, S, H } } as BuiltPiece;
+    return { root, anchors, params, userData: { shaft, belfry, spire, crack, rubble, rocks, frags, by, B, A, S, H } } as BuiltPiece;
   },
   pose(piece, state) {
     const u = (piece as BuiltPiece & { userData?: Record<string, unknown> }).userData as {
       shaft: THREE.Group; belfry: THREE.Group; spire: THREE.Group; crack: THREE.Group;
-      rubble: THREE.Mesh; rocks: THREE.Group; by: number; B: number; A: number; S: number; H: number;
+      rubble: THREE.Mesh; rocks: THREE.Group; frags: THREE.Group; by: number; B: number; A: number; S: number; H: number;
     } | undefined;
     if (!u) return;
     const c = Math.max(0, Math.min(1, state.collapse ?? 0));
@@ -176,8 +205,10 @@ export const campanile: PieceDef = {
     u.spire.visible = c < 0.98;
     u.rubble.visible = c > 0;
     u.rubble.scale.set(1, Math.max(0.05, c), 1);
-    u.rubble.position.y = 8 * c;
+    u.rubble.position.y = 6 * c;
     u.rocks.visible = c > 0;
     u.rocks.scale.setScalar(Math.max(0.05, c));
+    u.frags.visible = c > 0;
+    u.frags.scale.setScalar(Math.max(0.05, Math.min(1, c * 1.2)));
   },
 };

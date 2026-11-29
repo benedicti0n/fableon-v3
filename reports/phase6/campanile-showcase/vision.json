@@ -1,11 +1,11 @@
 {
   "image" : "sheet.jpg",
-  "result" : "{\n  \"items\": [\n    {\n      \"frame_label\": \"front intact\",\n      \"subject\": \"Venetian campanile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"3\/4 intact\",\n      \"subject\": \"Venetian campanile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"low intact\",\n      \"subject\": \"Venetian campanile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"front rubble\",\n      \"subject\": \"brick rubble pile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"3\/4 rubble\",\n      \"subject\": \"rubble pile\",\n      \"issues\": [\n        \"lacks brick texture\"\n      ]\n    },\n    {\n      \"frame_label\": \"low rubble\",\n      \"subject\": \"rubble pile\",\n      \"issues\": [\n        \"lacks brick texture\"\n      ]\n    }\n  ]\n}",
+  "result" : "{\n  \"items\": [\n    {\n      \"frame_label\": \"front intact\",\n      \"subject\": \"intact campanile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"3\/4 intact\",\n      \"subject\": \"intact campanile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"low intact\",\n      \"subject\": \"intact campanile\",\n      \"issues\": []\n    },\n    {\n      \"frame_label\": \"front rubble\",\n      \"subject\": \"rubble heap\",\n      \"issues\": [\n        \"missing stone blocks and beams\",\n        \"shows floating polyhedrons\"\n      ]\n    },\n    {\n      \"frame_label\": \"3\/4 rubble\",\n      \"subject\": \"rubble heap\",\n      \"issues\": [\n        \"missing stone blocks and beams\",\n        \"shows floating polyhedrons\"\n      ]\n    },\n    {\n      \"frame_label\": \"low rubble\",\n      \"subject\": \"rubble heap\",\n      \"issues\": [\n        \"missing stone blocks and beams\",\n        \"shows floating polyhedrons\"\n      ]\n    }\n  ]\n}",
   "usage" : {
-    "cost_usd" : 0.0052580000000000005,
-    "latency_s" : 14.833907008171082,
+    "cost_usd" : 0.0057719999999999994,
+    "latency_s" : 15.932667970657349,
     "model" : "gemini-3.1-pro-preview",
-    "tokens_in" : 1195,
-    "tokens_out" : 239
+    "tokens_in" : 1206,
+    "tokens_out" : 280
   }
 }
