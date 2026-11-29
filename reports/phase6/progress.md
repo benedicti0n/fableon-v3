@@ -34,11 +34,22 @@ HEAD `cfe7337`, pushed. Phase 5 tag remains `phase5-done`.
   0.3/0.6. Notes: `reports/phase6/campanile-showcase/notes.md`. No vision loop at 130 m; the director's look
   check judges the piece at real shot distances.
 
+**F6.5 Director** (`2a95d30`)
+- `fablion ai director <project> [--profile]` runs one persisted conversation (`llm/director.jsonl`) with
+  `director_shots`, `director_scene`, `director_cast`; writes beats/shots/scene/tracks/cast/fx and plan.md.
+- Venice plan: 7 shots, campanile first subject, frame cameras with follow on the collapse, crack/rubble
+  tracks, one caretaker actor, crack/creak/dust fx. `probe` is clean (0 issues). The look sheet is
+  `reports/phase6/engineering-failure-look.jpg`.
+- The model emitted booleans in numeric fields and omitted `version`; the command normalizes version and
+  tracks booleans, but the authored JSON needed one manual pass. A repair loop is the next hardening item.
+
+**Audio** (temporary until F6.6): Pisa's score/cues/mix copied and time-scaled to 33.2 s; S10–S12 pass at
+-15.01 LUFS / -1.2 dBTP.
+
 ## Open
 
-1. **User approval of the campanile sheet** (the prompt requires it). Approve or request another rubble pass.
-2. F6.5 director conversation (S5–S7 generated).
-3. F6.6 authored sound, F6.7 full run, F6.8 variant, F6.9 docs, `phase6-done`.
+1. F6.6 high-level score events (the current score is a time-scaled Pisa arrangement, not authored for Venice).
+2. S9 render / S13 mux, F6.8 variant, F6.9 docs, `phase6-done`.
 
 ## Checks
 
