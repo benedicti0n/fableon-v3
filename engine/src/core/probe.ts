@@ -14,6 +14,7 @@ export type FrameProbe = {
   cam: { pos: V3; look: V3; fov: number };
   horizon: number;
   insidePiece: string | null;
+  clearance: number;
   near: string[];
   subjects: SubjectProbe[];
 };
@@ -69,7 +70,7 @@ export function subjectPoint(subject: string, doc: FilmDoc, state: Record<string
     return anchorFor(piece, anchor, state);
   }
   for (const cs of Object.values(doc.cast.shots)) {
-    const actor = cs.actors?.find((a) => String(a.id) === id);
+    const actor = cs.actors?.find((a) => String(a.id) === id || a.outfit === id);
     if (actor) {
       const at = actor.at ?? [0, 0, 0];
       return [at[0], at[1] + 1.2, at[2]];
@@ -131,6 +132,7 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
       const solid = new Set(["leaningTower", "campanile"]);
       const inside = doc.scene.pieces.find((p) => solid.has(p.type) && pieceBoxes(p).some((b) => c.pos[0] >= b.min[0] && c.pos[0] <= b.max[0] && c.pos[1] >= b.min[1] && c.pos[1] <= b.max[1] && c.pos[2] >= b.min[2] && c.pos[2] <= b.max[2]))?.id ?? null;
       if (inside) issues.push({ frame: f, kind: "camera-inside", message: `camera is inside ${inside}` });
+      let clearance = Infinity;
       const near: string[] = [];
       const mainPiece = (shotDoc?.subjects?.[0] ?? "").split(".")[0];
       for (const p of doc.scene.pieces) {
@@ -140,6 +142,7 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
           const dy = Math.max(b.min[1] - c.pos[1], 0, c.pos[1] - b.max[1]);
           const dz = Math.max(b.min[2] - c.pos[2], 0, c.pos[2] - b.max[2]);
           const dist = Math.hypot(dx, dy, dz);
+          if (solid.has(p.type)) clearance = Math.min(clearance, dist);
           let area = 0;
           const ps = corners(b).map((q) => projectPoint(q, c, width, height)).filter((q) => q.z > 0);
           if (ps.length) {
@@ -156,7 +159,8 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
         if (!pt) { issues.push({ frame: f, kind: "subject", message: `unknown subject ${subject}` }); continue; }
         const piece = doc.scene.pieces.find((p) => p.id === subject.split(".")[0]);
         const isAnchor = subject.includes(".");
-        const b = isAnchor ? { min: [pt[0] - 1.5, pt[1] - 1.5, pt[2] - 1.5] as V3, max: [pt[0] + 1.5, pt[1] + 1.5, pt[2] + 1.5] as V3 } : (piece ? pieceBoxes(piece)[0] : null);
+        const ah = subject === "cat" ? 0.6 : subject === "pigeon" ? 0.3 : 1.75;
+        const b = isAnchor ? { min: [pt[0] - 1.5, pt[1] - 1.5, pt[2] - 1.5] as V3, max: [pt[0] + 1.5, pt[1] + 1.5, pt[2] + 1.5] as V3 } : (piece ? pieceBoxes(piece)[0] : { min: [pt[0] - 0.45, pt[1] - ah * 0.1, pt[2] - 0.45] as V3, max: [pt[0] + 0.45, pt[1] + ah, pt[2] + 0.45] as V3 });
         const hb = piece ? pieceBoxes(piece)[0] : b;
         const ps = (b ? corners(b) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
         const hps = (hb ? corners(hb) : [[pt[0], pt[1], pt[2]] as V3]).map((q) => projectPoint(q, c, width, height));
@@ -176,7 +180,7 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
       if (near.length && (shotDoc?.subjects?.length ?? 0) > 0) {
         issues.push({ frame: f, kind: "near-lens", message: near.join(", ") });
       }
-      frames.push({ frame: f, shot: shot.id, cam: { pos: c.pos, look: c.look, fov: c.fov }, horizon, insidePiece: inside, near: [...new Set(near)], subjects });
+      frames.push({ frame: f, shot: shot.id, cam: { pos: c.pos, look: c.look, fov: c.fov }, horizon, insidePiece: inside, clearance, near: [...new Set(near)], subjects });
     }
   }
   return { frames, issues };

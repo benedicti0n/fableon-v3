@@ -70,6 +70,7 @@ if [ "$MODE" = "full" ]; then
   step plaza_audio bash tools/plaza_e2e.sh
 fi
 step probe npx tsx engine/scripts/probe.mts projects/pisa/07_cast/film.json
+step picture "$PY" engine/tests/test_image_checks.py
 step boundaries node tools/check_boundaries.mjs
 
 TOTAL1=$(now)
