@@ -49,6 +49,8 @@ struct AIDirector: AsyncParsableCommand {
         let cardsObj = try await session.step(task: "director_shots", prompt: cardsPrompt, schema: "schemas/story_cards.schema.json")
         try writeJSON(.object(cardsObj), to: root.appendingPathComponent("05_shots/plan.json"))
         print("director: wrote plan.json")
+        let story = try await sidecar.run("npx tsx engine/scripts/story_check.mts \"\(root.appendingPathComponent("05_shots/plan.json").path)\"", timeout: 120) { print($0) }
+        guard story.exitCode == 0 else { throw ValidationError("story cards failed the rubric; not authoring shots") }
 
         let shotPrompt = try fill("director_shots", paths: paths, [
             "script": script, "words": wordsLines, "catalog": catalog, "total": "\(total)",
@@ -83,6 +85,8 @@ struct AIDirector: AsyncParsableCommand {
         print("director: wrote cast.json and fx.json")
 
         try writePlan(root: root, shots: shotsObj["shots"])
+        let consistency = try await sidecar.run("npx tsx engine/scripts/consistency_check.mts \"\(root.appendingPathComponent("05_shots/plan.json").path)\" \"\(root.appendingPathComponent("05_shots/shots.json").path)\" \"\(root.appendingPathComponent("07_cast/cast.json").path)\" \"\(root.appendingPathComponent("06_scene/scene.json").path)\"", timeout: 120) { print($0) }
+        guard consistency.exitCode == 0 else { throw ValidationError("film data does not match the story cards") }
         let valid = try await sidecar.run("node engine/scripts/validate.mjs \"\(root.path)\"", timeout: 180) { print($0) }
         guard valid.exitCode == 0 else { throw ValidationError("director output failed validation") }
         print("director: validated")
