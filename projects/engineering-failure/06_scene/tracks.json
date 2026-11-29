@@ -1,75 +1,86 @@
 {
  "fps": 30,
  "tracks": {
+  "1": {
+   "collapse": [
+    {
+     "a": 0,
+     "from": 0,
+     "kind": "const"
+    }
+   ]
+  },
+  "3": {
+   "crack": [
+    {
+     "a": 0.1,
+     "b": 0.4,
+     "from": 280,
+     "kind": "linear",
+     "to": 420
+    }
+   ]
+  },
   "4": {
    "crack": [
     {
-     "a": 0,
-     "b": 0.5,
-     "from": 320,
-     "kind": "linear",
-     "to": 420
+     "a": 0.4,
+     "from": 420,
+     "kind": "const"
     }
    ]
   },
   "5": {
    "crack": [
     {
-     "a": 0.5,
-     "from": 420,
-     "kind": "const"
+     "a": 0.4,
+     "b": 1,
+     "from": 570,
+     "kind": "linear",
+     "to": 720
     }
    ]
   },
   "6": {
-   "crack": [
-    {
-     "a": 0.5,
-     "from": 520,
-     "kind": "const"
-    }
-   ]
-  },
-  "7": {
-   "crack": [
-    {
-     "a": 0.5,
-     "b": 1,
-     "from": 640,
-     "kind": "linear",
-     "to": 760
-    }
-   ]
-  },
-  "8": {
    "collapse": [
     {
      "a": 0,
+     "from": 720,
+     "kind": "const",
+     "to": "@COLLAPSE"
+    },
+    {
+     "a": 0,
      "b": 1,
-     "from": 760,
+     "from": "@COLLAPSE",
      "kind": "smooth",
-     "to": "@COLLAPSE+30"
+     "to": "@COLLAPSE+40"
+    },
+    {
+     "a": 1,
+     "from": "@COLLAPSE+40",
+     "kind": "const"
     }
    ],
    "crack": [
     {
      "a": 1,
-     "from": 760,
+     "from": 720,
      "kind": "const"
     }
    ]
   },
-  "9": {
+  "7": {
    "collapse": [
     {
-     "a": 0,
+     "a": 1,
      "from": 880,
      "kind": "const"
     }
    ],
    "crack": [
     {
-     "a": 0,
+     "a": 1,
      "from": 880,
      "kind": "const"
     }

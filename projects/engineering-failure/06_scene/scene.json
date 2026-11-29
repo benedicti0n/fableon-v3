@@ -1,14 +1,14 @@
 {
  "pieces": [
   {
-   "id": "square",
+   "id": "ground",
    "params": {
     "size": [
-     150,
-     150
+     400,
+     400
     ]
    },
-   "type": "pavedSquare"
+   "type": "groundPlane"
   },
   {
    "id": "campanile",
@@ -16,29 +16,46 @@
    "type": "campanile"
   },
   {
-   "id": "basilica",
+   "id": "cathedral",
    "params": {
     "at": [
-     40,
-     0
-    ],
-    "rotate": -90
+     -110,
+     10
+    ]
    },
-   "type": "basilica"
+   "type": "cathedral"
   },
   {
-   "id": "blocks",
+   "id": "square_path",
+   "params": {
+    "strips": [
+     {
+      "u": 10,
+      "v": 10,
+      "x0": -40,
+      "x1": 40,
+      "y": 0.02,
+      "z0": 15,
+      "z1": 65
+     }
+    ],
+    "texture": "pave"
+   },
+   "type": "pathStrip"
+  },
+  {
+   "id": "siteBlocks",
    "params": {
     "blocks": [
      {
-      "n": 5,
-      "x": 8,
-      "z": 8
+      "n": 4,
+      "x": -12,
+      "z": 18
      },
      {
-      "n": 3,
-      "x": 10,
-      "z": 7
+      "n": 2,
+      "x": -9,
+      "z": 20
      }
     ]
    },

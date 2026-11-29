@@ -1,235 +1,40 @@
 {
  "shots": {
   "1": {
-   "actors": [
-    {
-     "at": [
-      4,
-      0,
-      14
-     ],
-     "id": 1,
-     "outfit": "caretaker",
-     "pose": {
-      "mode": "stand",
-      "wave": {
-       "amp": 0.5,
-       "hz": 1,
-       "quantize": 10
-      }
-     }
-    },
-    {
-     "anchor": {
-      "name": "base",
-      "offset": [
-       false,
-       true,
-       6
-      ],
-      "piece": "campanile"
-     },
-     "id": 2,
-     "outfit": "cat"
-    }
-   ]
+   "actors": []
   },
   "2": {
+   "actors": []
+  },
+  "3": {
    "actors": [
     {
      "at": [
       0,
-      4,
-      6
+      0,
+      15
      ],
-     "expr": "stern",
-     "id": 2,
-     "outfit": "cat",
+     "expr": "nervous",
+     "id": 1,
+     "outfit": "oldman",
      "pose": {
       "mode": "stand"
-     }
-    }
-   ]
-  },
-  "3": {
-   "actors": [],
-   "crowds": [
-    {
-     "actor": {
-      "outfit": "venetianMan",
-      "pose": {
-       "mode": "march"
-      }
      },
-     "spots": [
-      {
-       "x": -10,
-       "z": 20
-      },
-      {
-       "x": 15,
-       "z": 25
-      }
-     ],
-     "type": "spots"
-    },
-    {
-     "actor": {
-      "outfit": "venetianWoman",
-      "pose": {
-       "mode": "march"
-      }
-     },
-     "spots": [
-      {
-       "x": -12,
-       "z": 22
-      },
-      {
-       "x": 12,
-       "z": 24
-      }
-     ],
-     "type": "spots"
+     "variant": false
     }
    ]
   },
   "4": {
-   "actors": [
-    {
-     "anchor": {
-      "name": "northCrack",
-      "offset": [
-       false,
-       2,
-       2
-      ],
-      "piece": "campanile"
-     },
-     "id": 3,
-     "outfit": "pigeon",
-     "pose": {
-      "mode": "march"
-     }
-    }
-   ]
+   "actors": []
   },
   "5": {
-   "actors": [
-    {
-     "anchor": {
-      "name": "base",
-      "offset": [
-       false,
-       false,
-       8
-      ],
-      "piece": "campanile"
-     },
-     "expr": "grin",
-     "id": 4,
-     "outfit": "official",
-     "pose": {
-      "mode": "stand",
-      "wave": {
-       "amp": 1,
-       "hz": 1,
-       "quantize": 10
-      }
-     }
-    }
-   ]
+   "actors": []
   },
   "6": {
-   "actors": [
-    {
-     "at": [
-      0,
-      0,
-      30
-     ],
-     "expr": "nervous",
-     "id": 5,
-     "outfit": "officer",
-     "pose": {
-      "mode": "march"
-     }
-    }
-   ],
-   "crowds": [
-    {
-     "actor": {
-      "expr": "shock",
-      "outfit": "townsfolk",
-      "pose": {
-       "mode": "march"
-      }
-     },
-     "files": 4,
-     "from": [
-      0,
-      20
-     ],
-     "rows": 4,
-     "spacing": [
-      2,
-      2
-     ],
-     "start": 520,
-     "type": "column",
-     "velocity": [
-      false,
-      0.08
-     ]
-    }
-   ]
+   "actors": []
   },
   "7": {
    "actors": []
-  },
-  "8": {
-   "actors": []
-  },
-  "9": {
-   "actors": [
-    {
-     "anchor": {
-      "name": "base",
-      "offset": [
-       false,
-       true,
-       6
-      ],
-      "piece": "campanile"
-     },
-     "expr": "smile",
-     "id": 2,
-     "outfit": "cat"
-    }
-   ],
-   "crowds": [
-    {
-     "actor": {
-      "expr": "smile",
-      "outfit": "builder",
-      "pose": {
-       "mode": "stand",
-       "prop": "hammer"
-      }
-     },
-     "spots": [
-      {
-       "x": -8,
-       "z": 8
-      },
-      {
-       "x": 8,
-       "z": 8
-      }
-     ],
-     "type": "groundCrew"
-    }
-   ]
   }
  },
  "version": 1

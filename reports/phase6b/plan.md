@@ -46,4 +46,8 @@ wide shots, no visible crack, copied score, failed variant. Phase 6b makes story
 - F6b.2 done: cat, pavedSquare, basilica, arcadeRow, Venetian outfits, pigeon, waterPlane; showcases.
 - F6b.3 started: director card step. The first Venice plan.json has 9 cards and passes the rubric:
   cat hook + ghost, aerial setting, crack/pigeon, blind official, evacuation, wall peel, collapse, cat callback.
-  Shot JSON exists; text critic/consistency checks are next.
+  Shot JSON exists BUT the first cards->shots pass is broken: the 9-card plan produced extreme close-ups
+  (wall/floor), not the card actions. The plan passes the rubric; the shots do not follow it. The working
+  7-shot film data was restored, and the first story plan is kept at
+  `reports/phase6b/first-story-plan.{json,md}`. The consistency validator + text critic must gate before the
+  film JSON is replaced.
