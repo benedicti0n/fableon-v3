@@ -232,6 +232,6 @@ export const campanile: PieceDef = {
     u.rocks.scale.setScalar(Math.max(0.05, c));
     u.frags.visible = c > 0;
     u.frags.scale.setScalar(Math.max(0.05, Math.min(1, c * 1.2)));
-    u.brick.emissive.setRGB(0.14 * rebuilt, 0.11 * rebuilt, 0.06 * rebuilt);
+    u.brick.emissive.setRGB(0.05 * rebuilt, 0.04 * rebuilt, 0.02 * rebuilt);
   },
 };
