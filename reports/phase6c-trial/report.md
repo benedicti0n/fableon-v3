@@ -1,0 +1,27 @@
+# Phase 6c trial — 1017 director, T1–T3
+
+## T1
+- `deepseek-flash` is DeepSeek V4.1 Flash 1017; legacy `deepseek-v4-flash-vision-exp` added.
+- Live image call accepted an image in 5.3 s for **$0.0010164**; vision verified.
+- `config/profiles/deepseek-flash-1017.json` passes `profile check`; 1017 is director + eyes.
+
+## T2
+- Probe clearance + actor boxes; `picture.ts` checks scale, head cut, clearance, shot length, activity.
+- `image_checks.py` checks largest colour region, lawn+sky, flat luma.
+- Tests pass; on the Phase 6b film the checks fire 64 issues (not lenient).
+
+## T3
+- `fablion ai shot-loop` renders 3 stills per shot, runs T2 + image checks, sends the strip + Pisa reference
+  to 1017, applies its camera edit, re-renders, max 2 rounds (tested).
+- Result: **0/9 shots passed**. 1017 returned camera JSON (`{"id","fixes","camera":[...]}`) instead of the
+  requested score schema; its edits were often unphysical (dist 0.4–0.6 m, target z=13), and no scores /
+  Pisa-quality flag were produced. The loop applied the cameras, machine checks still failed, and no shot
+  reached the strict pass.
+- Artifacts kept: `08_look/shot_<n>/round_<k>/{f*.jpg,strip.jpg,checks.json,picture.json,critique.raw.txt}`;
+  `shot_loop.json`; looped shots saved as `shot_loop_shots.json`.
+- Trial spend: ~$0.03 of the $5 cap.
+
+## Reading
+1017 can see and describe an image, but it does not follow the critic schema and its camera edits are not
+usable without constraints. The next step is to constrain the eyes contract (scores first, camera edits
+clamped) or use Gemini eyes while 1017 directs, then rerun T4.

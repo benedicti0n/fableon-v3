@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fablion.dev/schemas/shot_eyes.schema.json",
+  "title": "Shot eyes",
+  "type": "object",
+  "required": ["shot", "story", "characters", "setting", "framing", "light", "pisa_quality", "reasons", "fix"],
+  "properties": {
+    "shot": { "type": "integer", "minimum": 1 },
+    "story": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "characters": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "setting": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "framing": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "light": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "pisa_quality": { "type": "boolean" },
+    "reasons": { "type": "array", "items": { "type": "string" } },
+    "fix": {
+      "type": "object",
+      "required": ["dist_mult", "az_delta", "el_delta"],
+      "properties": {
+        "dist_mult": { "type": "number", "minimum": 0.3, "maximum": 4 },
+        "az_delta": { "type": "number", "minimum": -120, "maximum": 120 },
+        "el_delta": { "type": "number", "minimum": -30, "maximum": 30 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
