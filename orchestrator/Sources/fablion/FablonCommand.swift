@@ -149,7 +149,8 @@ struct NewProject: AsyncParsableCommand {
         let obj: [String: Any] = [
             "id": id, "title": idea, "language": language, "fps": 30,
             "composition": "DataShort", "composition_dir": "pisa", "width": 1080, "height": 1920,
-            "review_frames": [30, 120, 240, 360, 480, 600, 720, 840],
+            "review_frames": (0..<8).map { Int(Double(target * 30) * (Double($0) + 0.5) / 8.0) },
+            "target_seconds": target,
             "render": ["scale": "1080p", "workers": 1],
             "voice": ["provider": parts.first ?? "sarvam", "model": "bulbul:v3", "speaker": parts.count > 1 ? parts[1] : "aditya", "pace": pace],
             "ai_profile": profile,
@@ -266,19 +267,26 @@ struct AIScript: AsyncParsableCommand {
         let topic = (topicObj?["topic"] as? [String: Any])?["title"] as? String ?? "engineering failure"
         let catalog = (try? String(contentsOf: paths.repoRoot.appendingPathComponent("docs/catalog.json"), encoding: .utf8)) ?? "{}"
         let gw = try LLMGateway(paths: paths, projectRoot: root)
+        let budget = Budget.load(repoRoot: paths.repoRoot, projectRoot: root)
         let base = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script.md"), encoding: .utf8)
             .replacingOccurrences(of: "{{topic}}", with: topic)
             .replacingOccurrences(of: "{{facts}}", with: facts)
             .replacingOccurrences(of: "{{catalog}}", with: catalog)
+            .replacingOccurrences(of: "{{chars_min}}", with: "\(budget.charsMin)")
+            .replacingOccurrences(of: "{{chars_max}}", with: "\(budget.charsMax)")
+            .replacingOccurrences(of: "{{lines_min}}", with: "\(budget.linesMin)")
+            .replacingOccurrences(of: "{{lines_max}}", with: "\(budget.linesMax)")
         var lines: [[String: Any]] = []
         var chars = 0
         for attempt in 0..<3 {
-            let prompt = attempt == 0 ? base : base + "\n\nThe previous attempt was \(chars) Devanagari characters. Rewrite it to 420-470 characters total; keep 7 lines and add concrete detail, do not pad."
+            let prompt = attempt == 0 ? base : base + "\n\nThe previous attempt was \(chars) Devanagari characters. Rewrite it to \(budget.charsMin)-\(budget.charsMax) characters total; keep \(budget.linesMin) lines and add concrete detail, do not pad."
             let first = try await gw.completeJSON(task: "script", messages: [LLMMessage(role: "user", text: prompt)],
                                                   schema: "schemas/script.schema.json", templateHash: LLMGateway.hash(prompt))
             let reviewT = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script_review.md"), encoding: .utf8)
                 .replacingOccurrences(of: "{{script}}", with: first.text)
                 .replacingOccurrences(of: "{{facts}}", with: facts)
+                .replacingOccurrences(of: "{{chars_min}}", with: "\(budget.charsMin)")
+                .replacingOccurrences(of: "{{chars_max}}", with: "\(budget.charsMax)")
             let reviewed = try await gw.completeJSON(task: "script_review", messages: [LLMMessage(role: "user", text: reviewT)],
                                                      schema: "schemas/script_review.schema.json", templateHash: LLMGateway.hash(reviewT))
             guard let obj = try JSONSerialization.jsonObject(with: Data(reviewed.text.utf8)) as? [String: Any],
@@ -286,9 +294,9 @@ struct AIScript: AsyncParsableCommand {
             lines = ls
             chars = ls.reduce(0) { $0 + (($1["text"] as? String)?.unicodeScalars.count ?? 0) }
             print("script attempt \(attempt + 1): \(ls.count) lines, \(chars) chars")
-            if chars >= 400 && chars <= 460 { break }
+            if chars >= budget.charsMin && chars <= budget.charsMax { break }
         }
-        guard chars >= 400 && chars <= 460 else { throw ValidationError("script is \(chars) Hindi code points; target 400-460") }
+        guard chars >= budget.charsMin && chars <= budget.charsMax else { throw ValidationError("script is \(chars) Hindi code points; target \(budget.charsMin)-\(budget.charsMax)") }
         let out = try JSONSerialization.data(withJSONObject: lines, options: [.prettyPrinted, .sortedKeys])
         try FileManager.default.createDirectory(at: root.appendingPathComponent("02_script"), withIntermediateDirectories: true)
         try out.write(to: root.appendingPathComponent("02_script/script.json"))
@@ -308,9 +316,12 @@ struct AIRubric: AsyncParsableCommand {
         let paths = try Paths.detect()
         let script = try String(contentsOf: root.appendingPathComponent("02_script/script.json"), encoding: .utf8)
         let facts = try String(contentsOf: root.appendingPathComponent("01_research/facts.json"), encoding: .utf8)
+        let budget = Budget.load(repoRoot: paths.repoRoot, projectRoot: root)
         let prompt = try String(contentsOf: paths.repoRoot.appendingPathComponent("prompts/script_review.md"), encoding: .utf8)
             .replacingOccurrences(of: "{{script}}", with: script)
             .replacingOccurrences(of: "{{facts}}", with: facts)
+            .replacingOccurrences(of: "{{chars_min}}", with: "\(budget.charsMin)")
+            .replacingOccurrences(of: "{{chars_max}}", with: "\(budget.charsMax)")
         let gw = try LLMGateway(paths: paths, projectRoot: root)
         let r = try await gw.completeJSON(task: "script_review", messages: [LLMMessage(role: "user", text: prompt)],
                                           schema: "schemas/script_review.schema.json", templateHash: LLMGateway.hash(prompt))

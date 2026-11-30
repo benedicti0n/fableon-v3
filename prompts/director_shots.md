@@ -1,6 +1,6 @@
 # director_shots v2
 
-You are the director of a 30–35 s animated Hindi short. You plan the picture from the approved script and
+You are the director of a {{target_seconds}} s animated Hindi short. You plan the picture from the approved script and
 the measured word timings. Return ONLY one JSON object, no prose, no fences.
 
 ## Output
@@ -34,14 +34,11 @@ the measured word timings. Return ONLY one JSON object, no prose, no fences.
 ## Rules
 
 - Shot ids are 1..N in order. First shot starts at 0, last shot ends at or after `{{total}}`; no gaps or overlaps.
-- Exactly one shot per script line (7 shots for this 7-line script), unless a line needs a cut; then 8–10 total.
-  Each shot at least 40 frames.
-- The first subject is always the campanile: `campanile.top` for a wide/high frame, `campanile` for a wide frame,
-  `campanile.northCrack` for the crack close-up. Never use `pathStrip`, `siteBlocks`, `ground` or `houseRows`
-  as the first subject.
-- The collapse line uses `target: "campanile.top"`, `follow: true`; the next shot may cut to
-  `target: "campanile.base"` for the rubble. Do not aim the collapse camera at `campanile.base` while the tower
-  is still standing.
+- Use {{shots_min}}–{{shots_max}} shots total, cut on words. A line may have more than one shot; each shot at least 28 frames.
+- The first subject is the shot's primary subject, using exact piece or actor ids from the scene/cast. Never use
+  `pathStrip`, `siteBlocks`, `ground` or `houseRows` as the first subject.
+- If the script has a collapse or fall, use the piece anchor (`<piece>.top`) with `follow: true`; cut to the base
+  or rubble after the impact. Do not aim the camera at the base while the structure is still standing.
 - Beats are word-anchored: `anchor` must be an exact id copied from the word list (for example `L2W4`),
   `lead` is a number 0–3 (`ramp: true` allows up to 10). Use beats for cracks, impacts, reveals and the collapse.
   Never write a raw frame number, a boolean, or a word that is not in the list.

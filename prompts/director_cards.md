@@ -12,12 +12,11 @@ You are the director. Before any shot JSON, plan the story as cards. Return ONLY
 ```
 
 Rules:
-- 8–10 cards, frames contiguous from 0 to the film end; one card per script line or half-line.
-- Use the exemplar `docs/exemplars/pisa-plan.md` and obey `docs/STORY_RUBRIC.md`.
-- The hook card shows the hook fact itself: the cat is the only casualty; put the cat on screen.
+- {{cards_min}}–{{cards_max}} cards, frames contiguous from 0 to the film end; one card per script line or half-line.
+- Use the exemplar for rhythm and framing only; its story and set are not the new film. Obey `docs/STORY_RUBRIC.md`.
+- The hook card shows the hook fact itself and puts its main subject on screen.
 - Characters are concrete (`cat`, `caretaker`, `official`, `venetianMan`, `venetianWoman`, `pigeon`, `crowd`).
-- The setting must be St Mark's Square in 1902: `pavedSquare`, `basilica`, `arcadeRow`, `campanile`; water only if the
-  line needs it.
+- Use the script's own setting and catalog pieces. Do not default to Pisa or Venice unless the script is about them.
 - Shot sizes must include establishing/aerial, close/insert and at least three distinct sizes; no three consecutive
   cards of the same subject at a similar distance.
 - Every card has a visible action and a joke or reaction. Light is day unless the line is about time passing.

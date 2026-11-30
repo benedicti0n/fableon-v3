@@ -36,6 +36,8 @@ struct AIDirector: AsyncParsableCommand {
         let pisaCastDoc = (try? JSONSerialization.jsonObject(with: Data(contentsOf: pisa.appendingPathComponent("07_cast/cast.json")))) as? [String: Any] ?? [:]
         let pisaCast: [String: Any] = ["version": 1, "shots": ["1": (pisaCastDoc["shots"] as? [String: Any])?["1"] ?? [:]]]
         let pisaFx = (try? String(contentsOf: pisa.appendingPathComponent("07_cast/fx.json"), encoding: .utf8)) ?? "{}"
+        let budget = Budget.load(repoRoot: paths.repoRoot, projectRoot: root)
+        let cardsMin = max(4, budget.linesMin), cardsMax = max(cardsMin + 2, budget.linesMax + 2)
 
         var system = "# Director rules\n\n" + authoring
         system += "\n\n# Catalog\n\n" + catalog
@@ -45,6 +47,7 @@ struct AIDirector: AsyncParsableCommand {
         let exemplar = (try? String(contentsOf: paths.repoRoot.appendingPathComponent("docs/exemplars/pisa-plan.md"), encoding: .utf8)) ?? ""
         let cardsPrompt = try fill("director_cards", paths: paths, [
             "script": script, "words": wordsLines, "catalog": catalog, "exemplar": exemplar,
+            "cards_min": "\(cardsMin)", "cards_max": "\(cardsMax)", "target_seconds": "\(Int(budget.targetSeconds))",
         ])
         var cardsObj = try await session.step(task: "director_shots", prompt: cardsPrompt, schema: "schemas/story_cards.schema.json")
         fixCards(&cardsObj)
@@ -70,6 +73,7 @@ struct AIDirector: AsyncParsableCommand {
 
         let shotPrompt = try fill("director_shots", paths: paths, [
             "script": script, "words": wordsLines, "catalog": catalog, "total": "\(total)",
+            "shots_min": "\(budget.shotsMin)", "shots_max": "\(budget.shotsMax)", "target_seconds": "\(Int(budget.targetSeconds))",
             "cards": pretty(.object(cardsObj)),
             "examples": "Beats:\n\(pisaBeats)\n\nShots:\n\(pretty(.from(pisaShots)))",
         ])
