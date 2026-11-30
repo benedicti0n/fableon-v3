@@ -54,3 +54,12 @@ Rubric: clarity 4, fact_traceability 4, Hindi 4, hook 4, showability 4, **humour
 - Sarvam: one 60.9 s voice synthesis.
 - Tavily: 15 sources, under the 30-search cap.
 - Render/score/SFX: none.
+
+## 8. DS60-v2 (Claude, after the stop)
+
+Claude's v2 keeps the DeepSeek-only guard and topic, but requires Prompt 18's solver first:
+T1 derived cues, T2 shot templates from B + Pisa, T3 camera/staging solver with 13/15 reproduction on each,
+T4 `fablion plan --from-templates`. Only then may DeepSeek write a template list for the molasses film.
+It also adds a content-authorship audit (no hand edits), era/place tags, a plan validator and 5 new pieces
+(molasses tank/wave, elevated railway, tenements, wharf). This is a new multi-stage engine project, not a
+rerun of the failed PATH B plan.
