@@ -95,6 +95,11 @@ export function solvePreset(input: PresetInput): SolveResult {
   const delta = Math.atan(p.yTop * t) - Math.atan(p.yBase * t);
   const g = (d: number) => Math.atan((input.base[1] + p.height - h) / d) - Math.atan((input.base[1] - h) / d);
   let lo = 0.05, hi = 5000;
+  const a = input.base[1] + p.height - h, b = input.base[1] - h;
+  if (a * b > 0) {
+    const dStar = Math.sqrt(a * b);
+    if (p.distHint && p.distHint > dStar) lo = dStar; else hi = dStar;
+  }
   if (g(lo) < delta) return { feasible: false, reason: "primary cannot fill the requested frame", suggestion: "use a longer lens or a larger primary", pos: [input.base[0] + lo, h, input.base[2]], look: input.base, distance: lo, az: input.azRef, el: 0, fov: p.fov, height: p.camH };
   for (let i = 0; i < 90; i++) { const mid = (lo + hi) / 2; if (g(mid) > delta) lo = mid; else hi = mid; }
   const d = (lo + hi) / 2;
@@ -104,6 +109,8 @@ export function solvePreset(input: PresetInput): SolveResult {
   const pos: V3 = [input.base[0] + Math.cos(az) * d, h, input.base[2] + Math.sin(az) * d];
   const look: V3 = [pos[0] - Math.cos(az + psi) * Math.cos(pitch) * d, pos[1] + Math.sin(pitch) * d, pos[2] - Math.sin(az + psi) * Math.cos(pitch) * d];
   const boxes = input.boxes ?? [];
+  const minClear = p.minClearance ?? 1.5;
   if (boxes.some((b) => inside(pos, b))) return { feasible: false, reason: "camera inside a solid piece", suggestion: "move the primary or pick another side", pos, look, distance: d, az, el: (Math.asin(Math.sin(pitch)) * 180) / Math.PI, fov: p.fov, height: p.camH };
+  if (boxes.some((bb) => clearance(pos, bb) < minClear)) return { feasible: false, reason: `clearance below ${minClear} m`, suggestion: "move the primary or pick another side", pos, look, distance: d, az, el: (Math.asin(Math.sin(pitch)) * 180) / Math.PI, fov: p.fov, height: p.camH };
   return { feasible: true, pos, look, distance: d, az, el: (Math.asin(Math.sin(pitch)) * 180) / Math.PI, fov: p.fov, height: p.camH };
 }
