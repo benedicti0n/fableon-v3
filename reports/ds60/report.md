@@ -42,8 +42,11 @@ Rubric: clarity 4, fact_traceability 4, Hindi 4, hook 4, showability 4, **humour
 
 ## 6. Commits
 
-See `git log --oneline 5c720bc..HEAD`. The DS0 provider guard, DS1 length budget, generic story/critic prompts,
-scenery-subject probe handling and the DS60 project are included.
+- `3b1665e` DeepSeek-only provider guard (DS0).
+- `5c720bc` length-parameterized script/director budgets (DS1).
+- `415256d` Pisa golden reverted to its original golden grade; the locked B artifact keeps its warmer render.
+- `15ecf37` DS60 project, generic story/critic checks, crowd outfit, scenery-subject probe, DS60 report.
+- `bash tools/check.sh full`: all 20 steps pass; Swift 31; TS 39.
 
 ## 7. Costs
 
