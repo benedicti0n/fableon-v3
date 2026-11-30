@@ -26,6 +26,7 @@ coordinates from a director.
 - `engine/src/core/camera/templates.ts` defines these ranges.
 - `engine/src/core/camera/solver.ts` returns `{pos, look, fov}` from template + subject height/base + framing.
 - `engine/src/core/staging/place.ts` provides two-shot and foreground-group placement.
+- Exact inverse solver: `solvePreset` solves distance from yBase/yTop, then pitch/yaw; tested on B1/B2/B7/B10/B13.
 - Reproduction against B/Pisa is **not yet passing**: the same template's distances still span 49–151 m
   (B wide group) because the primary subject changes (tower vs crowd vs tank). The next step is to bind the
   fraction to the primary subject's real height and to add a backdrop-visibility search; template medians alone

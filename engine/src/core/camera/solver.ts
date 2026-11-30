@@ -1,6 +1,7 @@
 // Deterministic camera solver: template + primary subject height + framing -> camera position/look/fov.
 // No DOM, no scene library: the caller passes the subject point/height and solid boxes.
 import { TEMPLATES, type TemplateName, type TemplateSpec } from "./templates.ts";
+import type { Preset } from "./presets.ts";
 
 export type V3 = [number, number, number];
 export type Box = { min: V3; max: V3 };
@@ -84,4 +85,25 @@ export function solveCamera(input: SolveInput): SolveResult {
     pos: [input.target[0] + dist, camH, input.target[2]], look: [input.target[0], input.target[1] + input.height * lookFrac, input.target[2]],
     distance: dist, az: azBase, el, fov, height: camH,
   };
+}
+
+
+export type PresetInput = { preset: Preset; base: V3; azRef: number; boxes?: Box[]; azRel?: number };
+/** Exact inverse of the normalized framing preset: solve distance from yBase/yTop, then yaw/pitch. */
+export function solvePreset(input: PresetInput): SolveResult {
+  const p = input.preset, h = input.base[1] + p.camH, t = Math.tan((p.fov * Math.PI) / 360);
+  const delta = Math.atan(p.yTop * t) - Math.atan(p.yBase * t);
+  const g = (d: number) => Math.atan((input.base[1] + p.height - h) / d) - Math.atan((input.base[1] - h) / d);
+  let lo = 0.05, hi = 5000;
+  if (g(lo) < delta) return { feasible: false, reason: "primary cannot fill the requested frame", suggestion: "use a longer lens or a larger primary", pos: [input.base[0] + lo, h, input.base[2]], look: input.base, distance: lo, az: input.azRef, el: 0, fov: p.fov, height: p.camH };
+  for (let i = 0; i < 90; i++) { const mid = (lo + hi) / 2; if (g(mid) > delta) lo = mid; else hi = mid; }
+  const d = (lo + hi) / 2;
+  const pitch = Math.atan((input.base[1] - h) / d) - Math.atan(p.yBase * t);
+  const psi = -Math.atan(p.xC * t * 9 / 16);
+  const az = input.azRef + (input.azRel ?? p.azRel) * Math.PI / 180;
+  const pos: V3 = [input.base[0] + Math.cos(az) * d, h, input.base[2] + Math.sin(az) * d];
+  const look: V3 = [pos[0] - Math.cos(az + psi) * Math.cos(pitch) * d, pos[1] + Math.sin(pitch) * d, pos[2] - Math.sin(az + psi) * Math.cos(pitch) * d];
+  const boxes = input.boxes ?? [];
+  if (boxes.some((b) => inside(pos, b))) return { feasible: false, reason: "camera inside a solid piece", suggestion: "move the primary or pick another side", pos, look, distance: d, az, el: (Math.asin(Math.sin(pitch)) * 180) / Math.PI, fov: p.fov, height: p.camH };
+  return { feasible: true, pos, look, distance: d, az, el: (Math.asin(Math.sin(pitch)) * 180) / Math.PI, fov: p.fov, height: p.camH };
 }
