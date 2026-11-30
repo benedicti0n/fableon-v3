@@ -45,6 +45,7 @@ public struct Project: Codable, Sendable {
     public var voice: VoiceSettings
     public var aiProfile: String?
     public var aiOverrides: [String: Route]?
+    public var aiAllowedProviders: [String]?
     public var source: String?
     /// Directory that contains project.json (not encoded).
     public var root: URL = URL(fileURLWithPath: ".")
@@ -57,6 +58,7 @@ public struct Project: Codable, Sendable {
         case render, voice
         case aiProfile = "ai_profile"
         case aiOverrides = "ai_overrides"
+        case aiAllowedProviders = "ai_allowed_providers"
         case source
     }
 

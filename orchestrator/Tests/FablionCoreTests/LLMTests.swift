@@ -122,3 +122,53 @@ private func response(_ text: String, tokens: (Int, Int) = (1000, 500)) -> Strin
     #expect(list[0].latencyS == 1.5)
     #expect(list[0].tokensIn == 10)
 }
+
+@Test func providerGuardRefusesGeminiBeforeNetwork() async throws {
+    setenv("FABLION_MOCK_KEY", "test-key", 1)
+    var (paths, project, cfg, _) = try fixture()
+    cfg.models["cheap"]?.provider = "google"
+    cfg.providers["google"] = ProviderInfo(kind: "openai-compatible", baseURL: "https://mock.local/v1", keyID: "mock")
+    let transport = MockTransport([])
+    let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport, allowProviders: ["deepseek"])
+    do {
+        _ = try await gw.complete(task: "topics", messages: [LLMMessage(role: "user", text: "hi")])
+        Issue.record("expected providerNotAllowed")
+    } catch let e as LLMError {
+        #expect(e.description.contains("providerNotAllowed"))
+    }
+    #expect(transport.calls == 0)
+}
+
+@Test func providerGuardAllowsDeepSeek() async throws {
+    setenv("FABLION_MOCK_KEY", "test-key", 1)
+    var (paths, project, cfg, _) = try fixture()
+    cfg.models["cheap"]?.provider = "deepseek"
+    cfg.providers["deepseek"] = ProviderInfo(kind: "openai-compatible", baseURL: "https://mock.local/v1", keyID: "mock")
+    let transport = MockTransport([(200, response("{\"ok\":true}"))])
+    let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport, allowProviders: ["deepseek"])
+    let r = try await gw.complete(task: "topics", messages: [LLMMessage(role: "user", text: "hi")])
+    #expect(r.text == "{\"ok\":true}")
+    #expect(transport.calls <= 4) // primary retries; the google fallback must never be called; the google fallback must never be called
+}
+
+@Test func providerGuardRefusesForbiddenFallbackAfterPrimaryFailure() async throws {
+    setenv("FABLION_MOCK_KEY", "test-key", 1)
+    var (paths, project, cfg, prof) = try fixture()
+    cfg.models["cheap"]?.provider = "deepseek"
+    cfg.providers["deepseek"] = ProviderInfo(kind: "openai-compatible", baseURL: "https://mock.local/v1", keyID: "mock")
+    cfg.models["backup"] = ModelInfo(provider: "google", context: 128000, vision: false, jsonSchema: true,
+                                     promptCaching: false, thinking: false, price: ModelPrice(in: 3, out: 4))
+    cfg.providers["google"] = ProviderInfo(kind: "openai-compatible", baseURL: "https://mock.local/v1", keyID: "mock")
+    prof.routes["topics"]?.fallbacks = ["backup"]
+    try JSONEncoder().encode(prof).write(to: paths.repoRoot.appendingPathComponent("config/profiles/default.json"))
+    let transport = MockTransport(Array(repeating: (500, "boom"), count: 5))
+    let gw = try LLMGateway(paths: paths, projectRoot: project, config: cfg, profile: "default", transport: transport, allowProviders: ["deepseek"])
+    do {
+        _ = try await gw.complete(task: "topics", messages: [LLMMessage(role: "user", text: "hi")])
+        Issue.record("expected providerNotAllowed for fallback")
+    } catch let e as LLMError {
+        #expect(e.description.contains("providerNotAllowed"))
+        #expect(e.description.contains("google"))
+    }
+    #expect(transport.calls <= 4) // primary retries; the google fallback must never be called; the google fallback must never be called
+}

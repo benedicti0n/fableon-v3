@@ -62,6 +62,7 @@ public enum LLMError: Error, CustomStringConvertible {
     case emptyContent(String)
     case invalidJSON(String)
     case validation(String)
+    case providerNotAllowed(model: String, provider: String)
     public var description: String {
         switch self {
         case .missingKey(let k): return "missing key \(k)"
@@ -71,6 +72,7 @@ public enum LLMError: Error, CustomStringConvertible {
         case .emptyContent(let m): return "empty content: \(m)"
         case .invalidJSON(let m): return "invalid JSON: \(m)"
         case .validation(let m): return "validation: \(m)"
+        case .providerNotAllowed(let model, let provider): return "providerNotAllowed: \(model) uses \(provider)"
         }
     }
 
@@ -79,7 +81,7 @@ public enum LLMError: Error, CustomStringConvertible {
     public var isFallbackWorthy: Bool {
         switch self {
         case .missingKey, .transport, .http, .badResponse, .emptyContent: return true
-        case .invalidJSON, .validation: return false
+        case .invalidJSON, .validation, .providerNotAllowed: return false
         }
     }
 }
@@ -92,10 +94,12 @@ public final class LLMGateway {
     let transport: HTTPTransport
     let validate: (String, String) -> [String]
     let root: URL
+    let allowedProviders: Set<String>?
 
     public init(paths: Paths, projectRoot: URL, config: ModelsConfig? = nil, profile: String? = nil,
                 transport: HTTPTransport = URLSessionTransport(),
-                validate: ((String, String) -> [String])? = nil) throws {
+                validate: ((String, String) -> [String])? = nil,
+                allowProviders: Set<String>? = nil) throws {
         self.paths = paths
         self.projectRoot = projectRoot
         self.config = try config ?? ModelRouting.loadConfig(paths)
@@ -104,6 +108,15 @@ public final class LLMGateway {
         self.transport = transport
         self.root = projectRoot.appendingPathComponent("llm")
         self.validate = validate ?? LLMGateway.ajvValidate(paths: paths)
+        if let allowProviders {
+            self.allowedProviders = allowProviders.isEmpty ? nil : allowProviders
+        } else {
+            let envAllowed = getenv("FABLION_ALLOWED_PROVIDERS").map { String(cString: $0) }?
+                .split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+            let projectAllowed = project?.aiAllowedProviders
+            let allowed = (envAllowed?.isEmpty == false) ? envAllowed : projectAllowed
+            self.allowedProviders = (allowed?.isEmpty == false) ? Set(allowed!) : nil
+        }
         try FileManager.default.createDirectory(at: root.appendingPathComponent("cache"), withIntermediateDirectories: true)
     }
 
@@ -130,6 +143,14 @@ public final class LLMGateway {
         let candidates = [route.model] + (route.fallbacks ?? [])
         var errors: [String] = []
         for (index, modelName) in candidates.enumerated() {
+            if let allowed = allowedProviders {
+                let provider = config.models[modelName]?.provider ?? "unknown"
+                if !allowed.contains(provider) {
+                    let line = "\(Date().timeIntervalSince1970) task=\(task) model=\(modelName) provider=\(provider) refused\n"
+                    try? line.data(using: .utf8)?.write(to: root.appendingPathComponent("refusals.log"), options: .atomic)
+                    throw LLMError.providerNotAllowed(model: modelName, provider: provider)
+                }
+            }
             do {
                 return try await complete(task: task, messages: messages, templateHash: templateHash,
                                           route: route, modelName: modelName,
