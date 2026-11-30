@@ -274,6 +274,7 @@ struct AIScript: AsyncParsableCommand {
             .replacingOccurrences(of: "{{catalog}}", with: catalog)
             .replacingOccurrences(of: "{{chars_min}}", with: "\(budget.charsMin)")
             .replacingOccurrences(of: "{{chars_max}}", with: "\(budget.charsMax)")
+            .replacingOccurrences(of: "{{target_seconds}}", with: "\(Int(budget.targetSeconds))")
             .replacingOccurrences(of: "{{lines_min}}", with: "\(budget.linesMin)")
             .replacingOccurrences(of: "{{lines_max}}", with: "\(budget.linesMax)")
         var lines: [[String: Any]] = []

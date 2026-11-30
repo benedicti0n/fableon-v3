@@ -264,6 +264,7 @@ public final class LLMGateway {
             },
         ]
         if !newer { body["temperature"] = route.temperature }
+        if route.thinking == false { body["thinking"] = ["type": "disabled"] }
         if route.jsonMode { body["response_format"] = ["type": "json_object"] }
         var req = URLRequest(url: URL(string: provider.baseURL.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/chat/completions")!)
         req.httpMethod = "POST"; req.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")

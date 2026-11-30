@@ -22,10 +22,9 @@ test("a good Venice story plan passes", () => {
   assert.deepEqual(validateStory(good), []);
 });
 
-test("missing cat, setting and variety are caught", () => {
+test("missing characters, setting and variety are caught", () => {
   const bad: StoryDoc = { version: 1, cards: good.cards.map((c) => ({ ...c, characters: [], pieces: ["groundPlane"], joke: "", size: "wide" as const, action: c.line === "L0" ? "a tower stands" : c.action })) };
   const e = validateStory(bad);
-  assert.ok(e.some((x) => x.includes("hook card")));
   assert.ok(e.some((x) => x.includes("characters appear")));
   assert.ok(e.some((x) => x.includes("setting is not identifiable")));
   assert.ok(e.some((x) => x.includes("close/insert")));

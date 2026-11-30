@@ -1,0 +1,447 @@
+{
+  "cards" : [
+    {
+      "a" : 0,
+      "action" : "a newsboy stands on the cobbles waving a paper; behind him a low brown wave of molasses surges toward camera at speed",
+      "b" : 118,
+      "beat" : "Hook",
+      "camera" : "low wide, slow push as the wave crests",
+      "characters" : [
+        "kid",
+        "crowd"
+      ],
+      "distance_m" : 9,
+      "id" : 1,
+      "joke" : "the newsboy keeps trying to sell a paper to the oncoming wave",
+      "light" : "day",
+      "line" : "L0",
+      "pieces" : [
+        "groundPlane",
+        "pathStrip",
+        "houseRows",
+        "ringDecal"
+      ],
+      "props" : [
+        "newspaper"
+      ],
+      "setting" : "Commercial Street, Boston North End, 1919, cobbled street",
+      "size" : "establishing",
+      "sound_hit" : "deep rumble, paper flap, theme tutti",
+      "subject" : "newsboy"
+    },
+    {
+      "a" : 118,
+      "action" : "the boy grins and holds up the headline as the brown wall rises behind him; he finally glances back, shocked",
+      "b" : 240,
+      "beat" : "Hook",
+      "camera" : "low close, punch on 'लहर'",
+      "characters" : [
+        "kid"
+      ],
+      "distance_m" : 3,
+      "id" : 2,
+      "joke" : "he tries to sell the wave a newspaper",
+      "light" : "day",
+      "line" : "L0",
+      "pieces" : [
+        "pathStrip",
+        "houseRows"
+      ],
+      "props" : [
+        "newspaper"
+      ],
+      "setting" : "same street, close on the boy",
+      "size" : "close",
+      "sound_hit" : "squelch swell, gasp",
+      "subject" : "newsboy"
+    },
+    {
+      "a" : 240,
+      "action" : "aerial glide over rows of gabled houses and a long cobbled lane; tiny newsboy on the corner",
+      "b" : 380,
+      "beat" : "Setting",
+      "camera" : "high aerial, glide on 'बोस्टन'",
+      "characters" : [
+        "kid",
+        "crowd"
+      ],
+      "distance_m" : 120,
+      "id" : 3,
+      "joke" : "the whole town looks like a tidy grid of brown roofs",
+      "light" : "day",
+      "line" : "L1",
+      "pieces" : [
+        "groundPlane",
+        "houseRows",
+        "pathStrip",
+        "scatterHouses"
+      ],
+      "props" : [
+        "newspaper"
+      ],
+      "setting" : "Boston North End, aerial over narrow streets",
+      "size" : "aerial",
+      "sound_hit" : "street ambience, distant carts",
+      "subject" : "town"
+    },
+    {
+      "a" : 380,
+      "action" : "the newsboy leans on a lamp post; a clock face shows a quarter past twelve; golden light",
+      "b" : 504,
+      "beat" : "Setting",
+      "camera" : "medium wide, slow push on 'दोपहर'",
+      "characters" : [
+        "kid"
+      ],
+      "distance_m" : 7,
+      "id" : 4,
+      "joke" : "he checks the clock, then keeps shouting the same headline",
+      "light" : "golden",
+      "line" : "L2",
+      "pieces" : [
+        "pathStrip",
+        "houseRows",
+        "piazzaProps"
+      ],
+      "props" : [
+        "newspaper",
+        "clock"
+      ],
+      "setting" : "street corner, noon",
+      "size" : "medium",
+      "sound_hit" : "clock tick, noon bell",
+      "subject" : "newsboy"
+    },
+    {
+      "a" : 504,
+      "action" : "a huge steel tank looms; a worker pats it proudly; a small drip stains the ground",
+      "b" : 621,
+      "beat" : "Problem",
+      "camera" : "low wide, tilt up the tank",
+      "characters" : [
+        "townsfolk",
+        "official"
+      ],
+      "distance_m" : 18,
+      "id" : 5,
+      "joke" : "the worker taps it like a giant beer keg",
+      "light" : "day",
+      "line" : "L3",
+      "pieces" : [
+        "longBuilding",
+        "siteBlocks",
+        "ringDecal"
+      ],
+      "props" : [
+        "tank"
+      ],
+      "setting" : "the molasses tank yard beside the street",
+      "size" : "wide",
+      "sound_hit" : "hollow metal tok, low hum",
+      "subject" : "tank"
+    },
+    {
+      "a" : 621,
+      "action" : "brown molasses oozes from a seam; a painter slaps brown paint over the leak and gives a thumbs-up",
+      "b" : 734,
+      "beat" : "Problem",
+      "camera" : "low insert, punch on 'भूरा'",
+      "characters" : [
+        "townsfolk"
+      ],
+      "distance_m" : 2,
+      "id" : 6,
+      "joke" : "the official 'fix' is just brown paint",
+      "light" : "day",
+      "line" : "L4",
+      "pieces" : [
+        "longBuilding",
+        "weeds",
+        "ringDecal"
+      ],
+      "props" : [
+        "paint bucket",
+        "brush"
+      ],
+      "setting" : "tank base, ground level",
+      "size" : "insert",
+      "sound_hit" : "drip, squelch, brush swish",
+      "subject" : "leak"
+    },
+    {
+      "a" : 734,
+      "action" : "a foreman waves the crew on; a pressure gauge is missing from its mount; workers shrug and hurry",
+      "b" : 850,
+      "beat" : "Twist",
+      "camera" : "medium wide, handheld energy",
+      "characters" : [
+        "townsfolk",
+        "official"
+      ],
+      "distance_m" : 8,
+      "id" : 7,
+      "joke" : "the safety checklist is a blank page",
+      "light" : "day",
+      "line" : "L5",
+      "pieces" : [
+        "siteBlocks",
+        "longBuilding"
+      ],
+      "props" : [
+        "clipboard",
+        "gauge"
+      ],
+      "setting" : "tank yard, workers rushing",
+      "size" : "medium",
+      "sound_hit" : "boots, clipboard flap, nervous whistle",
+      "subject" : "foreman"
+    },
+    {
+      "a" : 850,
+      "action" : "a hairline crack races up the steel; creak lines spread; a rivet pops",
+      "b" : 941,
+      "beat" : "Twist",
+      "camera" : "extreme close, slow push",
+      "characters" : [
+
+      ],
+      "distance_m" : 1,
+      "id" : 8,
+      "joke" : "the wall splits like a dry biscuit",
+      "light" : "day",
+      "line" : "L6",
+      "pieces" : [
+        "longBuilding"
+      ],
+      "props" : [
+        "rivet"
+      ],
+      "setting" : "tank wall, extreme close",
+      "size" : "insert",
+      "sound_hit" : "metal creak, rivet pop",
+      "subject" : "crack"
+    },
+    {
+      "a" : 941,
+      "action" : "workers roll barrels labeled 'industrial alcohol' toward a wall of munitions crates; one shrugs",
+      "b" : 1046,
+      "beat" : "Explanation",
+      "camera" : "medium wide, slow pan",
+      "characters" : [
+        "townsfolk",
+        "medsoldier"
+      ],
+      "distance_m" : 12,
+      "id" : 9,
+      "joke" : "the molasses is destined for something far more explosive",
+      "light" : "day",
+      "line" : "L7",
+      "pieces" : [
+        "siteBlocks",
+        "crenellatedWall",
+        "longBuilding"
+      ],
+      "props" : [
+        "barrels",
+        "crates"
+      ],
+      "setting" : "inside the tank yard, barrels and crates",
+      "size" : "wide",
+      "sound_hit" : "barrel rumble, distant march",
+      "subject" : "barrels"
+    },
+    {
+      "a" : 1046,
+      "action" : "the brown wave tears houses off their foundations; a brick tumbles; an elevated track buckles",
+      "b" : 1164,
+      "beat" : "Explanation",
+      "camera" : "wide, shake, roll with the wave",
+      "characters" : [
+        "crowd"
+      ],
+      "distance_m" : 20,
+      "id" : 10,
+      "joke" : "houses slide like furniture on a polished floor",
+      "light" : "day",
+      "line" : "L8",
+      "pieces" : [
+        "houseRows",
+        "pathStrip",
+        "ringDecal"
+      ],
+      "props" : [
+        "brick"
+      ],
+      "setting" : "street after the burst",
+      "size" : "wide",
+      "sound_hit" : "crash, rumble, falling brick",
+      "subject" : "wave"
+    },
+    {
+      "a" : 1164,
+      "action" : "a column of townsfolk marches past a paved square; one stops and stares at the mess",
+      "b" : 1277,
+      "beat" : "Consequence",
+      "camera" : "medium wide, slow dolly",
+      "characters" : [
+        "crowd",
+        "townsfolk"
+      ],
+      "distance_m" : 10,
+      "id" : 11,
+      "joke" : "the marchers step carefully around the sticky puddles",
+      "light" : "day",
+      "line" : "L9",
+      "pieces" : [
+        "pavedSquare",
+        "pathStrip",
+        "houseRows"
+      ],
+      "props" : [
+
+      ],
+      "setting" : "street, aftermath",
+      "size" : "medium",
+      "sound_hit" : "footsteps, low timpani",
+      "subject" : "crowd"
+    },
+    {
+      "a" : 1277,
+      "action" : "rescuers wade waist-deep in brown molasses; one tries to lift a boot and it stays stuck",
+      "b" : 1390,
+      "beat" : "Consequence",
+      "camera" : "low medium, punch on 'जम'",
+      "characters" : [
+        "townsfolk",
+        "official"
+      ],
+      "distance_m" : 6,
+      "id" : 12,
+      "joke" : "the boot stays behind, the rescuer hops on one leg",
+      "light" : "day",
+      "line" : "L10",
+      "pieces" : [
+        "pathStrip",
+        "ringDecal"
+      ],
+      "props" : [
+        "rope"
+      ],
+      "setting" : "molasses-filled street",
+      "size" : "medium",
+      "sound_hit" : "squelch, stuck pop, grunt",
+      "subject" : "rescuers"
+    },
+    {
+      "a" : 1390,
+      "action" : "workers scrape the hardened molasses; a path strip is half covered by a dirt ring; a calendar flips",
+      "b" : 1499,
+      "beat" : "Consequence",
+      "camera" : "wide, slow push",
+      "characters" : [
+        "townsfolk"
+      ],
+      "distance_m" : 14,
+      "id" : 13,
+      "joke" : "the street is clean except for one giant sticky shadow",
+      "light" : "day",
+      "line" : "L11",
+      "pieces" : [
+        "pathStrip",
+        "ringDecal",
+        "houseRows"
+      ],
+      "props" : [
+        "shovel"
+      ],
+      "setting" : "street cleanup, days later",
+      "size" : "wide",
+      "sound_hit" : "scrape, shovel, clock tick",
+      "subject" : "cleanup"
+    },
+    {
+      "a" : 1499,
+      "action" : "an official signs a new safety rule book; a small halo pops over the book",
+      "b" : 1587,
+      "beat" : "Consequence",
+      "camera" : "medium close, punch on 'नियम'",
+      "characters" : [
+        "official"
+      ],
+      "distance_m" : 3,
+      "id" : 14,
+      "joke" : "the rulebook is thicker than the tank",
+      "light" : "day",
+      "line" : "L12",
+      "pieces" : [
+        "longBuilding",
+        "pavedSquare"
+      ],
+      "props" : [
+        "rulebook",
+        "pen"
+      ],
+      "setting" : "city hall steps",
+      "size" : "close",
+      "sound_hit" : "pen scratch, halo ding",
+      "subject" : "official"
+    },
+    {
+      "a" : 1587,
+      "action" : "an old man sells newspapers on the same corner; a pigeon pecks nearby; a plaque glints in the park",
+      "b" : 1700,
+      "beat" : "Callback",
+      "camera" : "low wide, slow push",
+      "characters" : [
+        "oldman",
+        "pigeon"
+      ],
+      "distance_m" : 8,
+      "id" : 15,
+      "joke" : "he still shouts the same headline, but nobody remembers the wave",
+      "light" : "day",
+      "line" : "L13",
+      "pieces" : [
+        "piazzaProps",
+        "pavedSquare",
+        "pathStrip"
+      ],
+      "props" : [
+        "newspaper",
+        "plaque"
+      ],
+      "setting" : "same Commercial Street, present day",
+      "size" : "establishing",
+      "sound_hit" : "paper flap, pigeon coo, soft theme",
+      "subject" : "old man"
+    },
+    {
+      "a" : 1700,
+      "action" : "the old man touches the plaque; the camera cranes out over the street and the distant tank site",
+      "b" : 1828,
+      "beat" : "Callback",
+      "camera" : "crane out, golden",
+      "characters" : [
+        "oldman"
+      ],
+      "distance_m" : 12,
+      "id" : 16,
+      "joke" : "the plaque is small; the memory is sticky",
+      "light" : "golden",
+      "line" : "L13",
+      "pieces" : [
+        "piazzaProps",
+        "pavedSquare",
+        "houseRows"
+      ],
+      "props" : [
+        "plaque"
+      ],
+      "setting" : "park plaque, close",
+      "size" : "wide",
+      "sound_hit" : "final chord, distant bell",
+      "subject" : "plaque"
+    }
+  ],
+  "version" : true
+}

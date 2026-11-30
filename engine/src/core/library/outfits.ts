@@ -22,6 +22,7 @@ export const OUTFITS: OutfitDef[] = [
   { id: "kid", description: "child in a cap", prefix: "k", variants: 1, make: () => KID },
   { id: "parent", description: "parent with long hair", prefix: "p", variants: 1, make: () => PARENT },
   { id: "townsfolk", description: "townsperson in a coat", prefix: "c", variants: 8, make: (v) => townsfolk(v) },
+  { id: "crowd", description: "anonymous town crowd (alias of townsfolk)", prefix: "cr", variants: 8, make: (v) => townsfolk(v) },
   { id: "cat", description: "small campanile cat: sit / walk / look up / flee", prefix: "cat", variants: 1, make: () => CAT },
   { id: "pigeon", description: "small grey pigeon with a flap cycle", prefix: "pig", variants: 1, make: () => PIGEON },
   { id: "venetianMan", description: "Venetian 1902 man in a suit and boater hat", prefix: "vm", variants: 4, make: () => VENETIAN_MAN },

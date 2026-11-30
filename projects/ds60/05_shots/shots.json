@@ -1,0 +1,942 @@
+{
+  "shakes" : [
+    {
+      "from" : 0,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 118
+    },
+    {
+      "from" : 118,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 240
+    },
+    {
+      "from" : 240,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 380
+    },
+    {
+      "from" : 380,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 504
+    },
+    {
+      "from" : 504,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 621
+    },
+    {
+      "from" : 621,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 734
+    },
+    {
+      "from" : 734,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 850
+    },
+    {
+      "from" : 850,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 941
+    },
+    {
+      "from" : 941,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 1046
+    },
+    {
+      "from" : 1046,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 1164
+    },
+    {
+      "from" : 1164,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 1277
+    },
+    {
+      "from" : 1277,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 1390
+    },
+    {
+      "from" : 1390,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 1499
+    },
+    {
+      "from" : 1499,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 1587
+    },
+    {
+      "from" : 1587,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 1700
+    },
+    {
+      "from" : 1700,
+      "gain" : 0.050000000000000003,
+      "rampIn" : 2,
+      "rampOut" : 2,
+      "to" : 1828
+    }
+  ],
+  "shots" : [
+    {
+      "a" : 0,
+      "b" : 118,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 21.135265700483092,
+          "el_deg" : 8,
+          "f" : 0,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 0,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 22.826086956521742,
+          "dur" : 59,
+          "el_deg" : 9,
+          "f" : 59,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "ringDecal",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 1,
+      "light" : "day",
+      "stage" : "street",
+      "subjects" : [
+        "newsboy",
+        "kid",
+        "crowd"
+      ]
+    },
+    {
+      "a" : 118,
+      "b" : 240,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 4.2622785829307581,
+          "el_deg" : 8,
+          "f" : 118,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 118,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 3.804347826086957,
+          "dur" : 61,
+          "el_deg" : 9,
+          "f" : 179,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 2,
+      "light" : "day",
+      "stage" : "street",
+      "subjects" : [
+        "newsboy",
+        "kid"
+      ]
+    },
+    {
+      "a" : 240,
+      "b" : 380,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 42.622785829307581,
+          "el_deg" : 8,
+          "f" : 240,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 240,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 38.04347826086957,
+          "dur" : 70,
+          "el_deg" : 9,
+          "f" : 310,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 3,
+      "light" : "day",
+      "stage" : "aerial",
+      "subjects" : [
+        "town",
+        "kid",
+        "crowd"
+      ]
+    },
+    {
+      "a" : 380,
+      "b" : 504,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 7.991772342995171,
+          "el_deg" : 8,
+          "f" : 380,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 380,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 7.1331521739130448,
+          "dur" : 62,
+          "el_deg" : 9,
+          "f" : 442,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 4,
+      "light" : "golden",
+      "stage" : "corner",
+      "subjects" : [
+        "newsboy",
+        "kid"
+      ]
+    },
+    {
+      "a" : 504,
+      "b" : 621,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 17.049114331723032,
+          "el_deg" : 8,
+          "f" : 504,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 504,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 15.217391304347828,
+          "dur" : 59,
+          "el_deg" : 9,
+          "f" : 562,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "ringDecal",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 5,
+      "light" : "day",
+      "stage" : "tankyard",
+      "subjects" : [
+
+      ]
+    },
+    {
+      "a" : 621,
+      "b" : 734,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 3.874798711755234,
+          "el_deg" : 8,
+          "f" : 621,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 621,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 3.804347826086957,
+          "dur" : 57,
+          "el_deg" : 9,
+          "f" : 677,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 6,
+      "light" : "day",
+      "stage" : "tankbase",
+      "subjects" : [
+        "leak",
+        "townsfolk"
+      ]
+    },
+    {
+      "a" : 734,
+      "b" : 850,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 7.991772342995171,
+          "el_deg" : 8,
+          "f" : 734,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 734,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 7.1331521739130448,
+          "dur" : 58,
+          "el_deg" : 9,
+          "f" : 792,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 7,
+      "light" : "day",
+      "stage" : "tankyard",
+      "subjects" : [
+        "foreman",
+        "townsfolk",
+        "official"
+      ]
+    },
+    {
+      "a" : 850,
+      "b" : 941,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 3.5225442834138487,
+          "el_deg" : 8,
+          "f" : 850,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 850,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 3.804347826086957,
+          "dur" : 46,
+          "el_deg" : 9,
+          "f" : 895,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 8,
+      "light" : "day",
+      "stage" : "tankwall",
+      "subjects" : [
+        "crack"
+      ]
+    },
+    {
+      "a" : 941,
+      "b" : 1046,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 15.499194847020936,
+          "el_deg" : 8,
+          "f" : 941,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 941,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 15.217391304347828,
+          "dur" : 53,
+          "el_deg" : 9,
+          "f" : 993,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 9,
+      "light" : "day",
+      "stage" : "yard",
+      "subjects" : [
+        "barrels",
+        "townsfolk",
+        "medsoldier"
+      ]
+    },
+    {
+      "a" : 1046,
+      "b" : 1164,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 17.049114331723032,
+          "el_deg" : 8,
+          "f" : 1046,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 1046,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 15.217391304347828,
+          "dur" : 59,
+          "el_deg" : 9,
+          "f" : 1105,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 10,
+      "light" : "day",
+      "stage" : "street",
+      "subjects" : [
+        "wave",
+        "crowd"
+      ]
+    },
+    {
+      "a" : 1164,
+      "b" : 1277,
+      "cams" : [
+        {
+          "az_deg" : 104.0362434679265,
+          "dist" : 7.991772342995171,
+          "el_deg" : 8,
+          "f" : 1164,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 1164,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            -2,
+            0.96250000000000013,
+            8
+          ]
+        },
+        {
+          "az_deg" : 112.0362434679265,
+          "dist" : 7.1331521739130448,
+          "dur" : 57,
+          "el_deg" : 9,
+          "f" : 1220,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            -2,
+            0.96250000000000013,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 11,
+      "light" : "day",
+      "stage" : "square",
+      "subjects" : [
+        "crowd",
+        "crowd",
+        "townsfolk"
+      ]
+    },
+    {
+      "a" : 1277,
+      "b" : 1390,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 6.604770531400967,
+          "el_deg" : 8,
+          "f" : 1277,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 1277,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 7.1331521739130448,
+          "dur" : 57,
+          "el_deg" : 9,
+          "f" : 1333,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 12,
+      "light" : "day",
+      "stage" : "molasses",
+      "subjects" : [
+        "rescuers",
+        "townsfolk",
+        "official"
+      ]
+    },
+    {
+      "a" : 1390,
+      "b" : 1499,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 17.049114331723032,
+          "el_deg" : 8,
+          "f" : 1390,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 1390,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 15.217391304347828,
+          "dur" : 55,
+          "el_deg" : 9,
+          "f" : 1444,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 13,
+      "light" : "day",
+      "stage" : "cleanup",
+      "subjects" : [
+        "cleanup",
+        "townsfolk"
+      ]
+    },
+    {
+      "a" : 1499,
+      "b" : 1587,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 3.874798711755234,
+          "el_deg" : 8,
+          "f" : 1499,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 1499,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            0.96250000000000013,
+            6
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 3.804347826086957,
+          "dur" : 44,
+          "el_deg" : 9,
+          "f" : 1543,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            0.96250000000000013,
+            6
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 14,
+      "light" : "day",
+      "stage" : "cityhall",
+      "subjects" : [
+        "official",
+        "official"
+      ]
+    },
+    {
+      "a" : 1587,
+      "b" : 1700,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 23.248792270531403,
+          "el_deg" : 8,
+          "f" : 1587,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 1587,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 22.826086956521742,
+          "dur" : 57,
+          "el_deg" : 9,
+          "f" : 1643,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 15,
+      "light" : "day",
+      "stage" : "present",
+      "subjects" : [
+        "old man",
+        "oldman",
+        "pigeon"
+      ]
+    },
+    {
+      "a" : 1700,
+      "b" : 1828,
+      "cams" : [
+        {
+          "az_deg" : 90,
+          "dist" : 17.049114331723032,
+          "el_deg" : 8,
+          "f" : 1700,
+          "fov" : 45,
+          "kind" : "frame",
+          "push" : {
+            "from" : 1700,
+            "rate" : 0.0030000000000000001
+          },
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        },
+        {
+          "az_deg" : 98,
+          "dist" : 15.217391304347828,
+          "dur" : 64,
+          "el_deg" : 9,
+          "f" : 1764,
+          "fov" : 45,
+          "kind" : "frame",
+          "target" : [
+            0,
+            2,
+            8
+          ]
+        }
+      ],
+      "foreground" : [
+        "houses",
+        "props",
+        "tank",
+        "tankBlocks",
+        "wall"
+      ],
+      "id" : 16,
+      "light" : "golden",
+      "stage" : "park",
+      "subjects" : [
+        "plaque",
+        "oldman"
+      ]
+    }
+  ],
+  "version" : 1
+}

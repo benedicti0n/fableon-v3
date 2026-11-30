@@ -1,0 +1,25 @@
+{
+ "candidates": [
+  {
+   "idea": "Boston, 1919: a newsboy sells papers beside a huge molasses tank. The tank creaks, seams crack, and a riveted wall bursts; a brown wave of molasses surges down the street faster than the boy can run. He is swallowed, pops up dazed, and survives. Final shot: the same corner years later, the newsboy now an older man, standing by a modern paved patch.",
+   "title": "The Great Boston Molasses Flood, 1919",
+   "why": "Uses longBuilding as the tank, pathStrip/pavedSquare/ringDecal for the corner, kid and townsfolk for the same character young/old, and creak, cracks, burst, mud, mudPuff, dust, stars, halo for the visible cause-effect and survival. One-sentence explanation: a tall tank stores enormous energy, so even thick molasses can rush out faster than a person can run."
+  },
+  {
+   "idea": "Boston, 1919: a newsboy sells papers beside a huge molasses tank. The tank creaks, seams crack, and a riveted wall bursts; a brown wave of molasses surges down the street faster than the boy can run. He is swallowed, pops up dazed, and survives. Final shot: the same corner years later, the newsboy now an older man, standing by a modern paved patch.",
+   "title": "The Great Boston Molasses Flood, 1919",
+   "why": "Showable with siteBlocks as street shelter/tank detail, longBuilding as the tank, kid/townsfolk, and creak, cracks, burst, fallingBrick as the popping plate, mud, dust, stars. The physical cause is visible in one beat: bad riveting lets a seam split, releasing a high-energy wave."
+  },
+  {
+   "idea": "Boston, 1919: a newsboy sells papers beside a huge molasses tank. The tank creaks, seams crack, and a riveted wall bursts; a brown wave of molasses surges down the street faster than the boy can run. He is swallowed, pops up dazed, and survives. Final shot: the same corner years later, the newsboy now an older man, standing by a modern paved patch.",
+   "title": "The Great Boston Molasses Flood, 1919",
+   "why": "Built around kid + townsfolk for the same character, pavedSquare/pathStrip/ringDecal for the recurring corner, longBuilding for the tank, and creak, cracks, burst, mud, mudPuff, dust, stars, halo, with zoom/dolly camera. The everyday explanation is clean: stored height gives the molasses enough energy to outrun a boy."
+  }
+ ],
+ "picked": 0,
+ "topic": {
+  "idea": "Boston, 1919: a newsboy sells papers beside a huge molasses tank. The tank creaks, seams crack, and a riveted wall bursts; a brown wave of molasses surges down the street faster than the boy can run. He is swallowed, pops up dazed, and survives. Final shot: the same corner years later, the newsboy now an older man, standing by a modern paved patch.",
+  "title": "The Great Boston Molasses Flood, 1919",
+  "why": "Uses longBuilding as the tank, pathStrip/pavedSquare/ringDecal for the corner, kid and townsfolk for the same character young/old, and creak, cracks, burst, mud, mudPuff, dust, stars, halo for the visible cause-effect and survival. One-sentence explanation: a tall tank stores enormous energy, so even thick molasses can rush out faster than a person can run."
+ }
+}

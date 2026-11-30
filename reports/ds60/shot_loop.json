@@ -1,0 +1,167 @@
+[
+  {
+    "failures" : [
+      "largest colour region 0.61 > 0.50",
+      "largest colour region 0.55 > 0.50",
+      "shot-length shorten the shot or add a real action beat",
+      "eyes-error"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 1
+  },
+  {
+    "failures" : [
+      "shot-length shorten the shot or add a real action beat",
+      "subject-scale frame the newsboy larger",
+      "subject-scale frame the newsboy larger",
+      "subject-scale frame the newsboy larger",
+      "critic 1\/1\/1\/1\/2 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 2
+  },
+  {
+    "failures" : [
+      "shot-length shorten the shot or add a real action beat",
+      "subject-scale frame the town larger",
+      "subject-scale frame the town larger",
+      "subject-scale frame the town larger",
+      "critic 1\/1\/1\/1\/1 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 3
+  },
+  {
+    "failures" : [
+      "shot-length shorten the shot or add a real action beat",
+      "subject-scale frame the newsboy larger",
+      "subject-scale frame the newsboy larger",
+      "critic 2\/2\/1\/2\/1 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 4
+  },
+  {
+    "failures" : [
+      "largest colour region 0.51 > 0.50",
+      "shot-length shorten the shot or add a real action beat",
+      "critic 1\/2\/1\/1\/1 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 5
+  },
+  {
+    "failures" : [
+      "shot-length shorten the shot or add a real action beat",
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "eyes-error"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 6
+  },
+  {
+    "failures" : [
+      "shot-length shorten the shot or add a real action beat",
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "head-cut keep the head inside the frame",
+      "critic 1\/1\/1\/2\/2 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 7
+  },
+  {
+    "failures" : [
+      "eyes-error"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 8
+  },
+  {
+    "failures" : [
+      "largest colour region 0.51 > 0.50",
+      "largest colour region 0.51 > 0.50",
+      "eyes-error"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 9
+  },
+  {
+    "failures" : [
+      "shot-length shorten the shot or add a real action beat",
+      "critic 1\/1\/1\/1\/1 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 10
+  },
+  {
+    "failures" : [
+      "largest colour region 0.53 > 0.50",
+      "shot-length shorten the shot or add a real action beat",
+      "critic 2\/2\/3\/2\/3 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 11
+  },
+  {
+    "failures" : [
+      "shot-length shorten the shot or add a real action beat",
+      "subject-scale frame the rescuers larger",
+      "subject-scale frame the rescuers larger",
+      "eyes-error"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 12
+  },
+  {
+    "failures" : [
+      "largest colour region 0.52 > 0.50",
+      "shot-length shorten the shot or add a real action beat",
+      "critic 2\/2\/3\/4\/4 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 13
+  },
+  {
+    "failures" : [
+      "eyes-error"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 14
+  },
+  {
+    "failures" : [
+      "largest colour region 0.54 > 0.50",
+      "shot-length shorten the shot or add a real action beat",
+      "eyes-error"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 15
+  },
+  {
+    "failures" : [
+      "shot-length shorten the shot or add a real action beat",
+      "critic 1\/1\/1\/1\/1 pisa=false"
+    ],
+    "passed" : false,
+    "rounds" : 2,
+    "shot" : 16
+  }
+]

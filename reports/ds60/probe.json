@@ -1,0 +1,1724 @@
+{
+ "frames": [
+  {
+   "frame": 0,
+   "shot": 1,
+   "cam": {
+    "pos": [
+     13.198370375235067,
+     3.7256837064036317,
+     22.658275314086936
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 16.878722217158753,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.10679316491452458,
+     "distance": 20.88586101631054,
+     "visible": true
+    },
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.11113675761166245,
+     "distance": 20.07343355845269,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 59,
+   "shot": 1,
+   "cam": {
+    "pos": [
+     10.42381784976789,
+     3.362911640638317,
+     19.576822556252147
+    ],
+    "look": [
+     -0.0008035324104446787,
+     1.9993512442935237,
+     8.00072350383209
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39434157099502093,
+   "insidePiece": null,
+   "clearance": 13.20124308921097,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.13421408668938284,
+     "distance": 16.756927629664613,
+     "visible": true
+    },
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.1411444056158519,
+     "distance": 15.937000149552262,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 117,
+   "shot": 1,
+   "cam": {
+    "pos": [
+     11.663734492216374,
+     4.702497584350083,
+     26.66568493247509
+    ],
+    "look": [
+     -0.0009943749532169296,
+     1.9992964706848313,
+     8.000621360827743
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3517484153629903,
+   "insidePiece": null,
+   "clearance": 20.39741812254776,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.09424978298400731,
+     "distance": 23.5243979761305,
+     "visible": true
+    },
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.09861036345892676,
+     "distance": 22.50697624813613,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 118,
+   "shot": 2,
+   "cam": {
+    "pos": [
+     1.9280104779895515,
+     2.697245941981265,
+     15.732827664777819
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.394391840980909,
+   "insidePiece": null,
+   "clearance": 9.13282776014525,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.2149374001022979,
+     "distance": 10.282037464774984,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 179,
+   "shot": 2,
+   "cam": {
+    "pos": [
+     1.5105723682340444,
+     2.546283573582283,
+     14.05857485323919
+    ],
+    "look": [
+     -0.0005739036049361057,
+     1.999645116273692,
+     8.000143090239643
+    ],
+    "fov": 45
+   },
+   "horizon": 0.394323234931211,
+   "insidePiece": null,
+   "clearance": 7.458574948606621,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.2602684518400997,
+     "distance": 8.58522088137668,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 239,
+   "shot": 2,
+   "cam": {
+    "pos": [
+     0.6203836237904257,
+     3.0919208541780514,
+     16.87137363306834
+    ],
+    "look": [
+     -0.00032656308412476356,
+     1.9998035836326453,
+     8.0000228368681
+    ],
+    "fov": 45
+   },
+   "horizon": 0.35176022116396777,
+   "insidePiece": null,
+   "clearance": 10.271373728435773,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.19099367985108154,
+     "distance": 11.319523624205305,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 240,
+   "shot": 3,
+   "cam": {
+    "pos": [
+     -57.84031433968652,
+     22.91737825943796,
+     239.98482994333455
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 238.6979606838294,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.008848090042199101,
+     "distance": 241.75186517834243,
+     "visible": true
+    },
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.008897441742895156,
+     "distance": 240.4253525352872,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 310,
+   "shot": 3,
+   "cam": {
+    "pos": [
+     -43.71476917862353,
+     17.80901440236267,
+     183.3303627355436
+    ],
+    "look": [
+     0.014281321390232488,
+     2.0088311146819398,
+     8.003560733340189
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39445083537963294,
+   "insidePiece": null,
+   "clearance": 180.3029835688467,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.011682544959196225,
+     "distance": 183.14225070334382,
+     "visible": true
+    },
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.011768730573761483,
+     "distance": 181.81668700550682,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 379,
+   "shot": 3,
+   "cam": {
+    "pos": [
+     -108.51372455051235,
+     34.757887086638135,
+     251.72748612505626
+    ],
+    "look": [
+     -0.009317065805568908,
+     1.9938807279937456,
+     7.995851803469036
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3517588290659448,
+   "insidePiece": null,
+   "clearance": 265.46434808344566,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.008003726724470488,
+     "distance": 270.6078764676245,
+     "visible": true
+    },
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.008038732404831637,
+     "distance": 269.4521368861128,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 380,
+   "shot": 4,
+   "cam": {
+    "pos": [
+     -6.532526751378971,
+     2.85412627892705,
+     15.255105963537975
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 8.655106058905407,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.20305638252164804,
+     "distance": 11.29034202344296,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 442,
+   "shot": 4,
+   "cam": {
+    "pos": [
+     -5.097722205168335,
+     2.666525934575791,
+     13.661594078182624
+    ],
+    "look": [
+     0.0004302366945049373,
+     2.000347364346562,
+     8.000387386859737
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39444687966790726,
+   "insidePiece": null,
+   "clearance": 7.061594173550056,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.25410058435856914,
+     "distance": 9.186161438897754,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 503,
+   "shot": 4,
+   "cam": {
+    "pos": [
+     -8.584548169047158,
+     3.3376045213186467,
+     14.707037957908586
+    ],
+    "look": [
+     -0.00043226268893636004,
+     1.9995787355058285,
+     7.999446733431636
+    ],
+    "fov": 45
+   },
+   "horizon": 0.35174015147280424,
+   "insidePiece": null,
+   "clearance": 8.128084802658114,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "kid",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.18843872982273388,
+     "distance": 12.336512604864062,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 504,
+   "shot": 5,
+   "cam": {
+    "pos": [
+     -37.07022554384922,
+     5.451367412807263,
+     21.49245867549577
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 32.66287405315282,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 562,
+   "shot": 5,
+   "cam": {
+    "pos": [
+     -29.39469163509964,
+     4.736748410092538,
+     18.69879280061
+    ],
+    "look": [
+     0.001226345700769885,
+     2.002151356973619,
+     8.003369357121311
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3944748602112322,
+   "insidePiece": null,
+   "clearance": 24.57872290622026,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 620,
+   "shot": 5,
+   "cam": {
+    "pos": [
+     -43.35167151303677,
+     7.4049955798563705,
+     15.644276924951402
+    ],
+    "look": [
+     0.0004151115669341588,
+     2.0014342815692054,
+     8.002354150754567
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3518263334464735,
+   "insidePiece": null,
+   "clearance": 36.49026754609951,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 621,
+   "shot": 6,
+   "cam": {
+    "pos": [
+     -7.891998398159236,
+     2.697245941981265,
+     6.890851957652764
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090907,
+   "insidePiece": null,
+   "clearance": 0.29085205302019546,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 0,
+     "headInside": 0,
+     "height": 0.3467349218975866,
+     "distance": 7.454421158092535,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 677,
+   "shot": 6,
+   "cam": {
+    "pos": [
+     -6.308193760067463,
+     2.5573192338032498,
+     7.113441183495701
+    ],
+    "look": [
+     0.00007338350860678036,
+     1.9996836306379586,
+     7.999477849204737
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39433189152622455,
+   "insidePiece": null,
+   "clearance": 0.5134412788631328,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 0,
+     "headInside": 0,
+     "height": 0.4637586867424935,
+     "distance": 5.996378400926971,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 733,
+   "shot": 6,
+   "cam": {
+    "pos": [
+     -8.457769046644543,
+     3.0919153208903785,
+     5.251953139438859
+    ],
+    "look": [
+     0.00018963669459572067,
+     1.9996317877341299,
+     7.9994163478837725
+    ],
+    "fov": 45
+   },
+   "horizon": 0.35173715941526573,
+   "insidePiece": null,
+   "clearance": 0.4577690466445432,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.3145276618950884,
+     "distance": 8.107887123674175,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 734,
+   "shot": 7,
+   "cam": {
+    "pos": [
+     7.319919890073721e-16,
+     3.045868912971898,
+     20.454336377100947
+    ],
+    "look": [
+     0,
+     2,
+     8.5
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 13.854336472468379,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 0.5,
+     "headInside": 0.5,
+     "height": 0.18176973451270875,
+     "distance": 12.113180394709998,
+     "visible": true
+    },
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.16113086692324788,
+     "distance": 13.307597394198908,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 792,
+   "shot": 7,
+   "cam": {
+    "pos": [
+     5.804302099749443e-16,
+     2.829317700028042,
+     17.97914468692626
+    ],
+    "look": [
+     0.0013119688073347502,
+     2.0007871812844007,
+     8.5
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3944920843548723,
+   "insidePiece": null,
+   "clearance": 11.379144782293693,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 0.5,
+     "headInside": 0.5,
+     "height": 0.23114259905686305,
+     "distance": 9.740640531117453,
+     "visible": true
+    },
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.1987608258470035,
+     "distance": 10.854377550888252,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 849,
+   "shot": 7,
+   "cam": {
+    "pos": [
+     -2.240487909110516,
+     3.584255320093515,
+     21.206815193819818
+    ],
+    "look": [
+     -0.00048361481139917354,
+     1.999705355053851,
+     8.499914728189474
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3517595375123348,
+   "insidePiece": null,
+   "clearance": 14.60681528918725,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 0.75,
+     "headInside": 0.625,
+     "height": 0.17507662509899644,
+     "distance": 12.724801369805615,
+     "visible": true
+    },
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.15144447717349863,
+     "distance": 14.343760142585309,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 850,
+   "shot": 8,
+   "cam": {
+    "pos": [
+     -17.4681204891071,
+     5.486229709906326,
+     -27.814954543986275
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 2.185045456013725,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 895,
+   "shot": 8,
+   "cam": {
+    "pos": [
+     -14.590600693894062,
+     4.911943826821715,
+     -21.915164653640513
+    ],
+    "look": [
+     0.004053824546135481,
+     1.9972938241661742,
+     7.998022817660521
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39429369642915896,
+   "insidePiece": null,
+   "clearance": 8.084835346359487,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 940,
+   "shot": 8,
+   "cam": {
+    "pos": [
+     -12.256502394087594,
+     7.45944560416169,
+     -34.74176228948233
+    ],
+    "look": [
+     -0.0028223743110450668,
+     2.0017616740947273,
+     8.000809335779513
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3518362580634725,
+   "insidePiece": null,
+   "clearance": 4.741762289482331,
+   "near": [],
+   "subjects": []
+  },
+  {
+   "frame": 941,
+   "shot": 9,
+   "cam": {
+    "pos": [
+     0.9178407105410963,
+     4.300911608538176,
+     -18.283519060425828
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.394391840980909,
+   "insidePiece": null,
+   "clearance": 11.68351915579326,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.07168848575659739,
+     "distance": 29.696267154784472,
+     "visible": true
+    },
+    {
+     "subject": "medsoldier",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.06963128156295537,
+     "distance": 30.606542373737593,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 993,
+   "shot": 9,
+   "cam": {
+    "pos": [
+     0.7454766836821644,
+     3.868816599306893,
+     -13.347659130430227
+    ],
+    "look": [
+     0.0020655406685074038,
+     1.9987599201757724,
+     8.000072130269562
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39432176368019384,
+   "insidePiece": null,
+   "clearance": 6.747659225797658,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.08614175455545656,
+     "distance": 24.755169410603013,
+     "visible": true
+    },
+    {
+     "subject": "medsoldier",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.0831874197705379,
+     "distance": 25.671879440795532,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1045,
+   "shot": 9,
+   "cam": {
+    "pos": [
+     6.101351286719366,
+     5.60329659403015,
+     -20.70554693070372
+    ],
+    "look": [
+     0.0012866187284583921,
+     1.999210783590497,
+     8.000273470240904
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3517550190659182,
+   "insidePiece": null,
+   "clearance": 9.294453069296281,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.06500682001073334,
+     "distance": 33.08200689619413,
+     "visible": true
+    },
+    {
+     "subject": "medsoldier",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.06451660232852813,
+     "distance": 33.434575145112994,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1046,
+   "shot": 10,
+   "cam": {
+    "pos": [
+     21.916283358018404,
+     5.83485268089696,
+     -29.960116289164112
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 0.0398837108358876,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.05043445304830277,
+     "distance": 43.26285100743493,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1105,
+   "shot": 10,
+   "cam": {
+    "pos": [
+     17.30905704059805,
+     5.028692534751816,
+     -21.980166225423602
+    ],
+    "look": [
+     0.0027852729784798615,
+     1.9980703062753298,
+     8.001608078103892
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39432455451384035,
+   "insidePiece": null,
+   "clearance": 8.019833774576398,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.06431920835124916,
+     "distance": 34.03623573466054,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1163,
+   "shot": 10,
+   "cam": {
+    "pos": [
+     31.439620244823526,
+     8.005550187444628,
+     -29.4686323309825
+    ],
+    "look": [
+     0.0015844919913676574,
+     1.9987589603793383,
+     8.001329534156719
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3517563708882822,
+   "insidePiece": null,
+   "clearance": 0.5313676690174987,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.04584641035653478,
+     "distance": 48.31851076675962,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1164,
+   "shot": 11,
+   "cam": {
+    "pos": [
+     11.827494239649617,
+     3.2201803984672144,
+     0.6093613397588227
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 3.827494239649617,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.1419075163827332,
+     "distance": 16.005958220377416,
+     "visible": true
+    },
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.1419075163827332,
+     "distance": 16.005958220377416,
+     "visible": true
+    },
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.1638487729976807,
+     "distance": 14.071496382227865,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1220,
+   "shot": 11,
+   "cam": {
+    "pos": [
+     9.453895147418425,
+     2.9753086591556865,
+     2.0925506662138993
+    ],
+    "look": [
+     -0.0008293220331874484,
+     2.0009389981710375,
+     7.998672807314596
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39449351841526153,
+   "insidePiece": null,
+   "clearance": 1.4538951474184252,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.1734861133602219,
+     "distance": 13.226569218680709,
+     "visible": true
+    },
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.1734861133602219,
+     "distance": 13.226569218680709,
+     "visible": true
+    },
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.2074367127682564,
+     "distance": 11.315196024798405,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1276,
+   "shot": 11,
+   "cam": {
+    "pos": [
+     14.429515541301772,
+     3.910851811558161,
+     2.170009536832435
+    ],
+    "look": [
+     -0.00020960512928064746,
+     2.000335716061431,
+     7.999481216909428
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3518131784367231,
+   "insidePiece": null,
+   "clearance": 6.429515541301772,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.12830068932900152,
+     "distance": 17.866519851791757,
+     "visible": true
+    },
+    {
+     "subject": "crowd",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.12830068932900152,
+     "distance": 17.866519851791757,
+     "visible": true
+    },
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.14979169576213872,
+     "distance": 15.565841425794925,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1277,
+   "shot": 12,
+   "cam": {
+    "pos": [
+     8.347651350156422,
+     2.7321082390803286,
+     7.416275353867626
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 0.8872243629936443,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 0.75,
+     "headInside": 0.75,
+     "height": 0.2521765504139225,
+     "distance": 9.651413188338903,
+     "visible": true
+    },
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 0,
+     "headInside": 0,
+     "height": 0.32959828867232926,
+     "distance": 7.78197732786574,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1333,
+   "shot": 12,
+   "cam": {
+    "pos": [
+     6.6724040606188915,
+     2.5851851954934117,
+     7.533420056041991
+    ],
+    "look": [
+     0.00003774291792085938,
+     1.9996753598693136,
+     8.000539748872741
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39433325364052846,
+   "insidePiece": null,
+   "clearance": 0.9334201514094227,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 0,
+     "headInside": 0,
+     "height": 0.31254288441880784,
+     "distance": 8.054277249289587,
+     "visible": true
+    },
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 0,
+     "headInside": 0,
+     "height": 0.4406154284601107,
+     "distance": 6.243537920598245,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1389,
+   "shot": 12,
+   "cam": {
+    "pos": [
+     9.286512448249795,
+     3.1465110869348965,
+     8.976002699344361
+    ],
+    "look": [
+     -0.000033268761124907994,
+     1.9998090257039205,
+     8.000316547038786
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3517624512162676,
+   "insidePiece": null,
+   "clearance": 2.7019444035693874,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.21915878335754277,
+     "distance": 10.977014961063288,
+     "visible": true
+    },
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 0.375,
+     "headInside": 0.25,
+     "height": 0.27464350698251105,
+     "distance": 9.17326592127406,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1390,
+   "shot": 13,
+   "cam": {
+    "pos": [
+     28.030129554176185,
+     4.684396876627872,
+     20.47981773043379
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 24.369149202106165,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.0726872767372974,
+     "distance": 31.078600906822846,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1444,
+   "shot": 13,
+   "cam": {
+    "pos": [
+     22.58486489788689,
+     4.162913327737984,
+     18.055429706357074
+    ],
+    "look": [
+     0.001061452409611128,
+     2.0015658078921796,
+     7.997615938854264
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3944682949739891,
+   "insidePiece": null,
+   "clearance": 18.545758437762828,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.09064633670123382,
+     "distance": 25.18092121929526,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1498,
+   "shot": 13,
+   "cam": {
+    "pos": [
+     28.384715602832685,
+     6.203860940312368,
+     27.145488434908494
+    ],
+    "look": [
+     0.0009086236329456576,
+     2.0009749389727878,
+     7.998652892899606
+    ],
+    "fov": 45
+   },
+   "horizon": 0.351821669787477,
+   "insidePiece": null,
+   "clearance": 28.94224817038355,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "townsfolk",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.0665966510043381,
+     "distance": 34.0730089243799,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1499,
+   "shot": 14,
+   "cam": {
+    "pos": [
+     2.3568461148283615,
+     1.2974199600535834,
+     9.016625463041326
+    ],
+    "look": [
+     0,
+     0.9625000000000001,
+     6
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 2.4166255584087573,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.5938629990082589,
+     "distance": 4.042035544870465,
+     "visible": true
+    },
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.5938629990082589,
+     "distance": 4.042035544870465,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1543,
+   "shot": 14,
+   "cam": {
+    "pos": [
+     1.9764935358531786,
+     1.2433699014794695,
+     8.529796362298983
+    ],
+    "look": [
+     -0.0002274225379150095,
+     0.9623268379941208,
+     6.000177681960016
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3943267318302868,
+   "insidePiece": null,
+   "clearance": 1.9297964576664146,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7199310118422148,
+     "distance": 3.44272639689471,
+     "visible": true
+    },
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.7199310118422148,
+     "distance": 3.44272639689471,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1586,
+   "shot": 14,
+   "cam": {
+    "pos": [
+     2.0054630359533863,
+     1.4869818512375494,
+     9.771614001716518
+    ],
+    "look": [
+     0.00014960761885958373,
+     0.9626016653388367,
+     5.999920449826153
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3518175496789224,
+   "insidePiece": null,
+   "clearance": 3.1716140970839497,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.514827108086504,
+     "distance": 4.523059715770875,
+     "visible": true
+    },
+    {
+     "subject": "official",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.514827108086504,
+     "distance": 4.523059715770875,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1587,
+   "shot": 15,
+   "cam": {
+    "pos": [
+     3.0445781330815764,
+     3.533941072358784,
+     25.26666061455116
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 18.66666070991859,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "oldman",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.11445886448274777,
+     "distance": 18.8528269900972,
+     "visible": true
+    },
+    {
+     "subject": "pigeon",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.02468106166038206,
+     "distance": 17.180181093218728,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1643,
+   "shot": 15,
+   "cam": {
+    "pos": [
+     2.433577379542131,
+     3.2261023143671492,
+     21.801503149230186
+    ],
+    "look": [
+     -0.0016362110836828012,
+     1.9990031286337797,
+     8.000288508160187
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3943059779678173,
+   "insidePiece": null,
+   "clearance": 15.201503244597617,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "oldman",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.14125377115934265,
+     "distance": 15.34322425312409,
+     "visible": true
+    },
+    {
+     "subject": "pigeon",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.031783622494885116,
+     "distance": 13.701793403332758,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1699,
+   "shot": 15,
+   "cam": {
+    "pos": [
+     0.00010229139900075346,
+     4.4022137059588315,
+     27.564621002042283
+    ],
+    "look": [
+     -0.0009346412528248797,
+     1.9994392152482974,
+     8.000000004886665
+    ],
+    "fov": 45
+   },
+   "horizon": 0.35175253955868957,
+   "insidePiece": null,
+   "clearance": 20.964621097409715,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "oldman",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.10099483920305272,
+     "distance": 21.030528345265935,
+     "visible": true
+    },
+    {
+     "subject": "pigeon",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.019625920950524345,
+     "distance": 19.64889033064897,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1700,
+   "shot": 16,
+   "cam": {
+    "pos": [
+     -8.127004813397424,
+     4.300911608538176,
+     33.012348920737324
+    ],
+    "look": [
+     0,
+     2,
+     8
+    ],
+    "fov": 45
+   },
+   "horizon": 0.39439184098090896,
+   "insidePiece": null,
+   "clearance": 26.412654368146267,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "oldman",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.09126887340174898,
+     "distance": 23.855597936537432,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1764,
+   "shot": 16,
+   "cam": {
+    "pos": [
+     -6.29145550662756,
+     3.7812322426506824,
+     27.36310903761826
+    ],
+    "look": [
+     0.0017298232238754595,
+     2.001091306264709,
+     8.000562053636438
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3944565442761778,
+   "insidePiece": null,
+   "clearance": 20.76310913298569,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "oldman",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.12232209513932252,
+     "distance": 17.934086735647277,
+     "visible": true
+    }
+   ]
+  },
+  {
+   "frame": 1827,
+   "shot": 16,
+   "cam": {
+    "pos": [
+     -13.777534652649932,
+     5.603350069981142,
+     33.911992126917
+    ],
+    "look": [
+     -0.0014718120532005183,
+     1.9989998437042114,
+     7.999217430235937
+    ],
+    "fov": 45
+   },
+   "horizon": 0.3517455963742052,
+   "insidePiece": null,
+   "clearance": 27.916389913681463,
+   "near": [],
+   "subjects": [
+    {
+     "subject": "oldman",
+     "actor": true,
+     "inside": 1,
+     "headInside": 1,
+     "height": 0.08091237579674573,
+     "distance": 27.316247479030388,
+     "visible": true
+    }
+   ]
+  }
+ ],
+ "issues": []
+}

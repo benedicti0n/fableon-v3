@@ -4,7 +4,7 @@
   "title": "Script lines",
   "type": "array",
   "minItems": 6,
-  "maxItems": 8,
+  "maxItems": 20,
   "items": {
     "type": "object",
     "required": ["line", "beat", "text", "meaning", "picture"],

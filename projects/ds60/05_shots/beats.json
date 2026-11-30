@@ -1,0 +1,34 @@
+{
+  "CRACK" : {
+    "anchor" : "L6W8",
+    "frame" : 906,
+    "lead" : 2
+  },
+  "HALO" : {
+    "anchor" : "L12W8",
+    "frame" : 1562,
+    "lead" : 2
+  },
+  "IMPACT" : {
+    "anchor" : "L8W0",
+    "frame" : 1046,
+    "lead" : 1,
+    "ramp" : true
+  },
+  "PLAQUE" : {
+    "anchor" : "L13W14",
+    "frame" : 1725,
+    "lead" : 2
+  },
+  "STUCK" : {
+    "anchor" : "L10W11",
+    "frame" : 1366,
+    "lead" : 2
+  },
+  "WAVE" : {
+    "anchor" : "L0W20",
+    "frame" : 210,
+    "lead" : 2
+  },
+  "version" : 1
+}

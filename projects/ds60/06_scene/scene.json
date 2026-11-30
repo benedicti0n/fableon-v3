@@ -1,0 +1,244 @@
+{
+ "ground": {
+  "cobbles": 0.03,
+  "lawn": 0.0,
+  "siteRing": 0.014
+ },
+ "pieces": [
+  {
+   "id": "lawn",
+   "params": {
+    "size": [
+     400,
+     400
+    ],
+    "tile": 200
+   },
+   "type": "groundPlane"
+  },
+  {
+   "id": "street",
+   "params": {
+    "strips": [
+     {
+      "u": 3,
+      "v": 20,
+      "x0": -6,
+      "x1": 6,
+      "y": 0.03,
+      "z0": -40,
+      "z1": 40
+     },
+     {
+      "u": 20,
+      "v": 1.5,
+      "x0": -40,
+      "x1": 40,
+      "y": 0.03,
+      "z0": 8,
+      "z1": 14
+     }
+    ],
+    "texture": "cobble"
+   },
+   "type": "pathStrip"
+  },
+  {
+   "id": "ringDecal",
+   "params": {
+    "inner": 5,
+    "outer": 12,
+    "texture": "dirt",
+    "y": 0.014
+   },
+   "type": "ringDecal"
+  },
+  {
+   "id": "tank",
+   "params": {
+    "alongX": true,
+    "box": [
+     -8,
+     8,
+     -6,
+     6,
+     16
+    ],
+    "ridge": 2,
+    "tile": 6
+   },
+   "type": "longBuilding"
+  },
+  {
+   "id": "tankBlocks",
+   "params": {
+    "blocks": [
+     {
+      "n": 4,
+      "x": -10,
+      "z": 4
+     },
+     {
+      "n": 3,
+      "x": 10,
+      "z": 4
+     }
+    ]
+   },
+   "type": "siteBlocks"
+  },
+  {
+   "id": "houses",
+   "params": {
+    "heights": [
+     9.8,
+     11.2,
+     12.6
+    ],
+    "rows": [
+     {
+      "along": "x",
+      "at": -18,
+      "from": -40,
+      "gapProb": 0.2,
+      "gapSize": 3,
+      "jitter": true,
+      "to": 40,
+      "yaw": false
+     },
+     {
+      "along": "x",
+      "at": 24,
+      "from": -40,
+      "gapProb": 0.2,
+      "gapSize": 3,
+      "jitter": true,
+      "to": 40,
+      "yaw": 3.14159
+     }
+    ],
+    "styles": [
+     false,
+     true,
+     4,
+     6
+    ]
+   },
+   "type": "houseRows"
+  },
+  {
+   "id": "wall",
+   "params": {
+    "from": [
+     -40,
+     0,
+     -30
+    ],
+    "texture": "brick",
+    "to": [
+     40,
+     8,
+     -30
+    ]
+   },
+   "type": "crenellatedWall"
+  },
+  {
+   "id": "square",
+   "params": {
+    "size": [
+     40,
+     40
+    ],
+    "style": "slabs",
+    "y": 0.02
+   },
+   "type": "pavedSquare"
+  },
+  {
+   "id": "props",
+   "params": {
+    "cafes": [
+     [
+      -4,
+      12
+     ],
+     [
+      4,
+      12
+     ]
+    ],
+    "columns": [
+     [
+      -8,
+      16
+     ],
+     [
+      8,
+      16
+     ]
+    ],
+    "flags": [
+     [
+      -6,
+      10
+     ],
+     [
+      6,
+      10
+     ]
+    ]
+   },
+   "type": "piazzaProps"
+  },
+  {
+   "id": "bushes",
+   "params": {
+    "spots": [
+     {
+      "a": 0.4,
+      "d": 7,
+      "h": true
+     },
+     {
+      "a": 2.2,
+      "d": 8,
+      "h": 1.2
+     },
+     {
+      "a": 4.1,
+      "d": 7.5,
+      "h": 0.9
+     }
+    ]
+   },
+   "type": "weeds"
+  },
+  {
+   "id": "town",
+   "type": "scatterHouses",
+   "params": {
+    "count": 160,
+    "xSpread": 520,
+    "depth": 10,
+    "bands": [
+     {
+      "p": 0.6,
+      "base": 90,
+      "span": 180,
+      "negate": true
+     },
+     {
+      "p": 1,
+      "base": 120,
+      "span": 160
+     }
+    ]
+   }
+  }
+ ],
+ "rng": {
+  "seed": 1919
+ },
+ "version": 1
+}

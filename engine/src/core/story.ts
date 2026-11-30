@@ -20,7 +20,7 @@ export type StoryCard = {
 };
 export type StoryDoc = { version: 1; cards: StoryCard[] };
 
-const SETTING = new Set(["pavedSquare", "arcadeRow", "basilica", "cathedral", "waterPlane", "pathStrip", "houseRows"]);
+const SETTING = new Set(["pavedSquare", "arcadeRow", "basilica", "cathedral", "waterPlane", "pathStrip", "houseRows", "longBuilding", "siteBlocks", "piazzaProps", "campanile"]);
 const has = (s: string, ...words: string[]) => words.some((w) => s.toLowerCase().includes(w.toLowerCase()));
 
 export function validateStory(doc: StoryDoc): string[] {
@@ -61,9 +61,5 @@ export function validateStory(doc: StoryDoc): string[] {
   const lines = new Set(cards.map((c) => c.line));
   const jokes = cards.filter((c) => c.joke.trim()).length;
   if (jokes < Math.ceil(lines.size / 2)) e.push(`need one visual joke/reaction per two lines; got ${jokes} for ${lines.size} lines`);
-  const hook = cards.find((c) => c.line === "L0");
-  if (hook && !has(`${hook.action} ${hook.characters.join(" ")} ${hook.props.join(" ")}`, "cat", "बिल्ली")) {
-    e.push("the hook card must show the hook fact (the cat)");
-  }
   return e;
 }

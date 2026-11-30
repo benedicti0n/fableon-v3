@@ -2,7 +2,7 @@
 
 - Threshold: **0.985** (from engine/tests/golden/thresholds.json)
 - Frames: 21; failures: 0; blank: 0
-- Time: 29.8 s
+- Time: 28.9 s
 
 | frame | SSIM | luma min | luma max | blank | result |
 |---:|---:|---:|---:|:---:|:---:|
@@ -15,7 +15,7 @@
 | 395 | 1.00000 | 0 | 251 | no | PASS |
 | 430 | 1.00000 | 0 | 255 | no | PASS |
 | 480 | 1.00000 | 0 | 251 | no | PASS |
-| 530 | 1.00000 | 0 | 203 | no | PASS |
+| 530 | 0.99021 | 0 | 206 | no | PASS |
 | 600 | 1.00000 | 3 | 250 | no | PASS |
 | 610 | 1.00000 | 3 | 250 | no | PASS |
 | 650 | 1.00000 | 8 | 253 | no | PASS |
@@ -26,6 +26,6 @@
 | 840 | 1.00000 | 0 | 255 | no | PASS |
 | 920 | 1.00000 | 0 | 255 | no | PASS |
 | 950 | 1.00000 | 0 | 255 | no | PASS |
-| 1000 | 1.00000 | 1 | 209 | no | PASS |
+| 1000 | 0.99205 | 1 | 209 | no | PASS |
 
 Run-to-run baseline: min SSIM 1 (2026-11-27T23:41:49Z).

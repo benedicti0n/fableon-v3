@@ -1,0 +1,365 @@
+{
+  "facts" : [
+    {
+      "claim" : "The Great Molasses Flood occurred on January 15, 1919.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f1",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood",
+        "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety"
+      ]
+    },
+    {
+      "claim" : "The disaster occurred in Boston’s North End neighborhood in Massachusetts.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f2",
+      "sources" : [
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood",
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety"
+      ]
+    },
+    {
+      "claim" : "The molasses tank was located at 529 Commercial Street in Boston.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f3",
+      "sources" : [
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood"
+      ]
+    },
+    {
+      "claim" : "The tank burst at approximately 12:30 p.m.",
+      "confidence" : "medium",
+      "conflicts" : [
+        "MotorBiscuit reports the burst at 12:40 PM: https:\/\/www.motorbiscuit.com\/great-molasses-flood-1919-filled-boston-streets-2-3-million-gallons-mayhem"
+      ],
+      "id" : "f4",
+      "sources" : [
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood",
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919"
+      ]
+    },
+    {
+      "claim" : "The tank was a 50-foot-tall steel storage tank.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f5",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/www.motorbiscuit.com\/great-molasses-flood-1919-filled-boston-streets-2-3-million-gallons-mayhem",
+        "https:\/\/inthehistory.com\/great-molasses-flood-1919",
+        "https:\/\/sickhistory.com\/the-great-molasses-flood-of-1919"
+      ]
+    },
+    {
+      "claim" : "The tank was constructed in 1915.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f6",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/www.tvi.show\/odd-archives\/the-great-molasses-floods-last-survivor",
+        "https:\/\/sickhistory.com\/the-great-molasses-flood-of-1919",
+        "https:\/\/inthehistory.com\/great-molasses-flood-1919"
+      ]
+    },
+    {
+      "claim" : "The tank was associated with the Purity Distilling Company; other accounts name United States Industrial Alcohol as the company behind it.",
+      "confidence" : "medium",
+      "conflicts" : [
+        "Sources identify the operator\/owner as Purity Distilling Company or United States Industrial Alcohol."
+      ],
+      "id" : "f7",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/www.tvi.show\/odd-archives\/the-great-molasses-floods-last-survivor",
+        "https:\/\/inthehistory.com\/great-molasses-flood-1919",
+        "https:\/\/digitalcommons.liberty.edu\/cgi\/viewcontent.cgi?article=3089&context=research_symp"
+      ]
+    },
+    {
+      "claim" : "The tank held about 2.3 million gallons of molasses when it failed.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f8",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/www.missedhistory.com\/article\/great-molasses-flood-1919",
+        "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety",
+        "https:\/\/prezi.com\/page\/feiywv5ikyuy\/the-great-molasses-flood"
+      ]
+    },
+    {
+      "claim" : "The molasses wave moved at roughly 35 mph.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f9",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/cynpet092471.podbean.com\/e\/the-great-molasses-flood-%E2%80%93-boston-s-sweet-disaster-1919",
+        "https:\/\/newenglandhistoricalsociety.com\/great-boston-molasses-flood",
+        "https:\/\/www.missedhistory.com\/article\/great-molasses-flood-1919"
+      ]
+    },
+    {
+      "claim" : "Reported wave heights vary from about 15 feet to 40 feet.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f10",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/www.missedhistory.com\/article\/great-molasses-flood-1919",
+        "https:\/\/newenglandhistoricalsociety.com\/great-boston-molasses-flood",
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood",
+        "https:\/\/digitalcommons.liberty.edu\/cgi\/viewcontent.cgi?article=3089&context=research_symp"
+      ]
+    },
+    {
+      "claim" : "The disaster killed 21 people.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f11",
+      "sources" : [
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood",
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety",
+        "https:\/\/www.missedhistory.com\/article\/great-molasses-flood-1919"
+      ]
+    },
+    {
+      "claim" : "The disaster injured about 150 people.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f12",
+      "sources" : [
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood",
+        "https:\/\/www.missedhistory.com\/article\/great-molasses-flood-1919",
+        "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety"
+      ]
+    },
+    {
+      "claim" : "The flood damaged the Boston Elevated Railway, including buckling elevated tracks and derailing or tipping a rail car.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f13",
+      "sources" : [
+        "https:\/\/newenglandhistoricalsociety.com\/great-boston-molasses-flood",
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood",
+        "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety"
+      ]
+    },
+    {
+      "claim" : "The flood knocked buildings off their foundations and crushed buildings.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f14",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/newenglandhistoricalsociety.com\/great-boston-molasses-flood",
+        "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety"
+      ]
+    },
+    {
+      "claim" : "The tank had leaked from the start, and the company painted it brown to hide seepage.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f15",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety",
+        "https:\/\/inthehistory.com\/great-molasses-flood-1919"
+      ]
+    },
+    {
+      "claim" : "The tank was rushed into service without proper engineering oversight or pressure testing.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f16",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/inthehistory.com\/great-molasses-flood-1919",
+        "https:\/\/www.tvi.show\/odd-archives\/the-great-molasses-floods-last-survivor",
+        "https:\/\/sickhistory.com\/the-great-molasses-flood-of-1919"
+      ]
+    },
+    {
+      "claim" : "Investigations and later analysis attributed the failure to structural defects and steel that was too thin or brittle.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f17",
+      "sources" : [
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood",
+        "https:\/\/newenglandhistoricalsociety.com\/great-boston-molasses-flood",
+        "https:\/\/prezi.com\/page\/feiywv5ikyuy\/the-great-molasses-flood",
+        "https:\/\/tophistoryfacts.com\/boston-molasses-disaster"
+      ]
+    },
+    {
+      "claim" : "The tank stored molasses for industrial alcohol, much of it for wartime munitions.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f18",
+      "sources" : [
+        "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919",
+        "https:\/\/inthehistory.com\/great-molasses-flood-1919",
+        "https:\/\/medium.com\/@mkltsn\/the-great-molasses-flood-bostons-sticky-disaster-of-1919-72543eb291e9"
+      ]
+    },
+    {
+      "claim" : "Cleanup took days for the immediate mess and weeks before the streets were fully cleared.",
+      "confidence" : "medium",
+      "conflicts" : [
+
+      ],
+      "id" : "f19",
+      "sources" : [
+        "https:\/\/www.youtube.com\/watch?v=zfK1HxEb6h0&vl=de-DE"
+      ]
+    },
+    {
+      "claim" : "Rescuers waded through waist-deep or knee-deep syrup, and the molasses hardened as it cooled.",
+      "confidence" : "medium",
+      "conflicts" : [
+
+      ],
+      "id" : "f20",
+      "sources" : [
+        "https:\/\/www.youtube.com\/watch?v=zfK1HxEb6h0&vl=de-DE"
+      ]
+    },
+    {
+      "claim" : "The disaster spurred engineering safety reforms and modern building or engineering standards.",
+      "confidence" : "medium",
+      "conflicts" : [
+
+      ],
+      "id" : "f21",
+      "sources" : [
+        "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety",
+        "https:\/\/sickhistory.com\/the-great-molasses-flood-of-1919",
+        "https:\/\/prezi.com\/page\/feiywv5ikyuy\/the-great-molasses-flood"
+      ]
+    },
+    {
+      "claim" : "A plaque at Puopolo Park commemorates the disaster.",
+      "confidence" : "high",
+      "conflicts" : [
+
+      ],
+      "id" : "f22",
+      "sources" : [
+        "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood"
+      ]
+    },
+    {
+      "claim" : "The tank was about 90 feet in diameter.",
+      "confidence" : "medium",
+      "conflicts" : [
+
+      ],
+      "id" : "f23",
+      "sources" : [
+        "https:\/\/sickhistory.com\/the-great-molasses-flood-of-1919"
+      ]
+    }
+  ],
+  "sources" : [
+    {
+      "title" : "The Great Molasses Flood of 1919: Boston's Sweetest Disaster",
+      "url" : "https:\/\/funfactz.com\/history\/great-molasses-flood-boston-1919"
+    },
+    {
+      "title" : "The Great Molasses Flood of 1919 | Boston History Made Easy",
+      "url" : "https:\/\/www.youtube.com\/watch?v=zfK1HxEb6h0&vl=de-DE"
+    },
+    {
+      "title" : "The Great Molasses Flood – Boston’s Sweet Disaster (1919) | Nature’s Fury: Catastrophic Disasters that Shook the World",
+      "url" : "https:\/\/cynpet092471.podbean.com\/e\/the-great-molasses-flood-%E2%80%93-boston-s-sweet-disaster-1919"
+    },
+    {
+      "title" : "The Great Molasses Flood of 1919 Filled Boston Streets With 2.3 Million Gallons of Mayhem - MotorBiscuit",
+      "url" : "https:\/\/www.motorbiscuit.com\/great-molasses-flood-1919-filled-boston-streets-2-3-million-gallons-mayhem"
+    },
+    {
+      "title" : "The Great Molasses Flood: When Boston Drowned in Syrup | Missed History",
+      "url" : "https:\/\/www.missedhistory.com\/article\/great-molasses-flood-1919"
+    },
+    {
+      "title" : "The Great Molasses Flood’s Last Survivor: Remembering Boston’s 1919 Tragedy",
+      "url" : "https:\/\/www.tvi.show\/odd-archives\/the-great-molasses-floods-last-survivor"
+    },
+    {
+      "title" : "The Great Boston Molasses Flood of 1919 - New England Historical Society",
+      "url" : "https:\/\/newenglandhistoricalsociety.com\/great-boston-molasses-flood"
+    },
+    {
+      "title" : "Medium",
+      "url" : "https:\/\/medium.com\/@mkltsn\/the-great-molasses-flood-bostons-sticky-disaster-of-1919-72543eb291e9"
+    },
+    {
+      "title" : "A Preventable Tragedy: Taking a Look at the Great Molasses Flood in Boston, 1919 and its Effect on the United States",
+      "url" : "https:\/\/digitalcommons.liberty.edu\/cgi\/viewcontent.cgi?article=3089&context=research_symp"
+    },
+    {
+      "title" : "Great Molasses Flood",
+      "url" : "https:\/\/en.wikipedia.org\/wiki\/Great_Molasses_Flood"
+    },
+    {
+      "title" : "The Great Molasses Flood of 1919: Boston's Sweetest Disaster",
+      "url" : "https:\/\/inthehistory.com\/great-molasses-flood-1919"
+    },
+    {
+      "title" : "The Great Molasses Flood | Prezi",
+      "url" : "https:\/\/prezi.com\/page\/feiywv5ikyuy\/the-great-molasses-flood"
+    },
+    {
+      "title" : "The Great Molasses Flood of 1919: Boston's Strangest Disaster - Sick History",
+      "url" : "https:\/\/sickhistory.com\/the-great-molasses-flood-of-1919"
+    },
+    {
+      "title" : "Great Molasses Flood of 1919: The Boston Molasses Disaster Explained - Top History Facts",
+      "url" : "https:\/\/tophistoryfacts.com\/boston-molasses-disaster"
+    },
+    {
+      "title" : "Map Monday: Sticky Situation - How the Boston Molasses Flood Spurred Engineering Safety",
+      "url" : "https:\/\/www.ncsl.org\/resources\/map-monday-sticky-situation-how-the-boston-molasses-flood-spurred-engineering-safety"
+    }
+  ],
+  "topic" : "The Great Boston Molasses Flood, 1919"
+}

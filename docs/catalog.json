@@ -962,6 +962,12 @@
       "variants": 8
     },
     {
+      "id": "crowd",
+      "description": "anonymous town crowd (alias of townsfolk)",
+      "prefix": "cr",
+      "variants": 8
+    },
+    {
       "id": "cat",
       "description": "small campanile cat: sit / walk / look up / flee",
       "prefix": "cat",

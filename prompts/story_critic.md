@@ -10,8 +10,9 @@ variety. Be strict but fair: 3 = competent, 4 = good, 5 = excellent. Return ONLY
 Rules:
 - Every card must be ≥3; the mean must be ≥4.
 - `fixes` must name concrete changes (a visible action, a character, a shot size, a setting piece), not moods.
-- Penalise three similar consecutive shots, a missing hook fact, cards with no character, and a setting that is
-  not St Mark's Square in 1902.
+- Penalise three similar consecutive shots, a missing hook fact, cards with no character, and a setting that
+  does not match the script's topic. Judge the film's own setting; do not ask for Pisa, Venice or St Mark's Square
+  unless the script is about them.
 - Do not rewrite the cards here; only score and fix.
 
 ## Cards

@@ -39,6 +39,7 @@ public struct ProviderInfo: Codable, Sendable {
 
 public struct Route: Codable, Sendable {
     public var provider: String?
+    public var thinking: Bool?
     public var model: String
     public var temperature: Double
     public var maxTokens: Int
@@ -112,6 +113,7 @@ public enum ModelRouting {
             throw ModelRoutingError.missing("fallback \(f) for \(task) not in config/models.json")
         }
         r.provider = m.provider
+        r.thinking = m.thinking
         return r
     }
 

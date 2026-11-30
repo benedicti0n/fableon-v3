@@ -1,0 +1,36 @@
+{
+  "ai_profile": "deepseek-flash-1017",
+  "composition": "DataShort",
+  "composition_dir": "pisa",
+  "fps": 30,
+  "height": 1920,
+  "id": "ds60",
+  "language": "hi",
+  "render": {
+    "scale": "1080p",
+    "workers": 1
+  },
+  "review_frames": [
+    112,
+    337,
+    562,
+    787,
+    1012,
+    1237,
+    1462,
+    1687
+  ],
+  "target_seconds": 60,
+  "title": "a surprising true story with a visible physical cause and effect, funny and explainable to everyone, with one recurring character for a callback ending",
+  "voice": {
+    "model": "bulbul:v3",
+    "pace": 1.12,
+    "provider": "sarvam",
+    "speaker": "aditya"
+  },
+  "width": 1080,
+  "ai_allowed_providers": [
+    "deepseek"
+  ],
+  "source": "generated"
+}

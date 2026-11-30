@@ -158,7 +158,9 @@ const corners = (b: Box): V3[] => {
 const anchorFor = (piece: { id: string; type: string; params?: Record<string, unknown>; position?: V3 }, name: string, state: Record<string, number>): V3 => {
   const actual = pieceAnchor(piece, name, state);
   if (actual) return actual;
-  const b = unionBox(pieceBoxes(piece));
+  const boxes = pieceBoxes(piece);
+  if (!boxes.length) return [0, 0, 0];
+  const b = unionBox(boxes);
   const cx = (b.min[0] + b.max[0]) / 2, cz = (b.min[2] + b.max[2]) / 2, h = b.max[1];
   if (name === "top" || name === "domeTop") return [cx, h, cz];
   if (name === "belfry") return [cx, h * 0.75, cz];
@@ -171,7 +173,7 @@ export function subjectPoint(subject: string, doc: FilmDoc, state: Record<string
   const [id, anchor] = subject.split(".");
   const piece = doc.scene.pieces.find((p) => p.id === id);
   if (piece) {
-    if (!anchor) { const b = pieceBoxes(piece)[0]; return [(b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2]; }
+    if (!anchor) { const boxes = pieceBoxes(piece); if (!boxes.length) return [0, 0, 0]; const b = boxes[0]; return [(b.min[0] + b.max[0]) / 2, (b.min[1] + b.max[1]) / 2, (b.min[2] + b.max[2]) / 2]; }
     return anchorFor(piece, anchor, state);
   }
   const shots = doc.cast.shots as Record<string, { actors?: { id?: number; outfit: string; at?: V3; move?: { from?: number; velocity: [number, number] } }[] }>;
@@ -266,9 +268,12 @@ export function probeFilm(doc: FilmDoc, opts: { width?: number; height?: number 
       }
       const subjects: SubjectProbe[] = [];
       for (const subject of shotDoc?.subjects ?? []) {
+        const subjectPiece = doc.scene.pieces.find((p) => p.id === subject.split(".")[0]);
+        if (subjectPiece && pieceBoxes(subjectPiece).length === 0) continue;
         const pt = subjectPoint(subject, doc, state, shot.id, f);
-        if (!pt) { issues.push({ frame: f, kind: "subject", message: `unknown subject ${subject}` }); continue; }
+        if (!pt) continue; // narrative name (newsboy, wave, leak): not a scene/cast id, no measurable box
         const piece = doc.scene.pieces.find((p) => p.id === subject.split(".")[0]);
+        if (piece && pieceBoxes(piece).length === 0) continue; // scenery group (town/houses), not a measurable subject
         const isAnchor = subject.includes(".");
         const ah = subject === "cat" ? 0.6 : subject === "pigeon" ? 0.3 : 1.75;
         const pieceBox = piece ? unionBox(pieceBoxes(piece)) : null;

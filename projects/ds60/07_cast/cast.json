@@ -1,0 +1,653 @@
+{
+  "shots" : {
+    "1" : {
+      "actors" : [
+        {
+          "at" : [
+            0.5,
+            0,
+            6.5
+          ],
+          "blink" : 902,
+          "expr" : "grin",
+          "id" : 900,
+          "outfit" : "kid",
+          "pose" : {
+            "mode" : "stand",
+            "wave" : {
+              "amp" : 1,
+              "hz" : 0.90000000000000002,
+              "quantize" : 10
+            }
+          },
+          "variant" : 0,
+          "view" : "front"
+        },
+        {
+          "at" : [
+            -3,
+            0,
+            10
+          ],
+          "blink" : 903,
+          "expr" : "shock",
+          "id" : 901,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "mode" : "stand",
+            "tilt" : [
+              {
+                "at" : 0,
+                "value" : -4
+              }
+            ]
+          },
+          "variant" : 2
+        },
+        {
+          "at" : [
+            4,
+            0,
+            11
+          ],
+          "blink" : 904,
+          "expr" : "nervous",
+          "id" : 902,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 5
+        },
+        {
+          "at" : [
+            0,
+            0,
+            8
+          ],
+          "expr" : "neutral",
+          "id" : 982,
+          "okey" : "crowd982",
+          "outfit" : "crowd",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ]
+    },
+    "2" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            6
+          ],
+          "blink" : 902,
+          "expr" : [
+            {
+              "at" : 118,
+              "value" : "grin"
+            },
+            {
+              "at" : 210,
+              "value" : "shock"
+            }
+          ],
+          "id" : 900,
+          "outfit" : "kid",
+          "pose" : {
+            "mode" : "stand",
+            "tilt" : [
+              {
+                "at" : 118,
+                "value" : false
+              },
+              {
+                "at" : 210,
+                "value" : -8
+              }
+            ]
+          },
+          "variant" : 0,
+          "view" : "front"
+        }
+      ]
+    },
+    "3" : {
+      "actors" : [
+        {
+          "at" : [
+            0.5,
+            0,
+            6.5
+          ],
+          "blink" : 902,
+          "expr" : "grin",
+          "id" : 900,
+          "outfit" : "kid",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        },
+        {
+          "at" : [
+            1,
+            0,
+            8
+          ],
+          "expr" : "neutral",
+          "id" : 983,
+          "okey" : "crowd983",
+          "outfit" : "crowd",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ]
+    },
+    "4" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            6.5
+          ],
+          "blink" : 902,
+          "expr" : "whistle",
+          "id" : 900,
+          "outfit" : "kid",
+          "pose" : {
+            "mode" : "stand",
+            "tilt" : [
+              {
+                "at" : 380,
+                "value" : 4
+              }
+            ]
+          },
+          "variant" : 0,
+          "view" : "front"
+        }
+      ]
+    },
+    "5" : {
+      "actors" : [
+        {
+          "at" : [
+            -2,
+            0,
+            14
+          ],
+          "blink" : 912,
+          "expr" : "grin",
+          "id" : 910,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "mode" : "stand",
+            "tilt" : [
+              {
+                "at" : 504,
+                "value" : false
+              },
+              {
+                "at" : 560,
+                "value" : 6
+              }
+            ]
+          },
+          "variant" : 1
+        },
+        {
+          "at" : [
+            2.5,
+            0,
+            14
+          ],
+          "blink" : 913,
+          "expr" : "stern",
+          "id" : 911,
+          "outfit" : "official",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ]
+    },
+    "6" : {
+      "actors" : [
+        {
+          "at" : [
+            -1,
+            0,
+            6
+          ],
+          "blink" : 912,
+          "expr" : "grin",
+          "id" : 910,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "mode" : "stand",
+            "tilt" : [
+              {
+                "at" : 621,
+                "value" : false
+              },
+              {
+                "at" : 700,
+                "value" : 10
+              }
+            ]
+          },
+          "variant" : 1,
+          "view" : "front"
+        }
+      ]
+    },
+    "7" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            7.5
+          ],
+          "blink" : 922,
+          "expr" : "stern",
+          "id" : 920,
+          "outfit" : "official",
+          "pose" : {
+            "mode" : "stand",
+            "wave" : {
+              "amp" : 1,
+              "hz" : 1.2,
+              "quantize" : 8
+            }
+          },
+          "variant" : 0,
+          "view" : "front"
+        },
+        {
+          "at" : [
+            -2.5,
+            0,
+            9
+          ],
+          "blink" : 923,
+          "expr" : "nervous",
+          "id" : 921,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 3
+        },
+        {
+          "at" : [
+            2.5,
+            0,
+            9.5
+          ],
+          "blink" : 924,
+          "expr" : "nervous",
+          "id" : 922,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 6
+        }
+      ]
+    },
+    "8" : {
+      "actors" : [
+
+      ]
+    },
+    "9" : {
+      "actors" : [
+        {
+          "at" : [
+            -1.5,
+            0,
+            11
+          ],
+          "blink" : 932,
+          "expr" : "neutral",
+          "id" : 930,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 4
+        },
+        {
+          "at" : [
+            2,
+            0,
+            12
+          ],
+          "blink" : 933,
+          "expr" : "stern",
+          "id" : 931,
+          "outfit" : "medsoldier",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 1,
+          "view" : "side"
+        }
+      ]
+    },
+    "10" : {
+      "actors" : [
+        {
+          "at" : [
+            2,
+            0,
+            8
+          ],
+          "expr" : "neutral",
+          "id" : 984,
+          "okey" : "crowd984",
+          "outfit" : "crowd",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ],
+      "crowds" : [
+        {
+          "actor" : {
+            "outfit" : "townsfolk",
+            "pose" : {
+              "mode" : "march"
+            },
+            "variant" : {
+              "cycle" : 4
+            }
+          },
+          "files" : 2,
+          "from" : [
+            -6,
+            18
+          ],
+          "rows" : 3,
+          "spacing" : [
+            1.6000000000000001,
+            1.5
+          ],
+          "start" : 1046,
+          "type" : "column",
+          "velocity" : [
+            0.050000000000000003,
+            0
+          ]
+        }
+      ]
+    },
+    "11" : {
+      "actors" : [
+        {
+          "at" : [
+            1,
+            0,
+            9
+          ],
+          "blink" : 942,
+          "expr" : "shock",
+          "id" : 940,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 7,
+          "view" : "front"
+        },
+        {
+          "at" : [
+            -2,
+            0,
+            8
+          ],
+          "expr" : "neutral",
+          "id" : 985,
+          "okey" : "crowd985",
+          "outfit" : "crowd",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ],
+      "crowds" : [
+        {
+          "actor" : {
+            "outfit" : "townsfolk",
+            "pose" : {
+              "mode" : "march"
+            },
+            "variant" : {
+              "cycle" : 4
+            }
+          },
+          "files" : 2,
+          "from" : [
+            -8,
+            9
+          ],
+          "rows" : 4,
+          "spacing" : [
+            1.6000000000000001,
+            1.5
+          ],
+          "start" : 1164,
+          "type" : "column",
+          "velocity" : [
+            0.040000000000000001,
+            0
+          ]
+        }
+      ]
+    },
+    "12" : {
+      "actors" : [
+        {
+          "at" : [
+            -0.80000000000000004,
+            0,
+            6
+          ],
+          "blink" : 952,
+          "expr" : "nervous",
+          "id" : 950,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "mode" : "stand",
+            "sink" : [
+              {
+                "at" : 1277,
+                "value" : false
+              },
+              {
+                "at" : 1320,
+                "value" : 0.45000000000000001
+              }
+            ]
+          },
+          "variant" : 2,
+          "view" : "front"
+        },
+        {
+          "at" : [
+            1.2,
+            0,
+            6
+          ],
+          "blink" : 953,
+          "expr" : "shock",
+          "id" : 951,
+          "outfit" : "official",
+          "pose" : {
+            "mode" : "stand",
+            "sink" : [
+              {
+                "at" : 1277,
+                "value" : false
+              },
+              {
+                "at" : 1320,
+                "value" : 0.40000000000000002
+              }
+            ]
+          },
+          "variant" : 0
+        }
+      ]
+    },
+    "13" : {
+      "actors" : [
+        {
+          "at" : [
+            -1.5,
+            0,
+            12
+          ],
+          "blink" : 962,
+          "expr" : "neutral",
+          "id" : 960,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "hammer" : {
+              "offset" : false,
+              "rate" : 0.80000000000000004
+            },
+            "mode" : "stand",
+            "prop" : "hammer"
+          },
+          "variant" : 1,
+          "view" : "front"
+        },
+        {
+          "at" : [
+            1.5,
+            0,
+            13
+          ],
+          "blink" : 963,
+          "expr" : "neutral",
+          "id" : 961,
+          "outfit" : "townsfolk",
+          "pose" : {
+            "hammer" : {
+              "offset" : 12,
+              "rate" : 0.80000000000000004
+            },
+            "mode" : "stand",
+            "prop" : "hammer"
+          },
+          "variant" : 5
+        }
+      ]
+    },
+    "14" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            6
+          ],
+          "blink" : 972,
+          "expr" : "smile_closed",
+          "id" : 970,
+          "outfit" : "official",
+          "pose" : {
+            "hold" : [
+              {
+                "at" : 1499,
+                "value" : -1
+              }
+            ],
+            "mode" : "stand"
+          },
+          "variant" : 0,
+          "view" : "front"
+        }
+      ]
+    },
+    "15" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            7
+          ],
+          "blink" : 982,
+          "expr" : "smile",
+          "id" : 980,
+          "outfit" : "oldman",
+          "pose" : {
+            "mode" : "stand",
+            "wave" : {
+              "amp" : 1,
+              "hz" : 0.69999999999999996,
+              "quantize" : 10
+            }
+          },
+          "variant" : 0,
+          "view" : "front"
+        },
+        {
+          "at" : [
+            1.8,
+            0,
+            8.5
+          ],
+          "blink" : 983,
+          "expr" : "neutral",
+          "id" : 981,
+          "outfit" : "pigeon",
+          "pose" : {
+            "mode" : "stand"
+          },
+          "variant" : 0
+        }
+      ]
+    },
+    "16" : {
+      "actors" : [
+        {
+          "at" : [
+            0,
+            0,
+            11
+          ],
+          "blink" : 982,
+          "expr" : "smile_closed",
+          "id" : 980,
+          "outfit" : "oldman",
+          "pose" : {
+            "hold" : [
+              {
+                "at" : 1700,
+                "value" : -1
+              }
+            ],
+            "mode" : "stand"
+          },
+          "variant" : 0,
+          "view" : "front"
+        }
+      ]
+    }
+  },
+  "version" : 1
+}

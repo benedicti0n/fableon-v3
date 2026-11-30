@@ -1,0 +1,270 @@
+{
+  "events" : [
+    {
+      "at" : [
+        -1,
+        0.03,
+        4
+      ],
+      "flat" : true,
+      "from" : 621,
+      "key" : "mud",
+      "order" : -1,
+      "shot" : 6,
+      "size" : [
+        2.2,
+        1.4
+      ],
+      "to" : 734,
+      "type" : "mud"
+    },
+    {
+      "at" : [
+        -1,
+        0.35,
+        4.2
+      ],
+      "from" : 660,
+      "key" : "mudpuff{p}",
+      "order" : -1,
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : 660,
+        "kind" : "linear",
+        "quantize" : 15,
+        "to" : 700
+      },
+      "shot" : 6,
+      "size" : [
+        1.2,
+        1.2
+      ],
+      "soft" : true,
+      "to" : 700,
+      "type" : "mudPuff"
+    },
+    {
+      "at" : [
+        0,
+        6,
+        6
+      ],
+      "from" : 850,
+      "key" : "creak{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : 850,
+        "kind" : "linear",
+        "quantize" : 10,
+        "to" : 941
+      },
+      "shot" : 8,
+      "size" : [
+        2.4,
+        2.4
+      ],
+      "to" : 941,
+      "type" : "creak"
+    },
+    {
+      "at" : [
+        0,
+        0.03,
+        10
+      ],
+      "flat" : true,
+      "from" : 941,
+      "key" : "cracks{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : 941,
+        "kind" : "linear",
+        "quantize" : 12,
+        "to" : 1000
+      },
+      "shot" : 9,
+      "size" : [
+        3.4,
+        3.4
+      ],
+      "to" : 1046,
+      "type" : "cracks"
+    },
+    {
+      "at" : [
+        0.5,
+        0.3,
+        9
+      ],
+      "from" : 950,
+      "key" : "drops{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : 950,
+        "kind" : "linear",
+        "quantize" : 20,
+        "to" : 990
+      },
+      "shot" : 9,
+      "size" : [
+        0.9,
+        0.7
+      ],
+      "to" : 990,
+      "type" : "drops"
+    },
+    {
+      "at" : [
+        0,
+        0.15,
+        16
+      ],
+      "from" : 1046,
+      "key" : "burst{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : 1046,
+        "kind" : "linear",
+        "quantize" : 6,
+        "to" : 1054
+      },
+      "shot" : 10,
+      "size" : [
+        1.6,
+        1.6
+      ],
+      "to" : 1054,
+      "type" : "burst"
+    },
+    {
+      "at" : [
+        3,
+        6,
+        18
+      ],
+      "from" : 1046,
+      "key" : "brick{p}",
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : 1046,
+        "kind" : "linear",
+        "quantize" : 8,
+        "to" : 1100
+      },
+      "shot" : 10,
+      "size" : [
+        0.6,
+        0.6
+      ],
+      "to" : 1100,
+      "type" : "fallingBrick"
+    },
+    {
+      "at" : [
+        0,
+        3,
+        18
+      ],
+      "from" : 1050,
+      "key" : "dust{p}",
+      "order" : -1,
+      "progress" : {
+        "a" : 0,
+        "b" : 1,
+        "from" : 1050,
+        "kind" : "linear",
+        "quantize" : 14,
+        "to" : 1140
+      },
+      "shot" : 10,
+      "size" : [
+        18,
+        10
+      ],
+      "soft" : true,
+      "to" : 1164,
+      "type" : "dust"
+    },
+    {
+      "at" : [
+        0,
+        2,
+        14
+      ],
+      "from" : 1164,
+      "key" : "dust{p}",
+      "order" : -1,
+      "progress" : {
+        "a" : 0.4,
+        "b" : 0.1,
+        "from" : 1164,
+        "kind" : "linear",
+        "quantize" : 14,
+        "to" : 1240
+      },
+      "shot" : 11,
+      "size" : [
+        14,
+        8
+      ],
+      "soft" : true,
+      "to" : 1277,
+      "type" : "dust"
+    },
+    {
+      "at" : [
+        0,
+        0.03,
+        12
+      ],
+      "flat" : true,
+      "from" : 1390,
+      "key" : "cracks{p}",
+      "progress" : {
+        "a" : 0.6,
+        "b" : 1,
+        "from" : 1390,
+        "kind" : "linear",
+        "quantize" : 12,
+        "to" : 1450
+      },
+      "shot" : 13,
+      "size" : [
+        3.8,
+        3.8
+      ],
+      "to" : 1499,
+      "type" : "cracks"
+    },
+    {
+      "at" : [
+        0,
+        2.2,
+        2.6
+      ],
+      "from" : 1564,
+      "key" : "halo{p}",
+      "pop" : true,
+      "progress" : {
+        "from" : 1564,
+        "kind" : "pop",
+        "quantize" : 30,
+        "to" : 1572
+      },
+      "shot" : 14,
+      "size" : [
+        0.8,
+        0.4
+      ],
+      "to" : 1587,
+      "type" : "halo"
+    }
+  ],
+  "version" : 1
+}
