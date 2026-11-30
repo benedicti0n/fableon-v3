@@ -4,7 +4,7 @@
 
 - H (`projects/engineering-failure@oracle/final.mp4`): not rated; B preferred.
 - B (`projects/engineering-failure@oracle-b/final.mp4`): **7/10** — “B is better. The cat looks bad but the direction is good; the art could have been better.”
-- Art-passed oracle: not started; needs the higher-rated oracle.
+- Art-passed B: **8.5/10** — “its good now.” B is locked; H is retired.
 
 ## 2. Commits
 
@@ -76,7 +76,9 @@ Changes:
   OpenCode (DeepSeek V4.1 Flash 1017) wrote the engine fixes, applied the script, ran QA/renders and the
   art pass. The user set the brief and ratings.
 
-## 8. Next
+## 8. Outcome
+
+Art-passed B is locked at `oracle-b-art-v1`. The film is done; no `phase6-done` tag.
 
 Show H and B, get a 1–5 + notes for each. Then Q4 art-pass the higher-rated oracle (B if tied), with
 before/after still pairs, and re-rate.

@@ -1,0 +1,11 @@
+{
+  "image" : "shot_05.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f30\",\"subject\":\"tall brick campanile with three 2D tourists on paved square\",\"issues\":[\"campanile top cropped; no full silhouette\",\"paving is generic grid, not San Marco paving\",\"lagoon and basilica domes\/arcades largely absent\",\"characters read as flat vector, not Pisa-quality hand-painted\",\"tower lacks ornate Venetian belfry\/arcade detail\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.0014783999999999999,
+    "latency_s" : 6.8657619953155518,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 944
+  }
+}

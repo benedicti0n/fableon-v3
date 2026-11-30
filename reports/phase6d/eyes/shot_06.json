@@ -1,0 +1,11 @@
+{
+  "image" : "shot_06.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"unlabeled\",\"subject\":\"low-angle brick campanile against blue sky\",\"issues\":[\"no Venice 1902 context: missing San Marco paving, arcades, basilica domes, lagoon, and small 2D characters\",\"finish reads as clean vector\/3D render, not Pisa-quality hand-painted animation\",\"tower is tightly cropped so 98 m scale and campanile silhouette cannot be verified\",\"belfry\/top detail appears simplified and not clearly Venetian\",\"flat blue sky and hard edges lack hand-painted atmosphere\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00090839999999999996,
+    "latency_s" : 3.9188669919967651,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 469
+  }
+}

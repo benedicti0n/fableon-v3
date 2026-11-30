@@ -1,0 +1,11 @@
+{
+  "image" : "shot_02.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"tower and two 2D characters\",\"issues\":[\"Campanile is flat-topped and lacks belfry\/spire, so it does not read as the 98 m Venice campanile\",\"Paving is a plain grid, not San Marco geometric paving\",\"Lagoon missing\",\"Basilica domes\/arcades are sparse and underdeveloped\",\"Style is flat vector-like, not Pisa-quality hand-painted\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.0008832,
+    "latency_s" : 4.0453979969024658,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 448
+  }
+}

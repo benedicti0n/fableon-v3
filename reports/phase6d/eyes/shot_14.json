@@ -1,0 +1,11 @@
+{
+  "image" : "shot_14.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f30\",\"subject\":\"tower and tourists\",\"issues\":[\"Tower lacks belfry\/roof and reads as generic brick shaft, not the 98 m campanile\",\"Missing San Marco paving, arcades, basilica domes, and lagoon context\",\"Background is flat CG-style brickwork, not Pisa-quality hand-painted look\",\"Characters are 2D cutouts with weak period detail\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.0013067999999999999,
+    "latency_s" : 6.7204099893569946,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 801
+  }
+}

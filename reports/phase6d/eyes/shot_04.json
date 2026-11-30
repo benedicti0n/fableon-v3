@@ -1,0 +1,11 @@
+{
+  "image" : "shot_04.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"frame_01\",\"subject\":\"Venice campanile, San Marco plaza, lagoon\",\"issues\":[\"low-poly 3D look, not hand-painted Pisa-quality\",\"no small 2D characters visible\",\"campanile proportions read stubby vs 98 m\",\"San Marco paving is generic grid, not patterned\",\"basilica domes are plain and underscaled\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.0014147999999999999,
+    "latency_s" : 7.2835739850997925,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 891
+  }
+}

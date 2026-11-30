@@ -1,0 +1,11 @@
+{
+  "image" : "shot_03.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"dazed orange cat on grey paving\",\"issues\":[\"no campanile, arcades, basilica domes, or lagoon visible\",\"paving reads as modern oversized grey slabs, not San Marco paving\",\"background is abstract beige geometric shapes, not a Venice set\",\"flat vector cartoon style lacks Pisa-quality hand-painted look\",\"character\/motif does not read as small 2D Venetian scene\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00098999999999999999,
+    "latency_s" : 4.6273809671401978,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 537
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "image" : "shot_12.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f01\",\"subject\":\"three 2D characters under arcade\",\"issues\":[\"No campanile, basilica domes, or lagoon visible\",\"Arcade\/background is flat gray and low-detail\",\"Paving lacks San Marco patterned stone look\",\"Render does not read as Pisa-quality hand-painted\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00082919999999999999,
+    "latency_s" : 3.5019220113754272,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 403
+  }
+}

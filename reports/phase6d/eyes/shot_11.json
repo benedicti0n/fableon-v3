@@ -1,0 +1,11 @@
+{
+  "image" : "shot_11.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"frame_1\",\"subject\":\"campanile brick wall and small cat\",\"issues\":[\"no frame label visible\",\"missing Venice context: arcades, basilica domes, lagoon, tourists\",\"San Marco paving replaced by plain gray grid\",\"flat vector\/gradient brick look, not Pisa-quality hand-painted\",\"tower cropped so 98 m campanile proportions\/context unreadable\",\"dark vertical bars read as seams, not campanile details\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.0009408000000000001,
+    "latency_s" : 4.4629340171813965,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 496
+  }
+}

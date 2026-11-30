@@ -1,0 +1,11 @@
+{
+  "image" : "shot_13.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"tower and empty paved square\",\"issues\":[\"tower is blocky and unadorned, not a 98 m Venetian campanile\",\"missing belfry\/loggia, spire, San Marco arcades, basilica domes, and lagoon\",\"no small 2D tourists\/characters visible\",\"paving reads as generic grid, not San Marco paving\",\"flat 3D blockout look, not Pisa-quality hand-painted style\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00085920000000000007,
+    "latency_s" : 3.7763500213623047,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 428
+  }
+}

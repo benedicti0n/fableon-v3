@@ -1,0 +1,11 @@
+{
+  "image" : "shot_10.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"brick campanile\",\"issues\":[\"No San Marco paving, arcades, basilica domes, lagoon, or small 2D characters visible\",\"Flat cel-shaded 3D look, not hand-painted Pisa-quality\",\"Black crack-like marks on facade read as rendering artifacts\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00080639999999999998,
+    "latency_s" : 3.7532930374145508,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 384
+  }
+}

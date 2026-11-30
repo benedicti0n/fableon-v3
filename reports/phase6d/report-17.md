@@ -3,7 +3,7 @@
 ## 1. Ratings
 
 - B: **7/10** — “B is better. The cat looks bad but the direction is good; the art could have been better.”
-- B art pass: **pending** (user is watching `projects/engineering-failure@oracle-b/final.mp4` now).
+- B art pass: **8.5/10** — “yes i can rate the projects/engineering-failure@oracle-b/final.mp4 easily 8.5. its good now.” B is locked; H retired.
 - H: not rated; B preferred.
 
 ## 2. R2 — golden ending
@@ -22,6 +22,10 @@ Not yet implemented. The current B cues are the Phase 6b stems (Pisa story) and 
 
 - Tracked LLM for the whole project: ~$7.50. Oracle incremental: ~$0.05. Voice not itemized; local M1 render.
 
-## 5. Next
+## 5. Outcome
+
+B is tagged `oracle-b-art-v1` and the film is done. R1 derived sound and the R4/R5 solver remain future work, not blockers for this film.
+
+## 6. Next
 
 Art re-rating (1–10) → R1 derive_cues stage → R3 re-render → R4 templates / R5 solver / R6 plan.

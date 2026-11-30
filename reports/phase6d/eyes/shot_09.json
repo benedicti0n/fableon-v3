@@ -1,0 +1,11 @@
+{
+  "image" : "shot_09.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"brick tower and stick-figure crowd\",\"issues\":[\"tower lacks campanile belfry\/arcade\/domes; reads as flat brick wall\",\"paving has sports-court lines, not San Marco stone\",\"no lagoon, basilica, or arcades visible\",\"flat vector look, not hand-painted Pisa style\",\"crude stick characters and modern building at right\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00072360000000000002,
+    "latency_s" : 3.4390649795532227,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 315
+  }
+}

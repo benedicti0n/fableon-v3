@@ -1,0 +1,11 @@
+{
+  "image" : "shot_08.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"top-hatted 2D character in front of brick wall and paving\",\"issues\":[\"No Venice 1902 set: campanile, San Marco arcades, basilica domes, or lagoon absent\",\"Brick wall is flat\/generic, not Pisa-quality hand-painted\",\"Paving reads as generic grid rather than San Marco paving\",\"Floating black marks\/artifacts near wall\",\"Composition\/camera does not show 98 m campanile scale\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00066,
+    "latency_s" : 2.7052099704742432,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 262
+  }
+}

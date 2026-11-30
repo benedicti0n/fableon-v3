@@ -1,0 +1,11 @@
+{
+  "image" : "shot_15.jpg",
+  "result" : "{\"items\":[{\"frame_label\":\"f1\",\"subject\":\"cat character with halo on paved ground before generic town\",\"issues\":[\"no 98 m brick campanile\",\"no San Marco basilica domes, arcades, or paving\",\"no lagoon\",\"buildings are generic low-poly blocks, not Venice 1902\",\"no Pisa-quality hand-painted look; flat vector shading\"]}]}",
+  "usage" : {
+    "cost_usd" : 0.00056759999999999992,
+    "latency_s" : 2.1120760440826416,
+    "model" : "deepseek-flash",
+    "tokens_in" : 1152,
+    "tokens_out" : 185
+  }
+}
