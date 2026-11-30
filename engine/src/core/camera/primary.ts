@@ -20,7 +20,8 @@ export function resolvePrimary(doc: FilmDoc, shotId: number, primaryId: string, 
     const boxes = pieceBoxes(piece);
     if (!boxes.length) return null;
     const b = unionBox(boxes);
-    return { id: primaryId, base: [b.min[0], b.min[1], b.min[2]], height: b.max[1] - b.min[1], box: b };
+    const foot = boxes[0];
+    return { id: primaryId, base: [(foot.min[0] + foot.max[0]) / 2, b.min[1], (foot.min[2] + foot.max[2]) / 2], height: b.max[1] - b.min[1], box: b };
   }
   const actors: { id?: number; outfit: string; at?: V3; scale?: number; move?: { from?: number; velocity: [number, number]; up?: number } }[] =
     ((doc.cast.shots as Record<string, { actors?: unknown[] }>)[String(shotId)]?.actors ?? []) as never;
